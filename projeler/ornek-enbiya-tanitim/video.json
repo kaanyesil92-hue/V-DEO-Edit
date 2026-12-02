@@ -1,0 +1,49 @@
+{
+  "baslik": "Örnek – Enbiyâ Sûresi tanıtımı (sahne vitrini)",
+  "format": "9:16",
+  "muzik": { "dosya": "ses/fon-sakin-gecici.m4a", "seviye": 1 },
+  "sahneler": [
+    {
+      "tur": "kanca",
+      "ad": "Kanca",
+      "saniye": 3.5,
+      "nesne": "soru",
+      "satirlar": ["Tek bir sûrede,\n*on altı* peygamber!"],
+      "seslendirme": { "metin": "Tek bir sûrede, on altı peygamber!" }
+    },
+    {
+      "tur": "aciklama",
+      "ad": "Sûre kimliği",
+      "saniye": 7,
+      "nesne": "kitap",
+      "baslik": "Enbiyâ Sûresi",
+      "maddeler": ["Kur'an'ın *yirmi birinci* sûresi", "Mekke'de indi", "*Yüz on iki* âyettir"],
+      "seslendirme": { "metin": "Kur'an'ın yirmi birinci sûresi. Mekke'de indi, yüz on iki âyettir." }
+    },
+    {
+      "tur": "sayac",
+      "ad": "On altı peygamber",
+      "saniye": 5,
+      "baslangic": 1,
+      "bitis": 16,
+      "ustYazi": "Bu sûrede adı geçen",
+      "altYazi": "peygamber",
+      "seslendirme": { "metin": "Bu sûrede on altı peygamberin adı geçer." }
+    },
+    {
+      "tur": "alinti",
+      "ad": "Ortak mesaj",
+      "saniye": 7,
+      "metin": "Şüphesiz, benden başka hiçbir ilah yoktur. Öyleyse bana ibadet edin.",
+      "kaynak": "(Enbiyâ, 21/25)",
+      "seslendirme": { "metin": "Hepsinin mesajı tekti: Şüphesiz, benden başka hiçbir ilah yoktur. Öyleyse bana ibadet edin." }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.5,
+      "devamEdecek": "devam edecek…",
+      "cagri": "Takipte kalın"
+    }
+  ]
+}

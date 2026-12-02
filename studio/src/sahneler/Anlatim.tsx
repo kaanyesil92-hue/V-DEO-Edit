@@ -1,0 +1,152 @@
+import React from "react";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import type { Sahne, Zamanlama } from "../sema";
+import { RENK, YAZI } from "../tema";
+import { BASLIK_FONT, MEAL_FONT, MEAL_ITALIK_FONT, ARAPCA_FONT } from "../fontlar";
+import { GuvenliIcerik, useOlcek } from "../bilesenler/Cerceve";
+import { KelimeKelime, Belir } from "../bilesenler/Yazi";
+import { AltinAyrac } from "../bilesenler/Susleme";
+import { Nesne } from "../bilesenler/Nesneler";
+import { agirlikliBaslangiclar } from "../bilesenler/zaman";
+import { anlatimPenceresi } from "../bilesenler/SahneSesi";
+
+type P<T extends Sahne["tur"]> = { sahne: Extract<Sahne, { tur: T }>; z: Zamanlama };
+const klamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+const NumaraRozeti: React.FC<{ n: number; boyut: number }> = ({ n, boyut }) => (
+  <div
+    style={{
+      width: boyut,
+      height: boyut,
+      flex: "none",
+      borderRadius: 99,
+      background: RENK.madalyon,
+      border: `${boyut * 0.07}px solid ${RENK.vurgu}`,
+      color: RENK.krem,
+      fontFamily: BASLIK_FONT,
+      fontWeight: 800,
+      fontSize: boyut * 0.48,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    {n}
+  </div>
+);
+
+/** AÇIKLAMA – başlık + (isteğe bağlı) nesne + sırayla gelen numaralı adımlar. */
+export const Aciklama: React.FC<P<"aciklama">> = ({ sahne, z }) => {
+  const { fps } = useVideoConfig();
+  const o = useOlcek();
+  const pencere = anlatimPenceresi(sahne, z, fps);
+  const parcalar = [sahne.baslik, ...sahne.maddeler];
+  const baslar = agirlikliBaslangiclar(parcalar, pencere.bas, pencere.sure);
+  return (
+    <GuvenliIcerik bosluk={40}>
+      {sahne.nesne ? <Nesne ad={sahne.nesne} boyut={240 * o} /> : null}
+      <KelimeKelime metin={sahne.baslik} baslangic={baslar[0]} boyut={YAZI.baslik * 0.9 * o} agirlik={900} />
+      {sahne.maddeler.length ? <AltinAyrac baslangic={baslar[0] + 10} genislik={360 * o} /> : null}
+      <div style={{ display: "flex", flexDirection: "column", gap: 26 * o, alignSelf: "stretch" }}>
+        {sahne.maddeler.map((m, i) => (
+          <Belir key={i} baslangic={baslar[i + 1]} style={{ display: "flex", alignItems: "center", gap: 24 * o }}>
+            {sahne.numarali ? <NumaraRozeti n={i + 1} boyut={72 * o} /> : null}
+            <KelimeKelime
+              metin={m}
+              baslangic={baslar[i + 1]}
+              boyut={YAZI.aciklama * 1.1 * o}
+              agirlik={600}
+              hiza="left"
+              satirAraligi={1.25}
+              style={{ flex: 1 }}
+            />
+          </Belir>
+        ))}
+      </div>
+      {sahne.not ? (
+        <Belir baslangic={baslar[0] + 15}>
+          <div style={{ fontFamily: MEAL_ITALIK_FONT, fontStyle: "italic", fontSize: YAZI.not * o, color: RENK.ikincil, textAlign: "center" }}>
+            {sahne.not}
+          </div>
+        </Belir>
+      ) : null}
+    </GuvenliIcerik>
+  );
+};
+
+/** ALINTI – büyük tırnak, (isteğe bağlı) Arapça, kelime kelime söz, kaynak. */
+export const Alinti: React.FC<P<"alinti">> = ({ sahne, z }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const o = useOlcek();
+  const pencere = anlatimPenceresi(sahne, z, fps);
+  const tirnak = interpolate(frame, [0, 0.8 * fps], [0, 1], klamp);
+  return (
+    <GuvenliIcerik bosluk={36}>
+      <div style={{ fontFamily: MEAL_FONT, fontSize: 220 * o, lineHeight: 0.6, height: 120 * o, color: RENK.vurgu, opacity: 0.85 * tirnak, scale: String(0.8 + 0.2 * tirnak) }}>“</div>
+      {sahne.arapca ? (
+        <Belir baslangic={6}>
+          <div dir="rtl" lang="ar" style={{ fontFamily: ARAPCA_FONT, fontSize: YAZI.arapca * 0.85 * o, color: RENK.vurgu, textAlign: "center", lineHeight: 1.9 }}>
+            {sahne.arapca}
+          </div>
+        </Belir>
+      ) : null}
+      <KelimeKelime
+        metin={sahne.metin}
+        baslangic={pencere.bas}
+        aralik={Math.min(0.12, pencere.sure / fps / Math.max(1, sahne.metin.split(/\s+/).length))}
+        boyut={YAZI.altBaslik * 1.2 * o}
+        font={MEAL_FONT}
+        agirlik={600}
+        satirAraligi={1.3}
+      />
+      {sahne.kaynak ? (
+        <Belir baslangic={pencere.bas + pencere.sure}>
+          <div style={{ fontFamily: BASLIK_FONT, fontWeight: 600, fontSize: YAZI.not * o, color: RENK.ikincil }}>{sahne.kaynak}</div>
+        </Belir>
+      ) : null}
+    </GuvenliIcerik>
+  );
+};
+
+/** DERSLER – en çok üç kart; her kartta kısa başlık ve tek cümle. */
+export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
+  const { fps } = useVideoConfig();
+  const o = useOlcek();
+  const pencere = anlatimPenceresi(sahne, z, fps);
+  const baslar = agirlikliBaslangiclar(
+    [sahne.baslik, ...sahne.maddeler.map((m) => `${m.baslik} ${m.cumle}`)],
+    pencere.bas,
+    pencere.sure,
+  );
+  return (
+    <GuvenliIcerik bosluk={34}>
+      <KelimeKelime metin={sahne.baslik} baslangic={baslar[0]} boyut={YAZI.altBaslik * 1.05 * o} agirlik={900} />
+      <AltinAyrac baslangic={baslar[0] + 8} genislik={360 * o} />
+      {sahne.maddeler.map((m, i) => (
+        <Belir
+          key={i}
+          baslangic={baslar[i + 1]}
+          kayma={30}
+          style={{
+            alignSelf: "stretch",
+            display: "flex",
+            gap: 26 * o,
+            alignItems: "flex-start",
+            padding: `${28 * o}px ${30 * o}px`,
+            borderRadius: 28 * o,
+            background: "rgba(255,253,246,0.78)",
+            borderLeft: `${8 * o}px solid ${RENK.vurgu}`,
+            boxShadow: "0 14px 34px rgba(90,70,30,0.12)",
+          }}
+        >
+          <NumaraRozeti n={i + 1} boyut={58 * o} />
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 * o }}>
+            <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: YAZI.aciklama * o, color: RENK.vurgu }}>{m.baslik}</div>
+            <div style={{ fontFamily: BASLIK_FONT, fontWeight: 500, fontSize: YAZI.aciklama * 0.86 * o, color: RENK.yazi, lineHeight: 1.3 }}>{m.cumle}</div>
+          </div>
+        </Belir>
+      ))}
+    </GuvenliIcerik>
+  );
+};

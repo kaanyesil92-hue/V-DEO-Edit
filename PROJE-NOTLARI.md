@@ -66,6 +66,16 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
+## Yeni üretim altyapısı (2026-12-02)
+- Remotion tabanlı şablon motoru: `studio/`. Her video `projeler/<proje>/video.json` tarifi.
+- Ajan ekibi `.claude/agents/` (stratejist, senarist, kaynak denetçisi, sanat yönetmeni,
+  ses yönetmeni, kalite kontrol, yayın editörü); üretim hattı `/video-uret`.
+- Ayrıntılar ve komutlar: `CLAUDE.md`. Sahne türleri: `docs/sahne-katalogu.md`.
+- Örnekler: `projeler/ornek-hesap-yaklasti`, `projeler/ornek-enbiya-tanitim` (sessiz, geçici müzik, geçici rozet).
+
 ## Eksik (bu repoda henüz yok)
-Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), logo PNG'leri, kaynak videolar
-ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenmeli.
+- Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (kapanış şu an geçici rozet çiziyor).
+- Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), tilavet kayıtları → `assets/ses/<proje>/`.
+- Gerçek fon müziği (şu an `assets/ses/fon-sakin-gecici.m4a` kodla üretilmiş yer tutucu).
+- ElevenLabs kanal sesi seçimi → `projeler/_ses-ayarlari.md` (ses-yonetmeni ilk videoda oluşturur).
+- Eski videoların kaynak dosyaları ve önceki sohbetteki render kodu.

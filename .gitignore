@@ -1,0 +1,8 @@
+node_modules/
+studio/build/
+.DS_Store
+.env
+
+# Ara çıktılar – son MP4, kapak, temas sayfası ve rapor saklanır
+cikti/**/kareler/
+cikti/**/ham-*.mp4

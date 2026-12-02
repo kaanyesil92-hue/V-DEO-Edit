@@ -1,0 +1,129 @@
+# Sahne kataloğu – `video.json` başvuru kılavuzu
+
+Her video, `projeler/<proje>/video.json` dosyasındaki bir **tarif**tir. Şablon
+(`studio/src/Video.tsx`) bu tarifi okur, sahneleri sırayla çizer, aralarına yumuşak
+geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin hâli:
+`studio/src/sema.ts`.
+
+## Üst düzey alanlar
+
+| Alan | Tür | Açıklama |
+|---|---|---|
+| `baslik` | metin | Projenin adı (yalnız iç kullanım). |
+| `format` | `"9:16"` \| `"4:5"` \| `"1:1"` | Varsayılan `9:16` (Reels/TikTok/Shorts). |
+| `muzik` | `{dosya, seviye}` | `assets/` altındaki fon müziği. Seslendirmede kısılır, tilavette susar. |
+| `altyazi` | bool | Seslendirmeyi alt şerit altyazı olarak gösterir. Ekranda zaten yazı varsa kapalı tut. |
+| `guvenliAlanGoster` | bool | Yalnız önizleme. `npm run kareler` bunu otomatik açar. |
+| `sahneler` | dizi | Aşağıdaki sahne türleri. |
+
+## Her sahnede ortak alanlar
+
+| Alan | Açıklama |
+|---|---|
+| `tur` | Sahne türü (aşağıda). |
+| `ad` | Zaman çizelgesinde görünen kısa ad. |
+| `saniye` | En az süre. Ses dosyası daha uzunsa sahne kendiliğinden uzar. |
+| `seslendirme.metin` | Okunacak metin. **Her zaman yaz** (altyazı + denetim için). Sayıları yazıyla, "Hz." yerine "Hazreti". |
+| `seslendirme.dosya` | `assets/` altında ses dosyası (ör. `ses/enbiya-02/03-zincir.mp3`). Gelince süre ve yazı zamanlaması sese uyar. |
+
+**Vurgu:** Ekran metninde `*kelime*` altın renkte belirir ve altı çizilir. Satır kırmak için `\n`.
+
+## Sahne türleri
+
+### `kanca` – ilk 3 saniye
+```json
+{ "tur": "kanca", "saniye": 4, "nesne": "kum-saati",
+  "satirlar": ["Her şeyin bir *başı*\nbir de *sonu* varsa…", "arada ne var?"] }
+```
+- 1–3 satır. İlk satır ≤ 8 kelime, ilk kelime 0,15 sn'de ekranda.
+- `ustEtiket` (isteğe bağlı): küçük altın etiket.
+
+### `ayet` – Arapça + Diyanet meali
+```json
+{ "tur": "ayet", "saniye": 10, "sureAdi": "Enbiyâ", "ayetNo": 1,
+  "arapca": ["اقْتَرَبَ", "لِلنَّاسِ", "حِسَابُهُمْ"],
+  "meal": ["İnsanların hesaba çekilmeleri yaklaştı."],
+  "kunye": "(Enbiyâ, 21/1)",
+  "arapcaKaynak": "Tanzil.net – Uthmani", "mealKaynak": "Diyanet İşleri meali – Açık Kuran",
+  "tilavet": "ses/enbiya-01/tilavet.mp3", "kismi": true }
+```
+- Arapça **anlam bölümlerine** ayrılır; tilavetle sırayla belirir, okunan bölüm altın parlar.
+- Meal bölümleri ardından birikir. Meal **kelimesi kelimesine Diyanet** – ezberden yazılmaz.
+- Tilavet varsa önce tilavet, sonra meal seslendirmesi çalar. Tilavette müzik **tamamen** susar.
+- Kısa âyetler büyük, uzun âyetler küçük yazılır (otomatik).
+
+### `zincir` – mantık zinciri ("…varsa, … var")
+```json
+{ "tur": "zincir", "saniye": 22, "adimlar": [
+  { "metin": "Başı ve sonu varsa, arada bize verilen *bir süre* var.", "nesne": "kronometre" },
+  { "metin": "Hesap varsa…\n*HESABI SORAN* VAR." } ] }
+```
+- 2–6 adım. Ekranda aynı anda tek cümle + tek nesne. Üstte halka göstergesi (numara yazmadan ilerleme).
+- Son adım daha büyük yazılır (doruk noktası).
+
+### `aciklama` – başlık + numaralı adımlar
+```json
+{ "tur": "aciklama", "baslik": "Enbiyâ Sûresi", "nesne": "kitap",
+  "maddeler": ["Kur'an'ın *yirmi birinci* sûresi", "Mekke'de indi"], "numarali": true,
+  "not": "Tefsir kaynaklarında nakledildiğine göre…" }
+```
+- En çok 4 madde, her biri ≤ 9 kelime. Tefsir bilgisi varsa `not` ile kaydını düş.
+
+### `sayac` – yükselen sayı
+```json
+{ "tur": "sayac", "baslangic": 1, "bitis": 16, "ustYazi": "Bu sûrede adı geçen", "altYazi": "peygamber" }
+```
+
+### `alinti` – büyük söz / âyet parçası
+```json
+{ "tur": "alinti", "metin": "Şüphesiz, benden başka hiçbir ilah yoktur. Öyleyse bana ibadet edin.",
+  "kaynak": "(Enbiyâ, 21/25)", "arapca": "(isteğe bağlı)" }
+```
+
+### `dersler` – en çok üç ders
+```json
+{ "tur": "dersler", "baslik": "Bu âyetten dersler",
+  "maddeler": [{ "baslik": "Zaman emanettir", "cumle": "Bize verilen süre sınırlı." }] }
+```
+
+### `gorsel` – üretilmiş görsel/video
+```json
+{ "tur": "gorsel", "dosya": "gorsel/enbiya-02/col.webp", "hareket": "yakinlas",
+  "baslik": "Çölde bir yol", "altYazi": "…" }
+```
+- `hareket`: `yakinlas` | `uzaklas` | `sola` | `saga` (yavaş kamera). Alt kısım krem degradeyle yazıya hazırlanır.
+- Görsel kuralları: figür yok (peygamber/sahâbe), yıldız deseni yok, kandil yok; nesne ve manzara.
+
+### `kapanis` – logo + devam edecek
+```json
+{ "tur": "kapanis", "logo": "logo/EnbiyAnaliz-logo-v2.png",
+  "devamEdecek": "Devam edecek: 2. âyet", "cagri": "Takipte kalın" }
+```
+- "1/3", "Bölüm 2" gibi numara **yazılmaz**. Serinin son videosunda `devamEdecek: null`.
+- Logo yoksa geçici rozet çizilir ve `npm run kontrol` uyarı verir.
+
+## Nesne kütüphanesi (`nesne` alanı)
+
+Kodla çizilir, sakin hareket eder (sabit kare yok):
+
+| Ad | Hareket | Uygun anlam |
+|---|---|---|
+| `kum-saati` | kum akar | zaman, süre, yaklaşan son |
+| `kronometre` | ibre döner | verilen süre, sayılı an |
+| `terazi` | sallanır, dengeye oturur | ödül/ceza, adalet, hesap |
+| `pusula` | iğne arar, tek yöne kilitlenir | yön, tek mesaj, hidayet |
+| `kitap` | sayfa çevrilir, ışık | Kur'an, sûre, ilim |
+| `kagit` | üç kutu çizilir | görev, sorumluluk, istenen şey |
+| `madalyon` | parıltı | ödül, değer |
+| `tik` | altın ✔ çizilir | yapılan, doğru |
+| `carpi` | gri çatlak madalyon ✘ | yapılmayan, kayıp |
+| `soru` | soru işareti süzülür | merak, kanca |
+
+Yeni nesne eklemek: `studio/src/bilesenler/Nesneler.tsx` + `sema.ts › NESNELER`.
+
+## Zamanlama kuralları (otomatik)
+
+- Sahneler arası yumuşak geçiş 0,6 sn (bulanık-netleşen çapraz geçiş).
+- Seslendirme sahneye girişten 0,45 sn sonra başlar, bitince 0,7 sn nefes payı kalır.
+- Ses yoksa yazılar sahnenin ilk ~%55'ine kelime sayısına göre dağıtılır.
+- Toplam süre hedefi ≤ 60 sn.

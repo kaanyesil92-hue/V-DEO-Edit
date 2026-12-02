@@ -1,0 +1,94 @@
+# EnbiyAnaliz – Video Atölyesi
+
+Enbiyâ Sûresi'ni âyet âyet anlatan kısa dikey videolar (Instagram Reels, TikTok, YouTube Shorts,
+Facebook Reels, X). Videolar **kodla** üretilir: her video bir `video.json` tarifidir, Remotion
+şablonu onu çizer, ajan ekibi tarifi yazar, denetler ve yayına hazırlar.
+
+**Yeni video:** `/video-uret <konu>` becerisini kullan (`.claude/skills/video-uret/SKILL.md`).
+
+## Değişmez kurallar (tüm videolar)
+
+İçerik
+- Yalnız Enbiyâ Sûresi'nden âyet. Hadis kaynağı yalnız Sahîh-i Buhârî.
+- Meal: **Diyanet İşleri meali, kelimesi kelimesine** (Açık Kuran / kuran.diyanet.gov.tr / kullanıcının verdiği).
+  Kendi özetin meal gibi görünmez; gerekirse "anlamından".
+- Arapça metin **ezberden yazılmaz**: Tanzil'den alınır, kaynağı yazılır, kullanıcıya kontrol ettirilir.
+- Tefsir bilgisi "tefsir kaynaklarında nakledildiğine göre" kaydıyla.
+- Tilavet kaydının sûre/âyeti doğrulanır (bir keresinde Enbiyâ 78 yerine Hac 78 gelmişti).
+- Dil: her yaşa uygun, sade, yumuşak, davet edici; kitabi terim yok (tevhid → Allah'ın birliği).
+
+Görsel
+- Peygamber / sahâbe figürü yok (siluet dahil); yalnız nesne, manzara, ikon, yazı.
+- Davut yıldızını çağrıştıran şekil yok; madalyonlar yuvarlak, içinde yıldız yok. Kandil yok.
+- Ekranda aynı anda tek ana nesne. Sert kesme yok, sabit kare yok.
+- Palet: krem zemin (#FAF4E4 → #EDE2C8), koyu yeşil yazı #17362E, koyu altın vurgu #9A6408, ikincil #566B61.
+- Yazım: SÛRE, ÂYET, Enbiyâ (şapkalı).
+
+Akış
+- İlk 3 saniyede merak kancası. Sonda "devam edecek…" / "Devam edecek: N. âyet" + logo.
+  "1/3", "Bölüm 2" gibi numara yok. Serinin son videosunda "devam edecek" yok.
+- Tempo sakin (~80 BPM); her satır rahat okunur.
+
+Teknik
+- 9:16, 1080×1920, H.264 High, yuv420p, 30 fps, AAC. Süre ≤ 60 sn.
+- Ses −14 LUFS, gerçek tepe ≤ −1 dBTP (yalnız müzik varsa −18). Tilavette müzik tamamen susar,
+  konuşmada kısılır. Seslendirme ElevenLabs; kullanıcı kendi sesini kullanmıyor.
+- Güvenli alan (9:16): üst 220 px, alt 400 px, sağ 150 px, sol 80 px boş.
+- Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (yeni logo). Logo yoksa yerine başka logo çizme;
+  şablon geçici rozet koyar ve kontrol uyarır – kullanıcıdan logoyu iste.
+- Sesi dinleyemezsin, yalnız ölçersin; bunu raporlarda söyle.
+
+## Klasörler
+
+```
+CLAUDE.md                  bu dosya – kurallar
+PROJE-NOTLARI.md           bölüm geçmişi, kullanıcı tercihleri
+.claude/agents/            ajan ekibi (aşağıda)
+.claude/skills/video-uret/ üretim hattı (orkestrasyon)
+docs/sahne-katalogu.md     video.json başvuru kılavuzu (sahne türleri, nesneler)
+docs/platform-rehberi.md   kanca, tutma, platform ve kapak bilgisi
+docs/sablonlar/            brif / senaryo / doğrulama / yayın şablonları
+projeler/<proje>/          video.json + brif.md + senaryo.md + dogrulama.md + yayin.md
+assets/                    Remotion public klasörü: ses/, logo/, gorsel/, video/, fontlar/
+cikti/<proje>/             render çıktıları (MP4, kapak, kareler.jpg, kontrol.md, kalite.md)
+studio/                    Remotion projesi (şablon motoru)
+kod/                       eski Python+FFmpeg işleri (Ramazan Hoca videosu)
+```
+
+## Ajan ekibi
+
+| Ajan | Görev | Çıktı |
+|---|---|---|
+| `icerik-stratejisti` | tek fikir, açı, 5+ puanlı kanca, akış | `brif.md` |
+| `senarist` | sahne sahne ekran yazısı + seslendirme + süre | `senaryo.md` |
+| `kaynak-denetcisi` | Arapça/meal/hadis/kural doğrulama – **kapı** | `dogrulama.md` |
+| `sanat-yonetmeni` | senaryo → `video.json`, kareleri görüp iyileştirir, yeni nesne/sahne ekler | `video.json`, `kareler.jpg` |
+| `ses-yonetmeni` | ElevenLabs seslendirme, tilavet, müzik | `assets/ses/<proje>/` |
+| `kalite-kontrol` | otomatik + gözle denetim – **kapı** | `cikti/<proje>/kalite.md` |
+| `yayin-editoru` | platform başına başlık/açıklama/hashtag, kapak | `yayin.md` |
+
+## Komutlar (`studio/` içinde)
+
+```bash
+npm run kareler -- <proje>              # güvenli alan katmanlı önizleme kareleri → cikti/<proje>/kareler.jpg
+npm run render  -- <proje> [--taslak]   # MP4 + loudnorm + kapak → cikti/<proje>/
+npm run render  -- <proje> --format 4:5 # akış sürümü
+npm run kapak   -- <proje> --sn 1.6     # kapak PNG
+npm run kontrol -- <proje>              # kural + teknik denetim → cikti/<proje>/kontrol.md
+npm run lint                            # eslint + tsc
+npm run dev                             # Remotion Studio (yerel önizleme)
+```
+
+İlk kurulum: `cd studio && npm install`. Render, `/opt/pw-browsers` altındaki Chromium'u kullanır
+(yoksa Remotion kendi tarayıcısını indirir; başka bir yol için `REMOTION_CHROME`). Yazı tipleri
+`assets/fontlar/` altında yereldir; render internet gerektirmez.
+
+## Kod düzeni (studio/src)
+
+- `tema.ts` – renk, yazı boyu, güvenli alan, ses seviyeleri (marka ayarı burada)
+- `sema.ts` – `video.json` şeması (zod)
+- `zamanlama.ts` – sahne süreleri, ses aralıkları (Node betikleriyle ortak)
+- `Video.tsx` – ana şablon, ses ölçümü (`calculateMetadata`), geçişler, müzik, altyazı
+- `sahneler/` – sahne türleri · `bilesenler/` – yazı, nesne, süsleme, zemin · `ses/` – müzik ducking
+- Animasyon yalnız `useCurrentFrame()` + `interpolate()`/`spring()`; CSS animasyonu kullanma.
+- Remotion becerileri: `.claude/skills/remotion-*`.

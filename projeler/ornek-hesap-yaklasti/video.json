@@ -1,0 +1,53 @@
+{
+  "baslik": "Örnek – Hesap yaklaştı (Enbiyâ 1)",
+  "format": "9:16",
+  "muzik": { "dosya": "ses/fon-sakin-gecici.m4a", "seviye": 1 },
+  "altyazi": false,
+  "sahneler": [
+    {
+      "tur": "kanca",
+      "ad": "Kanca",
+      "saniye": 4,
+      "nesne": "kum-saati",
+      "satirlar": ["Her şeyin bir *başı*\nbir de *sonu* varsa…", "arada ne var?"],
+      "seslendirme": { "metin": "Her şeyin bir başı, bir de sonu varsa… arada ne var?" }
+    },
+    {
+      "tur": "zincir",
+      "ad": "Mantık zinciri",
+      "saniye": 22,
+      "adimlar": [
+        { "metin": "Başı ve sonu varsa, arada bize verilen *bir süre* var.", "nesne": "kronometre" },
+        { "metin": "Bize bir süre verildiyse, bizden *istenen bir şey* var.", "nesne": "kagit" },
+        { "metin": "İstenen bir şey varsa, onu ya *yaparız*… ya yapmayız.", "nesne": "tik" },
+        { "metin": "Yapana *ödül*, yapmayana *ceza* var.", "nesne": "terazi" },
+        { "metin": "Ödül ve ceza varsa, *bir hesap* var.", "nesne": "madalyon" },
+        { "metin": "Hesap varsa…\n*HESABI SORAN* VAR." }
+      ],
+      "seslendirme": {
+        "metin": "Başı ve sonu varsa, arada bize verilen bir süre var. Bize bir süre verildiyse, bizden istenen bir şey var. İstenen bir şey varsa, onu ya yaparız, ya yapmayız. Yapana ödül, yapmayana ceza var. Ödül ve ceza varsa, bir hesap var. Hesap varsa… hesabı soran var."
+      }
+    },
+    {
+      "tur": "ayet",
+      "ad": "Âyet",
+      "saniye": 10,
+      "sureAdi": "Enbiyâ",
+      "ayetNo": 1,
+      "arapca": ["اقْتَرَبَ", "لِلنَّاسِ", "حِسَابُهُمْ"],
+      "meal": ["İnsanların hesaba çekilmeleri yaklaştı."],
+      "kismi": true,
+      "kunye": "(Enbiyâ, 21/1)",
+      "arapcaKaynak": "PROJE-NOTLARI.md (Bölüm 1) – yayın öncesi Tanzil ile doğrulanmalı",
+      "mealKaynak": "Diyanet İşleri meali – Açık Kuran (PROJE-NOTLARI.md, Bölüm 1)",
+      "seslendirme": { "metin": "İnsanların hesaba çekilmeleri yaklaştı." }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.5,
+      "devamEdecek": "devam edecek…",
+      "cagri": "Takipte kalın"
+    }
+  ]
+}
