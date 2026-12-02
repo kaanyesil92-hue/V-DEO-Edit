@@ -56,6 +56,16 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 İdrîs, Zülkifl, Yûnus, Zekeriyyâ, Yahyâ) + Hz. Îsâ ve Peygamberimiz madalyonları,
 16 pusula iğnesi aynı yöne kilitlenir (Enbiyâ 25), kapanışta logo + "devam edecek…".
 
+### Ramazan Hoca videosu (assets/video/ramazan-hoca-irdeleme-taslak.mp4, 61,5 sn) – TASLAK, SES BEKLİYOR
+- "SORGULUYORSUN?" → "İRDELİYORSUN?" (Montserrat Black, orijinal hareketle).
+- Eski seslendirme + müzik çıkarıldı (tek kanalda karışıktı); yerine sakin fon müziği (-18 LUFS, ses gelince -14'e).
+- Peygamberler kartındaki 3 insan figürü silindi (tepe ve ayak izleri kaldı).
+- "TEVHİD" → "ALLAH'IN BİRLİĞİ"; SURE/AYET → SÛRE/ÂYET (tüm yazılarda).
+- "BİLDİKLERİYLE YETİNEN İNSAN" 1,3 kat büyütüldü.
+- Geçişlerdeki boş kareler kısaltıldı (63,0 → 61,5 sn).
+- Arka plan desenine kullanıcı isteğiyle dokunulmadı.
+- Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
+
 ## Eksik (bu repoda henüz yok)
 Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), logo PNG'leri, kaynak videolar
 ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenmeli.
