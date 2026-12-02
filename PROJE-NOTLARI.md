@@ -2,6 +2,14 @@
 
 Önceki sohbetten devralınan durum ve kurallar.
 
+## Yayın platformları
+Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
+- Ana format 9:16 dikey, 1080x1920 (kaynak 4K ise 2160x3840 de verilebilir), H.264 + AAC, 30 fps.
+- Süre 60 sn ve altı hedeflenir (YouTube Shorts ve tüm platformlarda sorunsuz).
+- Ses -14 LUFS.
+- Güvenli alan: alttaki ~%20 ve sağ kenar platform arayüzüyle (açıklama, beğen/yorum düğmeleri) kapanır;
+  önemli yazı ve logo bu alanlara konmaz.
+
 ## Kurallar (tüm videolar)
 - Format: Instagram Reels, 9:16, 1080p MP4, ~60 sn civarı.
 - Mealler: Açık Kuran'daki Diyanet İşleri meali, kelimesi kelimesine. "Anlamından" özet yok.
