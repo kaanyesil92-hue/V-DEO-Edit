@@ -88,8 +88,10 @@ const ekranMetinleri = (s: Sahne): string[] => {
       return s.etiketler.flatMap((e) => [e.ust ?? "", e.metin, e.not ?? ""]);
     case "karsilastirma":
       return [s.ust ?? "", ...s.kartlar.flatMap((k) => [k.baslik, k.cumle]), s.soru ?? ""];
+    case "sonuc":
+      return [s.cumle, s.kopru ?? ""];
     case "kapanis":
-      return [s.devamEdecek ?? "", s.cagri ?? ""];
+      return [s.kunye ?? "", s.devamEdecek ?? "", s.cagri ?? ""];
     case "ayet":
       return [...s.meal];
   }
@@ -161,12 +163,24 @@ v.sahneler.forEach((s, i) => {
 
   if (s.tur === "kapanis") {
     if (i !== v.sahneler.length - 1) ekle("UYARI", yer, "Kapanış son sahne olmalı.");
+    if (!s.kunye) ekle("UYARI", yer, 'Kapanışta sûre adı ve âyet numarası yok: "kunye": "ENBİYÂ SÛRESİ · N. ÂYET".');
     if (!s.logo) ekle("UYARI", yer, "Logo dosyası verilmedi; geçici rozet çiziliyor. assets/logo/EnbiyAnaliz-logo-v2.png ekle.");
     else dosyaKontrol(s.logo, yer);
   }
 });
 
 if (v.sahneler[0]?.tur !== "kanca") ekle("UYARI", "akış", "Video bir kanca sahnesiyle başlamalı (ilk 3 sn merak).");
+// Kanal akışı (kuran-ayet-reels): Kanca → [önceki âyet özeti] → Âyet → Açıklama → Sonuç → Dersler → Kapanış
+{
+  const turler = v.sahneler.map((s) => s.tur);
+  const ayetSira = turler.indexOf("ayet");
+  if (ayetSira < 0) ekle("UYARI", "akış", "Âyet sahnesi yok (her video tek âyeti işler).");
+  else if (ayetSira > 2) ekle("UYARI", "akış", `Âyet ${ayetSira + 1}. sahnede; kanca (ve varsa önceki âyet özeti) hemen ardından gelmeli.`);
+  if (!turler.includes("sonuc")) ekle("BİLGİ", "akış", "Sonuç sahnesi yok (tek cümlelik bağlama + sonraki âyete köprü).");
+  if (!turler.includes("dersler")) ekle("BİLGİ", "akış", "Dersler sahnesi yok (en çok üç ders).");
+  const s = turler.indexOf("sonuc"), d = turler.indexOf("dersler");
+  if (s >= 0 && d >= 0 && s > d) ekle("UYARI", "akış", "Sonuç, derslerden önce gelmeli.");
+}
 if (v.sahneler[v.sahneler.length - 1]?.tur !== "kapanis") ekle("HATA", "akış", "Son sahne kapanış (logo + devam edecek) olmalı.");
 
 const zaman = zamanla(v.sahneler, sesler, FPS);

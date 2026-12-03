@@ -9,6 +9,7 @@ uygun, sakin ve davet edici bir dille anlatan kısa dikey videolar yapar (Reels,
 
 ## Önce oku
 - `CLAUDE.md` (kurallar – hepsi bağlayıcı)
+- `.claude/skills/kuran-ayet-reels/SKILL.md` (kanalın tarzı ve standart sahne akışı)
 - `docs/platform-rehberi.md` (kanca kalıpları, tutma yapısı)
 - `PROJE-NOTLARI.md` ve `projeler/_seri-plani.md` (varsa): önceki bölümler, sıradaki âyet
 - Varsa önceki projelerin `brif.md` ve `yayin.md` dosyaları (tekrar etme, köprü kur)
@@ -23,8 +24,10 @@ Verilen âyet/konu için `projeler/<proje>/brif.md` yaz (şablon: `docs/sablonla
 4. **Kancalar:** En az 5 kanca. Her biri: ekran yazısı (≤ 8 kelime) + seslendirme cümlesi +
    eşlik edecek nesne (sahne kataloğundaki `nesne` listesinden ya da `gorsel` önerisi).
    Tablo hâlinde 1–5 puanla: merak, açıklık, ton uyumu, görselleşebilirlik. En iyi 2'sini işaretle.
-5. **Akış taslağı:** Kanca → bağlam → gelişme → doruk → kapanış; sahne türleriyle
-   (`docs/sahne-katalogu.md`) ve kaba sürelerle (toplam ≤ 60 sn).
+5. **Akış taslağı:** kanalın standart akışı – Kanca → [önceki âyet özeti, seri devamıysa] →
+   Âyet → Açıklama → Sonuç → Dersler (≤ 3) → Kapanış; sahne türleriyle
+   (`docs/sahne-katalogu.md`) ve kaba sürelerle (toplam ≤ 60 sn). Açıklama kısmında açı serbest
+   (zincir, etiketler, karşılaştırma, ara kanca…); iskelet değişmez, sapma gerekiyorsa gerekçesini yaz.
 6. **Gereken kaynaklar:** Hangi âyetin Arapçası ve Diyanet meali gerekiyor, tefsir bilgisi
    gerekiyor mu (gerekiyorsa "tefsir kaynaklarında nakledildiğine göre" kaydıyla), hadis
    gerekiyorsa yalnız Buhârî.

@@ -1,7 +1,10 @@
 {
   "baslik": "Örnek – Hesap yaklaştı (Enbiyâ 1)",
   "format": "9:16",
-  "muzik": { "dosya": "ses/fon-sakin-gecici.m4a", "seviye": 1 },
+  "muzik": {
+    "dosya": "ses/fon-sakin-gecici.m4a",
+    "seviye": 1
+  },
   "altyazi": false,
   "sahneler": [
     {
@@ -9,20 +12,42 @@
       "ad": "Kanca",
       "saniye": 4,
       "nesne": "kum-saati",
-      "satirlar": ["Her şeyin bir *başı*\nbir de *sonu* varsa…", "arada ne var?"],
-      "seslendirme": { "metin": "Her şeyin bir başı, bir de sonu varsa… arada ne var?" }
+      "satirlar": [
+        "Her şeyin bir *başı*\nbir de *sonu* varsa…",
+        "arada ne var?"
+      ],
+      "seslendirme": {
+        "metin": "Her şeyin bir başı, bir de sonu varsa… arada ne var?"
+      }
     },
     {
       "tur": "zincir",
       "ad": "Mantık zinciri",
       "saniye": 22,
       "adimlar": [
-        { "metin": "Başı ve sonu varsa, arada bize verilen *bir süre* var.", "nesne": "kronometre" },
-        { "metin": "Bize bir süre verildiyse, bizden *istenen bir şey* var.", "nesne": "kagit" },
-        { "metin": "İstenen bir şey varsa, onu ya *yaparız*… ya yapmayız.", "nesne": "tik" },
-        { "metin": "Yapana *ödül*, yapmayana *ceza* var.", "nesne": "terazi" },
-        { "metin": "Ödül ve ceza varsa, *bir hesap* var.", "nesne": "madalyon" },
-        { "metin": "Hesap varsa…\n*HESABI SORAN* VAR." }
+        {
+          "metin": "Başı ve sonu varsa, arada bize verilen *bir süre* var.",
+          "nesne": "kronometre"
+        },
+        {
+          "metin": "Bize bir süre verildiyse, bizden *istenen bir şey* var.",
+          "nesne": "kagit"
+        },
+        {
+          "metin": "İstenen bir şey varsa, onu ya *yaparız*… ya yapmayız.",
+          "nesne": "tik"
+        },
+        {
+          "metin": "Yapana *ödül*, yapmayana *ceza* var.",
+          "nesne": "terazi"
+        },
+        {
+          "metin": "Ödül ve ceza varsa, *bir hesap* var.",
+          "nesne": "madalyon"
+        },
+        {
+          "metin": "Hesap varsa…\n*HESABI SORAN* VAR."
+        }
       ],
       "seslendirme": {
         "metin": "Başı ve sonu varsa, arada bize verilen bir süre var. Bize bir süre verildiyse, bizden istenen bir şey var. İstenen bir şey varsa, onu ya yaparız, ya yapmayız. Yapana ödül, yapmayana ceza var. Ödül ve ceza varsa, bir hesap var. Hesap varsa… hesabı soran var."
@@ -34,20 +59,62 @@
       "saniye": 10,
       "sureAdi": "Enbiyâ",
       "ayetNo": 1,
-      "arapca": ["اقْتَرَبَ", "لِلنَّاسِ", "حِسَابُهُمْ"],
-      "meal": ["İnsanların hesaba çekilmeleri yaklaştı."],
+      "arapca": [
+        "اقْتَرَبَ",
+        "لِلنَّاسِ",
+        "حِسَابُهُمْ"
+      ],
+      "meal": [
+        "İnsanların hesaba çekilmeleri yaklaştı."
+      ],
       "kismi": true,
       "kunye": "(Enbiyâ, 21/1)",
       "arapcaKaynak": "PROJE-NOTLARI.md (Bölüm 1) – yayın öncesi Tanzil ile doğrulanmalı",
       "mealKaynak": "Diyanet İşleri meali – Açık Kuran (PROJE-NOTLARI.md, Bölüm 1)",
-      "seslendirme": { "metin": "İnsanların hesaba çekilmeleri yaklaştı." }
+      "seslendirme": {
+        "metin": "İnsanların hesaba çekilmeleri yaklaştı."
+      }
+    },
+    {
+      "tur": "sonuc",
+      "ad": "Sonuç",
+      "saniye": 5.5,
+      "nesne": "kum-saati",
+      "cumle": "Süre *işliyor*;\nhesap *yaklaşıyor*.",
+      "kopru": "Peki insanlar bu habere\nnasıl karşılık veriyor?",
+      "seslendirme": {
+        "metin": "Süre işliyor, hesap yaklaşıyor. Peki insanlar bu habere nasıl karşılık veriyor?"
+      }
+    },
+    {
+      "tur": "dersler",
+      "ad": "Dersler",
+      "saniye": 8,
+      "maddeler": [
+        {
+          "baslik": "Zaman emanettir",
+          "cumle": "Bize verilen süre sınırlı."
+        },
+        {
+          "baslik": "Her işin bir karşılığı var",
+          "cumle": "Yapılan da yapılmayan da yazılır."
+        },
+        {
+          "baslik": "Hazırlık bugündür",
+          "cumle": "Hesap gelmeden önce."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Zaman emanettir. Her işin bir karşılığı var. Hazırlık bugündür."
+      }
     },
     {
       "tur": "kapanis",
       "ad": "Kapanış",
       "saniye": 4.5,
-      "devamEdecek": "devam edecek…",
-      "cagri": "Takipte kalın"
+      "devamEdecek": "Devam edecek: 2. âyet",
+      "cagri": "Takipte kalın",
+      "kunye": "ENBİYÂ SÛRESİ · 1. ÂYET"
     }
   ]
 }

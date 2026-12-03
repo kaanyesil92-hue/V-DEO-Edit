@@ -5,6 +5,8 @@ Facebook Reels, X). Videolar **kodla** üretilir: her video bir `video.json` tar
 şablonu onu çizer, ajan ekibi tarifi yazar, denetler ve yayına hazırlar.
 
 **Yeni video:** `/video-uret <konu>` becerisini kullan (`.claude/skills/video-uret/SKILL.md`).
+**Tarz:** `.claude/skills/kuran-ayet-reels/SKILL.md` – kanalın sahne akışı, ölçüler, ses düzeni ve
+teslim kontrolü (kullanıcının kendi tarz becerisinden). Her videoda bağlayıcıdır.
 
 ## Değişmez kurallar (tüm videolar)
 
@@ -20,19 +22,27 @@ Facebook Reels, X). Videolar **kodla** üretilir: her video bir `video.json` tar
 Görsel
 - Peygamber / sahâbe figürü yok (siluet dahil); yalnız nesne, manzara, ikon, yazı.
 - Davut yıldızını çağrıştıran şekil yok; madalyonlar yuvarlak, içinde yıldız yok. Kandil yok.
+  Sekiz köşeli yıldız gerekirse yalnız dış çizgi (iki kare üst üste, kesişen iç çizgiler yok).
+- Başka hesapların tasarımı, logosu, adı kopyalanmaz; örnek videodan yalnız anlatım sırası alınır.
 - Ekranda aynı anda tek ana nesne. Sert kesme yok, sabit kare yok.
 - Palet: krem zemin (#FAF4E4 → #EDE2C8), koyu yeşil yazı #17362E, koyu altın vurgu #9A6408, ikincil #566B61.
 - Yazım: SÛRE, ÂYET, Enbiyâ (şapkalı).
 
-Akış
-- İlk 3 saniyede merak kancası. Sonda "devam edecek…" / "Devam edecek: N. âyet" + logo.
+Akış (her video tek âyet)
+- Kanca → [önceki âyetin iki cümlelik özeti] → Âyet → Açıklama → Sonuç → Dersler (≤ 3) → Kapanış.
+  `video.json` karşılığı: `kanca` → `ayet` → `aciklama`/`zincir`/`etiketler`/`karsilastirma` → `sonuc` → `dersler` → `kapanis`.
+- İlk 3 saniyede merak kancası. Seri devamıysa kancadan sonra önceki âyetin iki cümlelik özeti.
+- Kapanış: sûre adı + âyet no (`kunye`), "Devam edecek: N. âyet" + logo.
   "1/3", "Bölüm 2" gibi numara yok. Serinin son videosunda "devam edecek" yok.
 - Tempo sakin (~80 BPM); her satır rahat okunur.
 
 Teknik
 - 9:16, 1080×1920, H.264 High, yuv420p, 30 fps, AAC. Süre ≤ 60 sn.
 - Ses −14 LUFS, gerçek tepe ≤ −1 dBTP (yalnız müzik varsa −18). Tilavette müzik tamamen susar,
-  konuşmada kısılır. Seslendirme ElevenLabs; kullanıcı kendi sesini kullanmıyor.
+  konuşmada kısılır; müzik davulsuz ve kısık. Âyet sahnesinde önce tilavet, sonra meal.
+  Seslendirme ElevenLabs; kullanıcı kendi sesini kullanmıyor.
+- Teslim: MP4 sohbete gönderilir; kullanıcının "Video Atolyesi" klasörüne de yazılır
+  (bilgisayarı bağlı değilse bunu söyle).
 - Güvenli alan (9:16): üst 220 px, alt 400 px, sağ 150 px, sol 80 px boş.
 - Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (yeni logo). Logo yoksa yerine başka logo çizme;
   şablon geçici rozet koyar ve kontrol uyarır – kullanıcıdan logoyu iste.
@@ -47,6 +57,7 @@ PROJE-NOTLARI.md           bölüm geçmişi, kullanıcı tercihleri
 .claude/skills/video-uret/ üretim hattı (orkestrasyon)
 docs/sahne-katalogu.md     video.json başvuru kılavuzu (sahne türleri, nesneler)
 docs/platform-rehberi.md   kanca, tutma, platform ve kapak bilgisi
+docs/beceriler-ve-eklentiler.md  hangi beceri/eklenti ne için
 docs/sablonlar/            brif / senaryo / doğrulama / yayın şablonları
 projeler/<proje>/          video.json + brif.md + senaryo.md + dogrulama.md + yayin.md
 assets/                    Remotion public klasörü: ses/, logo/, gorsel/, video/, fontlar/

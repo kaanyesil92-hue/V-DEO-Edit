@@ -5,7 +5,7 @@ import { RENK, YAZI } from "../tema";
 import { BASLIK_FONT, MEAL_ITALIK_FONT } from "../fontlar";
 import { GuvenliIcerik, useOlcek } from "../bilesenler/Cerceve";
 import { Belir, KelimeKelime } from "../bilesenler/Yazi";
-import { AltinAyrac, Madalyon } from "../bilesenler/Susleme";
+import { AltinAyrac, Etiket, Madalyon } from "../bilesenler/Susleme";
 import { Nesne } from "../bilesenler/Nesneler";
 import { anlatimPenceresi } from "../bilesenler/SahneSesi";
 
@@ -109,6 +109,7 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
   const hale = 0.35 + 0.15 * Math.sin((frame / fps) * 1.5);
   return (
     <GuvenliIcerik bosluk={40}>
+      {sahne.kunye ? <Etiket metin={sahne.kunye} baslangic={Math.round(0.3 * fps)} boyut={YAZI.etiket * o} /> : null}
       <div style={{ position: "relative", scale: String(0.85 + 0.15 * giris), opacity: Math.min(1, giris * 1.3) }}>
         <div
           style={{

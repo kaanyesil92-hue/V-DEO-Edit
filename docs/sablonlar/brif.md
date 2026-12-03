@@ -32,9 +32,13 @@ Kim izliyor, izledikten sonra ne hissetsin?
 ## Akış taslağı (≤ 60 sn)
 | Sahne | Tür | ~sn | İçerik |
 |---|---|---|---|
-| 1 | kanca | 4 | |
-| 2 | … | | |
-| … | kapanis | 4 | Devam edecek: N+1. âyet |
+| 1 | kanca | 3–4 | merak sorusu |
+| 1b | kanca (ÖNCEKİ ÂYETTE) | 5–6 | önceki âyetin iki cümlelik özeti (seri devamıysa) |
+| 2 | ayet | 10–18 | SÛRE · N. ÂYET, Arapça bölümler + Diyanet meali (tilavet → meal) |
+| 3 | aciklama / zincir / etiketler / karsilastirma | 12–20 | olay, hüküm, kavram |
+| 4 | sonuc | 4–6 | tek cümle + sonraki âyete köprü |
+| 5 | dersler | 7–9 | en çok 3: başlık + cümle |
+| 6 | kapanis | 4–5 | ENBİYÂ SÛRESİ · N. ÂYET · Devam edecek: N+1. âyet + logo |
 
 ## Gerekli kaynaklar
 - [ ] Arapça: Enbiyâ 21/N (Tanzil) – kaynak-denetcisi

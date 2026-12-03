@@ -18,6 +18,7 @@ import { Aciklama, Alinti, Dersler } from "./sahneler/Anlatim";
 import { Gorsel, Kapanis, Sayac } from "./sahneler/Diger";
 import { Etiketler } from "./sahneler/Etiketler";
 import { Karsilastirma } from "./sahneler/Karsilastirma";
+import { Sonuc } from "./sahneler/Sonuc";
 
 export type VideoProps = VideoGirdisi & { zamanlama?: Zamanlama[] };
 
@@ -71,6 +72,8 @@ const SahneCiz: React.FC<{ sahne: Sahne; z: Zamanlama }> = ({ sahne, z }) => {
       return <Etiketler sahne={sahne} z={z} />;
     case "karsilastirma":
       return <Karsilastirma sahne={sahne} z={z} />;
+    case "sonuc":
+      return <Sonuc sahne={sahne} z={z} />;
     case "kapanis":
       return <Kapanis sahne={sahne} z={z} />;
   }

@@ -158,6 +158,17 @@ export const karsilastirmaSema = z.object({
   soru: z.string().optional(),
 });
 
+/** SONUÇ – tek cümlelik bağlama + sonraki âyete köprü (dersler'den önce). */
+export const sonucSema = z.object({
+  tur: z.literal("sonuc"),
+  ...ortak,
+  /** Videonun bıraktığı tek cümle. `*vurgu*` ve `\n` kullanılabilir. */
+  cumle: z.string(),
+  /** Sonraki âyete merak köprüsü (ör. "Peki onlara ne cevap verildi?"). */
+  kopru: z.string().optional(),
+  nesne: nesneSema.optional(),
+});
+
 export const kapanisSema = z.object({
   tur: z.literal("kapanis"),
   ...ortak,
@@ -166,6 +177,8 @@ export const kapanisSema = z.object({
   /** assets/ altındaki logo PNG'si. Yoksa geçici rozet çizilir ve denetim uyarı verir. */
   logo: z.string().optional(),
   cagri: z.string().optional(), // ör. "Takipte kalın"
+  /** Logonun üstündeki künye: ör. "ENBİYÂ SÛRESİ · 5. ÂYET". */
+  kunye: z.string().optional(),
 });
 
 export const sahneSema = z.discriminatedUnion("tur", [
@@ -179,6 +192,7 @@ export const sahneSema = z.discriminatedUnion("tur", [
   gorselSema,
   etiketlerSema,
   karsilastirmaSema,
+  sonucSema,
   kapanisSema,
 ]);
 export type Sahne = z.infer<typeof sahneSema>;

@@ -81,6 +81,11 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   diyagram). Başsız render `cd motion && npm run render -- <klip> --kareler` → `assets/video/motion/`.
   Beceri: `.claude/skills/motion-canvas/SKILL.md`. Örnek klip: `etiket-dongusu` (Enbiyâ 5, 15,9 sn).
 
+- Tarz (2026-12-03): kullanıcının `kuran-ayet-reels` becerisi repoya işlendi →
+  `.claude/skills/kuran-ayet-reels/SKILL.md`. Standart akış: Kanca → [önceki âyet özeti] → Âyet →
+  Açıklama → Sonuç → Dersler → Kapanış. Yeni sahne `sonuc`, kapanışta `kunye`. Beceri envanteri:
+  `docs/beceriler-ve-eklentiler.md`.
+
 ## Eksik (bu repoda henüz yok)
 - Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (kapanış şu an geçici rozet çiziyor).
 - Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), tilavet kayıtları → `assets/ses/<proje>/`.

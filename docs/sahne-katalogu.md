@@ -28,6 +28,12 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
 
 **Vurgu:** Ekran metninde `*kelime*` altın renkte belirir ve altı çizilir. Satır kırmak için `\n`.
 
+## Standart akış (kanal tarzı)
+
+`kanca` → [`kanca` + `"ustEtiket": "ÖNCEKİ ÂYETTE"` – seri devamıysa] → `ayet` →
+`aciklama` | `zincir` | `etiketler` | `karsilastirma` | `gorsel` → `sonuc` → `dersler` → `kapanis`.
+Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
+
 ## Sahne türleri
 
 ### `kanca` – ilk 3 saniye
@@ -118,11 +124,19 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
 ```
 - Kartlar sırayla gelir (olumlu altın ✔, olumsuz gri ✘); `soru` gelince kartlar çekilir, soru tek başına kalır.
 
-### `kapanis` – logo + devam edecek
+### `sonuc` – tek cümle + sonraki âyete köprü
 ```json
-{ "tur": "kapanis", "logo": "logo/EnbiyAnaliz-logo-v2.png",
-  "devamEdecek": "Devam edecek: 2. âyet", "cagri": "Takipte kalın" }
+{ "tur": "sonuc", "nesne": "kum-saati", "cumle": "Süre *işliyor*;\nhesap *yaklaşıyor*.",
+  "kopru": "Peki insanlar bu habere\nnasıl karşılık veriyor?" }
 ```
+- Standart akışta açıklamadan sonra, derslerden önce. `kopru` italik ve ikincil renkte, altın ayraçla gelir.
+
+### `kapanis` – künye + logo + devam edecek
+```json
+{ "tur": "kapanis", "kunye": "ENBİYÂ SÛRESİ · 2. ÂYET", "logo": "logo/EnbiyAnaliz-logo-v2.png",
+  "devamEdecek": "Devam edecek: 3. âyet", "cagri": "Takipte kalın" }
+```
+- `kunye` (sûre adı + âyet no) logonun üstünde küçük altın etiket olarak çıkar.
 - "1/3", "Bölüm 2" gibi numara **yazılmaz**. Serinin son videosunda `devamEdecek: null`.
 - Logo yoksa geçici rozet çizilir ve `npm run kontrol` uyarı verir.
 

@@ -19,6 +19,9 @@ Kurallar: `CLAUDE.md`. Sahne şeması: `docs/sahne-katalogu.md`. İçerik bilgis
 - Kullanıcıdan gelen meal, Arapça, tilavet, logo, ses dosyaları varsa önce `assets/` altına yerleştir
   (`assets/ses/<proje>/`, `assets/logo/`, `assets/gorsel/<proje>/`).
 
+Tarz: `.claude/skills/kuran-ayet-reels/SKILL.md` her aşamada bağlayıcı (akış: Kanca → [önceki
+âyet özeti] → Âyet → Açıklama → Sonuç → Dersler → Kapanış).
+
 ## 1. Brif → `icerik-stratejisti`
 Çıktı: `projeler/<proje>/brif.md` (tek fikir, açı, 5+ puanlı kanca, akış, gerekli kaynaklar).
 
@@ -64,6 +67,9 @@ düzeltme sonrası 7–8'i tekrarla.
 
 ## 10. Teslim
 - Son MP4'ü ve kapak PNG'yi kullanıcıya gönder (SendUserFile), `yayin.md` özetini yaz.
+- Kullanıcının "Video Atolyesi" klasörüne de yaz: bilgisayarı bağlıysa (`list_computer_folders`)
+  oraya kopyala; değilse dosyanın sohbette ve `cikti/<proje>/` altında olduğunu söyle.
+- `kuran-ayet-reels` › "Teslim öncesi kontrol" listesini raporda tek tek işaretle.
 - `PROJE-NOTLARI.md` › Videolar bölümüne kısa kayıt ekle (ad, süre, durum, kaynaklar).
 - `projeler/_seri-plani.md` varsa sıradaki âyeti işaretle.
 - Değişiklikleri commit'le ve çalışma dalına push'la (kullanıcı aksini söylemediyse).
