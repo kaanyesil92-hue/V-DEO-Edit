@@ -1,6 +1,10 @@
 # İzleyici gözü – Enbiyâ 5 (14 yaşında genç / 70 yaşında teyze)
 
-Tarih: 2026-12-03 · Video: `cikti/enbiya-05/enbiya-05-9x16.mp4` (v4, 59 sn) · Ses henüz yok (taslak sessiz).
+Tarih: 2026-12-03 · Video: `cikti/enbiya-05/enbiya-05-9x16.mp4` (v5, 49,8 sn) · Ses henüz yok (taslak sessiz).
+
+**v5 (kullanıcı):** v4'teki 2 kelime/sn tempo "çok yavaş" bulundu → eski tempoya (≈2,4 kelime/sn)
+dönüldü; kısa metinler kaldı, video 59 → 49,8 sn. Son soruda "şart" sırıttı → "Delil mi arıyoruz,
+*bahane* mi?" (terazide de "bahane").
 
 > En büyük eksik: **seslendirme**. Teyze için ses, yazı kadar önemli; genç çoğu zaman sessiz
 > izlediği için ekrandaki yazı her şeyi taşımalı. Seslendirme gelmeden değerlendirme yarımdır.

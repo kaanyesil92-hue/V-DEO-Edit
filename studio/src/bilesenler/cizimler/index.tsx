@@ -274,13 +274,13 @@ const Ayrim: Cizim = ({ frame, fps, baslar }) => {
             s={0.95}
             egim={Math.sin(t * 0.9) * 7}
             sol={<Buyutec x={0} y={-10} s={0.38} />}
-            sag={<Muhur x={0} y={0} s={0.5} aci={0} />}
+            sag={<Muhur x={0} y={0} s={0.5} aci={0} metin="BAHANE" />}
           />
           <text x={400 - 225} y="470" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="32" fill={K.altin}>
             delil
           </text>
           <text x={400 + 225} y="470" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="32" fill={K.griKoyu}>
-            şart
+            bahane
           </text>
         </g>
       ) : null}

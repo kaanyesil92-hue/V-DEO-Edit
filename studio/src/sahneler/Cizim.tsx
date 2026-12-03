@@ -25,7 +25,6 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
     sahne.adimlar.map((a) => `${a.ust ?? ""} ${a.ana}`),
     bas,
     sure,
-    4, // kısa adımlar da en az ~4 kelimelik süre alır (çizim hareketi ve yavaş okuyucu için)
   );
   const adim = Math.max(0, baslar.filter((b) => frame >= b).length - 1);
   const Ciz = CIZIMLER[sahne.cizim];

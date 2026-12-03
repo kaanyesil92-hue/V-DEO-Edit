@@ -143,7 +143,7 @@ export const Muhur: React.FC<{ x: number; y: number; s?: number; aci?: number; m
   <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
     <circle r="78" fill="#F6E2AE" stroke={K.altin} strokeWidth="8" filter="drop-shadow(0 10px 16px rgba(120,80,10,0.28))" />
     <circle r="60" fill="none" stroke={K.altin} strokeWidth="3" strokeDasharray="4 7" />
-    <text y="13" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize="38" letterSpacing="3" fill={K.altin}>
+    <text y={metin.length > 4 ? 10 : 13} textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize={metin.length > 4 ? 27 : 38} letterSpacing={metin.length > 4 ? 1 : 3} fill={K.altin}>
       {metin}
     </text>
   </g>

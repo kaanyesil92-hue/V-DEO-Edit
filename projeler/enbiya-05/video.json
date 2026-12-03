@@ -13,7 +13,7 @@
       "ad": "Kanca",
       "rol": "kanca",
       "cizim": "etiket-yagmuru",
-      "saniye": 5.0,
+      "saniye": 4.4,
       "adimlar": [
         {
           "ana": "Hiç *dinlenmeden*\nyargılandın mı?"
@@ -29,7 +29,7 @@
     {
       "tur": "ayet",
       "ad": "Âyet",
-      "saniye": 17.0,
+      "saniye": 13.8,
       "sureAdi": "Enbiyâ",
       "ayetNo": 5,
       "arapca": [
@@ -67,7 +67,7 @@
       "ad": "Değişen etiketler",
       "rol": "aciklama",
       "cizim": "etiket-panosu",
-      "saniye": 10.5,
+      "saniye": 9.0,
       "adimlar": [
         {
           "ust": "Önce",
@@ -98,7 +98,7 @@
       "ad": "Peki neden?",
       "rol": "aciklama",
       "cizim": "kalkan-dusunce",
-      "saniye": 6.2,
+      "saniye": 5.5,
       "adimlar": [
         {
           "ust": "Peki…",
@@ -118,7 +118,7 @@
       "ad": "Önemli ayrım",
       "rol": "sonuc",
       "cizim": "ayrim",
-      "saniye": 8.3,
+      "saniye": 7.0,
       "adimlar": [
         {
           "ana": "*Soru sormak* başka…"
@@ -128,17 +128,17 @@
         },
         {
           "ust": "Peki biz…",
-          "ana": "*delil* mi arıyoruz,\n*şart* mı?"
+          "ana": "*delil* mi arıyoruz,\n*bahane* mi?"
         }
       ],
       "seslendirme": {
-        "metin": "Soru sormak başka; şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, şart mı?"
+        "metin": "Soru sormak başka; şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, bahane mi?"
       }
     },
     {
       "tur": "dersler",
       "ad": "Dersler",
-      "saniye": 7.5,
+      "saniye": 6.1,
       "baslik": "Bu âyetten dersler",
       "maddeler": [
         {
@@ -157,7 +157,7 @@
     {
       "tur": "kapanis",
       "ad": "Kapanış",
-      "saniye": 4.5,
+      "saniye": 4.0,
       "kunye": "ENBİYÂ SÛRESİ · 5. ÂYET",
       "cagri": "Takipte *kalın*",
       "devamEdecek": "Devam edecek: 6. âyet",

@@ -26,7 +26,7 @@ geçirmektense geri gönderirsin. Ama her bulgunu somut ve düzeltilebilir yazar
    - Meal ekrandaki hâli `dogrulama.md` ile birebir.
    - **İki izleyici testi:** videoya önce 14 yaşında bir gencin, sonra 70 yaşında bir teyzenin
      gözüyle bak. Genç: ilk 0,5 sn kalın yazı ve merak var mı, 2–3 sn'de bir yeni olay oluyor mu?
-     Teyze: yazı büyük ve yeterince uzun kalıyor mu (kontrol'deki "Yavaş okuyucu" uyarısı yok mu),
+     Teyze: yazı büyük ve yeterince uzun kalıyor mu (kontrol'deki "Okuma süresi" uyarısı yok mu) ama tempo ağırlaşmadı mı,
      kelimeler sade mi? İkisi için de: sonda yoruma davet eden tek soru var mı? Her biri TAMAM / SORUN.
    - Donmuş an ölçümü: `ffmpeg -i <mp4> -vf "scale=270:-1,freezedetect=n=0.002:d=0.8" -an -f null -`
      (≥ 0,8 sn hareketsiz anları listeler; birkaç kısa an kabul, uzun durgunluk SORUN).

@@ -104,6 +104,9 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
     Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı?"
   - Dersler: "Etiket, delil değildir – Bir söze isim takmak onu çürütmez." / "Soru, cevap içindir –
     Sorarken cevaba kapıyı açık tut."
+- v5 (2026-12-03): tempo v3 hızına döndü (kullanıcı: "hız çok yavaş oldu"), kısa metinler kaldı → 49,8 sn.
+  Son soru "Delil mi arıyoruz, bahane mi?" (kullanıcı: "şart sırıtıyor"); terazi etiketi ve mührü BAHANE.
+  Okuma ölçüsü 2,4 kelime/sn (kontrol).
 - Logo geldi (2026-12-03): `assets/logo/EnbiyAnaliz-logo-v2.png` (kaynak JPG'den yuvarlak kesildi, şeffaf);
   kapanışta varsayılan. Sosyal medya hesapları (hepsi EnbiyAnaliz) simgeli haplarla kapanışta.
 - Seslendirme: projeler/enbiya-05/seslendirme.md (v3 metni). Tilavet, logo, gerçek müzik bekleniyor.

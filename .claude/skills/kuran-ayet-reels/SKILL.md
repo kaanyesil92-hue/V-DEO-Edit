@@ -85,11 +85,11 @@ Ayrıntı: `docs/sahne-katalogu.md` › `cizim`, `ayet` + `kart`, `kapanis`.
 İki izleyici testi (14 yaş genç / 70 yaş teyze) – kullanıcı isteği, her videoda:
 - İlk 0,5 sn'de **kalın** yazı ekranda; kanca izleyiciye yumuşak bir soru ("Hiç…?"), suçlayıcı değil.
 - Gündelik, iki yaşın da yaşadığı bir an (evde, okulda, internette); soyut "bir insan düşünün" yerine.
-- Yavaş okuyucu ölçüsü: ekrandaki kelime ÷ 2 + 0,6 sn ≤ sahne süresi (`npm run kontrol` uyarır).
-  Kelime azaltılır, sahne uzatılmaz (âyet hariç: meal kısaltılmaz, sahne uzar).
+- Okuma ölçüsü: ekrandaki kelime ÷ 2,4 + 0,6 sn ≤ sahne süresi (`npm run kontrol` uyarır).
+  **Tempo hızlı kalır** (kullanıcı: 2 kelime/sn "çok yavaş" oldu) → sığmıyorsa sahne uzatılmaz, kelime azaltılır.
 - Ana satır ≥ 60 px (şablon 64), giriş satırı 46 px kalın; zemin-yazı kontrastı ≥ 4,5:1.
 - Kitabi kelime yok; bir sahnede tek fikir; donmuş an yok (`freezedetect`, ≥ 0,8 sn).
-- Sonda yoruma davet eden tek, açık bir soru.
+- Sonda yoruma davet eden tek, açık bir soru; zıtlık doğal kelimeyle kurulur ("delil mi, *bahane* mi?").
 
 ## Görsel ölçüler (1080 px genişlik)
 

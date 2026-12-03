@@ -1,9 +1,10 @@
 # Kalite kontrol – enbiya-05
 
-Tarih: 2026-12-03 17:29
+Tarih: 2026-12-03 17:38
 
-## UYARI (1)
+## UYARI (2)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.
+- **6. sahne (Dersler):** Okuma süresi (14/70 yaş): ekranda 14 kelime var; en az 6.4 sn gerekir, sahne 6.1 sn. Kelime azalt.
 
 ## BİLGİ (10)
 - **1. sahne (Kanca):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
@@ -13,9 +14,9 @@ Tarih: 2026-12-03 17:29
 - **4. sahne (Peki neden?):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **5. sahne (Önemli ayrım):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **6. sahne (Dersler):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
-- **süre:** Toplam 59.0 sn.
+- **süre:** Toplam 49.8 sn.
 - **çıktı › enbiya-05-9x16.mp4:** Ses -18 LUFS (hedef -18), gerçek tepe -7 dBFS. (Ses dinlenemez, yalnız ölçülür.)
-- **çıktı › enbiya-05-9x16.mp4:** 1080x1920, 60.0 sn, 15.5 MB
+- **çıktı › enbiya-05-9x16.mp4:** 1080x1920, 59.0 sn, 14.7 MB
 
 ## Gözle kontrol (insan / kalite-kontrol ajanı)
 - [ ] Arapça metin Tanzil'den alındı ve kullanıcı onayladı

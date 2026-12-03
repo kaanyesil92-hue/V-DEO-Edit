@@ -140,15 +140,16 @@ v.sahneler.forEach((s, i) => {
     }
   }
 
-  // İki izleyici testi (14 yaş / 70 yaş): ekrandaki yazı yavaş okuyucuya da yetişmeli (~2 kelime/sn).
+  // İki izleyici testi (14 yaş / 70 yaş): ekrandaki yazı okunacak kadar kalmalı.
+  // Tempo kullanıcı isteğiyle hızlı (~2,4 kelime/sn); fazlası için kelime azaltılır.
   if (s.tur !== "kapanis") {
     const ekranKelime = kelime(hepsi);
-    const gerek = ekranKelime / 2.0 + 0.6;
+    const gerek = ekranKelime / 2.4 + 0.6;
     if (gerek > s.saniye + 0.3)
       ekle(
         "UYARI",
         yer,
-        `Yavaş okuyucu (70 yaş) için ekranda ${ekranKelime} kelime var; en az ${gerek.toFixed(1)} sn gerekir, sahne ${s.saniye} sn. ${s.tur === "ayet" ? "Meal kısaltılmaz: sahneyi uzat." : "Kelime azalt."}`,
+        `Okuma süresi (14/70 yaş): ekranda ${ekranKelime} kelime var; en az ${gerek.toFixed(1)} sn gerekir, sahne ${s.saniye} sn. ${s.tur === "ayet" ? "Meal kısaltılmaz: sahneyi uzat." : "Kelime azalt."}`,
       );
   }
   if (i === 0 && s.tur === "cizim" && s.adimlar[0]?.ust)
