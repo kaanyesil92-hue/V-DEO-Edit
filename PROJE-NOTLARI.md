@@ -111,6 +111,13 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   kapanışta varsayılan. Sosyal medya hesapları (hepsi EnbiyAnaliz) simgeli haplarla kapanışta.
 - Seslendirme: projeler/enbiya-05/seslendirme.md (v3 metni). Tilavet, logo, gerçek müzik bekleniyor.
 
+### Enbiyâ 2, 3, 4 – Dinliyor ama duymuyor · Gizli fısıltı · Rabbim her sözü bilir (2026-12-03) – GÖRÜNTÜ TAMAM, SES BEKLİYOR
+- Seri planı onaylandı (projeler/_seri-plani.md): 2–3 Diyanet'in birleşik mealinde duraktan bölündü
+  (2: 1. cümle, pil "2–3. ÂYET"; 3: 2. cümle), ekranda Arapça yok, tilavet sesi olacak.
+- Yeni çizimler: kum-saati-sonra, tomar-bildirim, fisilti, gok-balonlar; yeni alanlar `cizimAdim`, `ayetEtiketi`.
+- Enbiyâ 5'e 4'ün özeti ("Fısıltılarına cevap geldi: Rabbim her sözü bilir.") ve kancada "Üç etiket daha…".
+- Bekleyen: tilavet kayıtları (21/2+3 başı, 3 devamı, 21/4, 21/5), Enbiyâ 1'deki ElevenLabs sesi + onay, gerçek müzik.
+
 ## Yeni üretim altyapısı (2026-12-02)
 - Remotion tabanlı şablon motoru: `studio/`. Her video `projeler/<proje>/video.json` tarifi.
 - Ajan ekibi `.claude/agents/` (stratejist, senarist, kaynak denetçisi, sanat yönetmeni,

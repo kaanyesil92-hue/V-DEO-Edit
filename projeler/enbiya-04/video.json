@@ -1,0 +1,178 @@
+{
+  "baslik": "Enbiyâ 4 – Rabbim her sözü bilir",
+  "format": "9:16",
+  "muzik": {
+    "dosya": "ses/fon-sakin-gecici.m4a",
+    "seviye": 1
+  },
+  "altyazi": false,
+  "filigran": true,
+  "sahneler": [
+    {
+      "tur": "cizim",
+      "ad": "Kanca",
+      "rol": "kanca",
+      "cizim": "gok-balonlar",
+      "saniye": 4.0,
+      "adimlar": [
+        {
+          "ana": "En gizli fısıltıyı…"
+        },
+        {
+          "ana": "*kim* duyar?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "En gizli fısıltıyı… kim duyar?"
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Önceki âyet",
+      "rol": "ozet",
+      "cizim": "fisilti",
+      "saniye": 5.6,
+      "cizimAdim": 2,
+      "adimlar": [
+        {
+          "ust": "Önceki âyette:",
+          "ana": "*“Sizin gibi bir insan”*\ndediler,"
+        },
+        {
+          "ana": "buna da *sihir* dediler."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Önceki âyette: Sizin gibi bir insan dediler, buna da sihir dediler."
+      }
+    },
+    {
+      "tur": "ayet",
+      "ad": "Âyet",
+      "saniye": 9.0,
+      "sureAdi": "Enbiyâ",
+      "ayetNo": 4,
+      "arapca": [
+        "قَالَ",
+        "رَبِّى يَعْلَمُ ٱلْقَوْلَ فِى ٱلسَّمَآءِ وَٱلْأَرْضِ",
+        "وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ"
+      ],
+      "meal": [
+        "Peygamber, onlara dedi ki:",
+        "\"Rabbim yerdeki ve gökteki her sözü bilir.",
+        "O, hakkıyla işitendir, hakkıyla bilendir.\""
+      ],
+      "kunye": "(Enbiyâ, 21/4)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/4) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir",
+      "kismi": false,
+      "seslendirme": {
+        "metin": "Peygamber, onlara dedi ki: Rabbim yerdeki ve gökteki her sözü bilir. O, hakkıyla işitendir, hakkıyla bilendir."
+      },
+      "kart": {
+        "sahne": "gece",
+        "rozet": "Mekke · 112 âyet"
+      },
+      "arapcaGoster": false,
+      "mealVurgu": [
+        "her sözü bilir",
+        "hakkıyla işitendir",
+        "hakkıyla bilendir"
+      ]
+    },
+    {
+      "tur": "cizim",
+      "ad": "Her söz duyulur",
+      "rol": "aciklama",
+      "cizim": "gok-balonlar",
+      "saniye": 9.4,
+      "adimlar": [
+        {
+          "ana": "*Gizli* bir fısıltı…"
+        },
+        {
+          "ust": "Yerde de gökte de",
+          "ana": "hiçbir söz *kaybolmaz*."
+        },
+        {
+          "ust": "Cevap kızgın değil,",
+          "ana": "*sakin* bir cevap:"
+        },
+        {
+          "ana": "Rabbim her sözü *bilir*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Gizli bir fısıltı… Yerde de gökte de hiçbir söz kaybolmaz. Cevap kızgın değil, sakin bir cevap: Rabbim her sözü bilir."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Sonuç",
+      "rol": "sonuc",
+      "cizim": "gok-balonlar",
+      "saniye": 4.6,
+      "cizimAdim": 4,
+      "adimlar": [
+        {
+          "ana": "Her söz *duyulur*."
+        },
+        {
+          "ana": "Peki bu cevaptan sonra\nne *dediler*?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Her söz duyulur. Peki bu cevaptan sonra ne dediler?"
+      }
+    },
+    {
+      "tur": "dersler",
+      "ad": "Dersler",
+      "saniye": 6.4,
+      "baslik": "Bu âyetten dersler",
+      "maddeler": [
+        {
+          "baslik": "Sözüne dikkat et",
+          "cumle": "Gizli de olsa."
+        },
+        {
+          "baslik": "Sakin cevap ver",
+          "cumle": "Kızgınlığa karşı."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Sözüne dikkat et: gizli de olsa. Sakin cevap ver: kızgınlığa karşı."
+      }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.0,
+      "kunye": "ENBİYÂ SÛRESİ · 4. ÂYET",
+      "cagri": "Takipte *kalın*",
+      "devamEdecek": "Devam edecek: 5. âyet",
+      "hesaplar": [
+        {
+          "platform": "instagram",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "facebook",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "tiktok",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "x",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "youtube",
+          "ad": "EnbiyAnaliz"
+        }
+      ]
+    }
+  ]
+}

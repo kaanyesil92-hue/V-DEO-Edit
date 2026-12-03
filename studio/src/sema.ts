@@ -29,6 +29,10 @@ export const CIZIM_ADLARI = [
   "kalkan-dusunce",
   "ayrim",
   "kagit-ucak",
+  "kum-saati-sonra",
+  "tomar-bildirim",
+  "fisilti",
+  "gok-balonlar",
 ] as const;
 export type CizimAdi = (typeof CIZIM_ADLARI)[number];
 export type NesneAdi = z.infer<typeof nesneSema>;
@@ -62,6 +66,8 @@ export const ayetSema = z.object({
   ...ortak,
   sureAdi: z.string(), // "ENBİYÂ"
   ayetNo: z.number().int().positive(),
+  /** Pil ve madalyonda âyet no yerine yazılır, ör. "2–3" (iki âyetin birlikte meallendiği yer). */
+  ayetEtiketi: z.string().optional(),
   /** Arapça metin, anlam bölümlerine ayrılmış. Kaynak: Tanzil (Uthmani/simple) – ezberden yazılmaz. */
   arapca: z.array(z.string()).min(1),
   /** Diyanet meali, kelimesi kelimesine, arapca ile aynı sayıda bölüm. */
@@ -205,6 +211,11 @@ export const cizimSema = z.object({
   cizim: z.enum(CIZIM_ADLARI),
   /** Akıştaki yeri (denetim için): kanca, önceki âyet özeti, açıklama, sonuç, paylaş. */
   rol: z.enum(["kanca", "ozet", "aciklama", "sonuc", "paylas"]).default("aciklama"),
+  /**
+   * Çizimi bu durumdan başlat: önceki durumlar baştan bitmiş görünür. Aynı çizim kanca,
+   * açıklama ve sonuçta kullanılırken hikâye kaldığı yerden sürer (ör. sonuçta 4).
+   */
+  cizimAdim: z.number().int().min(0).max(6).default(0),
   adimlar: z
     .array(z.object({ ust: z.string().optional(), ana: z.string() }))
     .min(1)

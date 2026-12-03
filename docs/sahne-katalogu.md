@@ -54,6 +54,7 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
   "kunye": "(Enbiyâ, 21/1)",
   "arapcaKaynak": "Tanzil.net – Uthmani", "mealKaynak": "Diyanet İşleri meali – Açık Kuran",
   "tilavet": "ses/enbiya-01/tilavet.mp3", "kismi": true }
+// İki âyet birlikte meallendirilmişse: "ayetEtiketi": "2–3" (pil ve madalyonda numara yerine)
 ```
 - Arapça **anlam bölümlerine** ayrılır; tilavetle sırayla belirir, okunan bölüm altın parlar.
 - Meal bölümleri ardından birikir. Meal **kelimesi kelimesine Diyanet** – ezberden yazılmaz.
@@ -137,7 +138,15 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
 - Hazır çizimler (`studio/src/bilesenler/cizimler/index.tsx`): `etiket-yagmuru` (kanca: tomara
   etiketler uçar, ŞART mührü), `buyutec-geri`, `etiket-panosu` (adım başına etiket + mühür),
   `kalkan-dusunce` (soru işareti → düşünce bulutu + kalkan), `ayrim` (soru ✓ / şart üstüne şart ✗ →
-  terazi), `kagit-ucak` (paylaş çağrısı). Yeni çizim: `kit.tsx` parçalarıyla yaz, `CIZIM_ADLARI`na ekle.
+  terazi), `kagit-ucak` (paylaş çağrısı), `kum-saati-sonra` (özet: kum saati + SONRA notu),
+  `tomar-bildirim` (6 durum: ses dalgası kalbe → bildirimler → "ha ha" → SONRA → dalga söner → araya
+  girenler çekilir), `fisilti` (6 durum: "?" balonları → fısıltı → "Sizin gibi bir insan" → "Sihir" →
+  tomar değişmez → balonlar yükselir), `gok-balonlar` (6 durum: fısıltı → göğe yükselip ışık olur →
+  gökte sakin tomar → hâle → her söz yükselir → boş etiketler). Yeni çizim: `kit.tsx` parçalarıyla
+  yaz (Parsomen, Etiket, Muhur, KumSaati, SonraNotu, KonusmaBalonu, Bildirim, Kalp…), `CIZIM_ADLARI`na ekle.
+- `cizimAdim` (varsayılan 0): çizimi bu durumdan başlatır, önceki durumlar baştan bitmiş görünür.
+  Aynı çizim kanca (0), açıklama (0/1) ve sonuçta (4) kullanılınca hikâye kaldığı yerden sürer;
+  önceki âyetin özeti de o videonun çiziminden bir dilimle verilir (seri bağı).
 - Süre: seslendirme varsa ona uyar; yoksa adımlar `saniye` içine yazı uzunluğuna göre dağılır.
 - İlk kullanım: Enbiyâ 5 (referans videolar: kullanıcının Enbiyâ tanıtım ve Bölüm 1 videoları).
 

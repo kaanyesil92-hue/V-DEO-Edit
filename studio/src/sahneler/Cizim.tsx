@@ -28,6 +28,9 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
   );
   const adim = Math.max(0, baslar.filter((b) => frame >= b).length - 1);
   const Ciz = CIZIMLER[sahne.cizim];
+  // cizimAdim: önceki durumlar çok önce başlamış sayılır → baştan bitmiş görünür.
+  const onceki = Array.from({ length: sahne.cizimAdim }, (_, i) => -10 * fps + i);
+  const cizBaslar = [...onceki, ...baslar];
   // Kamera: sahne boyunca yavaş yaklaşma + hafif salınım; her yeni adımda küçük bir "nefes".
   const t = frame / fps;
   const itme = interpolate(frame, [0, z.kare], [1, 1.06], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -45,7 +48,7 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
       <div style={{ width: 760 * o, height: 608 * o }}>
         <svg viewBox="0 0 800 640" width="100%" height="100%" style={{ overflow: "visible" }}>
           <g transform={kamera}>
-            <Ciz frame={frame} fps={fps} baslar={baslar} adim={adim} />
+            <Ciz frame={frame} fps={fps} baslar={cizBaslar} adim={adim + sahne.cizimAdim} />
           </g>
         </svg>
       </div>

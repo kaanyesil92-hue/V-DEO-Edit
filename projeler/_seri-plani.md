@@ -9,10 +9,10 @@ Durum anahtarı: ✅ yayında / tamam · 🟡 taslak · ⬜ sırada
 | 1b – Gaflet | 21/1 (2. cümle) | ✅ | enbiya-01-gaflet-sesli.mp4 (54,5 sn) |
 | Örnek – Hesap yaklaştı (yeni motor) | 21/1 | 🟡 | projeler/ornek-hesap-yaklasti – altyapı örneği |
 | Örnek – Tanıtım vitrini (yeni motor) | genel | 🟡 | projeler/ornek-enbiya-tanitim – sahne türleri vitrini |
-| 2 – Dinliyor ama duymuyor | 21/2 (+3'ün başı) | ⬜ | projeler/enbiya-02 |
-| 3 – Gizli fısıltı | 21/3 | ⬜ | projeler/enbiya-03 |
-| 4 – Rabbim her sözü bilir | 21/4 | ⬜ | projeler/enbiya-04 |
-| 5 – Etiket değiştirerek reddetmek | 21/5 | 🟡 | projeler/enbiya-05 – görüntü tamam; 4'ün özeti ve kanca uyumu eklenecek; ses bekliyor |
+| 2 – Dinliyor ama duymuyor | 21/2 (+3'ün başı) | 🟡 | projeler/enbiya-02 – görüntü tamam (44,3 sn); tilavet + ses bekliyor |
+| 3 – Gizli fısıltı | 21/3 | 🟡 | projeler/enbiya-03 – görüntü tamam (45,8 sn); tilavet + ses bekliyor |
+| 4 – Rabbim her sözü bilir | 21/4 | 🟡 | projeler/enbiya-04 – görüntü tamam (43,0 sn); tilavet + ses bekliyor |
+| 5 – Etiket değiştirerek reddetmek | 21/5 | 🟡 | projeler/enbiya-05 – 4'ün özeti eklendi, kanca "Üç etiket daha…" (55,3 sn); tilavet + ses bekliyor – ⚠ tilavetle 60 sn'yi aşabilir |
 | 6 – Mucize gelse inanırlar mıydı? | 21/6 | ⬜ | sonraki tur |
 
 ---
@@ -152,3 +152,10 @@ gizlice karalıyor → cevap geliyor → etiketler değişiyor → mucize isteni
 ## Kaynaklar (2026-12-03 alındı)
 - Meal: Açık Kuran › Diyanet İşleri – acikkuran.com/21/1 … /21/6.
 - Arapça: Tanzil (Uthmani), npm `quran-json` 3.1.2 ile karşılaştırma.
+
+## Üretim notu (2026-12-03)
+- 2, 3, 4 görüntü olarak üretildi; 5 güncellendi. Her video kendi çizimini kanca → açıklama → sonuçta
+  sürdürür (`cizimAdim`); özet sahnesi önceki videonun çiziminden bir dilimdir.
+- Tilavet ve meal seslendirmesi gelince âyet sahnesi kendiliğinden uzar (tilavet + meal okuması).
+  Tahmin: 2 ≈ 51, 3 ≈ 54, 4 ≈ 49 sn. **5'te risk:** 37 kelimelik meal okuması (~16 sn) + tilavet (~10 sn)
+  → ~65 sn. Seçenek: 5'te meal ekranda kalır ama seslendirilmez (tilavet + yazı), ya da açıklama kısaltılır.

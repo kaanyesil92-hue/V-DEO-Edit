@@ -325,3 +325,176 @@ export const Zarf: React.FC<{ x: number; y: number; s?: number; aci?: number; ac
     </g>
   );
 };
+
+/** Kum saati (zaman): `t` saniye; `akis` 0–1 üst hazneden alta geçen kum. Ahşap kapaklar, cam gövde. */
+export const KumSaati: React.FC<{ x: number; y: number; s?: number; aci?: number; t?: number; akis?: number; soluk?: number }> = ({
+  x,
+  y,
+  s = 1,
+  aci = 0,
+  t = 0,
+  akis = 0.4,
+  soluk = 0,
+}) => {
+  const kontur = interpolateColors(soluk, [0, 1], [K.cizgi, K.griKoyu]);
+  const kum = interpolateColors(soluk, [0, 1], ["#D9A441", K.gri]);
+  const ust = 1 - akis; // üst haznede kalan
+  const ustY = -18 - 92 * ust; // üst kumun yüzeyi
+  const altY = 112 - 90 * akis; // alt yığının tepesi
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`} filter="drop-shadow(0 12px 16px rgba(60,45,15,0.2))">
+      <path d="M -88 -126 Q -88 -30 -10 0 Q -88 30 -88 126 L 88 126 Q 88 30 10 0 Q 88 -30 88 -126 Z" fill="rgba(255,253,246,0.7)" stroke={kontur} strokeWidth="6" strokeLinejoin="round" />
+      {/* üst kum: yüzeyden boğaza daralan */}
+      {ust > 0.02 ? (
+        <path d={`M ${-70 * Math.min(1, ust + 0.25)} ${ustY} L ${70 * Math.min(1, ust + 0.25)} ${ustY} Q 20 -12 6 -4 L -6 -4 Q -20 -12 ${-70 * Math.min(1, ust + 0.25)} ${ustY} Z`} fill={kum} />
+      ) : null}
+      {/* akan ince çizgi */}
+      {ust > 0.02 ? (
+        <line x1="0" y1="-2" x2="0" y2={altY} stroke={kum} strokeWidth="5" strokeDasharray="10 8" strokeDashoffset={-t * 60} />
+      ) : null}
+      {/* alt yığın */}
+      <path d={`M -80 120 Q ${-40} ${altY + 10} 0 ${altY} Q 40 ${altY + 10} 80 120 Z`} fill={kum} />
+      <rect x="-112" y="-148" width="224" height="26" rx="10" fill={interpolateColors(soluk, [0, 1], ["#8A5A22", K.gri])} stroke={kontur} strokeWidth="5" />
+      <rect x="-112" y="122" width="224" height="26" rx="10" fill={interpolateColors(soluk, [0, 1], ["#8A5A22", K.gri])} stroke={kontur} strokeWidth="5" />
+      <path d="M -60 -110 Q -60 -60 -24 -34" stroke="#FFFFFF" strokeWidth="7" strokeLinecap="round" fill="none" opacity="0.7" />
+    </g>
+  );
+};
+
+/** Yapışkan not "SONRA" (1b'deki erteleme notu). Üstünde bant şeridi. */
+export const SonraNotu: React.FC<{ x: number; y: number; s?: number; aci?: number; metin?: string; soluk?: number }> = ({
+  x,
+  y,
+  s = 1,
+  aci = -8,
+  metin = "SONRA",
+  soluk = 0,
+}) => (
+  <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
+    <g filter="drop-shadow(0 12px 14px rgba(60,45,15,0.25))">
+      <path d="M -110 -86 L 110 -86 L 110 70 Q 80 72 70 92 L -110 92 Z" fill={interpolateColors(soluk, [0, 1], ["#F6DC8E", "#E9E5DA"])} stroke={interpolateColors(soluk, [0, 1], [K.altin, K.griKoyu])} strokeWidth="5" strokeLinejoin="round" />
+    </g>
+    <path d="M 110 70 Q 80 72 70 92 Q 78 74 110 70 Z" fill="#E2C16A" />
+    <rect x="-46" y="-104" width="92" height="34" rx="4" fill="rgba(255,253,246,0.75)" stroke="rgba(154,100,8,0.35)" strokeWidth="2" transform="rotate(4)" />
+    <text y="20" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize={metin.length > 5 ? 38 : 46} letterSpacing="2" fill={interpolateColors(soluk, [0, 1], [K.cizgi, K.griKoyu])}>
+      {metin}
+    </text>
+    <path d="M -64 44 Q 0 34 64 44" stroke={K.altin} strokeWidth="5" fill="none" strokeLinecap="round" opacity="0.8" />
+  </g>
+);
+
+/**
+ * Konuşma balonu (söz, fısıltı, gülüş). Kuyruk `kuyruk` yönünde aşağıda.
+ * İçine metin (`metin`) ya da üç nokta (`noktalar` 0–1 dalga evresi) konur.
+ */
+export const KonusmaBalonu: React.FC<{
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  s?: number;
+  aci?: number;
+  kuyruk?: "sol" | "sag";
+  metin?: string;
+  boyut?: number;
+  noktalar?: number | null;
+  soluk?: number;
+  koyu?: number;
+}> = ({ x, y, w = 200, h = 110, s = 1, aci = 0, kuyruk = "sol", metin, boyut = 34, noktalar = null, soluk = 0, koyu = 0 }) => {
+  const kontur = interpolateColors(soluk, [0, 1], [K.cizgi, K.griKoyu]);
+  const dolgu = interpolateColors(soluk, [0, 1], [interpolateColors(koyu, [0, 1], [K.kagit, "#E7DDC4"]), "#ECE9E1"]);
+  const kx = kuyruk === "sol" ? -w * 0.22 : w * 0.22;
+  const ky = kuyruk === "sol" ? -1 : 1;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
+      <g filter="drop-shadow(0 10px 14px rgba(60,45,15,0.18))">
+        <path
+          d={`M ${-w / 2 + 30} ${-h / 2} L ${w / 2 - 30} ${-h / 2} Q ${w / 2} ${-h / 2} ${w / 2} ${-h / 2 + 30} L ${w / 2} ${h / 2 - 30} Q ${w / 2} ${h / 2} ${w / 2 - 30} ${h / 2}
+              L ${kx + 22 * -ky} ${h / 2} L ${kx - 18 * ky} ${h / 2 + 40} L ${kx - 4 * -ky} ${h / 2}
+              L ${-w / 2 + 30} ${h / 2} Q ${-w / 2} ${h / 2} ${-w / 2} ${h / 2 - 30} L ${-w / 2} ${-h / 2 + 30} Q ${-w / 2} ${-h / 2} ${-w / 2 + 30} ${-h / 2} Z`}
+          fill={dolgu}
+          stroke={kontur}
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+      </g>
+      {metin ? (
+        <text y={boyut * 0.36} textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize={boyut} fill={interpolateColors(soluk, [0, 1], [K.altin, K.griKoyu])}>
+          {metin}
+        </text>
+      ) : null}
+      {noktalar !== null
+        ? [-1, 0, 1].map((i) => (
+            <circle key={i} cx={i * 34} cy={-10 * Math.max(0, Math.sin((noktalar - i * 0.12) * Math.PI * 2))} r="11" fill={kontur} opacity={0.75} />
+          ))
+        : null}
+    </g>
+  );
+};
+
+/** Bildirim kartı: solda yuvarlak simge (zil / oyun / mesaj), sağda iki gri çizgi, köşede küçük nokta. */
+export const Bildirim: React.FC<{ x: number; y: number; s?: number; aci?: number; ikon?: "zil" | "oyun" | "mesaj"; w?: number }> = ({
+  x,
+  y,
+  s = 1,
+  aci = 0,
+  ikon = "zil",
+  w = 250,
+}) => (
+  <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
+    <rect x={-w / 2} y="-44" width={w} height="88" rx="24" fill="#FFFFFF" stroke={K.cizgi} strokeWidth="5" filter="drop-shadow(0 10px 14px rgba(60,45,15,0.2))" />
+    <circle cx={-w / 2 + 46} cy="0" r="28" fill={K.cizgi} />
+    <g transform={`translate(${-w / 2 + 46} 0)`} fill="none" stroke={K.krem} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      {ikon === "zil" ? (
+        <>
+          <path d="M -12 8 Q -12 -14 0 -14 Q 12 -14 12 8 L 15 11 L -15 11 Z" fill={K.krem} />
+          <circle cx="0" cy="15" r="3" fill={K.krem} />
+        </>
+      ) : ikon === "oyun" ? (
+        <>
+          <rect x="-17" y="-9" width="34" height="19" rx="9" fill={K.krem} stroke="none" />
+          <path d="M -9 -4 L -9 5 M -13.5 0.5 L -4.5 0.5" stroke={K.cizgi} strokeWidth="3" />
+          <circle cx="7" cy="-1" r="2.5" fill={K.cizgi} stroke="none" />
+          <circle cx="12" cy="3" r="2.5" fill={K.cizgi} stroke="none" />
+        </>
+      ) : (
+        <path d="M -14 -11 L 14 -11 Q 16 -11 16 -9 L 16 6 Q 16 8 14 8 L -2 8 L -9 14 L -8 8 L -14 8 Q -16 8 -16 6 L -16 -9 Q -16 -11 -14 -11 Z" fill={K.krem} stroke="none" />
+      )}
+    </g>
+    <line x1={-w / 2 + 92} x2={w / 2 - 30} y1="-12" y2="-12" stroke={K.ikincil} strokeWidth="10" strokeLinecap="round" opacity="0.55" />
+    <line x1={-w / 2 + 92} x2={w / 2 - 90} y1="16" y2="16" stroke={K.gri} strokeWidth="10" strokeLinecap="round" opacity="0.55" />
+    <circle cx={w / 2 - 8} cy="-40" r="14" fill={K.altin} stroke="#FFFFFF" strokeWidth="4" />
+  </g>
+);
+
+/** Kalp (söze açık iç dünya). `soluk` griye döner, `parlak` 0–1 altın hâle. Figür değil, simge. */
+export const Kalp: React.FC<{ x: number; y: number; s?: number; aci?: number; soluk?: number; parlak?: number }> = ({
+  x,
+  y,
+  s = 1,
+  aci = 0,
+  soluk = 0,
+  parlak = 0,
+}) => {
+  const id = React.useId().replace(/:/g, "");
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
+      <defs>
+        <radialGradient id={`k${id}`}>
+          <stop offset="0" stopColor={K.altinAcik} stopOpacity={0.55 * parlak} />
+          <stop offset="1" stopColor={K.altinAcik} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {parlak > 0 ? <circle r="150" fill={`url(#k${id})`} /> : null}
+      <path
+        d="M 0 70 C -40 40 -96 10 -96 -30 C -96 -64 -68 -86 -42 -86 C -20 -86 -6 -72 0 -58 C 6 -72 20 -86 42 -86 C 68 -86 96 -64 96 -30 C 96 10 40 40 0 70 Z"
+        fill={interpolateColors(soluk, [0, 1], ["#D9A441", K.gri])}
+        stroke={interpolateColors(soluk, [0, 1], [K.cizgi, K.griKoyu])}
+        strokeWidth="6"
+        strokeLinejoin="round"
+        filter="drop-shadow(0 12px 14px rgba(60,45,15,0.22))"
+      />
+      <path d="M -60 -50 Q -64 -26 -48 -12" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" fill="none" opacity="0.55" />
+    </g>
+  );
+};

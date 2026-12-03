@@ -1,0 +1,182 @@
+{
+  "baslik": "Enbiyâ 3 – Gizli fısıltı",
+  "format": "9:16",
+  "muzik": {
+    "dosya": "ses/fon-sakin-gecici.m4a",
+    "seviye": 1
+  },
+  "altyazi": false,
+  "filigran": true,
+  "sahneler": [
+    {
+      "tur": "cizim",
+      "ad": "Kanca",
+      "rol": "kanca",
+      "cizim": "fisilti",
+      "saniye": 4.0,
+      "adimlar": [
+        {
+          "ana": "Cevap bulamayınca…"
+        },
+        {
+          "ana": "*fısıltı* başlar."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Cevap bulamayınca… fısıltı başlar."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Önceki âyet",
+      "rol": "ozet",
+      "cizim": "tomar-bildirim",
+      "saniye": 5.9,
+      "cizimAdim": 2,
+      "adimlar": [
+        {
+          "ust": "Önceki âyette:",
+          "ana": "Yeni bir öğüt geldi,\n*alay* ederek dinlediler."
+        },
+        {
+          "ana": "Kalpleri *başka yerdeydi*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Önceki âyette: Yeni bir öğüt geldi, alay ederek dinlediler. Kalpleri başka yerdeydi."
+      }
+    },
+    {
+      "tur": "ayet",
+      "ad": "Âyet",
+      "saniye": 10.0,
+      "sureAdi": "Enbiyâ",
+      "ayetNo": 3,
+      "arapca": [
+        "وَأَسَرُّوا۟ ٱلنَّجْوَى ٱلَّذِينَ ظَلَمُوا۟",
+        "هَلْ هَٰذَآ إِلَّا بَشَرٌ مِّثْلُكُمْ",
+        "أَفَتَأْتُونَ ٱلسِّحْرَ وَأَنتُمْ تُبْصِرُونَ"
+      ],
+      "meal": [
+        "O zulmedenler gizlice şöyle konuştular:",
+        "\"Bu da ancak sizin gibi bir insan.",
+        "Şimdi siz göz göre göre sihre mi kapılacaksınız?\""
+      ],
+      "kunye": "(Enbiyâ, 21/2-3)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/3) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir (2-3 birlikte meallendirilmiş; bu videoda ilgili cümle)",
+      "kismi": true,
+      "seslendirme": {
+        "metin": "O zulmedenler gizlice şöyle konuştular: Bu da ancak sizin gibi bir insan. Şimdi siz göz göre göre sihre mi kapılacaksınız?"
+      },
+      "kart": {
+        "sahne": "gece",
+        "rozet": "Mekke · 112 âyet"
+      },
+      "arapcaGoster": false,
+      "mealVurgu": [
+        "gizlice",
+        "sizin gibi bir insan",
+        "sihre"
+      ]
+    },
+    {
+      "tur": "cizim",
+      "ad": "Gizli fısıltı",
+      "rol": "aciklama",
+      "cizim": "fisilti",
+      "saniye": 10.4,
+      "cizimAdim": 1,
+      "adimlar": [
+        {
+          "ust": "Söze cevap yok…",
+          "ana": "o yüzden *gizlice* konuştular."
+        },
+        {
+          "ust": "Önce:",
+          "ana": "*“Sizin gibi bir insan”*\ndediler."
+        },
+        {
+          "ust": "Sonra:",
+          "ana": "Buna *sihir* dediler."
+        },
+        {
+          "ust": "Ama tomar…",
+          "ana": "hiç *değişmedi*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Söze cevap yok… o yüzden gizlice konuştular. Önce: Sizin gibi bir insan dediler. Sonra: Buna sihir dediler. Ama tomar… hiç değişmedi."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Sonuç",
+      "rol": "sonuc",
+      "cizim": "fisilti",
+      "saniye": 5.4,
+      "cizimAdim": 4,
+      "adimlar": [
+        {
+          "ust": "Söze cevap veremeyince…",
+          "ana": "hedef *söyleyen* olur."
+        },
+        {
+          "ana": "Peki bu fısıltılar\n*duyulmuyor* mu?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Söze cevap veremeyince… hedef söyleyen olur. Peki bu fısıltılar duyulmuyor mu?"
+      }
+    },
+    {
+      "tur": "dersler",
+      "ad": "Dersler",
+      "saniye": 6.1,
+      "baslik": "Bu âyetten dersler",
+      "maddeler": [
+        {
+          "baslik": "Söze bak",
+          "cumle": "Kim söylediğine değil."
+        },
+        {
+          "baslik": "Açık sor",
+          "cumle": "Fısıltı yerine."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Söze bak: kim söylediğine değil. Açık sor: fısıltı yerine."
+      }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.0,
+      "kunye": "ENBİYÂ SÛRESİ · 3. ÂYET",
+      "cagri": "Takipte *kalın*",
+      "devamEdecek": "Devam edecek: 4. âyet",
+      "hesaplar": [
+        {
+          "platform": "instagram",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "facebook",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "tiktok",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "x",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "youtube",
+          "ad": "EnbiyAnaliz"
+        }
+      ]
+    }
+  ]
+}

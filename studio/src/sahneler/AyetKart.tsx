@@ -54,15 +54,17 @@ const GeceSahnesi: React.FC<{ t: number; kutu: string }> = ({ t, kutu }) => {
 };
 
 /** Âyet no madalyonu – yuvarlak, içinde yıldız yok. */
-const Madalyon: React.FC<{ no: number; o: number; ust?: number }> = ({ no, o, ust }) => (
+const Madalyon: React.FC<{ no: number | string; o: number; ust?: number }> = ({ no, o, ust }) => (
   <div
     style={{
       position: "absolute",
       left: "50%",
       ...(ust === undefined ? { bottom: -24 * o } : { top: ust }),
       translate: "-50% 0",
-      width: 48 * o,
+      minWidth: 48 * o,
       height: 48 * o,
+      padding: String(no).length > 2 ? `0 ${12 * o}px` : 0,
+      boxSizing: "border-box",
       borderRadius: 99,
       background: "#FFF6DC",
       border: `${4 * o}px solid ${RENK.vurgu}`,
@@ -71,7 +73,7 @@ const Madalyon: React.FC<{ no: number; o: number; ust?: number }> = ({ no, o, us
       justifyContent: "center",
       fontFamily: BASLIK_FONT,
       fontWeight: 800,
-      fontSize: 22 * o,
+      fontSize: (String(no).length > 2 ? 20 : 22) * o,
       color: RENK.vurgu,
     }}
   >
@@ -156,7 +158,7 @@ export const AyetKart: React.FC<P> = ({ sahne, z }) => {
           color: RENK.vurgu,
         }}
       >
-        {`${sahne.sureAdi.toLocaleUpperCase("tr-TR")} SÛRESİ · ${sahne.ayetNo}. ÂYET`}
+        {`${sahne.sureAdi.toLocaleUpperCase("tr-TR")} SÛRESİ · ${sahne.ayetEtiketi ?? sahne.ayetNo}. ÂYET`}
       </div>
       {/* resimli kart */}
       <div
@@ -196,7 +198,7 @@ export const AyetKart: React.FC<P> = ({ sahne, z }) => {
       </div>
       {!arGoster ? (
         <div style={{ position: "relative", height: 0, width: 820 * o, opacity: Math.min(1, kart * 1.4) }}>
-          <Madalyon no={sahne.ayetNo} o={o} ust={-(24 + 24) * o} />
+          <Madalyon no={sahne.ayetEtiketi ?? sahne.ayetNo} o={o} ust={-(24 + 24) * o} />
         </div>
       ) : null}
       {arGoster ? (
@@ -250,7 +252,7 @@ export const AyetKart: React.FC<P> = ({ sahne, z }) => {
               );
             })}
           </div>
-          <Madalyon no={sahne.ayetNo} o={o} />
+          <Madalyon no={sahne.ayetEtiketi ?? sahne.ayetNo} o={o} />
         </div>
       ) : null}
       {/* meal */}

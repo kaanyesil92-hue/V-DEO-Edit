@@ -13,17 +13,37 @@
       "ad": "Kanca",
       "rol": "kanca",
       "cizim": "etiket-yagmuru",
-      "saniye": 4.4,
+      "saniye": 5.0,
       "adimlar": [
         {
           "ana": "Hiç *dinlenmeden*\nyargılandın mı?"
         },
         {
-          "ana": "*Üç etiket*…\nbir de *şart*."
+          "ana": "*Üç etiket* daha…\nbir de *şart*."
         }
       ],
       "seslendirme": {
-        "metin": "Hiç dinlenmeden yargılandın mı? Üç etiket… bir de şart."
+        "metin": "Hiç dinlenmeden yargılandın mı? Üç etiket daha… bir de şart."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Önceki âyet",
+      "rol": "ozet",
+      "cizim": "gok-balonlar",
+      "saniye": 4.6,
+      "cizimAdim": 2,
+      "adimlar": [
+        {
+          "ust": "Önceki âyette:",
+          "ana": "Fısıltılarına *cevap* geldi:"
+        },
+        {
+          "ana": "Rabbim her sözü *bilir*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Önceki âyette: Fısıltılarına cevap geldi: Rabbim her sözü bilir."
       }
     },
     {
@@ -138,7 +158,7 @@
     {
       "tur": "dersler",
       "ad": "Dersler",
-      "saniye": 6.1,
+      "saniye": 6.4,
       "baslik": "Bu âyetten dersler",
       "maddeler": [
         {
