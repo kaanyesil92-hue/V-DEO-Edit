@@ -1,6 +1,6 @@
 # Kalite kontrol – enbiya-05
 
-Tarih: 2026-12-03 18:47
+Tarih: 2026-12-03 18:56
 
 ## UYARI (1)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.

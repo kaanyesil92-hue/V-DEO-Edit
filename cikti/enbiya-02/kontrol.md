@@ -1,6 +1,6 @@
 # Kalite kontrol – enbiya-02
 
-Tarih: 2026-12-03 18:47
+Tarih: 2026-12-03 18:56
 
 ## UYARI (1)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.
@@ -15,8 +15,8 @@ Tarih: 2026-12-03 18:47
 - **5. sahne (Sonuç):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **6. sahne (Dersler):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **süre:** Toplam 44.3 sn.
-- **çıktı › enbiya-02-9x16-taslak.mp4:** Ses -17.9 LUFS (hedef -18), gerçek tepe -6.7 dBFS. (Ses dinlenemez, yalnız ölçülür.)
-- **çıktı › enbiya-02-9x16-taslak.mp4:** 540x960, 44.3 sn, 2.4 MB
+- **çıktı › enbiya-02-9x16.mp4:** Ses -17.9 LUFS (hedef -18), gerçek tepe -6.7 dBFS. (Ses dinlenemez, yalnız ölçülür.)
+- **çıktı › enbiya-02-9x16.mp4:** 1080x1920, 44.3 sn, 12.7 MB
 
 ## Gözle kontrol (insan / kalite-kontrol ajanı)
 - [ ] Arapça metin Tanzil'den alındı ve kullanıcı onayladı
