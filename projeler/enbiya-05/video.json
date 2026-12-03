@@ -6,24 +6,48 @@
     "seviye": 1
   },
   "altyazi": false,
+  "filigran": true,
   "sahneler": [
     {
-      "tur": "kanca",
+      "tur": "cizim",
       "ad": "Kanca",
-      "saniye": 4,
-      "nesne": "parsomen",
-      "satirlar": [
-        "Aynı söze\n*üç farklı* etiket…",
-        "ve bir de *şart*."
+      "rol": "kanca",
+      "cizim": "etiket-yagmuru",
+      "saniye": 4.2,
+      "adimlar": [
+        {
+          "ust": "Aynı söze…",
+          "ana": "*üç farklı* etiket…\nve bir de *şart*."
+        }
       ],
       "seslendirme": {
         "metin": "Aynı söze üç farklı etiket… ve bir de şart."
       }
     },
     {
+      "tur": "cizim",
+      "ad": "Bir insan düşünün",
+      "rol": "aciklama",
+      "cizim": "buyutec-geri",
+      "saniye": 5.5,
+      "adimlar": [
+        {
+          "ust": "Bir insan düşünün…",
+          "ana": "Karşısına *bir fikir* çıkıyor…"
+        },
+        {
+          "ust": "ama…",
+          "ana": "incelemeye bile *yanaşmıyor*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Bir insan düşünün… Karşısına bir fikir çıkıyor; ama incelemeye bile yanaşmıyor."
+      }
+    },
+    {
       "tur": "ayet",
       "ad": "Âyet",
-      "saniye": 15,
+      "saniye": 13.8,
       "sureAdi": "Enbiyâ",
       "ayetNo": 5,
       "arapca": [
@@ -43,78 +67,122 @@
       "mealKaynak": "Diyanet İşleri Başkanlığı meali – kullanıcının verdiği metin",
       "seslendirme": {
         "metin": "Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu, hayır, o bir şairdir. Eğer böyle değilse önceki peygamberlerin mucizelerle gönderildikleri gibi o da bize bir mucize getirsin, dediler."
+      },
+      "kart": {
+        "sahne": "gece",
+        "rozet": "Mekke · 112 âyet"
       }
     },
     {
-      "tur": "etiketler",
+      "tur": "cizim",
       "ad": "Değişen etiketler",
-      "saniye": 15,
-      "merkez": "parsomen",
-      "etiketler": [
+      "rol": "aciklama",
+      "cizim": "etiket-panosu",
+      "saniye": 11,
+      "adimlar": [
         {
           "ust": "Önce…",
-          "metin": "Karma karışık düşler"
+          "ana": "“Karma karışık *düşler*.”"
         },
         {
           "ust": "Sonra…",
-          "metin": "Kendisi uydurdu"
+          "ana": "“Onu *kendisi uydurdu*.”"
         },
         {
           "ust": "Ardından…",
-          "metin": "O bir şair",
-          "not": "Aynı söz…\nher defasında\n*başka bir suçlama*."
+          "ana": "“O bir *şair*.”"
         },
         {
-          "ust": "Sonunda…",
-          "metin": "Bize bir mucize getirsin",
-          "sart": true
+          "ust": "Dikkat edin…",
+          "ana": "Söz *aynı*,\nsuçlama hep *başka*."
+        },
+        {
+          "ust": "Ve sonunda bir şart:",
+          "ana": "“Bize bir *mucize* getirsin.”"
         }
       ],
       "seslendirme": {
-        "metin": "Önce, bunlar karma karışık düşler dediler. Sonra, onu kendisi uydurdu. Ardından, o bir şair. Dikkat edin: ortada aynı söz var, ama her defasında başka bir suçlama. Ve sonunda yeni bir şart: Bize bir mucize getirsin!"
+        "metin": "Önce: karma karışık düşler. Sonra: onu kendisi uydurdu. Ardından: o bir şair. Söz aynı, suçlama hep başka. Ve sonunda bir şart: Bize bir mucize getirsin!"
       }
     },
     {
-      "tur": "kanca",
+      "tur": "cizim",
       "ad": "Peki neden?",
-      "saniye": 7,
-      "satirlar": [
-        "Peki *neden?*",
-        "Bazen amaç gerçeği bulmak değil,\nkendi düşüncesini *korumaktır*."
+      "rol": "aciklama",
+      "cizim": "kalkan-dusunce",
+      "saniye": 6.3,
+      "adimlar": [
+        {
+          "ust": "Peki…",
+          "ana": "*neden?*"
+        },
+        {
+          "ust": "Çünkü bazen amaç\ngerçeği bulmak değil,",
+          "ana": "kendi düşüncesini *korumaktır*."
+        }
       ],
       "seslendirme": {
         "metin": "Peki neden? Çünkü bazen insanın amacı gerçeği bulmak değil, kendi düşüncesini korumaktır."
       }
     },
     {
-      "tur": "karsilastirma",
+      "tur": "cizim",
       "ad": "Önemli ayrım",
-      "saniye": 12,
-      "ust": "Önemli bir ayrım",
-      "kartlar": [
+      "rol": "sonuc",
+      "cizim": "ayrim",
+      "saniye": 10.5,
+      "adimlar": [
         {
-          "baslik": "Soru sormak",
-          "cumle": "Cevabı bulmak için delil ister.",
-          "olumlu": true
+          "ust": "Şunu ayıralım:",
+          "ana": "*Soru sormak* başka…"
         },
         {
-          "baslik": "Şart üstüne şart",
-          "cumle": "Kabul etmemek için yeni bir şart öne sürer.",
-          "olumlu": false
+          "ust": "cevap bulmamak için",
+          "ana": "*şart üstüne şart* koymak başka."
+        },
+        {
+          "ust": "Peki biz…",
+          "ana": "*delil* mi arıyoruz,\nyoksa *yeni bir şart* mı?"
         }
       ],
-      "soru": "Delil mi arıyoruz,\nyoksa *yeni bir şart* mı?",
       "seslendirme": {
-        "metin": "İşte önemli bir ayrım: Soru sormak başka; cevap bulmamak için sürekli yeni şartlar öne sürmek başka. Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı?"
+        "metin": "Şunu ayıralım: Soru sormak başka; cevap bulmamak için şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı?"
+      }
+    },
+    {
+      "tur": "dersler",
+      "ad": "Dersler",
+      "saniye": 4.7,
+      "baslik": "Bu âyetten dersler",
+      "maddeler": [
+        {
+          "baslik": "Etiket, delil değildir",
+          "cumle": "Bir söze isim takmak onu çürütmez."
+        },
+        {
+          "baslik": "Soru, cevap içindir",
+          "cumle": "Sorarken cevaba kapıyı açık tut."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Etiket, delil değildir. Soru ise cevabı bulmak içindir."
       }
     },
     {
       "tur": "kapanis",
       "ad": "Kapanış",
-      "saniye": 4.5,
-      "devamEdecek": "Devam edecek: 6. âyet",
-      "cagri": "Takipte kalın",
-      "kunye": "ENBİYÂ SÛRESİ · 5. ÂYET"
+      "saniye": 4.0,
+      "kunye": "ENBİYÂ SÛRESİ · 5. ÂYET",
+      "cagri": "Takipte *kalın*",
+      "hesap": "@EnbiyAnaliz",
+      "platformlar": [
+        "Instagram",
+        "Facebook",
+        "TikTok",
+        "X",
+        "YouTube"
+      ],
+      "devamEdecek": "Devam edecek: 6. âyet"
     }
   ]
 }

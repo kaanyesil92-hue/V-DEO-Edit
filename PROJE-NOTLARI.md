@@ -69,10 +69,16 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 5 – Etiket değiştirerek reddetmek (cikti/enbiya-05/enbiya-05-9x16.mp4, 57,5 sn) – GÖRÜNTÜ TAMAM, SES BEKLİYOR
-- Akış: kanca (aynı söze üç etiket… ve bir de şart) → âyet (Tanzil Uthmani + kullanıcının verdiği Diyanet meali)
-  → değişen etiketler (tomar sabit, etiket değişir, sonunda ŞART) → "Peki neden?" → soru sormak / şart üstüne şart → kapanış.
-- Seslendirme metinleri: projeler/enbiya-05/seslendirme.md (~720 karakter). Tilavet ve logo bekleniyor.
+### Enbiyâ 5 – Etiket değiştirerek reddetmek (cikti/enbiya-05/enbiya-05-9x16.mp4, 60,0 sn) – REFERANS TARZLA YENİDEN YAPILDI (v2), SES BEKLİYOR
+- v2 (2026-12-03): kullanıcının kendi iki videosu referans alındı – her vuruşta özel çizim + iki katlı
+  yazı (`cizim`), gece kartlı âyet (`ayet.kart`), filigran, "Takipte kalın" + @EnbiyAnaliz + platformlar.
+- Akış: kanca (etiket yağmuru + ŞART mührü) → "Bir insan düşünün" (büyüteç geri çekilir) → âyet →
+  değişen etiketler (pano, 5 adım) → "Peki neden?" (kalkan) → ayrım + terazi (sonuç) → 2 ders → kapanış.
+- Önceki âyet özeti yok (4. âyet videosunun içeriği elimizde değil; uydurulmadı).
+- Paylaş sahnesi (kâğıt uçak) yazıldı ama süre için çıkarıldı; çizim `kagit-ucak` hazır.
+- Tilavet gelince âyet sahnesi ~12–15 sn uzar → toplam 60 sn'yi geçer; o zaman "Bir insan düşünün"
+  ya da ikinci ders kısaltılmalı (kullanıcıya sorulacak).
+- Seslendirme: projeler/enbiya-05/seslendirme.md (~773 karakter, v2 metni). Tilavet, logo, gerçek müzik bekleniyor.
 
 ## Yeni üretim altyapısı (2026-12-02)
 - Remotion tabanlı şablon motoru: `studio/`. Her video `projeler/<proje>/video.json` tarifi.

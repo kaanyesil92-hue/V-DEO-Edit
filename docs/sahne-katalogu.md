@@ -14,6 +14,7 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
 | `muzik` | `{dosya, seviye}` | `assets/` altındaki fon müziği. Seslendirmede kısılır, tilavette susar. |
 | `altyazi` | bool | Seslendirmeyi alt şerit altyazı olarak gösterir. Ekranda zaten yazı varsa kapalı tut. |
 | `guvenliAlanGoster` | bool | Yalnız önizleme. `npm run kareler` bunu otomatik açar. |
+| `filigran` | bool | Varsayılan `true`: altta küçük "EnbiyAnaliz" yazısı (logo yerine geçmez); kapanışta söner. |
 | `sahneler` | dizi | Aşağıdaki sahne türleri. |
 
 ## Her sahnede ortak alanlar
@@ -124,6 +125,30 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
 ```
 - Kartlar sırayla gelir (olumlu altın ✔, olumsuz gri ✘); `soru` gelince kartlar çekilir, soru tek başına kalır.
 
+### `cizim` – referans tarz: özel çizim + iki katlı yazı
+```json
+{ "tur": "cizim", "rol": "aciklama", "cizim": "etiket-panosu",
+  "adimlar": [ { "ust": "Önce", "ana": "“Karma karışık *düşler*.”" },
+               { "ust": "Sonra", "ana": "“Onu *kendisi uydurdu*.”" } ] }
+```
+- Üstte 760×608 düz SVG çizim, altta iki katlı yazı: gri-yeşil giriş satırı (`ust`, 42 px) +
+  kalın ana satır (`ana`, 60 px, `*vurgu*` altın). Her adımda çizim bir sonraki duruma geçer.
+- `rol`: `kanca` | `ozet` | `aciklama` | `sonuc` | `paylas` – akış denetimi (`npm run kontrol`) bu role bakar.
+- Hazır çizimler (`studio/src/bilesenler/cizimler/index.tsx`): `etiket-yagmuru` (kanca: tomara
+  etiketler uçar, ŞART mührü), `buyutec-geri`, `etiket-panosu` (adım başına etiket + mühür),
+  `kalkan-dusunce` (soru işareti → düşünce bulutu + kalkan), `ayrim` (soru ✓ / şart üstüne şart ✗ →
+  terazi), `kagit-ucak` (paylaş çağrısı). Yeni çizim: `kit.tsx` parçalarıyla yaz, `CIZIM_ADLARI`na ekle.
+- Süre: seslendirme varsa ona uyar; yoksa adımlar `saniye` içine yazı uzunluğuna göre dağılır.
+- İlk kullanım: Enbiyâ 5 (referans videolar: kullanıcının Enbiyâ tanıtım ve Bölüm 1 videoları).
+
+### `ayet` + `kart` – gece sahneli âyet kartı (referans tarz)
+```json
+{ "tur": "ayet", "kart": { "sahne": "gece", "rozet": "Mekke · 112 âyet" }, "arapca": [...], "meal": [...] }
+```
+- `kart` verilince âyet şöyle çizilir: künye pili → lacivert gece kartı (nokta yıldızlar, hilal,
+  parlayan tomar; yıldız şekli yok) → çerçeve içinde Arapça (okunan bölüm altın) → yuvarlak âyet
+  no madalyonu → kalın meal kelime kelime → künye. `kart` yoksa eski düz âyet sahnesi.
+
 ### `sonuc` – tek cümle + sonraki âyete köprü
 ```json
 { "tur": "sonuc", "nesne": "kum-saati", "cumle": "Süre *işliyor*;\nhesap *yaklaşıyor*.",
@@ -139,6 +164,8 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
 - `kunye` (sûre adı + âyet no) logonun üstünde küçük altın etiket olarak çıkar.
 - "1/3", "Bölüm 2" gibi numara **yazılmaz**. Serinin son videosunda `devamEdecek: null`.
 - Logo yoksa geçici rozet çizilir ve `npm run kontrol` uyarı verir.
+- Referans tarz: `"cagri": "Takipte *kalın*"`, `"hesap": "@EnbiyAnaliz"`,
+  `"platformlar": ["Instagram", "Facebook", "TikTok", "X", "YouTube"]` → kelime kelime çağrı, altın hesap adı, platform pilleri.
 
 ## Nesne kütüphanesi (`nesne` alanı)
 

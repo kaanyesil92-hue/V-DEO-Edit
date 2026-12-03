@@ -19,6 +19,9 @@ import { Gorsel, Kapanis, Sayac } from "./sahneler/Diger";
 import { Etiketler } from "./sahneler/Etiketler";
 import { Karsilastirma } from "./sahneler/Karsilastirma";
 import { Sonuc } from "./sahneler/Sonuc";
+import { Cizim } from "./sahneler/Cizim";
+import { AyetKart } from "./sahneler/AyetKart";
+import { Filigran } from "./bilesenler/Filigran";
 
 export type VideoProps = VideoGirdisi & { zamanlama?: Zamanlama[] };
 
@@ -55,7 +58,7 @@ const SahneCiz: React.FC<{ sahne: Sahne; z: Zamanlama }> = ({ sahne, z }) => {
     case "kanca":
       return <Kanca sahne={sahne} z={z} />;
     case "ayet":
-      return <Ayet sahne={sahne} z={z} />;
+      return sahne.kart ? <AyetKart sahne={sahne} z={z} /> : <Ayet sahne={sahne} z={z} />;
     case "zincir":
       return <Zincir sahne={sahne} z={z} />;
     case "aciklama":
@@ -74,6 +77,8 @@ const SahneCiz: React.FC<{ sahne: Sahne; z: Zamanlama }> = ({ sahne, z }) => {
       return <Karsilastirma sahne={sahne} z={z} />;
     case "sonuc":
       return <Sonuc sahne={sahne} z={z} />;
+    case "cizim":
+      return <Cizim sahne={sahne} z={z} />;
     case "kapanis":
       return <Kapanis sahne={sahne} z={z} />;
   }
@@ -138,6 +143,9 @@ export const Video: React.FC<VideoProps> = (girdi) => {
               toplamKare={toplam}
             />
           </Sequence>
+        ) : null}
+        {v.filigran ? (
+          <Filigran gizleBas={v.sahneler[v.sahneler.length - 1]?.tur === "kapanis" ? zaman[zaman.length - 1].baslangic : null} />
         ) : null}
         {altyazilar.length ? <Altyazi parcalar={altyazilar} /> : null}
         {v.guvenliAlanGoster ? <GuvenliAlanKatmani /> : null}

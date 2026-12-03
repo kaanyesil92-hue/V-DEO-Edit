@@ -68,6 +68,18 @@ Toplam ≤ 60 sn. Süre sıkışırsa önce açıklamayı kısalt; dersleri iki 
 kapanış kısalmaz. Sahne şemaları: `docs/sahne-katalogu.md`. `npm run kontrol` bu akıştan
 sapmaları (âyet geç, sonuç/dersler yok, sonuç derslerden sonra, künye yok) raporlar.
 
+## Referans görünüm (kullanıcının kendi videoları, 2026-12-03)
+
+Kullanıcının önceki EnbiyAnaliz videoları (tanıtım + Bölüm 1) örnek alındı; Enbiyâ 5 bu tarzla yeniden yapıldı.
+- Her anlatım vuruşunda **özel düz çizim** (üstte) + **iki katlı yazı** (gri-yeşil giriş satırı,
+  altında kalın ana satır, anahtar kelime altın) → `cizim` sahnesi.
+- Âyet: künye pili, lacivert **gece kartı** ("Mekke · 112 âyet" rozeti), çerçeve içinde Arapça,
+  yuvarlak âyet no, kalın meal → `ayet` + `kart`.
+- Altta küçük "EnbiyAnaliz" filigranı (`filigran: true`).
+- Kapanış: logo + "Takipte *kalın*" + @EnbiyAnaliz + platform pilleri + "Devam edecek".
+- İsteğe bağlı paylaş çağrısı (kâğıt uçak, `cizim` `rol: "paylas"`) – süre sıkışırsa ilk çıkan bu.
+Ayrıntı: `docs/sahne-katalogu.md` › `cizim`, `ayet` + `kart`, `kapanis`.
+
 ## Görsel ölçüler (1080 px genişlik)
 
 Tarz becerisinin ölçüleri ve şablondaki karşılığı (`studio/src/tema.ts › YAZI`):

@@ -125,6 +125,37 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
           <GeciciRozet boyut={380 * o} />
         )}
       </div>
+      {sahne.hesap ? (
+        <>
+          {sahne.cagri ? (
+            <KelimeKelime metin={sahne.cagri} baslangic={Math.round(0.6 * fps)} boyut={56 * o} agirlik={800} aralik={0.12} />
+          ) : null}
+          <Belir baslangic={Math.round(0.95 * fps)} style={{ marginTop: -18 * o }}>
+            <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: 36 * o, color: RENK.vurgu }}>{sahne.hesap}</div>
+          </Belir>
+          {sahne.platformlar?.length ? (
+            <Belir baslangic={Math.round(1.2 * fps)} style={{ display: "flex", gap: 10 * o, flexWrap: "wrap", justifyContent: "center", marginTop: -10 * o }}>
+              {sahne.platformlar.map((p) => (
+                <span
+                  key={p}
+                  style={{
+                    padding: `${5 * o}px ${16 * o}px`,
+                    borderRadius: 999,
+                    border: `${2 * o}px solid rgba(154,100,8,0.45)`,
+                    fontFamily: BASLIK_FONT,
+                    fontWeight: 700,
+                    fontSize: 22 * o,
+                    color: RENK.ikincil,
+                    background: "rgba(255,253,246,0.7)",
+                  }}
+                >
+                  {p}
+                </span>
+              ))}
+            </Belir>
+          ) : null}
+        </>
+      ) : null}
       <AltinAyrac baslangic={Math.round(0.6 * fps)} genislik={380 * o} />
       {sahne.devamEdecek ? (
         <Belir baslangic={Math.round(0.9 * fps)}>
@@ -133,7 +164,7 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
           </div>
         </Belir>
       ) : null}
-      {sahne.cagri ? (
+      {sahne.cagri && !sahne.hesap ? (
         <Belir baslangic={Math.round(1.4 * fps)}>
           <div style={{ fontFamily: BASLIK_FONT, fontWeight: 700, fontSize: YAZI.etiket * o, letterSpacing: 4, color: RENK.vurgu }}>
             {sahne.cagri.toLocaleUpperCase("tr-TR")}

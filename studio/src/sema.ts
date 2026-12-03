@@ -20,6 +20,17 @@ export const NESNELER = [
   "carpi",
 ] as const;
 export const nesneSema = z.enum(NESNELER);
+
+/** Sahneye özel illüstrasyonlar (bilesenler/cizimler) – `cizim` sahne türü için. */
+export const CIZIM_ADLARI = [
+  "etiket-yagmuru",
+  "buyutec-geri",
+  "etiket-panosu",
+  "kalkan-dusunce",
+  "ayrim",
+  "kagit-ucak",
+] as const;
+export type CizimAdi = (typeof CIZIM_ADLARI)[number];
 export type NesneAdi = z.infer<typeof nesneSema>;
 
 /** Seslendirme: metin her zaman yazılır (altyazı + denetim için), dosya gelince süre ona uyar. */
@@ -63,6 +74,17 @@ export const ayetSema = z.object({
   tilavet: z.string().optional(),
   /** Meal yalnızca âyetin bir kısmıysa true (denetim raporunda not edilir). */
   kismi: z.boolean().default(false),
+  /**
+   * Kartlı görünüm (referans tarz): üstte künye pili, gece sahneli resimli kart,
+   * altında çerçeveli Arapça ve meal. Yoksa klasik görünüm.
+   */
+  kart: z
+    .object({
+      sahne: z.enum(["gece"]).default("gece"),
+      /** Kartın köşesindeki küçük pil, ör. "Mekke · 112 âyet". */
+      rozet: z.string().optional(),
+    })
+    .optional(),
 });
 
 export const zincirSema = z.object({
@@ -169,6 +191,22 @@ export const sonucSema = z.object({
   nesne: nesneSema.optional(),
 });
 
+/**
+ * ÇİZİM – referans tarzın ana sahnesi: üstte sahneye özel illüstrasyon, altında
+ * iki katlı yazı (gri giriş + kalın ana cümle). Her adımda illüstrasyon durum değiştirir.
+ */
+export const cizimSema = z.object({
+  tur: z.literal("cizim"),
+  ...ortak,
+  cizim: z.enum(CIZIM_ADLARI),
+  /** Akıştaki yeri (denetim için): kanca, önceki âyet özeti, açıklama, sonuç, paylaş. */
+  rol: z.enum(["kanca", "ozet", "aciklama", "sonuc", "paylas"]).default("aciklama"),
+  adimlar: z
+    .array(z.object({ ust: z.string().optional(), ana: z.string() }))
+    .min(1)
+    .max(6),
+});
+
 export const kapanisSema = z.object({
   tur: z.literal("kapanis"),
   ...ortak,
@@ -179,6 +217,10 @@ export const kapanisSema = z.object({
   cagri: z.string().optional(), // ör. "Takipte kalın"
   /** Logonun üstündeki künye: ör. "ENBİYÂ SÛRESİ · 5. ÂYET". */
   kunye: z.string().optional(),
+  /** Hesap adı, ör. "@EnbiyAnaliz". */
+  hesap: z.string().optional(),
+  /** Platform pilleri, ör. ["Instagram", "TikTok", "YouTube", "Facebook", "X"]. */
+  platformlar: z.array(z.string()).optional(),
 });
 
 export const sahneSema = z.discriminatedUnion("tur", [
@@ -193,6 +235,7 @@ export const sahneSema = z.discriminatedUnion("tur", [
   etiketlerSema,
   karsilastirmaSema,
   sonucSema,
+  cizimSema,
   kapanisSema,
 ]);
 export type Sahne = z.infer<typeof sahneSema>;
@@ -212,6 +255,8 @@ export const videoSema = z.object({
   altyazi: z.boolean().default(false),
   /** Sadece önizleme: platform arayüzünün kapattığı alanları kırmızı gösterir. */
   guvenliAlanGoster: z.boolean().default(false),
+  /** Altta küçük "EnbiyAnaliz" filigranı (kapanışta çekilir). */
+  filigran: z.boolean().default(true),
   sahneler: z.array(sahneSema).min(1),
 });
 export type VideoTarifi = z.infer<typeof videoSema>;

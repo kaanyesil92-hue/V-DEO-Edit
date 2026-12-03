@@ -90,6 +90,8 @@ const ekranMetinleri = (s: Sahne): string[] => {
       return [s.ust ?? "", ...s.kartlar.flatMap((k) => [k.baslik, k.cumle]), s.soru ?? ""];
     case "sonuc":
       return [s.cumle, s.kopru ?? ""];
+    case "cizim":
+      return s.adimlar.flatMap((a) => [a.ust ?? "", a.ana]);
     case "kapanis":
       return [s.kunye ?? "", s.devamEdecek ?? "", s.cagri ?? ""];
     case "ayet":
@@ -169,10 +171,12 @@ v.sahneler.forEach((s, i) => {
   }
 });
 
-if (v.sahneler[0]?.tur !== "kanca") ekle("UYARI", "akış", "Video bir kanca sahnesiyle başlamalı (ilk 3 sn merak).");
+// Akıştaki rol: çizim sahneleri `rol` alanını taşır (kanca, ozet, aciklama, sonuc, paylas).
+const rolu = (s: Sahne): string => (s.tur === "cizim" ? s.rol : s.tur);
+if (v.sahneler[0] && rolu(v.sahneler[0]) !== "kanca") ekle("UYARI", "akış", "Video bir kanca sahnesiyle başlamalı (ilk 3 sn merak).");
 // Kanal akışı (kuran-ayet-reels): Kanca → [önceki âyet özeti] → Âyet → Açıklama → Sonuç → Dersler → Kapanış
 {
-  const turler = v.sahneler.map((s) => s.tur);
+  const turler = v.sahneler.map(rolu);
   const ayetSira = turler.indexOf("ayet");
   if (ayetSira < 0) ekle("UYARI", "akış", "Âyet sahnesi yok (her video tek âyeti işler).");
   else if (ayetSira > 2) ekle("UYARI", "akış", `Âyet ${ayetSira + 1}. sahnede; kanca (ve varsa önceki âyet özeti) hemen ardından gelmeli.`);
