@@ -57,21 +57,28 @@
         "فَلْيَأْتِنَا بِـَٔايَةٍ كَمَآ أُرْسِلَ ٱلْأَوَّلُونَ"
       ],
       "meal": [
-        "Onlar, ‘Hayır, bunlar karma karışık yalancı düşlerdir.",
-        "Hayır, onu kendisi uydurdu,",
+        "Onlar, \"Hayır, bunlar karma karışık yalancı düşlerdir.",
+        "Hayır, onu kendisi uydurdu;",
         "hayır, o bir şairdir.",
-        "Eğer böyle değilse önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin’ dediler."
+        "Eğer böyle değilse, önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin\" dediler."
       ],
       "kunye": "(Enbiyâ, 21/5)",
       "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' paketi, Tanzil verisi); QuranEnc Uthmani ile harf harf karşılaştırıldı",
-      "mealKaynak": "Diyanet İşleri Başkanlığı meali – kullanıcının verdiği metin",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/5) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir",
       "seslendirme": {
-        "metin": "Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu, hayır, o bir şairdir. Eğer böyle değilse önceki peygamberlerin mucizelerle gönderildikleri gibi o da bize bir mucize getirsin, dediler."
+        "metin": "Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu; hayır, o bir şairdir. Eğer böyle değilse, önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin dediler."
       },
       "kart": {
         "sahne": "gece",
         "rozet": "Mekke · 112 âyet"
-      }
+      },
+      "arapcaGoster": false,
+      "mealVurgu": [
+        "yalancı düşlerdir",
+        "kendisi uydurdu",
+        "şairdir",
+        "mucize getirsin"
+      ]
     },
     {
       "tur": "cizim",
@@ -82,7 +89,7 @@
       "adimlar": [
         {
           "ust": "Önce…",
-          "ana": "“Karma karışık *düşler*.”"
+          "ana": "“Karma karışık yalancı *düşlerdir*.”"
         },
         {
           "ust": "Sonra…",
@@ -90,7 +97,7 @@
         },
         {
           "ust": "Ardından…",
-          "ana": "“O bir *şair*.”"
+          "ana": "“O bir *şairdir*.”"
         },
         {
           "ust": "Dikkat edin…",
@@ -102,7 +109,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Önce: karma karışık düşler. Sonra: onu kendisi uydurdu. Ardından: o bir şair. Söz aynı, suçlama hep başka. Ve sonunda bir şart: Bize bir mucize getirsin!"
+        "metin": "Önce: karma karışık yalancı düşlerdir. Sonra: onu kendisi uydurdu. Ardından: o bir şairdir. Söz aynı, suçlama hep başka. Ve sonunda bir şart: bize bir mucize getirsin!"
       }
     },
     {

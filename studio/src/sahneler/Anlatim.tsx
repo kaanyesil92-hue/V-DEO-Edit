@@ -112,7 +112,9 @@ export const Alinti: React.FC<P<"alinti">> = ({ sahne, z }) => {
 /** DERSLER – en çok üç kart; her kartta kısa başlık ve tek cümle. */
 export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
   const { fps } = useVideoConfig();
+  const frame = useCurrentFrame();
   const o = useOlcek();
+  const t = frame / fps;
   const pencere = anlatimPenceresi(sahne, z, fps);
   const baslar = agirlikliBaslangiclar(
     [sahne.baslik, ...sahne.maddeler.map((m) => `${m.baslik} ${m.cumle}`)],
@@ -123,9 +125,21 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
     <GuvenliIcerik bosluk={34}>
       <KelimeKelime metin={sahne.baslik} baslangic={baslar[0]} boyut={YAZI.altBaslik * 1.05 * o} agirlik={900} />
       <AltinAyrac baslangic={baslar[0] + 8} genislik={360 * o} />
-      {sahne.maddeler.map((m, i) => (
-        <Belir
+      {sahne.maddeler.map((m, i) => {
+        // Kartlar hafifçe süzülür; okunan kart öne çıkar, öncekiler biraz geri çekilir.
+        const sonraki = baslar[i + 2];
+        const geri = sonraki === undefined ? 0 : interpolate(frame, [sonraki, sonraki + 0.5 * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+        return (
+        <div
           key={i}
+          style={{
+            alignSelf: "stretch",
+            translate: `0 ${Math.sin(t * 1.1 + i * 1.7) * 6 * o}px`,
+            scale: String(1 - 0.03 * geri),
+            opacity: 1 - 0.3 * geri,
+          }}
+        >
+        <Belir
           baslangic={baslar[i + 1]}
           kayma={30}
           style={{
@@ -146,7 +160,9 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
             <div style={{ fontFamily: BASLIK_FONT, fontWeight: 500, fontSize: YAZI.aciklama * 0.86 * o, color: RENK.yazi, lineHeight: 1.3 }}>{m.cumle}</div>
           </div>
         </Belir>
-      ))}
+        </div>
+        );
+      })}
     </GuvenliIcerik>
   );
 };

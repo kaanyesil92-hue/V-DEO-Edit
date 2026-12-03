@@ -7,7 +7,7 @@ import React from "react";
 import { Easing, interpolate, spring } from "remotion";
 import { BASLIK_FONT } from "../../fontlar";
 import type { CizimAdi } from "../../sema";
-import { Blok, Buyutec, Bulut, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Muhur, Parsomen, Terazi } from "./kit";
+import { Blok, Buyutec, Bulut, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Muhur, Parsomen, Terazi, Zarf } from "./kit";
 
 export type CizimProps = { frame: number; fps: number; baslar: number[]; adim: number };
 type Cizim = React.FC<CizimProps>;
@@ -23,20 +23,35 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const solukAdim = (frame: number, baslar: number[], i: number) =>
   i + 1 < baslar.length ? interpolate(frame, [baslar[i + 1], baslar[i + 1] + 12], [0, 1], klamp) : 0;
 
+/** Mühür basılınca yayılan halka + küçük sarsıntı değeri. */
+const darbe = (frame: number, bas: number, fps: number) => {
+  const yerel = frame - bas;
+  if (yerel < 0) return { halka: 0, sars: 0 };
+  const halka = interpolate(yerel, [3, 3 + 0.7 * fps], [0, 1], klamp);
+  const sars = interpolate(yerel, [3, 6, 9, 13], [0, 1, -0.6, 0], klamp);
+  return { halka, sars };
+};
+const Halka: React.FC<{ x: number; y: number; q: number }> = ({ x, y, q }) =>
+  q > 0 && q < 1 ? (
+    <circle cx={x} cy={y} r={60 + 110 * q} fill="none" stroke={K.altin} strokeWidth={10 * (1 - q)} opacity={0.6 * (1 - q)} />
+  ) : null;
+
 /** KANCA: aynı tomara üç etiket yapışır, sonra ŞART mührü basılır (ilk 2 sn). */
 const EtiketYagmuru: Cizim = ({ frame, fps }) => {
   const t = frame / fps;
   const giris = yay(frame, 0, fps, 16);
   const etiketler = [
-    { m: "“Düşler”", x: 215, y: 175, a: -10, d: 0.3, fx: -260, fy: -120 },
-    { m: "“Uydurma”", x: 585, y: 255, a: 8, d: 0.65, fx: 1060, fy: 120 },
-    { m: "“Şair”", x: 240, y: 440, a: -5, d: 1.0, fx: -260, fy: 720 },
+    { m: "Düşler", x: 215, y: 175, a: -10, d: 0.3, fx: -260, fy: -120 },
+    { m: "Uydurma", x: 585, y: 255, a: 8, d: 0.65, fx: 1060, fy: 120 },
+    { m: "Şair", x: 240, y: 440, a: -5, d: 1.0, fx: -260, fy: 720 },
   ];
-  const muhur = yay(frame, Math.round(1.45 * fps), fps, 9, 0.7);
+  const muhurBas = Math.round(1.45 * fps);
+  const muhur = yay(frame, muhurBas, fps, 9, 0.7);
+  const d = darbe(frame, muhurBas, fps);
   return (
-    <g>
+    <g transform={`translate(${d.sars * 6} ${d.sars * -4})`}>
       <g opacity={Math.min(1, giris * 1.5)} transform={`translate(0 ${(1 - giris) * 30})`}>
-        <Parsomen x={400} y={330} s={0.95} t={t} parlak={0.4} />
+        <Parsomen x={400} y={330} s={0.95} t={t} parlak={0.4 + 0.4 * d.halka * (1 - d.halka) * 4} ac={ilerle(frame, 0, 0.55 * fps)} yaz={ilerle(frame, 0.2 * fps, 0.9 * fps)} />
       </g>
       {etiketler.map((e, i) => {
         const q = yay(frame, Math.round(e.d * fps), fps, 12, 0.7);
@@ -53,12 +68,13 @@ const EtiketYagmuru: Cizim = ({ frame, fps }) => {
           />
         );
       })}
+      <Halka x={565} y={470} q={d.halka} />
       {muhur > 0 ? <Muhur x={565} y={470} s={1.8 - 0.8 * muhur} aci={-14 + (1 - muhur) * 10} /> : null}
     </g>
   );
 };
 
-/** Bir fikir (tomar) ve büyüteç: yaklaşır, ama 2. adımda incelemeden geri çekilir. */
+/** Bir fikir (kapalı zarf) ve büyüteç: yaklaşır, ama 2. adımda zarf açılmadan geri çekilir. */
 const BuyutecGeri: Cizim = ({ frame, fps, baslar }) => {
   const t = frame / fps;
   const giris = yay(frame, 0, fps, 16);
@@ -68,8 +84,15 @@ const BuyutecGeri: Cizim = ({ frame, fps, baslar }) => {
   const by = lerp(lerp(140, 250, gel), 470, git) + Math.sin(t * 1.6) * 6 * (1 - git);
   return (
     <g>
-      <g opacity={Math.min(1, giris * 1.5)}>
-        <Parsomen x={330} y={320} s={0.9} t={t} parlak={0.35 * (1 - git)} soluk={git * 0.3} />
+      <g opacity={Math.min(1, giris * 1.5)} transform={`translate(0 ${(1 - giris) * 40})`}>
+        <Zarf
+          x={330}
+          y={330 + Math.sin(t * 1.3) * 6}
+          s={1.15}
+          aci={Math.sin(t * 0.9) * 2.5}
+          parlak={(0.45 + 0.15 * Math.sin(t * 2.2)) * (1 - git)}
+          soluk={git * 0.6}
+        />
       </g>
       <g opacity={1 - git * 0.45}>
         <Buyutec x={bx} y={by} s={0.95} aci={lerp(-35, 28, git)} soluk={git} />
@@ -89,11 +112,21 @@ const EtiketPanosu: Cizim = ({ frame, fps, baslar }) => {
     { m: "O bir şair", x: 330, y: 488, a: -4 },
   ];
   const parla = baslar[3] !== undefined ? ilerle(frame, baslar[3], 0.8 * fps) : 0;
-  const muhur = baslar[4] !== undefined ? yay(frame, baslar[4] + Math.round(0.5 * fps), fps, 9, 0.7) : 0;
+  const muhurBas = baslar[4] !== undefined ? baslar[4] + Math.round(0.5 * fps) : Infinity;
+  const muhur = Number.isFinite(muhurBas) ? yay(frame, muhurBas, fps, 9, 0.7) : 0;
+  const d = Number.isFinite(muhurBas) ? darbe(frame, muhurBas, fps) : { halka: 0, sars: 0 };
   return (
-    <g>
+    <g transform={`translate(${d.sars * 6} ${d.sars * -4})`}>
       <g opacity={Math.min(1, giris * 1.5)}>
-        <Parsomen x={400} y={322} s={1.05} t={t} parlak={0.25 + 0.6 * parla * (0.85 + 0.15 * Math.sin(t * 2))} />
+        <Parsomen
+          x={400}
+          y={322}
+          s={1.05}
+          t={t}
+          parlak={0.25 + 0.6 * parla * (0.85 + 0.15 * Math.sin(t * 2))}
+          ac={ilerle(frame, 0, 0.6 * fps)}
+          yaz={ilerle(frame, 0.25 * fps, 0.9 * fps)}
+        />
       </g>
       {etiketler.map((e, i) => {
         const bas = baslar[i];
@@ -103,9 +136,9 @@ const EtiketPanosu: Cizim = ({ frame, fps, baslar }) => {
         return (
           <g key={i} opacity={Math.min(1, q * 2) * (1 - 0.35 * soluk)}>
             <Etiket
-              x={e.x}
-              y={e.y - (1 - q) * 110}
-              aci={e.a + (1 - q) * 14 + Math.sin(t * 1.2 + i) * 1.2}
+              x={e.x + soluk * (i % 2 ? 26 : -26)}
+              y={e.y - (1 - q) * 110 + soluk * 16}
+              aci={e.a + (1 - q) * 14 + Math.sin(t * 1.2 + i) * 1.2 + soluk * (i % 2 ? 7 : -7)}
               s={(1.3 - 0.3 * q) * (1 - 0.08 * soluk)}
               metin={e.m}
               boyut={34}
@@ -114,6 +147,7 @@ const EtiketPanosu: Cizim = ({ frame, fps, baslar }) => {
           </g>
         );
       })}
+      <Halka x={560} y={470} q={d.halka} />
       {muhur > 0 ? <Muhur x={560} y={470} s={1.7 - 0.7 * muhur} aci={-12 + (1 - muhur) * 10} /> : null}
     </g>
   );
@@ -195,29 +229,35 @@ const Ayrim: Cizim = ({ frame, fps, baslar }) => {
         <g opacity={1 - panelGit}>
           {/* sol panel */}
           <g opacity={Math.min(1, sol * 1.4) * (1 - solSoluk)} transform={`translate(0 ${(1 - sol) * 30})`}>
-            <Parsomen x={205} y={300} s={0.55} t={t} parlak={0.4} />
-            <Buyutec x={250 + Math.sin(t * 1.4) * 10} y={270 + Math.cos(t * 1.2) * 8} s={0.62} />
-            <IsaretRozeti x={320} y={140} s={0.9} ciz={ilerle(frame, (baslar[0] ?? 0) + 12, 0.5 * fps)} />
-            <text x="205" y="520" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="34" fill={K.altin}>
+            <Parsomen x={195} y={320} s={0.78} t={t} parlak={0.45} />
+            <Buyutec x={255 + Math.sin(t * 1.4) * 14} y={290 + Math.cos(t * 1.2) * 10} s={0.8} aci={Math.sin(t * 0.8) * 8} />
+            <IsaretRozeti x={330} y={110} s={1.05} ciz={ilerle(frame, (baslar[0] ?? 0) + 12, 0.5 * fps)} />
+            <text x="200" y="580" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="38" fill={K.altin}>
               Soru sormak
             </text>
           </g>
-          <line x1="400" y1="120" x2="400" y2="520" stroke={K.cizgi} strokeOpacity="0.18" strokeWidth="4" strokeDasharray="10 12" />
+          <line x1="400" y1="80" x2="400" y2={80 + 470 * sol} stroke={K.cizgi} strokeOpacity="0.18" strokeWidth="4" strokeDasharray="10 12" />
           {/* sağ panel */}
           {[0, 1, 2, 3].map((i) => {
             if (!Number.isFinite(b1)) return null;
             const q = yay(frame, b1 + Math.round((0.25 + i * 0.32) * fps), fps, 13, 0.7);
             if (q <= 0) return null;
             return (
-              <g key={i} opacity={Math.min(1, q * 2)} transform={`translate(0 ${(1 - q) * -160}) rotate(${(i % 2 ? 2 : -2) * q} 600 ${440 - i * 66})`}>
-                <Blok x={600 + (i % 2 ? 8 : -8)} y={440 - i * 66} metin="şart" soluk={0.6} />
+              <g
+                key={i}
+                opacity={Math.min(1, q * 2)}
+                transform={`translate(0 ${(1 - q) * -200}) rotate(${(i % 2 ? 3 : -3) * q + Math.sin(t * 1.5 + i) * 1.2 * q} 600 ${480 - i * 82})`}
+              >
+                <g transform={`translate(600 ${480 - i * 82}) scale(1.25) translate(-600 ${-(480 - i * 82)})`}>
+                  <Blok x={600 + (i % 2 ? 8 : -8)} y={480 - i * 82} metin="şart" soluk={0.6} />
+                </g>
               </g>
             );
           })}
           {Number.isFinite(b1) ? (
             <g opacity={ilerle(frame, b1 + 1.6 * fps, 0.4 * fps)}>
-              <IsaretRozeti x={700} y={140} s={0.9} tik={false} ciz={ilerle(frame, b1 + 1.6 * fps, 0.5 * fps)} />
-              <text x="600" y="520" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="34" fill={K.griKoyu}>
+              <IsaretRozeti x={720} y={110} s={1.05} tik={false} ciz={ilerle(frame, b1 + 1.6 * fps, 0.5 * fps)} />
+              <text x="600" y="580" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="38" fill={K.griKoyu}>
                 Şart üstüne şart
               </text>
             </g>

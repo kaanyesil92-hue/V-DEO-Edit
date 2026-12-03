@@ -78,7 +78,19 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Paylaş sahnesi (kâğıt uçak) yazıldı ama süre için çıkarıldı; çizim `kagit-ucak` hazır.
 - Tilavet gelince âyet sahnesi ~12–15 sn uzar → toplam 60 sn'yi geçer; o zaman "Bir insan düşünün"
   ya da ikinci ders kısaltılmalı (kullanıcıya sorulacak).
-- Seslendirme: projeler/enbiya-05/seslendirme.md (~773 karakter, v2 metni). Tilavet, logo, gerçek müzik bekleniyor.
+- v3 (2026-12-03, kullanıcı isteği): **Arapça ekrandan çıkarıldı** (`arapcaGoster: false`; veri ve kaynak
+  kayıtta kalıyor), yalnız meal. Meal **Açık Kuran › Diyanet İşleri** metninden birebir alındı
+  (ilk metinden farkı: düz çift tırnak, "uydurdu;" ve "değilse,"). Mealdeki dört anahtar ifade altınla
+  vurgulanıyor (`mealVurgu`, metin değişmiyor). Etiket sahnesindeki tırnaklı alıntılar mealin birebir parçaları.
+  Bu kararın sonraki videolar için de geçerli olup olmadığı kullanıcıya soruldu.
+- v3 animasyon: tomar açılır + satırlar yazılır, mühür vuruşunda halka ve sarsıntı, büyüteç sahnesinde
+  kapalı zarf (tomar tekrarını azaltmak için), çizimlerde sürekli yavaş kamera + adım "nefesi", zeminde
+  süzülen ışık tozları, eski etiketler kayarak geri çekilir, ayrım sahnesi büyütüldü, âyet kartı yavaş
+  yaklaşır, okunan meal bölümü öne çıkar, ders kartları süzülür, kapanış logosu nefes alır.
+  Durgun an ölçümü (ffmpeg freezedetect, ≥0,8 sn): 19 → 2.
+- Meal kaynağı: Açık Kuran'a erişim için "V-DEO-Edit" bulut ortamı açıldı (acikkuran.com izinli).
+  Açık Kuran API anahtar ister; sayfa (acikkuran.com/<sûre>/<âyet>) anahtarsız okunuyor.
+- Seslendirme: projeler/enbiya-05/seslendirme.md (v3 metni). Tilavet, logo, gerçek müzik bekleniyor.
 
 ## Yeni üretim altyapısı (2026-12-02)
 - Remotion tabanlı şablon motoru: `studio/`. Her video `projeler/<proje>/video.json` tarifi.

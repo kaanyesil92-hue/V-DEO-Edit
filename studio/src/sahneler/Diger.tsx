@@ -110,7 +110,15 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
   return (
     <GuvenliIcerik bosluk={40}>
       {sahne.kunye ? <Etiket metin={sahne.kunye} baslangic={Math.round(0.3 * fps)} boyut={YAZI.etiket * o} /> : null}
-      <div style={{ position: "relative", scale: String(0.85 + 0.15 * giris), opacity: Math.min(1, giris * 1.3) }}>
+      <div
+        style={{
+          position: "relative",
+          scale: String((0.85 + 0.15 * giris) * (1 + 0.025 * Math.sin((frame / fps) * 1.3))),
+          translate: `0 ${Math.sin((frame / fps) * 0.9) * 8 * o}px`,
+          rotate: `${Math.sin((frame / fps) * 0.7) * 1.5}deg`,
+          opacity: Math.min(1, giris * 1.3),
+        }}
+      >
         <div
           style={{
             position: "absolute",

@@ -12,7 +12,7 @@ teslim kontrolü (kullanıcının kendi tarz becerisinden). Her videoda bağlay�
 
 İçerik
 - Yalnız Enbiyâ Sûresi'nden âyet. Hadis kaynağı yalnız Sahîh-i Buhârî.
-- Meal: **Diyanet İşleri meali, kelimesi kelimesine** (Açık Kuran / kuran.diyanet.gov.tr / kullanıcının verdiği).
+- Meal: **Diyanet İşleri meali, kelimesi kelimesine** – birincil kaynak **Açık Kuran** (acikkuran.com/<sûre>/<âyet>, "Diyanet İşleri" mütercimi; kullanıcı isteği). Erişilemezse kuran.diyanet.gov.tr ya da kullanıcının verdiği metin.
   Kendi özetin meal gibi görünmez; gerekirse "anlamından".
 - Arapça metin **ezberden yazılmaz**: Tanzil'den alınır, kaynağı yazılır, kullanıcıya kontrol ettirilir.
 - Tefsir bilgisi "tefsir kaynaklarında nakledildiğine göre" kaydıyla.

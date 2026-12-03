@@ -21,7 +21,7 @@ kullanıcının son sözü → `CLAUDE.md` → bu dosya.
 - **Tempo sakin:** ~80 BPM, her satır rahat okunacak kadar ekranda; geçişler yumuşak.
 - **Zemin aydınlık:** krem #FAF4E4 → #EDE2C8; yazı koyu yeşil #17362E; vurgu koyu altın #9A6408;
   ikincil yazı #566B61.
-- **Meal Diyanet:** kullanıcıdan alınır ya da resmî Diyanet kaynağından doğrulanır; ezberden yazılmaz.
+- **Meal Diyanet:** Açık Kuran'daki "Diyanet İşleri" mealinden birebir alınır (acikkuran.com/<sûre>/<âyet>); ezberden yazılmaz.
 - **Ses düzeni:** âyet sahnesinde önce Arapça tilavet, ardından Türkçe meal ve anlatım
   yapay zekâ sesiyle (ElevenLabs). Kullanıcı kendi sesini kullanmıyor.
 - **Müzik:** davulsuz ve kısık; konuşmada daha da kısılır, **tilavette tamamen susar**.

@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Sahne, Zamanlama } from "../sema";
 import { GuvenliIcerik, useOlcek } from "../bilesenler/Cerceve";
 import { IkiliYazi } from "../bilesenler/IkiliYazi";
@@ -28,11 +28,25 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
   );
   const adim = Math.max(0, baslar.filter((b) => frame >= b).length - 1);
   const Ciz = CIZIMLER[sahne.cizim];
+  // Kamera: sahne boyunca yavaş yaklaşma + hafif salınım; her yeni adımda küçük bir "nefes".
+  const t = frame / fps;
+  const itme = interpolate(frame, [0, z.kare], [1, 1.06], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const nefes = baslar.slice(1).reduce((acc, b) => {
+    if (frame < b) return acc;
+    const q = spring({ frame: frame - b, fps, config: { damping: 9, mass: 0.6 } });
+    return acc + 0.025 * Math.sin(Math.min(1, q) * Math.PI);
+  }, 0);
+  const olcek = itme + nefes;
+  const dx = Math.sin(t * 0.45) * 8;
+  const dy = Math.cos(t * 0.38) * 6;
+  const kamera = `translate(${400 + dx} ${320 + dy}) scale(${olcek}) translate(-400 -320)`;
   return (
     <GuvenliIcerik bosluk={36}>
       <div style={{ width: 760 * o, height: 608 * o }}>
         <svg viewBox="0 0 800 640" width="100%" height="100%" style={{ overflow: "visible" }}>
-          <Ciz frame={frame} fps={fps} baslar={baslar} adim={adim} />
+          <g transform={kamera}>
+            <Ciz frame={frame} fps={fps} baslar={baslar} adim={adim} />
+          </g>
         </svg>
       </div>
       <div style={{ position: "relative", alignSelf: "stretch", height: 290 * o }}>

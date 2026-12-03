@@ -6,6 +6,15 @@ import { RENK } from "../tema";
  * Tüm video boyunca tek parça çizilir; sahneler üstünden yumuşakça geçer.
  * Yıldız/geometrik desen YOK (marka kuralı).
  */
+const TOZLAR = Array.from({ length: 26 }, (_, i) => ({
+  x: ((i * 0.6180339) % 1) * 0.9 + 0.05,
+  y: (i * 0.3819) % 1,
+  r: 3 + ((i * 7) % 5),
+  hiz: 0.012 + ((i * 13) % 7) * 0.003,
+  salin: 0.3 + ((i * 5) % 4) * 0.1,
+  o: 0.12 + ((i * 3) % 4) * 0.035,
+}));
+
 export const Zemin: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
@@ -27,6 +36,24 @@ export const Zemin: React.FC = () => {
           background: `radial-gradient(ellipse 60% 40% at ${100 - lx}% ${100 - ly * 0.6}%, rgba(201,149,46,0.10) 0%, rgba(201,149,46,0) 70%)`,
         }}
       />
+      {/* Süzülen ışık tozları: yuvarlak, çok soluk, yavaş yükselir (yıldız değil). */}
+      <svg width={width} height={height} style={{ position: "absolute" }}>
+        {TOZLAR.map((p, i) => {
+          const y = (((p.y - t * p.hiz) % 1) + 1) % 1;
+          const x = p.x + Math.sin(t * p.salin + i) * 0.015;
+          const kenar = Math.min(1, y * 6, (1 - y) * 6);
+          return (
+            <circle
+              key={i}
+              cx={x * width}
+              cy={y * height}
+              r={p.r}
+              fill="#C9952E"
+              opacity={p.o * kenar * (0.7 + 0.3 * Math.sin(t * 1.3 + i))}
+            />
+          );
+        })}
+      </svg>
       {/* Kâğıt dokusu: çok hafif gren, baskı hissi verir. */}
       <svg width={width} height={height} style={{ position: "absolute", opacity: 0.18, mixBlendMode: "multiply" }}>
         <filter id="gren">

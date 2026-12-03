@@ -148,6 +148,9 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
 - `kart` verilince âyet şöyle çizilir: künye pili → lacivert gece kartı (nokta yıldızlar, hilal,
   parlayan tomar; yıldız şekli yok) → çerçeve içinde Arapça (okunan bölüm altın) → yuvarlak âyet
   no madalyonu → kalın meal kelime kelime → künye. `kart` yoksa eski düz âyet sahnesi.
+- `"arapcaGoster": false` → Arapça ekranda gösterilmez (veri, kaynak ve tilavet eşlemesi için kalır);
+  gece kartı büyür, meal büyük puntoyla gelir, okunan bölüm öne çıkar (Enbiyâ 5 v3, kullanıcı isteği).
+- `"mealVurgu": ["yalancı düşlerdir", …]` → mealdeki bu ifadeler altın renkle vurgulanır; meal metni değişmez.
 
 ### `sonuc` – tek cümle + sonraki âyete köprü
 ```json

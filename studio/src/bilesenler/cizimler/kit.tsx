@@ -21,16 +21,23 @@ export const K = {
   ikincil: RENK.ikincil,
 } as const;
 
-/** Açık tomar (parşömen): "aynı söz". `parlak` 0–1 altın hâle. */
-export const Parsomen: React.FC<{ x: number; y: number; s?: number; parlak?: number; t?: number; soluk?: number }> = ({
-  x,
-  y,
-  s = 1,
-  parlak = 0,
-  t = 0,
-  soluk = 0,
-}) => {
+/**
+ * Açık tomar (parşömen): "aynı söz". `parlak` 0–1 altın hâle.
+ * `ac` 0–1: tomar açılır (alt rulo aşağı iner); `yaz` 0–1: satırlar soldan sağa yazılır.
+ */
+export const Parsomen: React.FC<{
+  x: number;
+  y: number;
+  s?: number;
+  parlak?: number;
+  t?: number;
+  soluk?: number;
+  ac?: number;
+  yaz?: number;
+}> = ({ x, y, s = 1, parlak = 0, t = 0, soluk = 0, ac = 1, yaz = 1 }) => {
   const id = React.useId().replace(/:/g, "");
+  const govde = 276 * ac;
+  const altY = -138 + govde - 12;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={1 - soluk * 0.5}>
       <defs>
@@ -49,26 +56,34 @@ export const Parsomen: React.FC<{ x: number; y: number; s?: number; parlak?: num
         </linearGradient>
       </defs>
       {parlak > 0 ? <ellipse cx="0" cy="0" rx="230" ry="210" fill={`url(#h${id})`} /> : null}
-      <rect x="-120" y="-138" width="240" height="276" rx="6" fill={`url(#k${id})`} stroke={K.cizgi} strokeWidth="6" />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <line
-          key={i}
-          x1="-84"
-          x2={i === 5 ? 20 : 84}
-          y1={-92 + i * 34}
-          y2={-92 + i * 34}
-          stroke={K.altin}
-          strokeWidth="9"
-          strokeLinecap="round"
-          opacity={0.5 + 0.2 * Math.sin(t * 1.4 - i * 0.7) + 0.3 * parlak}
-        />
-      ))}
+      <rect x="-120" y="-138" width="240" height={Math.max(1, govde)} rx="6" fill={`url(#k${id})`} stroke={K.cizgi} strokeWidth="6" />
+      {[0, 1, 2, 3, 4, 5].map((i) => {
+        const y0 = -92 + i * 34;
+        if (y0 > altY - 14) return null;
+        const son = i === 5 ? 20 : 84;
+        // Satırlar sırayla yazılır.
+        const q = Math.min(1, Math.max(0, yaz * 6 - i));
+        if (q <= 0) return null;
+        return (
+          <line
+            key={i}
+            x1="-84"
+            x2={-84 + (son + 84) * q}
+            y1={y0}
+            y2={y0}
+            stroke={K.altin}
+            strokeWidth="9"
+            strokeLinecap="round"
+            opacity={0.5 + 0.2 * Math.sin(t * 1.4 - i * 0.7) + 0.3 * parlak}
+          />
+        );
+      })}
       <rect x="-142" y="-160" width="284" height="34" rx="17" fill={`url(#r${id})`} stroke={K.cizgi} strokeWidth="6" />
-      <rect x="-142" y="126" width="284" height="34" rx="17" fill={`url(#r${id})`} stroke={K.cizgi} strokeWidth="6" />
+      <rect x="-142" y={altY} width="284" height="34" rx="17" fill={`url(#r${id})`} stroke={K.cizgi} strokeWidth="6" />
       {[-152, 152].map((cx) => (
         <React.Fragment key={cx}>
           <circle cx={cx} cy="-143" r="10" fill={K.altin} />
-          <circle cx={cx} cy="143" r="10" fill={K.altin} />
+          <circle cx={cx} cy={altY + 17} r="10" fill={K.altin} />
         </React.Fragment>
       ))}
     </g>
@@ -260,6 +275,53 @@ export const Terazi: React.FC<{ x: number; y: number; s?: number; egim?: number;
       <circle r="18" fill={K.altin} stroke={K.cizgi} strokeWidth="5" />
       {kefe(sx, sy, sol)}
       {kefe(-sx, -sy, sag)}
+    </g>
+  );
+};
+
+/** Kapalı zarf: "karşına çıkan fikir". `acik` 0–1 kapak kalkar (içinden satırlı kâğıt görünür). */
+export const Zarf: React.FC<{ x: number; y: number; s?: number; aci?: number; acik?: number; parlak?: number; soluk?: number }> = ({
+  x,
+  y,
+  s = 1,
+  aci = 0,
+  acik = 0,
+  parlak = 0,
+  soluk = 0,
+}) => {
+  const id = React.useId().replace(/:/g, "");
+  const kontur = interpolateColors(soluk, [0, 1], [K.cizgi, K.griKoyu]);
+  const dolgu = interpolateColors(soluk, [0, 1], [K.kagit, "#ECE8DE"]);
+  const kapakY = -80 + (1 - acik) * 0 - acik * 0;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
+      <defs>
+        <radialGradient id={`z${id}`}>
+          <stop offset="0" stopColor={K.altinAcik} stopOpacity={0.5 * parlak} />
+          <stop offset="1" stopColor={K.altinAcik} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {parlak > 0 ? <ellipse cx="0" cy="0" rx="250" ry="200" fill={`url(#z${id})`} /> : null}
+      <ellipse cx="0" cy="104" rx="150" ry="14" fill="rgba(60,50,20,0.12)" />
+      {/* içindeki kâğıt (kapak açılınca yükselir) */}
+      <g transform={`translate(0 ${-acik * 70})`}>
+        <rect x="-110" y="-70" width="220" height="140" rx="6" fill="#FFFDF6" stroke={kontur} strokeWidth="5" />
+        {[0, 1, 2].map((i) => (
+          <line key={i} x1="-76" x2={i === 2 ? 10 : 76} y1={-36 + i * 28} y2={-36 + i * 28} stroke={K.altin} strokeWidth="8" strokeLinecap="round" opacity={0.7} />
+        ))}
+      </g>
+      <rect x="-150" y="-80" width="300" height="180" rx="10" fill={dolgu} stroke={kontur} strokeWidth="6" />
+      <path d="M -150 100 L 0 10 L 150 100" fill="none" stroke={kontur} strokeWidth="5" strokeLinejoin="round" opacity={0.55} />
+      {/* kapak: kapalıyken aşağı üçgen, açılınca yukarı katlanır */}
+      <path
+        d={`M -150 ${kapakY} L 0 ${kapakY + 100 * (1 - 2 * acik)} L 150 ${kapakY} Z`}
+        fill={interpolateColors(soluk, [0, 1], [K.kagitKoyu, "#E2DDD2"])}
+        stroke={kontur}
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      {/* mühür noktası (yuvarlak) */}
+      {acik < 0.2 ? <circle cx="0" cy={kapakY + 92} r="18" fill={interpolateColors(soluk, [0, 1], [K.altin, K.gri])} stroke={kontur} strokeWidth="4" /> : null}
     </g>
   );
 };

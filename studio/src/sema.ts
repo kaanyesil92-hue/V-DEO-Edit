@@ -74,6 +74,10 @@ export const ayetSema = z.object({
   tilavet: z.string().optional(),
   /** Meal yalnızca âyetin bir kısmıysa true (denetim raporunda not edilir). */
   kismi: z.boolean().default(false),
+  /** false → Arapça ekranda gösterilmez (veri kaynak/tilavet eşlemesi için kalır); yalnız meal. */
+  arapcaGoster: z.boolean().default(true),
+  /** Mealde altınla vurgulanacak kelimeler (yalnız görünüm; meal metni değişmez). */
+  mealVurgu: z.array(z.string()).optional(),
   /**
    * Kartlı görünüm (referans tarz): üstte künye pili, gece sahneli resimli kart,
    * altında çerçeveli Arapça ve meal. Yoksa klasik görünüm.
