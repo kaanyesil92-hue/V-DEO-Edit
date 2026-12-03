@@ -24,6 +24,36 @@ eklenince buraya bir satır ekle.
 | `artifact-*`, `docs`, `pdf`, `pptx`, `xlsx`, `docx` | Genel | Video üretiminde gerekmez. Yayın raporu/plan paylaşmak gerekirse kullanılabilir. |
 | `wizard:*`, `caveman` | Genel | Bu repoda kullanılmıyor. |
 
+## Hazır kütüphaneler (kullanıcı izni, 2026-12-03)
+
+Her şeyi sıfırdan kodlamak şart değil; iş daha iyi/hızlı olacaksa hazır kütüphane kullan.
+
+**Koşullar**
+1. Lisans ticari kullanıma uygun (MIT, ISC, Apache-2.0, OFL, CC0; CC BY ise atıfı `yayin.md`'ye yaz).
+2. Sürüm sabitlenir (`package.json`); render internetsiz çalışır – dış varlık (Lottie JSON, SVG,
+   yazı tipi) `assets/` altına indirilir, CDN'den çekilmez.
+3. Renkler kanal paletine (`tema.ts › RENK`) uyarlanır; hazır stil olduğu gibi bırakılmaz.
+4. Kanal kuralları aynen: insan/peygamber figürü yok (karakterli Lottie'ler dahil), Davut yıldızı
+   çağrışımı yok, kandil yok. Hazır ikon setlerindeki yıldız/kandil ikonları kullanılmaz.
+5. Eklenen her kütüphane bu tabloya bir satırla yazılır.
+
+| Kütüphane | Lisans | Ne için | Durum |
+|---|---|---|---|
+| `@remotion/transitions`, `@remotion/shapes`, `@remotion/captions`, `@remotion/media-utils` | Remotion | geçiş, temel şekil, altyazı, ses ölçümü | kurulu (`studio/`) |
+| `@remotion/paths` | Remotion | SVG yolunu çizerek belirtme, şekil dönüşümü | gerekince kur |
+| `@remotion/noise` | Remotion | organik, sakin salınım (sabit kare olmasın) | gerekince kur |
+| `@remotion/layout-utils` | Remotion | metni kutuya sığdırma (`fitText`, `measureText`) | gerekince kur |
+| `@remotion/lottie` | Remotion | Lottie animasyonu oynatma | gerekince kur |
+| Remotion Elements | ilgili kütüphane | hazır başlık, arka plan, grafik bileşenleri (`remotion-elements` becerisi) | gerekince |
+| Motion Canvas 3.17 | MIT | çizilerek oluşan diyagram/akış klipleri | kurulu (`motion/`) |
+| Lucide / Phosphor / Tabler ikonları | ISC / MIT / MIT | nesne ve ikon SVG'leri (`Nesneler.tsx`'e uyarlanarak) | gerekince |
+| LottieFiles ücretsiz animasyonlar | her dosyanın lisansına bak | soyut hareketli öğeler (figürsüz) | gerekince |
+| `flubber` | MIT | iki SVG şekli arasında yumuşak dönüşüm | gerekince kur |
+| Fontsource (Montserrat, Lora, Amiri Quran) | OFL | yerel yazı tipleri | kurulu |
+
+Not: Remotion bireysel kullanımda ücretsizdir; kanal bir şirkete dönüşürse lisans koşullarına
+bak (`remotion-license` becerisi).
+
 ## Kural
 
 Hangi araç kullanılırsa kullanılsın kanal kuralları (`CLAUDE.md`) ve tarz

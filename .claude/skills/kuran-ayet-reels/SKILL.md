@@ -95,10 +95,12 @@ sağ 150, sol 80 px. Ekranda aynı anda tek ana nesne; sert kesme ve sabit kare 
 ## Üretim (bu repoda)
 
 1. Âyet, meal ve açıklama metinlerini topla; eksiği kullanıcıdan iste.
-2. `/video-uret <konu>` – brif → senaryo → kaynak denetimi → `video.json` → ses → render → kalite → yayın.
-3. Tam render'dan önce `npm run kareler -- <proje>` ile taşma, çakışma, okunurluk denetimi.
-4. `npm run render -- <proje>` (−14 LUFS, H.264, 1080×1920, 30 fps) → `npm run kontrol -- <proje>`.
-5. Bitmiş dosyadan kare çıkarıp son kez bak; süre ve çözünürlüğü doğrula; MP4'ü sohbete gönder.
+2. Hazır kütüphaneler kullanılabilir (kullanıcı izni): lisans, palet ve figür/yıldız kuralına
+   uyarak – liste `docs/beceriler-ve-eklentiler.md`.
+3. `/video-uret <konu>` – brif → senaryo → kaynak denetimi → `video.json` → ses → render → kalite → yayın.
+4. Tam render'dan önce `npm run kareler -- <proje>` ile taşma, çakışma, okunurluk denetimi.
+5. `npm run render -- <proje>` (−14 LUFS, H.264, 1080×1920, 30 fps) → `npm run kontrol -- <proje>`.
+6. Bitmiş dosyadan kare çıkarıp son kez bak; süre ve çözünürlüğü doğrula; MP4'ü sohbete gönder.
 
 ## Teslim öncesi kontrol
 

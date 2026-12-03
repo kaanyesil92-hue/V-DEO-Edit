@@ -47,6 +47,10 @@ Teknik
 - Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (yeni logo). Logo yoksa yerine başka logo çizme;
   şablon geçici rozet koyar ve kontrol uyarır – kullanıcıdan logoyu iste.
 - Sesi dinleyemezsin, yalnız ölçersin; bunu raporlarda söyle.
+- **Hazır kütüphaneler serbest** (kullanıcı izni): Remotion paketleri, Remotion Elements, Lottie,
+  ikon setleri, Motion Canvas vb. Koşullar: ticari kullanıma uygun lisans (atıf gerekiyorsa
+  `yayin.md`'ye yaz), sürüm sabit, varlıklar `assets/` altına indirilir (render internetsiz),
+  renkler palete uyarlanır, figür/yıldız/kandil kuralı aynen. Liste: `docs/beceriler-ve-eklentiler.md`.
 
 ## Klasörler
 

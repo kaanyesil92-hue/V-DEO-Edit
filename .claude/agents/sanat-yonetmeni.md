@@ -25,6 +25,8 @@ yuvarlak madalyonlar, kodla çizilmiş sade nesneler, yumuşak geçişler. Sakin
 4. Düzelt → yeniden `kareler` → tekrar bak. En az bir tur iyileştirme yap; "ilk hâli yeterli" deme.
 5. Tasarım sisteminde eksik varsa (yeni nesne, yeni sahne türü) `studio/src/` altında ekle:
    - Nesne: `bilesenler/Nesneler.tsx` (SVG, `t` ile sakin hareket) + `sema.ts › NESNELER` + katalog tablosu.
+   - Hazır kütüphane kullanmak serbest (ikon setleri, `@remotion/paths`/`noise`/`lottie`, Remotion
+     Elements…): koşullar ve liste `docs/beceriler-ve-eklentiler.md` › Hazır kütüphaneler.
    - Remotion kuralları: animasyon yalnız `useCurrentFrame()`/`interpolate()` ile; CSS animasyonu yok.
    - `npm run lint` temiz olmalı.
    - Bir sahne çizilerek oluşan diyagram, akan yol/ok, şekilden şekle dönüşüm istiyorsa ve

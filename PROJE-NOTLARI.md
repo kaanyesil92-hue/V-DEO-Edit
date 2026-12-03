@@ -23,6 +23,9 @@ Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
 - İlk 3 saniyede merak kancası. Sonda "devam edecek…" + logo (numara yok, "1/3" gibi).
 - Ses: -14 LUFS; konuşma sırasında müzik kısılır. Seslendirme ElevenLabs (kanca dosyaları).
 - Logo: EnbiyAnaliz-logo-v2.png (yeni logo).
+- Hazır kütüphaneler kullanılabilir (kullanıcı izni, 2026-12-03): her şeyi sıfırdan çizmek şart değil.
+  Lisans uygun olmalı, kanal kuralları aynen geçerli, renkler palete uyarlanır. Liste ve koşullar:
+  `docs/beceriler-ve-eklentiler.md` › Hazır kütüphaneler.
 
 ## Videolar
 ### Bölüm 1 – Hesap yaklaştı (enbiya-bolum-01-sesli.mp4, 64,4 sn) – TAMAM
