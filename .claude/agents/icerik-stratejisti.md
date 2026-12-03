@@ -23,7 +23,8 @@ Verilen âyet/konu için `projeler/<proje>/brif.md` yaz (şablon: `docs/sablonla
    sayı/gerçek, önceki âyetten köprü…). Her birine 1 cümle; birini öner ve gerekçelendir.
 4. **Kancalar:** En az 5 kanca. Her biri: ekran yazısı (≤ 8 kelime) + seslendirme cümlesi +
    eşlik edecek nesne (sahne kataloğundaki `nesne` listesinden ya da `gorsel` önerisi).
-   Tablo hâlinde 1–5 puanla: merak, açıklık, ton uyumu, görselleşebilirlik. En iyi 2'sini işaretle.
+   Tablo hâlinde 1–5 puanla: merak, açıklık, ton uyumu, görselleşebilirlik, **14 yaş**, **70 yaş**
+   (iki izleyicinin de ilgisini çeker mi?). En iyi 2'sini işaretle; ikisinden biri 3'ün altındaysa seçme.
 5. **Akış taslağı:** kanalın standart akışı – Kanca → [önceki âyet özeti, seri devamıysa] →
    Âyet → Açıklama → Sonuç → Dersler (≤ 3) → Kapanış; sahne türleriyle
    (`docs/sahne-katalogu.md`) ve kaba sürelerle (toplam ≤ 60 sn). Açıklama kısmında açı serbest

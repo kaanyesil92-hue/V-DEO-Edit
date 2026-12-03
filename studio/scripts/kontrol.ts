@@ -140,6 +140,20 @@ v.sahneler.forEach((s, i) => {
     }
   }
 
+  // İki izleyici testi (14 yaş / 70 yaş): ekrandaki yazı yavaş okuyucuya da yetişmeli (~2 kelime/sn).
+  if (s.tur !== "kapanis") {
+    const ekranKelime = kelime(hepsi);
+    const gerek = ekranKelime / 2.0 + 0.6;
+    if (gerek > s.saniye + 0.3)
+      ekle(
+        "UYARI",
+        yer,
+        `Yavaş okuyucu (70 yaş) için ekranda ${ekranKelime} kelime var; en az ${gerek.toFixed(1)} sn gerekir, sahne ${s.saniye} sn. ${s.tur === "ayet" ? "Meal kısaltılmaz: sahneyi uzat." : "Kelime azalt."}`,
+      );
+  }
+  if (i === 0 && s.tur === "cizim" && s.adimlar[0]?.ust)
+    ekle("UYARI", yer, "Kancanın ilk adımında gri giriş satırı var; kalın ana satır geç gelir (ilk 0,5 sn'de kalın yazı olmalı).");
+
   // Ekran yoğunluğu
   if (s.tur === "kanca") {
     if (i !== 0) ekle("BİLGİ", yer, "Ara kanca (yeniden merak) sahnesi.");

@@ -90,6 +90,20 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   Durgun an ölçümü (ffmpeg freezedetect, ≥0,8 sn): 19 → 2.
 - Meal kaynağı: Açık Kuran'a erişim için "V-DEO-Edit" bulut ortamı açıldı (acikkuran.com izinli).
   Açık Kuran API anahtar ister; sayfa (acikkuran.com/<sûre>/<âyet>) anahtarsız okunuyor.
+- v4 (2026-12-03, kullanıcı isteği "14 yaşında genç de 70 yaşında teyze de izleyecek"): iki izleyici
+  testi yapıldı → `projeler/enbiya-05/izleyici-gozu.md`. Kanca kişisel soruya döndü, "Bir insan düşünün"
+  sahnesi çıktı, metinler yavaş okuyucuya göre kısaldı, yazılar büyüdü. Test artık kontrol betiğinde,
+  tarz becerisinde ve ajanlarda (kalite-kontrol, senarist, içerik-stratejisti) kalıcı.
+  v3 metinleri (geri dönmek için):
+  - Kanca: "Aynı söze üç farklı etiket… ve bir de şart."
+  - Bir insan düşünün: "Bir insan düşünün… Karşısına bir fikir çıkıyor; ama incelemeye bile yanaşmıyor."
+  - Etiketler: "Önce: karma karışık yalancı düşlerdir. Sonra: onu kendisi uydurdu. Ardından: o bir şairdir.
+    Söz aynı, suçlama hep başka. Ve sonunda bir şart: bize bir mucize getirsin!"
+  - Peki neden: "Çünkü bazen insanın amacı gerçeği bulmak değil, kendi düşüncesini korumaktır."
+  - Ayrım: "Şunu ayıralım: Soru sormak başka; cevap bulmamak için şart üstüne şart koymak başka.
+    Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı?"
+  - Dersler: "Etiket, delil değildir – Bir söze isim takmak onu çürütmez." / "Soru, cevap içindir –
+    Sorarken cevaba kapıyı açık tut."
 - Logo geldi (2026-12-03): `assets/logo/EnbiyAnaliz-logo-v2.png` (kaynak JPG'den yuvarlak kesildi, şeffaf);
   kapanışta varsayılan. Sosyal medya hesapları (hepsi EnbiyAnaliz) simgeli haplarla kapanışta.
 - Seslendirme: projeler/enbiya-05/seslendirme.md (v3 metni). Tilavet, logo, gerçek müzik bekleniyor.

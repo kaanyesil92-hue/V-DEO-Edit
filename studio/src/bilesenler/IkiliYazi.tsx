@@ -5,7 +5,7 @@ import { KelimeKelime, kelimeSayisi } from "./Yazi";
 import { useOlcek } from "./Cerceve";
 
 /** Referans tarzın yazı ölçüleri (1080 genişlik). */
-export const IKILI = { ust: 42, ana: 60, satirAraligi: 1.22 } as const;
+export const IKILI = { ust: 46, ana: 64, satirAraligi: 1.2 } as const;
 
 /**
  * İKİ KATLI YAZI – referans videoların imza düzeni:
@@ -48,7 +48,7 @@ export const IkiliYazi: React.FC<{
       }}
     >
       {ust ? (
-        <KelimeKelime metin={ust} baslangic={baslangic} boyut={IKILI.ust * o} agirlik={600} renk={RENK.ikincil} aralik={0.08} />
+        <KelimeKelime metin={ust} baslangic={baslangic} boyut={IKILI.ust * o} agirlik={700} renk={RENK.ikincil} aralik={0.08} />
       ) : null}
       <KelimeKelime
         metin={ana}

@@ -36,16 +36,18 @@ const Halka: React.FC<{ x: number; y: number; q: number }> = ({ x, y, q }) =>
     <circle cx={x} cy={y} r={60 + 110 * q} fill="none" stroke={K.altin} strokeWidth={10 * (1 - q)} opacity={0.6 * (1 - q)} />
   ) : null;
 
-/** KANCA: aynı tomara üç etiket yapışır, sonra ŞART mührü basılır (ilk 2 sn). */
-const EtiketYagmuru: Cizim = ({ frame, fps }) => {
+/** KANCA: aynı tomara üç etiket yapışır, sonra ŞART mührü basılır.
+ *  İki adım varsa etiketler 2. adımla ("aynı söze üç etiket") gelir; yoksa hemen. */
+const EtiketYagmuru: Cizim = ({ frame, fps, baslar }) => {
+  const b1 = baslar[1] !== undefined ? baslar[1] / fps : 0;
   const t = frame / fps;
   const giris = yay(frame, 0, fps, 16);
   const etiketler = [
-    { m: "Düşler", x: 215, y: 175, a: -10, d: 0.3, fx: -260, fy: -120 },
-    { m: "Uydurma", x: 585, y: 255, a: 8, d: 0.65, fx: 1060, fy: 120 },
-    { m: "Şair", x: 240, y: 440, a: -5, d: 1.0, fx: -260, fy: 720 },
+    { m: "Düş", x: 225, y: 175, a: -10, d: b1 + 0.1, fx: -260, fy: -120 },
+    { m: "Uydurma", x: 585, y: 255, a: 8, d: b1 + 0.45, fx: 1060, fy: 120 },
+    { m: "Şair", x: 240, y: 440, a: -5, d: b1 + 0.8, fx: -260, fy: 720 },
   ];
-  const muhurBas = Math.round(1.45 * fps);
+  const muhurBas = Math.round((b1 + 1.4) * fps);
   const muhur = yay(frame, muhurBas, fps, 9, 0.7);
   const d = darbe(frame, muhurBas, fps);
   return (
@@ -107,9 +109,9 @@ const EtiketPanosu: Cizim = ({ frame, fps, baslar }) => {
   const t = frame / fps;
   const giris = yay(frame, 0, fps, 16);
   const etiketler = [
-    { m: "Karma karışık düşler", x: 360, y: 150, a: -6 },
-    { m: "Kendisi uydurdu", x: 470, y: 318, a: 5 },
-    { m: "O bir şair", x: 330, y: 488, a: -4 },
+    { m: "Düş", x: 250, y: 160, a: -8 },
+    { m: "Uydurma", x: 560, y: 300, a: 6 },
+    { m: "Şair", x: 260, y: 470, a: -5 },
   ];
   const parla = baslar[3] !== undefined ? ilerle(frame, baslar[3], 0.8 * fps) : 0;
   const muhurBas = baslar[4] !== undefined ? baslar[4] + Math.round(0.5 * fps) : Infinity;
@@ -141,7 +143,7 @@ const EtiketPanosu: Cizim = ({ frame, fps, baslar }) => {
               aci={e.a + (1 - q) * 14 + Math.sin(t * 1.2 + i) * 1.2 + soluk * (i % 2 ? 7 : -7)}
               s={(1.3 - 0.3 * q) * (1 - 0.08 * soluk)}
               metin={e.m}
-              boyut={34}
+              boyut={46}
               soluk={soluk}
             />
           </g>

@@ -24,6 +24,12 @@ geçirmektense geri gönderirsin. Ama her bulgunu somut ve düzeltilebilir yazar
    - Sabit/donmuş kare yok, sert kesme yok.
    - Kapanış: logo (geçici rozet değil – değilse UYARI), "devam edecek…", numara yok.
    - Meal ekrandaki hâli `dogrulama.md` ile birebir.
+   - **İki izleyici testi:** videoya önce 14 yaşında bir gencin, sonra 70 yaşında bir teyzenin
+     gözüyle bak. Genç: ilk 0,5 sn kalın yazı ve merak var mı, 2–3 sn'de bir yeni olay oluyor mu?
+     Teyze: yazı büyük ve yeterince uzun kalıyor mu (kontrol'deki "Yavaş okuyucu" uyarısı yok mu),
+     kelimeler sade mi? İkisi için de: sonda yoruma davet eden tek soru var mı? Her biri TAMAM / SORUN.
+   - Donmuş an ölçümü: `ffmpeg -i <mp4> -vf "scale=270:-1,freezedetect=n=0.002:d=0.8" -an -f null -`
+     (≥ 0,8 sn hareketsiz anları listeler; birkaç kısa an kabul, uzun durgunluk SORUN).
 4. Ses: ölçümleri yorumla (−14 LUFS ±1, tepe ≤ −1 dBTP). Tilavet sırasında müziğin sustuğunu ölç:
    ```bash
    ffmpeg -hide_banner -ss <tilavet_ortası> -t 1 -i <mp4> -af astats=measure_overall=RMS_level:measure_perchannel=none -f null - 2>&1 | grep RMS

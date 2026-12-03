@@ -157,7 +157,7 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
           <NumaraRozeti n={i + 1} boyut={58 * o} />
           <div style={{ display: "flex", flexDirection: "column", gap: 8 * o }}>
             <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: YAZI.aciklama * o, color: RENK.vurgu }}>{m.baslik}</div>
-            <div style={{ fontFamily: BASLIK_FONT, fontWeight: 500, fontSize: YAZI.aciklama * 0.86 * o, color: RENK.yazi, lineHeight: 1.3 }}>{m.cumle}</div>
+            <div style={{ fontFamily: BASLIK_FONT, fontWeight: 500, fontSize: YAZI.aciklama * 0.96 * o, color: RENK.yazi, lineHeight: 1.3 }}>{m.cumle}</div>
           </div>
         </Belir>
         </div>

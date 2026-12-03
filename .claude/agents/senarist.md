@@ -36,6 +36,9 @@ NOT:     Kronometre ibresi dönerken cümle gelir; "bir süre" altın.
 - Her 5–7 sn'de yeni görsel olay (yeni adım, nesne, sayaç…). Ekranda tek ana nesne.
 - Kapanış: tek cümlelik bağlama + "Devam edecek: N. âyet" (son bölümde yok). "1/3" gibi numara yok.
 - Toplam ≤ 60 sn. Senaryonun sonunda süre tablosu ve toplam.
+- **İki izleyici (14 / 70 yaş):** ekrandaki yazı yavaş okuyucuya yetişmeli – sahne süresi ≥ ekrandaki
+  kelime ÷ 2 + 0,6 sn. Sığmıyorsa kelime azalt. Kanca, izleyiciye yöneltilmiş yumuşak bir soru;
+  örnekler gündelik (ev, okul, internet). Sonda yoruma davet eden tek soru.
 
 ## Ayrıca yaz
 - **Kapak metni** (≤ 5 kelime) önerisi.

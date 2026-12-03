@@ -6,13 +6,12 @@ Metinler `video.json` içindeki `seslendirme.metin` alanlarıyla aynıdır (orad
 
 | Dosya | Sahne | Metin |
 |---|---|---|
-| 01-kanca.mp3 | Kanca | Aynı söze üç farklı etiket… ve bir de şart. |
-| 02-bir-insan-dusunun.mp3 | Bir insan düşünün | Bir insan düşünün… Karşısına bir fikir çıkıyor; ama incelemeye bile yanaşmıyor. |
-| 03-ayet.mp3 | Âyet (tilavetten sonra) | Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu; hayır, o bir şairdir. Eğer böyle değilse, önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin dediler. |
-| 04-degisen-etiketler.mp3 | Değişen etiketler | Önce: karma karışık yalancı düşlerdir. Sonra: onu kendisi uydurdu. Ardından: o bir şairdir. Söz aynı, suçlama hep başka. Ve sonunda bir şart: bize bir mucize getirsin! |
-| 05-peki-neden.mp3 | Peki neden? | Peki neden? Çünkü bazen insanın amacı gerçeği bulmak değil, kendi düşüncesini korumaktır. |
-| 06-onemli-ayrim.mp3 | Önemli ayrım | Şunu ayıralım: Soru sormak başka; cevap bulmamak için şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı? |
-| 07-dersler.mp3 | Dersler | Etiket, delil değildir. Soru ise cevabı bulmak içindir. |
+| 01-kanca.mp3 | Kanca | Hiç dinlenmeden yargılandın mı? Üç etiket… bir de şart. |
+| 02-ayet.mp3 | Âyet (tilavetten sonra) | Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu; hayır, o bir şairdir. Eğer böyle değilse, önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin dediler. |
+| 03-degisen-etiketler.mp3 | Değişen etiketler | Önce düş dediler. Sonra uydurma. Ardından şair. Söz aynı, suçlama hep başka. Ve şart: Bize bir mucize getirsin! |
+| 04-peki-neden.mp3 | Peki neden? | Peki neden? Çünkü bazen amaç, gerçeği bulmak değil, fikrini korumaktır. |
+| 05-onemli-ayrim.mp3 | Önemli ayrım | Soru sormak başka; şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, şart mı? |
+| 06-dersler.mp3 | Dersler | Etiket, delil değildir: önce dinle. Soru, cevap içindir: cevaba açık ol. |
 | tilavet-21-5.mp3 | Âyet | (kullanıcıdan – Enbiyâ 21/5 olduğu doğrulanacak; kullanılıp kullanılmayacağı sorulacak) |
 
-Toplam ≈ 789 karakter. Üretmeden önce kullanıcı onayı (kredi harcar).
+Toplam ≈ 615 karakter. Üretmeden önce kullanıcı onayı (kredi harcar).

@@ -25,6 +25,7 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
     sahne.adimlar.map((a) => `${a.ust ?? ""} ${a.ana}`),
     bas,
     sure,
+    4, // kısa adımlar da en az ~4 kelimelik süre alır (çizim hareketi ve yavaş okuyucu için)
   );
   const adim = Math.max(0, baslar.filter((b) => frame >= b).length - 1);
   const Ciz = CIZIMLER[sahne.cizim];
@@ -49,7 +50,7 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
           </g>
         </svg>
       </div>
-      <div style={{ position: "relative", alignSelf: "stretch", height: 290 * o }}>
+      <div style={{ position: "relative", alignSelf: "stretch", height: 330 * o }}>
         {sahne.adimlar.map((a, i) => (
           <IkiliYazi key={i} ust={a.ust} ana={a.ana} baslangic={baslar[i]} cikis={i + 1 < baslar.length ? baslar[i + 1] : null} />
         ))}

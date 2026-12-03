@@ -13,41 +13,23 @@
       "ad": "Kanca",
       "rol": "kanca",
       "cizim": "etiket-yagmuru",
-      "saniye": 4.2,
+      "saniye": 5.0,
       "adimlar": [
         {
-          "ust": "Aynı söze…",
-          "ana": "*üç farklı* etiket…\nve bir de *şart*."
-        }
-      ],
-      "seslendirme": {
-        "metin": "Aynı söze üç farklı etiket… ve bir de şart."
-      }
-    },
-    {
-      "tur": "cizim",
-      "ad": "Bir insan düşünün",
-      "rol": "aciklama",
-      "cizim": "buyutec-geri",
-      "saniye": 5.5,
-      "adimlar": [
-        {
-          "ust": "Bir insan düşünün…",
-          "ana": "Karşısına *bir fikir* çıkıyor…"
+          "ana": "Hiç *dinlenmeden*\nyargılandın mı?"
         },
         {
-          "ust": "ama…",
-          "ana": "incelemeye bile *yanaşmıyor*."
+          "ana": "*Üç etiket*…\nbir de *şart*."
         }
       ],
       "seslendirme": {
-        "metin": "Bir insan düşünün… Karşısına bir fikir çıkıyor; ama incelemeye bile yanaşmıyor."
+        "metin": "Hiç dinlenmeden yargılandın mı? Üç etiket… bir de şart."
       }
     },
     {
       "tur": "ayet",
       "ad": "Âyet",
-      "saniye": 13.8,
+      "saniye": 17.0,
       "sureAdi": "Enbiyâ",
       "ayetNo": 5,
       "arapca": [
@@ -85,31 +67,30 @@
       "ad": "Değişen etiketler",
       "rol": "aciklama",
       "cizim": "etiket-panosu",
-      "saniye": 11,
+      "saniye": 10.5,
       "adimlar": [
         {
-          "ust": "Önce…",
-          "ana": "“Karma karışık yalancı *düşlerdir*.”"
+          "ust": "Önce",
+          "ana": "*Düş* dediler."
         },
         {
-          "ust": "Sonra…",
-          "ana": "“Onu *kendisi uydurdu*.”"
+          "ust": "Sonra",
+          "ana": "*Uydurma* dediler."
         },
         {
-          "ust": "Ardından…",
-          "ana": "“O bir *şairdir*.”"
+          "ust": "Ardından",
+          "ana": "*Şair* dediler."
         },
         {
-          "ust": "Dikkat edin…",
           "ana": "Söz *aynı*,\nsuçlama hep *başka*."
         },
         {
-          "ust": "Ve sonunda bir şart:",
+          "ust": "Ve şart:",
           "ana": "“Bize bir *mucize* getirsin.”"
         }
       ],
       "seslendirme": {
-        "metin": "Önce: karma karışık yalancı düşlerdir. Sonra: onu kendisi uydurdu. Ardından: o bir şairdir. Söz aynı, suçlama hep başka. Ve sonunda bir şart: bize bir mucize getirsin!"
+        "metin": "Önce düş dediler. Sonra uydurma. Ardından şair. Söz aynı, suçlama hep başka. Ve şart: Bize bir mucize getirsin!"
       }
     },
     {
@@ -117,19 +98,19 @@
       "ad": "Peki neden?",
       "rol": "aciklama",
       "cizim": "kalkan-dusunce",
-      "saniye": 6.3,
+      "saniye": 6.2,
       "adimlar": [
         {
           "ust": "Peki…",
           "ana": "*neden?*"
         },
         {
-          "ust": "Çünkü bazen amaç\ngerçeği bulmak değil,",
-          "ana": "kendi düşüncesini *korumaktır*."
+          "ust": "Çünkü bazen amaç,",
+          "ana": "gerçeği bulmak değil,\n*fikrini korumaktır*."
         }
       ],
       "seslendirme": {
-        "metin": "Peki neden? Çünkü bazen insanın amacı gerçeği bulmak değil, kendi düşüncesini korumaktır."
+        "metin": "Peki neden? Çünkü bazen amaç, gerçeği bulmak değil, fikrini korumaktır."
       }
     },
     {
@@ -137,48 +118,46 @@
       "ad": "Önemli ayrım",
       "rol": "sonuc",
       "cizim": "ayrim",
-      "saniye": 10.5,
+      "saniye": 8.3,
       "adimlar": [
         {
-          "ust": "Şunu ayıralım:",
           "ana": "*Soru sormak* başka…"
         },
         {
-          "ust": "cevap bulmamak için",
-          "ana": "*şart üstüne şart* koymak başka."
+          "ana": "*şart üstüne şart*\nkoymak başka."
         },
         {
           "ust": "Peki biz…",
-          "ana": "*delil* mi arıyoruz,\nyoksa *yeni bir şart* mı?"
+          "ana": "*delil* mi arıyoruz,\n*şart* mı?"
         }
       ],
       "seslendirme": {
-        "metin": "Şunu ayıralım: Soru sormak başka; cevap bulmamak için şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı?"
+        "metin": "Soru sormak başka; şart üstüne şart koymak başka. Peki biz, delil mi arıyoruz, şart mı?"
       }
     },
     {
       "tur": "dersler",
       "ad": "Dersler",
-      "saniye": 4.7,
+      "saniye": 7.5,
       "baslik": "Bu âyetten dersler",
       "maddeler": [
         {
           "baslik": "Etiket, delil değildir",
-          "cumle": "Bir söze isim takmak onu çürütmez."
+          "cumle": "Önce dinle."
         },
         {
           "baslik": "Soru, cevap içindir",
-          "cumle": "Sorarken cevaba kapıyı açık tut."
+          "cumle": "Cevaba açık ol."
         }
       ],
       "seslendirme": {
-        "metin": "Etiket, delil değildir. Soru ise cevabı bulmak içindir."
+        "metin": "Etiket, delil değildir: önce dinle. Soru, cevap içindir: cevaba açık ol."
       }
     },
     {
       "tur": "kapanis",
       "ad": "Kapanış",
-      "saniye": 4.0,
+      "saniye": 4.5,
       "kunye": "ENBİYÂ SÛRESİ · 5. ÂYET",
       "cagri": "Takipte *kalın*",
       "devamEdecek": "Devam edecek: 6. âyet",

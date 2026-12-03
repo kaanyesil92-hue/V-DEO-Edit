@@ -80,6 +80,17 @@ Kullanıcının önceki EnbiyAnaliz videoları (tanıtım + Bölüm 1) örnek al
 - İsteğe bağlı paylaş çağrısı (kâğıt uçak, `cizim` `rol: "paylas"`) – süre sıkışırsa ilk çıkan bu.
 Ayrıntı: `docs/sahne-katalogu.md` › `cizim`, `ayet` + `kart`, `kapanis`.
 
+## İzleyici gözü
+
+İki izleyici testi (14 yaş genç / 70 yaş teyze) – kullanıcı isteği, her videoda:
+- İlk 0,5 sn'de **kalın** yazı ekranda; kanca izleyiciye yumuşak bir soru ("Hiç…?"), suçlayıcı değil.
+- Gündelik, iki yaşın da yaşadığı bir an (evde, okulda, internette); soyut "bir insan düşünün" yerine.
+- Yavaş okuyucu ölçüsü: ekrandaki kelime ÷ 2 + 0,6 sn ≤ sahne süresi (`npm run kontrol` uyarır).
+  Kelime azaltılır, sahne uzatılmaz (âyet hariç: meal kısaltılmaz, sahne uzar).
+- Ana satır ≥ 60 px (şablon 64), giriş satırı 46 px kalın; zemin-yazı kontrastı ≥ 4,5:1.
+- Kitabi kelime yok; bir sahnede tek fikir; donmuş an yok (`freezedetect`, ≥ 0,8 sn).
+- Sonda yoruma davet eden tek, açık bir soru.
+
 ## Görsel ölçüler (1080 px genişlik)
 
 Tarz becerisinin ölçüleri ve şablondaki karşılığı (`studio/src/tema.ts › YAZI`):
@@ -123,3 +134,4 @@ sağ 150, sol 80 px. Ekranda aynı anda tek ana nesne; sert kesme ve sabit kare 
 - [ ] Peygamber/sahâbe figürü, Davut yıldızı çağrışımı, kandil yok.
 - [ ] Yazılar güvenli alanda, zemin aydınlık, tempo sakin, müzik davulsuz ve tilavette susuyor.
 - [ ] Ses yalnız ölçüldü (dinlenmedi) – raporda yazıyor.
+- [ ] İki izleyici testi (14 / 70 yaş) geçti: ilk 0,5 sn kalın yazı, okuma süresi uyarısı yok, sonda soru.
