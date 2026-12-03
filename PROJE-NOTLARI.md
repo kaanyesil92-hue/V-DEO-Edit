@@ -66,6 +66,11 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
+### Enbiyâ 5 – Etiket değiştirerek reddetmek (cikti/enbiya-05/enbiya-05-9x16.mp4, 57,5 sn) – GÖRÜNTÜ TAMAM, SES BEKLİYOR
+- Akış: kanca (aynı söze üç etiket… ve bir de şart) → âyet (Tanzil Uthmani + kullanıcının verdiği Diyanet meali)
+  → değişen etiketler (tomar sabit, etiket değişir, sonunda ŞART) → "Peki neden?" → soru sormak / şart üstüne şart → kapanış.
+- Seslendirme metinleri: projeler/enbiya-05/seslendirme.md (~720 karakter). Tilavet ve logo bekleniyor.
+
 ## Yeni üretim altyapısı (2026-12-02)
 - Remotion tabanlı şablon motoru: `studio/`. Her video `projeler/<proje>/video.json` tarifi.
 - Ajan ekibi `.claude/agents/` (stratejist, senarist, kaynak denetçisi, sanat yönetmeni,
