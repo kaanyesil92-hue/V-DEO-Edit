@@ -6,3 +6,6 @@ studio/build/
 # Ara çıktılar – son MP4, kapak, temas sayfası ve rapor saklanır
 cikti/**/kareler/
 cikti/**/ham-*.mp4
+
+# Motion Canvas ham çıktısı (son kodlanmış hâli assets/video/motion/ altında)
+motion/cikti/

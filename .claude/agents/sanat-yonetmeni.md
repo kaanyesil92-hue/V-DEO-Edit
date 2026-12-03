@@ -27,6 +27,9 @@ yuvarlak madalyonlar, kodla çizilmiş sade nesneler, yumuşak geçişler. Sakin
    - Nesne: `bilesenler/Nesneler.tsx` (SVG, `t` ile sakin hareket) + `sema.ts › NESNELER` + katalog tablosu.
    - Remotion kuralları: animasyon yalnız `useCurrentFrame()`/`interpolate()` ile; CSS animasyonu yok.
    - `npm run lint` temiz olmalı.
+   - Bir sahne çizilerek oluşan diyagram, akan yol/ok, şekilden şekle dönüşüm istiyorsa ve
+     hazır sahne türleri yetmiyorsa: **Motion Canvas** klibi üret (`.claude/skills/motion-canvas/SKILL.md`),
+     `assets/video/motion/<klip>.mp4` olarak `gorsel` sahnesine bağla.
 6. AI görsel gerekiyorsa (ör. çöl manzarası): `projeler/<proje>/gorsel-istekleri.md` dosyasına
    prompt yaz (9:16, krem-altın-yeşil palet, figürsüz, yıldızsız, yazısız, sakin ışık) ve dosyayı
    `assets/gorsel/<proje>/` altına koyacak kişiyi/aracı belirt. Görsel gelince `gorsel` sahnesiyle kullan.

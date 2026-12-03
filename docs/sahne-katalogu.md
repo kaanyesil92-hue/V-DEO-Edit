@@ -94,6 +94,9 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
 ```
 - `hareket`: `yakinlas` | `uzaklas` | `sola` | `saga` (yavaş kamera). Alt kısım krem degradeyle yazıya hazırlanır.
 - Görsel kuralları: figür yok (peygamber/sahâbe), yıldız deseni yok, kandil yok; nesne ve manzara.
+- **Motion Canvas klibi** de bu sahneyle girer: `"dosya": "video/motion/etiket-dongusu.mp4"`.
+  Klip kendi yazısını taşıyorsa `baslik`/`altYazi` verme, `saniye`yi klip süresine eşitle
+  (bkz. `.claude/skills/motion-canvas/SKILL.md`).
 
 ### `etiketler` – aynı nesne, değişen etiket
 ```json

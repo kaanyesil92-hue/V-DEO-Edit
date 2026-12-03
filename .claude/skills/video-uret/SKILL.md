@@ -38,6 +38,8 @@ Arapça/meal hatırlatmasını teslimde yap.)
 ## 5. Görsel tarif → `sanat-yonetmeni`
 Çıktı: `projeler/<proje>/video.json` + `cikti/<proje>/kareler.jpg` (güvenli alan katmanlı).
 Sen de `kareler.jpg`'ye bak. Beğenmediğin bir şey varsa somut not ile geri gönder.
+Bir sahne hazır türlerle anlatılamıyorsa (çizilerek oluşan diyagram, akış, dönüşüm) sanat yönetmeni
+`motion-canvas` becerisiyle klip üretir; klip `assets/video/motion/` altından `gorsel` sahnesiyle girer.
 
 ## 6. Ses → `ses-yonetmeni`
 ElevenLabs seslendirme, tilavet (kullanıcıdan / doğrulanmış), müzik; `video.json` dosya yolları.

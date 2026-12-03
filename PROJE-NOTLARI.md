@@ -77,6 +77,9 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   ses yönetmeni, kalite kontrol, yayın editörü); üretim hattı `/video-uret`.
 - Ayrıntılar ve komutlar: `CLAUDE.md`. Sahne türleri: `docs/sahne-katalogu.md`.
 - Örnekler: `projeler/ornek-hesap-yaklasti`, `projeler/ornek-enbiya-tanitim` (sessiz, geçici müzik, geçici rozet).
+- Motion Canvas (2026-12-03): `motion/` – vektör animasyon klipleri (çizilerek beliren şekil, akış,
+  diyagram). Başsız render `cd motion && npm run render -- <klip> --kareler` → `assets/video/motion/`.
+  Beceri: `.claude/skills/motion-canvas/SKILL.md`. Örnek klip: `etiket-dongusu` (Enbiyâ 5, 15,9 sn).
 
 ## Eksik (bu repoda henüz yok)
 - Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (kapanış şu an geçici rozet çiziyor).

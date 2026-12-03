@@ -51,7 +51,8 @@ docs/sablonlar/            brif / senaryo / doğrulama / yayın şablonları
 projeler/<proje>/          video.json + brif.md + senaryo.md + dogrulama.md + yayin.md
 assets/                    Remotion public klasörü: ses/, logo/, gorsel/, video/, fontlar/
 cikti/<proje>/             render çıktıları (MP4, kapak, kareler.jpg, kontrol.md, kalite.md)
-studio/                    Remotion projesi (şablon motoru)
+studio/                    Remotion projesi (şablon motoru – tam video)
+motion/                    Motion Canvas projesi (vektör animasyon klipleri → assets/video/motion/)
 kod/                       eski Python+FFmpeg işleri (Ramazan Hoca videosu)
 ```
 
@@ -79,7 +80,16 @@ npm run lint                            # eslint + tsc
 npm run dev                             # Remotion Studio (yerel önizleme)
 ```
 
-İlk kurulum: `cd studio && npm install`. Render, `/opt/pw-browsers` altındaki Chromium'u kullanır
+**Motion Canvas** (`motion/` içinde; beceri: `.claude/skills/motion-canvas/SKILL.md`):
+
+```bash
+npm run render -- <klip> --kareler      # başsız render → assets/video/motion/<klip>.mp4 + cikti/motion/<klip>-kareler.jpg
+npm run dev                             # Motion Canvas editörü (yerel önizleme)
+npm run lint                            # tsc
+```
+Klip sessiz ve tek sahneliktir; Remotion videosuna `gorsel` sahnesiyle (`"dosya": "video/motion/<klip>.mp4"`) girer.
+
+İlk kurulum: `cd studio && npm install` (Motion Canvas için ayrıca `cd motion && npm install`). Render, `/opt/pw-browsers` altındaki Chromium'u kullanır
 (yoksa Remotion kendi tarayıcısını indirir; başka bir yol için `REMOTION_CHROME`). Yazı tipleri
 `assets/fontlar/` altında yereldir; render internet gerektirmez.
 
