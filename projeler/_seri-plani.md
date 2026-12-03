@@ -17,6 +17,13 @@ Durum anahtarı: ✅ yayında / tamam · 🟡 taslak · ⬜ sırada
 
 ---
 
+## Kullanıcı kararları (2026-12-03)
+- 2 ve 3: **iki video, 3. âyetteki durak işaretinden (ۗ) bölünmüş**; her biri Diyanet mealinin kendi cümlesini
+  birebir gösterir (kısmi, künye "(Enbiyâ, 21/2-3)").
+- Seri boyunca **Arapça ekranda yok, tilavet sesi var** (önce tilavet, sonra meal). Tilavet kayıtları kullanıcıdan.
+- Metinler: **Claude taslak yazar, kullanıcı onaylar.** Önce 2, 3, 4'ün brifleri birlikte onaya sunulur.
+- Brifler: `projeler/enbiya-02/brif.md`, `enbiya-03/brif.md`, `enbiya-04/brif.md` (onay bekliyor).
+
 ## 1. Planlama ilkeleri (2–5 için)
 
 1. **Bölme ölçüsü âyet değil, fikirdir.** Enbiyâ 1 zaten iki videoya bölündü: 1a "hesap", 1b "gaflet".
