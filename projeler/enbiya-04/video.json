@@ -35,7 +35,7 @@
       "cizimAdim": 2,
       "adimlar": [
         {
-          "ust": "Önceki âyette:",
+          "ust": "Önceki videoda:",
           "ana": "*“Sizin gibi bir insan”*\ndediler,"
         },
         {
@@ -43,7 +43,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Önceki âyette: Sizin gibi bir insan dediler, buna da sihir dediler."
+        "metin": "Önceki videoda: Sizin gibi bir insan dediler, buna da sihir dediler."
       }
     },
     {
@@ -54,8 +54,8 @@
       "ayetNo": 4,
       "arapca": [
         "قَالَ",
-        "رَبِّى يَعْلَمُ ٱلْقَوْلَ فِى ٱلسَّمَآءِ وَٱلْأَرْضِ",
-        "وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ"
+        "رَبِّى يَعْلَمُ ٱلْقَوْلَ فِى ٱلسَّمَآءِ وَٱلْأَرْضِ",
+        "وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ"
       ],
       "meal": [
         "Peygamber, onlara dedi ki:",
@@ -63,8 +63,8 @@
         "O, hakkıyla işitendir, hakkıyla bilendir.\""
       ],
       "kunye": "(Enbiyâ, 21/4)",
-      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
-      "mealKaynak": "Açık Kuran (acikkuran.com/21/4) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı, 2026-12-03 alındı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/4, 2026-12-03 alındı) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir",
       "kismi": false,
       "seslendirme": {
         "metin": "Peygamber, onlara dedi ki: Rabbim yerdeki ve gökteki her sözü bilir. O, hakkıyla işitendir, hakkıyla bilendir."
@@ -92,7 +92,7 @@
         },
         {
           "ust": "Yerde de gökte de",
-          "ana": "hiçbir söz *kaybolmaz*."
+          "ana": "hiçbir söz *gizli kalmaz*."
         },
         {
           "ust": "Cevap kızgın değil,",
@@ -103,7 +103,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Gizli bir fısıltı… Yerde de gökte de hiçbir söz kaybolmaz. Cevap kızgın değil, sakin bir cevap: Rabbim her sözü bilir."
+        "metin": "Gizli bir fısıltı… Yerde de gökte de hiçbir söz gizli kalmaz. Cevap kızgın değil, sakin bir cevap: Rabbim her sözü bilir."
       }
     },
     {

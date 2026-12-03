@@ -7,7 +7,7 @@ Ses: Enbiyâ 1'deki ses (tüm seri tek ses) – kullanıcıdan teyit. **Üretmed
 | Dosya | Sahne | Metin |
 |---|---|---|
 | 01-kanca.mp3 | Kanca | Kulak burada… kalp nerede? |
-| 02-onceki-ayet.mp3 | Önceki âyet | Önceki âyette: Hesap yaklaşıyor… ama insanlar sonra deyip yüz çeviriyor. |
+| 02-onceki-ayet.mp3 | Önceki âyet | Önceki videoda: Hesap yaklaşıyor… ama insanlar sonra deyip yüz çeviriyor. |
 | 03-ayet.mp3 | Âyet | Rab'lerinden kendilerine yeni bir öğüt (bir uyarı) gelmez ki, onlar mutlaka onu alaya alarak, kalpleri de gaflette olarak dinlemesinler. |
 | 04-kulak-burada-kalp-baska-yerde.mp3 | Kulak burada, kalp başka yerde | Yeni bir öğüt geliyor, ses kulağa ulaşıyor. Ama araya bildirimler giriyor… biraz alay, biraz gülüş… ve o tanıdık not: Sonra. |
 | 05-sonuc.mp3 | Sonuç | Kalp başka yerdeyse… söz ulaşmaz. Dinlemek mi zor, duymak mı? |

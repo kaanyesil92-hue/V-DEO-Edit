@@ -34,7 +34,7 @@
       "saniye": 5.0,
       "adimlar": [
         {
-          "ust": "Önceki âyette:",
+          "ust": "Önceki videoda:",
           "ana": "Hesap *yaklaşıyor*…"
         },
         {
@@ -42,7 +42,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Önceki âyette: Hesap yaklaşıyor… ama insanlar sonra deyip yüz çeviriyor."
+        "metin": "Önceki videoda: Hesap yaklaşıyor… ama insanlar sonra deyip yüz çeviriyor."
       }
     },
     {
@@ -53,8 +53,8 @@
       "ayetNo": 2,
       "ayetEtiketi": "2–3",
       "arapca": [
-        "مَا يَأْتِيهِم مِّن ذِكْرٍ مِّن رَّبِّهِم مُّحْدَثٍ",
-        "إِلَّا ٱسْتَمَعُوهُ وَهُمْ يَلْعَبُونَ",
+        "مَا يَأْتِيهِم مِّن ذِكْرٍ مِّن رَّبِّهِم مُّحْدَثٍ",
+        "إِلَّا ٱسْتَمَعُوهُ وَهُمْ يَلْعَبُونَ",
         "لَاهِيَةً قُلُوبُهُمْ"
       ],
       "meal": [
@@ -63,8 +63,8 @@
         "kalpleri de gaflette olarak dinlemesinler."
       ],
       "kunye": "(Enbiyâ, 21/2-3)",
-      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
-      "mealKaynak": "Açık Kuran (acikkuran.com/21/2) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir (2-3 birlikte meallendirilmiş; bu videoda ilgili cümle)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı, 2026-12-03 alındı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/2, 2026-12-03 alındı) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir (2-3 birlikte meallendirilmiş; bu videoda ilgili cümle)",
       "kismi": true,
       "seslendirme": {
         "metin": "Rab'lerinden kendilerine yeni bir öğüt (bir uyarı) gelmez ki, onlar mutlaka onu alaya alarak, kalpleri de gaflette olarak dinlemesinler."

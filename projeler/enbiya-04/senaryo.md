@@ -10,11 +10,11 @@ EKRAN: *kim* duyar?
 SES:   En gizli fısıltıyı… kim duyar?
 
 ### 2. Önceki âyet (ozet) – 5.6 sn
-EKRAN: Önceki âyette: / *“Sizin gibi bir insan”* dediler,
+EKRAN: Önceki videoda: / *“Sizin gibi bir insan”* dediler,
 EKRAN: buna da *sihir* dediler.
 ÇİZİM: `fisilti` (durum 2'den) – tomar parlak; iki balon (önce “?”, sonra fısıltı noktaları); etiketler: Sizin gibi bir insan · Sihir; tomar değişmez
 NOT:   Önceki âyetin özeti, anlamından (meal değil, tırnaksız).
-SES:   Önceki âyette: Sizin gibi bir insan dediler, buna da sihir dediler.
+SES:   Önceki videoda: Sizin gibi bir insan dediler, buna da sihir dediler.
 
 ### 3. Âyet (ayet) – 9.0 sn
 EKRAN: pil 4. ÂYET · gece kartı · meal 3 bölüm (Arapça ekranda yok) · (Enbiyâ, 21/4)
@@ -24,11 +24,11 @@ SES:   Peygamber, onlara dedi ki: Rabbim yerdeki ve gökteki her sözü bilir. O
 
 ### 4. Her söz duyulur (aciklama) – 9.4 sn
 EKRAN: *Gizli* bir fısıltı…
-EKRAN: Yerde de gökte de / hiçbir söz *kaybolmaz*.
+EKRAN: Yerde de gökte de / hiçbir söz *gizli kalmaz*.
 EKRAN: Cevap kızgın değil, / *sakin* bir cevap:
 EKRAN: Rabbim her sözü *bilir*.
 ÇİZİM: `gok-balonlar` – fısıltı balonları göğe yükselir, ışık noktası olur; gökte sakin tomar; altta boş etiketler (köprü)
-SES:   Gizli bir fısıltı… Yerde de gökte de hiçbir söz kaybolmaz. Cevap kızgın değil, sakin bir cevap: Rabbim her sözü bilir.
+SES:   Gizli bir fısıltı… Yerde de gökte de hiçbir söz gizli kalmaz. Cevap kızgın değil, sakin bir cevap: Rabbim her sözü bilir.
 
 ### 5. Sonuç (sonuc) – 4.6 sn
 EKRAN: Her söz *duyulur*.

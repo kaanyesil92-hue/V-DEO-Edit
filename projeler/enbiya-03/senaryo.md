@@ -10,11 +10,11 @@ EKRAN: *fısıltı* başlar.
 SES:   Cevap bulamayınca… fısıltı başlar.
 
 ### 2. Önceki âyet (ozet) – 5.9 sn
-EKRAN: Önceki âyette: / Yeni bir öğüt geldi, *alay* ederek dinlediler.
+EKRAN: Önceki videoda: / Yeni bir öğüt geldi, *alay* ederek dinlediler.
 EKRAN: Kalpleri *başka yerdeydi*.
 ÇİZİM: `tomar-bildirim` (durum 2'den) – tomar + ses dalgaları → kalp; bildirimler, gülüş balonları, SONRA notu araya girer
 NOT:   Önceki âyetin özeti, anlamından (meal değil, tırnaksız).
-SES:   Önceki âyette: Yeni bir öğüt geldi, alay ederek dinlediler. Kalpleri başka yerdeydi.
+SES:   Önceki videoda: Yeni bir öğüt geldi, alay ederek dinlediler. Kalpleri başka yerdeydi.
 
 ### 3. Âyet (ayet) – 10.0 sn
 EKRAN: pil 3. ÂYET · gece kartı · meal 3 bölüm (Arapça ekranda yok) · (Enbiyâ, 21/2-3) · kısmi
@@ -23,12 +23,12 @@ SES:   tilavet (gelince) → meal okuması
 SES:   O zulmedenler gizlice şöyle konuştular: Bu da ancak sizin gibi bir insan. Şimdi siz göz göre göre sihre mi kapılacaksınız?
 
 ### 4. Gizli fısıltı (aciklama) – 10.4 sn
-EKRAN: Söze cevap yok… / o yüzden *gizlice* konuştular.
+EKRAN: Söze cevap vermek yerine… / *gizlice* konuştular.
 EKRAN: Önce: / *“Sizin gibi bir insan”* dediler.
 EKRAN: Sonra: / Buna *sihir* dediler.
 EKRAN: Ama tomar… / hiç *değişmedi*.
 ÇİZİM: `fisilti` (durum 1'den) – tomar parlak; iki balon (önce “?”, sonra fısıltı noktaları); etiketler: Sizin gibi bir insan · Sihir; tomar değişmez
-SES:   Söze cevap yok… o yüzden gizlice konuştular. Önce: Sizin gibi bir insan dediler. Sonra: Buna sihir dediler. Ama tomar… hiç değişmedi.
+SES:   Söze cevap vermek yerine… gizlice konuştular. Önce: Sizin gibi bir insan dediler. Sonra: Buna sihir dediler. Ama tomar… hiç değişmedi.
 
 ### 5. Sonuç (sonuc) – 5.4 sn
 EKRAN: Söze cevap veremeyince… / hedef *söyleyen* olur.

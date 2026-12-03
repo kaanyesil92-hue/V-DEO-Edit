@@ -10,11 +10,11 @@ EKRAN: *kalp* nerede?
 SES:   Kulak burada… kalp nerede?
 
 ### 2. Önceki âyet (ozet) – 5.0 sn
-EKRAN: Önceki âyette: / Hesap *yaklaşıyor*…
+EKRAN: Önceki videoda: / Hesap *yaklaşıyor*…
 EKRAN: ama insanlar *“sonra”* deyip yüz çeviriyor.
 ÇİZİM: `kum-saati-sonra` – kum saati akar; SONRA notu yapışır, kum akmaya devam eder
 NOT:   Önceki âyetin özeti, anlamından (meal değil, tırnaksız).
-SES:   Önceki âyette: Hesap yaklaşıyor… ama insanlar sonra deyip yüz çeviriyor.
+SES:   Önceki videoda: Hesap yaklaşıyor… ama insanlar sonra deyip yüz çeviriyor.
 
 ### 3. Âyet (ayet) – 10.0 sn
 EKRAN: pil 2–3. ÂYET · gece kartı · meal 3 bölüm (Arapça ekranda yok) · (Enbiyâ, 21/2-3) · kısmi

@@ -7,7 +7,7 @@ Metinler `video.json` içindeki `seslendirme.metin` alanlarıyla aynıdır (orad
 | Dosya | Sahne | Metin |
 |---|---|---|
 | 01-kanca.mp3 | Kanca | Hiç dinlenmeden yargılandın mı? Üç etiket daha… bir de şart. |
-| 01b-onceki-ayet.mp3 | Önceki âyet (özet) | Önceki âyette: Fısıltılarına cevap geldi: Rabbim her sözü bilir. |
+| 01b-onceki-ayet.mp3 | Önceki âyet (özet) | Önceki videoda: Fısıltılarına cevap geldi: Rabbim her sözü bilir. |
 | 02-ayet.mp3 | Âyet (tilavetten sonra) | Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu; hayır, o bir şairdir. Eğer böyle değilse, önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin dediler. |
 | 03-degisen-etiketler.mp3 | Değişen etiketler | Önce düş dediler. Sonra uydurma. Ardından şair. Söz aynı, suçlama hep başka. Ve şart: Bize bir mucize getirsin! |
 | 04-peki-neden.mp3 | Peki neden? | Peki neden? Çünkü bazen amaç, gerçeği bulmak değil, fikrini korumaktır. |

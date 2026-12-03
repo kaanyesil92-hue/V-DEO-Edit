@@ -35,7 +35,7 @@
       "cizimAdim": 2,
       "adimlar": [
         {
-          "ust": "Önceki âyette:",
+          "ust": "Önceki videoda:",
           "ana": "Yeni bir öğüt geldi,\n*alay* ederek dinlediler."
         },
         {
@@ -43,7 +43,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Önceki âyette: Yeni bir öğüt geldi, alay ederek dinlediler. Kalpleri başka yerdeydi."
+        "metin": "Önceki videoda: Yeni bir öğüt geldi, alay ederek dinlediler. Kalpleri başka yerdeydi."
       }
     },
     {
@@ -53,9 +53,9 @@
       "sureAdi": "Enbiyâ",
       "ayetNo": 3,
       "arapca": [
-        "وَأَسَرُّوا۟ ٱلنَّجْوَى ٱلَّذِينَ ظَلَمُوا۟",
-        "هَلْ هَٰذَآ إِلَّا بَشَرٌ مِّثْلُكُمْ",
-        "أَفَتَأْتُونَ ٱلسِّحْرَ وَأَنتُمْ تُبْصِرُونَ"
+        "وَأَسَرُّوا۟ ٱلنَّجْوَى ٱلَّذِينَ ظَلَمُوا۟",
+        "هَلْ هَٰذَآ إِلَّا بَشَرٌ مِّثْلُكُمْ",
+        "أَفَتَأْتُونَ ٱلسِّحْرَ وَأَنتُمْ تُبْصِرُونَ"
       ],
       "meal": [
         "O zulmedenler gizlice şöyle konuştular:",
@@ -63,8 +63,8 @@
         "Şimdi siz göz göre göre sihre mi kapılacaksınız?\""
       ],
       "kunye": "(Enbiyâ, 21/2-3)",
-      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
-      "mealKaynak": "Açık Kuran (acikkuran.com/21/3) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir (2-3 birlikte meallendirilmiş; bu videoda ilgili cümle)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı, 2026-12-03 alındı); durak işareti QuranEnc Uthmani (npm 'quran-json' 3.1.2) ile",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/3, 2026-12-03 alındı) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir (2-3 birlikte meallendirilmiş; bu videoda ilgili cümle)",
       "kismi": true,
       "seslendirme": {
         "metin": "O zulmedenler gizlice şöyle konuştular: Bu da ancak sizin gibi bir insan. Şimdi siz göz göre göre sihre mi kapılacaksınız?"
@@ -89,8 +89,8 @@
       "cizimAdim": 1,
       "adimlar": [
         {
-          "ust": "Söze cevap yok…",
-          "ana": "o yüzden *gizlice* konuştular."
+          "ust": "Söze cevap vermek yerine…",
+          "ana": "*gizlice* konuştular."
         },
         {
           "ust": "Önce:",
@@ -106,7 +106,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Söze cevap yok… o yüzden gizlice konuştular. Önce: Sizin gibi bir insan dediler. Sonra: Buna sihir dediler. Ama tomar… hiç değişmedi."
+        "metin": "Söze cevap vermek yerine… gizlice konuştular. Önce: Sizin gibi bir insan dediler. Sonra: Buna sihir dediler. Ama tomar… hiç değişmedi."
       }
     },
     {

@@ -35,7 +35,7 @@
       "cizimAdim": 2,
       "adimlar": [
         {
-          "ust": "Önceki âyette:",
+          "ust": "Önceki videoda:",
           "ana": "Fısıltılarına *cevap* geldi:"
         },
         {
@@ -43,7 +43,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Önceki âyette: Fısıltılarına cevap geldi: Rabbim her sözü bilir."
+        "metin": "Önceki videoda: Fısıltılarına cevap geldi: Rabbim her sözü bilir."
       }
     },
     {
