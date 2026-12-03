@@ -39,6 +39,7 @@ export const GuvenliIcerik: React.FC<{
       <div
         style={{
           flex: 1,
+          position: "relative",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",

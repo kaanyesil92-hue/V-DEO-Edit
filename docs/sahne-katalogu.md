@@ -36,6 +36,7 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
   "satirlar": ["Her şeyin bir *başı*\nbir de *sonu* varsa…", "arada ne var?"] }
 ```
 - 1–3 satır. İlk satır ≤ 8 kelime, ilk kelime 0,15 sn'de ekranda.
+- Video ortasında "yeniden merak" sahnesi olarak da kullanılabilir (ör. "Peki *neden?*").
 - `ustEtiket` (isteğe bağlı): küçük altın etiket.
 
 ### `ayet` – Arapça + Diyanet meali
@@ -94,6 +95,26 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
 - `hareket`: `yakinlas` | `uzaklas` | `sola` | `saga` (yavaş kamera). Alt kısım krem degradeyle yazıya hazırlanır.
 - Görsel kuralları: figür yok (peygamber/sahâbe), yıldız deseni yok, kandil yok; nesne ve manzara.
 
+### `etiketler` – aynı nesne, değişen etiket
+```json
+{ "tur": "etiketler", "merkez": "parsomen", "etiketler": [
+  { "ust": "Önce…", "metin": "Karma karışık düşler" },
+  { "ust": "Ardından…", "metin": "O bir şair", "not": "Aynı söz…\nher defasında\n*başka bir suçlama*." },
+  { "ust": "Sonunda…", "metin": "Bize bir mucize getirsin", "sart": true } ] }
+```
+- Ortadaki nesne hiç değişmez; altındaki ipte etiket sallanarak asılır, sıradaki gelince eskisi düşer.
+- `sart: true` → altın "ŞART" etiketi. `not` → etiket asılıyken altta beliren cümle. 2–5 etiket.
+- İlk kullanım: Enbiyâ 5 (etiket değiştirerek reddetmek).
+
+### `karsilastirma` – iki tutum + tek soru
+```json
+{ "tur": "karsilastirma", "ust": "Önemli bir ayrım",
+  "kartlar": [ { "baslik": "Soru sormak", "cumle": "Cevabı bulmak için delil ister.", "olumlu": true },
+               { "baslik": "Şart üstüne şart", "cumle": "Kabul etmemek için yeni bir şart öne sürer.", "olumlu": false } ],
+  "soru": "Delil mi arıyoruz,\nyoksa *yeni bir şart* mı?" }
+```
+- Kartlar sırayla gelir (olumlu altın ✔, olumsuz gri ✘); `soru` gelince kartlar çekilir, soru tek başına kalır.
+
 ### `kapanis` – logo + devam edecek
 ```json
 { "tur": "kapanis", "logo": "logo/EnbiyAnaliz-logo-v2.png",
@@ -113,6 +134,7 @@ Kodla çizilir, sakin hareket eder (sabit kare yok):
 | `terazi` | sallanır, dengeye oturur | ödül/ceza, adalet, hesap |
 | `pusula` | iğne arar, tek yöne kilitlenir | yön, tek mesaj, hidayet |
 | `kitap` | sayfa çevrilir, ışık | Kur'an, sûre, ilim |
+| `parsomen` | satırlar yavaşça parlar | aynı söz, mesaj, değişmeyen içerik |
 | `kagit` | üç kutu çizilir | görev, sorumluluk, istenen şey |
 | `madalyon` | parıltı | ödül, değer |
 | `tik` | altın ✔ çizilir | yapılan, doğru |

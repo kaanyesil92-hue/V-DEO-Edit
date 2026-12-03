@@ -12,6 +12,7 @@ export const NESNELER = [
   "terazi",
   "pusula",
   "kitap",
+  "parsomen",
   "madalyon",
   "kagit",
   "soru",
@@ -122,6 +123,41 @@ export const gorselSema = z.object({
   altYazi: z.string().optional(),
 });
 
+export const etiketlerSema = z.object({
+  tur: z.literal("etiketler"),
+  ...ortak,
+  /** Ortadaki, hiç değişmeyen nesne (ör. "parsomen" = aynı söz). */
+  merkez: nesneSema.default("parsomen"),
+  /**
+   * Sırayla asılan etiketler. Yeni etiket gelince eskisi düşer (çürütülmeden değiştirilir).
+   * ust: etiketin üstündeki küçük yazı ("Önce", "Sonra"…); sart: true → altın "şart" etiketi;
+   * not: etiket asılıyken altta beliren cümle.
+   */
+  etiketler: z
+    .array(
+      z.object({
+        metin: z.string(),
+        ust: z.string().optional(),
+        sart: z.boolean().default(false),
+        not: z.string().optional(),
+      }),
+    )
+    .min(2)
+    .max(5),
+});
+
+export const karsilastirmaSema = z.object({
+  tur: z.literal("karsilastirma"),
+  ...ortak,
+  ust: z.string().optional(),
+  /** Üst üste iki kart: ilki olumlu (altın ✔), ikincisi olumsuz (gri). */
+  kartlar: z
+    .array(z.object({ baslik: z.string(), cumle: z.string(), olumlu: z.boolean().default(true) }))
+    .length(2),
+  /** Sonda kartlar soluklaşır ve bu soru tek başına büyür. */
+  soru: z.string().optional(),
+});
+
 export const kapanisSema = z.object({
   tur: z.literal("kapanis"),
   ...ortak,
@@ -141,6 +177,8 @@ export const sahneSema = z.discriminatedUnion("tur", [
   alintiSema,
   derslerSema,
   gorselSema,
+  etiketlerSema,
+  karsilastirmaSema,
   kapanisSema,
 ]);
 export type Sahne = z.infer<typeof sahneSema>;

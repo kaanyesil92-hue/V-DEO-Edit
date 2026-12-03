@@ -46,6 +46,41 @@ const KumSaati: React.FC<NP> = ({ boyut, t }) => {
   );
 };
 
+const Parsomen: React.FC<NP> = ({ boyut, t }) => {
+  // Açık bir tomar: "aynı söz". Satırlar yavaşça parlar; tomar hiç değişmez.
+  const isik = 0.18 + 0.1 * Math.sin(t * 1.3);
+  return (
+    <svg width={boyut} height={boyut} viewBox="0 0 200 200">
+      <defs>
+        <radialGradient id="psIsik" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor={C.altinAcik} stopOpacity={isik} />
+          <stop offset="1" stopColor={C.altinAcik} stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="psKagit" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#FFF9EA" />
+          <stop offset="1" stopColor="#F3E6C6" />
+        </linearGradient>
+        <linearGradient id="psRulo" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#E9D6A6" />
+          <stop offset="0.5" stopColor="#FFF6DD" />
+          <stop offset="1" stopColor="#D9C08A" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="100" cy="100" rx="98" ry="80" fill="url(#psIsik)" />
+      <path d="M40 46 L160 46 L160 152 L40 152 Z" fill="url(#psKagit)" stroke={C.cizgi} strokeWidth="3.5" />
+      {[66, 82, 98, 114, 130].map((y, i) => (
+        <line key={y} x1="56" y1={y} x2={i === 4 ? 118 : 144} y2={y} stroke={C.altin} strokeWidth="3" strokeLinecap="round" opacity={0.55 + 0.25 * Math.sin(t * 1.5 - i * 0.6)} />
+      ))}
+      <rect x="28" y="34" width="144" height="16" rx="8" fill="url(#psRulo)" stroke={C.cizgi} strokeWidth="3.5" />
+      <rect x="28" y="148" width="144" height="16" rx="8" fill="url(#psRulo)" stroke={C.cizgi} strokeWidth="3.5" />
+      <circle cx="24" cy="42" r="6" fill={C.altin} />
+      <circle cx="176" cy="42" r="6" fill={C.altin} />
+      <circle cx="24" cy="156" r="6" fill={C.altin} />
+      <circle cx="176" cy="156" r="6" fill={C.altin} />
+    </svg>
+  );
+};
+
 const Kronometre: React.FC<NP> = ({ boyut, t }) => {
   const aci = t * 72; // saniyede 72°
   return (
@@ -211,6 +246,9 @@ export const Nesne: React.FC<{ ad: NesneAdi; boyut: number; baslangic?: number }
   switch (ad) {
     case "kum-saati":
       icerik = <KumSaati {...props} />;
+      break;
+    case "parsomen":
+      icerik = <Parsomen {...props} />;
       break;
     case "kronometre":
       icerik = <Kronometre {...props} />;

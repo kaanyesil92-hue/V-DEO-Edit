@@ -84,6 +84,10 @@ const ekranMetinleri = (s: Sahne): string[] => {
       return [s.baslik, ...s.maddeler.flatMap((m) => [m.baslik, m.cumle])];
     case "gorsel":
       return [s.baslik ?? "", s.altYazi ?? ""];
+    case "etiketler":
+      return s.etiketler.flatMap((e) => [e.ust ?? "", e.metin, e.not ?? ""]);
+    case "karsilastirma":
+      return [s.ust ?? "", ...s.kartlar.flatMap((k) => [k.baslik, k.cumle]), s.soru ?? ""];
     case "kapanis":
       return [s.devamEdecek ?? "", s.cagri ?? ""];
     case "ayet":
@@ -134,7 +138,7 @@ v.sahneler.forEach((s, i) => {
 
   // Ekran yoğunluğu
   if (s.tur === "kanca") {
-    if (i !== 0) ekle("UYARI", yer, "Kanca sahnesi videonun başında olmalı.");
+    if (i !== 0) ekle("BİLGİ", yer, "Ara kanca (yeniden merak) sahnesi.");
     if (kelime(s.satirlar[0]) > 9) ekle("UYARI", yer, `İlk kanca satırı uzun (${kelime(s.satirlar[0])} kelime); ≤ 8 kelime hedefle.`);
   }
   if (s.tur === "zincir") s.adimlar.forEach((a, k) => kelime(a.metin) > 12 && ekle("UYARI", yer, `Adım ${k + 1} uzun; ekranda tek kısa cümle olmalı.`));

@@ -3,19 +3,27 @@ import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { KELIME_ARALIK_SN, RENK } from "../tema";
 import { BASLIK_FONT } from "../fontlar";
 
-type Parca = { kelime: string; vurgu: boolean };
+type Parca = { kelime: string; vurgu: boolean; ek?: string };
 
 /** "*altın* kelime\nikinci satır" → satır satır kelimeler. */
 export const ayristir = (metin: string): Parca[][] =>
   metin.split("\n").map((satir) => {
     const out: Parca[] = [];
     let vurgu = false;
+    let yapisik = false; // bir önceki parça boşluksuz bitti mi ("*şart*." → "." yapışır)
     for (const tok of satir.split(/(\*)/)) {
       if (tok === "*") {
         vurgu = !vurgu;
         continue;
       }
-      for (const k of tok.split(/\s+/).filter(Boolean)) out.push({ kelime: k, vurgu });
+      const kelimeler = tok.split(/\s+/);
+      kelimeler.forEach((k, i) => {
+        if (!k) return;
+        if (i === 0 && yapisik && out.length && !vurgu)
+          out[out.length - 1].ek = (out[out.length - 1].ek ?? "") + k;
+        else out.push({ kelime: k, vurgu });
+      });
+      yapisik = tok.length > 0 && !/\s$/.test(tok);
     }
     return out;
   });
@@ -69,7 +77,9 @@ export const KelimeKelime: React.FC<Props> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const satirlar = ayristir(buyukHarf ? metin.toLocaleUpperCase("tr-TR") : metin);
+  const satirlar = ayristir(
+    buyukHarf ? metin.toLocaleUpperCase("tr-TR") : metin,
+  );
   const sure = Math.round(0.55 * fps);
   let sira = 0;
   const cikis =
@@ -95,7 +105,20 @@ export const KelimeKelime: React.FC<Props> = ({
       }}
     >
       {satirlar.map((satir, si) => (
-        <div key={si} style={{ display: "flex", flexWrap: "wrap", justifyContent: hiza === "center" ? "center" : hiza === "left" ? "flex-start" : "flex-end", columnGap: boyut * 0.26 }}>
+        <div
+          key={si}
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent:
+              hiza === "center"
+                ? "center"
+                : hiza === "left"
+                  ? "flex-start"
+                  : "flex-end",
+            columnGap: boyut * 0.26,
+          }}
+        >
           {satir.map((p, ki) => {
             const bas = baslangic + Math.round(sira++ * aralik * fps);
             const ilerleme = interpolate(frame, [bas, bas + sure], [0, 1], {
@@ -103,11 +126,16 @@ export const KelimeKelime: React.FC<Props> = ({
               extrapolateRight: "clamp",
               easing: yumusak,
             });
-            const cizgi = interpolate(frame, [bas + sure * 0.6, bas + sure * 1.6], [0, 1], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-              easing: yumusak,
-            });
+            const cizgi = interpolate(
+              frame,
+              [bas + sure * 0.6, bas + sure * 1.6],
+              [0, 1],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: yumusak,
+              },
+            );
             return (
               <span
                 key={ki}
@@ -120,20 +148,23 @@ export const KelimeKelime: React.FC<Props> = ({
                   color: p.vurgu ? vurguRenk : undefined,
                 }}
               >
-                {p.kelime}
-                {p.vurgu ? (
-                  <span
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      bottom: -boyut * 0.06,
-                      height: Math.max(3, boyut * 0.06),
-                      width: `${cizgi * 100}%`,
-                      borderRadius: 4,
-                      background: `linear-gradient(90deg, ${RENK.vurguAcik}, ${vurguRenk})`,
-                    }}
-                  />
-                ) : null}
+                <span style={{ position: "relative" }}>
+                  {p.kelime}
+                  {p.vurgu ? (
+                    <span
+                      style={{
+                        position: "absolute",
+                        left: 0,
+                        bottom: -boyut * 0.06,
+                        height: Math.max(3, boyut * 0.06),
+                        width: `${cizgi * 100}%`,
+                        borderRadius: 4,
+                        background: `linear-gradient(90deg, ${RENK.vurguAcik}, ${vurguRenk})`,
+                      }}
+                    />
+                  ) : null}
+                </span>
+                {p.ek ? <span style={{ color: renk }}>{p.ek}</span> : null}
               </span>
             );
           })}
@@ -158,7 +189,14 @@ export const Belir: React.FC<{
     easing: yumusak,
   });
   return (
-    <div style={{ opacity: p, translate: `0 ${(1 - p) * kayma}px`, filter: `blur(${(1 - p) * 6}px)`, ...style }}>
+    <div
+      style={{
+        opacity: p,
+        translate: `0 ${(1 - p) * kayma}px`,
+        filter: `blur(${(1 - p) * 6}px)`,
+        ...style,
+      }}
+    >
       {children}
     </div>
   );

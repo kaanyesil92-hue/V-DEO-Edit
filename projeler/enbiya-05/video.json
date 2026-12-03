@@ -1,0 +1,119 @@
+{
+  "baslik": "Enbiyâ 5 – Etiket değiştirerek reddetmek",
+  "format": "9:16",
+  "muzik": {
+    "dosya": "ses/fon-sakin-gecici.m4a",
+    "seviye": 1
+  },
+  "altyazi": false,
+  "sahneler": [
+    {
+      "tur": "kanca",
+      "ad": "Kanca",
+      "saniye": 4,
+      "nesne": "parsomen",
+      "satirlar": [
+        "Aynı söze\n*üç farklı* etiket…",
+        "ve bir de *şart*."
+      ],
+      "seslendirme": {
+        "metin": "Aynı söze üç farklı etiket… ve bir de şart."
+      }
+    },
+    {
+      "tur": "ayet",
+      "ad": "Âyet",
+      "saniye": 15,
+      "sureAdi": "Enbiyâ",
+      "ayetNo": 5,
+      "arapca": [
+        "بَلْ قَالُوٓا۟ أَضْغَٰثُ أَحْلَٰمٍۭ",
+        "بَلِ ٱفْتَرَىٰهُ",
+        "بَلْ هُوَ شَاعِرٌ",
+        "فَلْيَأْتِنَا بِـَٔايَةٍ كَمَآ أُرْسِلَ ٱلْأَوَّلُونَ"
+      ],
+      "meal": [
+        "Onlar, ‘Hayır, bunlar karma karışık yalancı düşlerdir.",
+        "Hayır, onu kendisi uydurdu,",
+        "hayır, o bir şairdir.",
+        "Eğer böyle değilse önceki peygamberlerin (mucizelerle) gönderildikleri gibi o da bize bir mucize getirsin’ dediler."
+      ],
+      "kunye": "(Enbiyâ, 21/5)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' paketi, Tanzil verisi); QuranEnc Uthmani ile harf harf karşılaştırıldı",
+      "mealKaynak": "Diyanet İşleri Başkanlığı meali – kullanıcının verdiği metin",
+      "seslendirme": {
+        "metin": "Onlar, Hayır, bunlar karma karışık yalancı düşlerdir. Hayır, onu kendisi uydurdu, hayır, o bir şairdir. Eğer böyle değilse önceki peygamberlerin mucizelerle gönderildikleri gibi o da bize bir mucize getirsin, dediler."
+      }
+    },
+    {
+      "tur": "etiketler",
+      "ad": "Değişen etiketler",
+      "saniye": 15,
+      "merkez": "parsomen",
+      "etiketler": [
+        {
+          "ust": "Önce…",
+          "metin": "Karma karışık düşler"
+        },
+        {
+          "ust": "Sonra…",
+          "metin": "Kendisi uydurdu"
+        },
+        {
+          "ust": "Ardından…",
+          "metin": "O bir şair",
+          "not": "Aynı söz…\nher defasında\n*başka bir suçlama*."
+        },
+        {
+          "ust": "Sonunda…",
+          "metin": "Bize bir mucize getirsin",
+          "sart": true
+        }
+      ],
+      "seslendirme": {
+        "metin": "Önce, bunlar karma karışık düşler dediler. Sonra, onu kendisi uydurdu. Ardından, o bir şair. Dikkat edin: ortada aynı söz var, ama her defasında başka bir suçlama. Ve sonunda yeni bir şart: Bize bir mucize getirsin!"
+      }
+    },
+    {
+      "tur": "kanca",
+      "ad": "Peki neden?",
+      "saniye": 7,
+      "satirlar": [
+        "Peki *neden?*",
+        "Bazen amaç gerçeği bulmak değil,\nkendi düşüncesini *korumaktır*."
+      ],
+      "seslendirme": {
+        "metin": "Peki neden? Çünkü bazen insanın amacı gerçeği bulmak değil, kendi düşüncesini korumaktır."
+      }
+    },
+    {
+      "tur": "karsilastirma",
+      "ad": "Önemli ayrım",
+      "saniye": 12,
+      "ust": "Önemli bir ayrım",
+      "kartlar": [
+        {
+          "baslik": "Soru sormak",
+          "cumle": "Cevabı bulmak için delil ister.",
+          "olumlu": true
+        },
+        {
+          "baslik": "Şart üstüne şart",
+          "cumle": "Kabul etmemek için yeni bir şart öne sürer.",
+          "olumlu": false
+        }
+      ],
+      "soru": "Delil mi arıyoruz,\nyoksa *yeni bir şart* mı?",
+      "seslendirme": {
+        "metin": "İşte önemli bir ayrım: Soru sormak başka; cevap bulmamak için sürekli yeni şartlar öne sürmek başka. Peki biz, delil mi arıyoruz, yoksa yeni bir şart mı?"
+      }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.5,
+      "devamEdecek": "Devam edecek: 6. âyet",
+      "cagri": "Takipte kalın"
+    }
+  ]
+}

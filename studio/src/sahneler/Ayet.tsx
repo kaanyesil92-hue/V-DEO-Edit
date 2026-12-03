@@ -55,7 +55,9 @@ export const Ayet: React.FC<P> = ({ sahne, z }) => {
   const kunyeBas = mBas + mSure + Math.round(0.2 * fps);
   // Kısa âyetler daha büyük yazılır; uzun âyetler güvenli alana sığsın diye küçülür.
   const harf = sahne.arapca.join("").replace(/[\u064B-\u065F\u0670\s]/g, "").length;
-  const arOlcek = harf <= 30 ? 1.25 : harf <= 70 ? 1 : harf <= 130 ? 0.8 : 0.65;
+  const arOlcek = harf <= 30 ? 1.25 : harf <= 45 ? 1 : harf <= 90 ? 0.75 : harf <= 150 ? 0.62 : 0.55;
+  const mealHarf = sahne.meal.join(" ").length;
+  const mealOlcek = mealHarf <= 90 ? 1 : mealHarf <= 160 ? 0.9 : mealHarf <= 230 ? 0.82 : 0.74;
 
   return (
     <GuvenliIcerik bosluk={34}>
@@ -105,7 +107,7 @@ export const Ayet: React.FC<P> = ({ sahne, z }) => {
             metin={m}
             baslangic={mBaslar[i]}
             aralik={0.06}
-            boyut={YAZI.meal * o}
+            boyut={YAZI.meal * mealOlcek * o}
             font={MEAL_FONT}
             agirlik={500}
             satirAraligi={1.3}
