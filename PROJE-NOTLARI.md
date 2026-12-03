@@ -90,6 +90,8 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   Durgun an ölçümü (ffmpeg freezedetect, ≥0,8 sn): 19 → 2.
 - Meal kaynağı: Açık Kuran'a erişim için "V-DEO-Edit" bulut ortamı açıldı (acikkuran.com izinli).
   Açık Kuran API anahtar ister; sayfa (acikkuran.com/<sûre>/<âyet>) anahtarsız okunuyor.
+- Logo geldi (2026-12-03): `assets/logo/EnbiyAnaliz-logo-v2.png` (kaynak JPG'den yuvarlak kesildi, şeffaf);
+  kapanışta varsayılan. Sosyal medya hesapları (hepsi EnbiyAnaliz) simgeli haplarla kapanışta.
 - Seslendirme: projeler/enbiya-05/seslendirme.md (v3 metni). Tilavet, logo, gerçek müzik bekleniyor.
 
 ## Yeni üretim altyapısı (2026-12-02)

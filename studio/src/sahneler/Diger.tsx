@@ -1,3 +1,4 @@
+import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Sahne, Zamanlama } from "../sema";
@@ -101,6 +102,41 @@ const GeciciRozet: React.FC<{ boyut: number }> = ({ boyut }) => (
 );
 
 /** KAPANIŞ – logo + "devam edecek…" + çağrı. "1/3" gibi numara yazılmaz. */
+const SIMGE = { instagram: siInstagram, facebook: siFacebook, tiktok: siTiktok, x: siX, youtube: siYoutube } as const;
+
+/** Simge + hesap adı hapı: koyu yeşil yuvarlak içinde krem platform simgesi (palete uyarlanmış). */
+const HesapHapi: React.FC<{ platform: keyof typeof SIMGE; ad: string; o: number }> = ({ platform, ad, o }) => (
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: 12 * o,
+      padding: `${7 * o}px ${22 * o}px ${7 * o}px ${7 * o}px`,
+      borderRadius: 999,
+      border: `${2 * o}px solid rgba(154,100,8,0.45)`,
+      background: "rgba(255,253,246,0.82)",
+      boxShadow: "0 6px 14px rgba(90,70,30,0.10)",
+    }}
+  >
+    <div
+      style={{
+        width: 46 * o,
+        height: 46 * o,
+        borderRadius: 999,
+        background: RENK.yazi,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <svg viewBox="0 0 24 24" width={25 * o} height={25 * o} aria-label={SIMGE[platform].title}>
+        <path d={SIMGE[platform].path} fill="#FAF4E4" />
+      </svg>
+    </div>
+    <span style={{ fontFamily: BASLIK_FONT, fontWeight: 700, fontSize: 27 * o, color: RENK.yazi }}>{ad}</span>
+  </div>
+);
+
 export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -128,20 +164,31 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
           }}
         />
         {sahne.logo ? (
-          <Img src={staticFile(sahne.logo)} style={{ width: 520 * o, height: 520 * o, objectFit: "contain", position: "relative" }} />
+          <Img src={staticFile(sahne.logo)} style={{ width: 600 * o, height: 600 * o, objectFit: "contain", position: "relative" }} />
         ) : (
           <GeciciRozet boyut={380 * o} />
         )}
       </div>
-      {sahne.hesap ? (
+      {sahne.hesap || sahne.hesaplar?.length ? (
         <>
           {sahne.cagri ? (
             <KelimeKelime metin={sahne.cagri} baslangic={Math.round(0.6 * fps)} boyut={56 * o} agirlik={800} aralik={0.12} />
           ) : null}
-          <Belir baslangic={Math.round(0.95 * fps)} style={{ marginTop: -18 * o }}>
-            <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: 36 * o, color: RENK.vurgu }}>{sahne.hesap}</div>
-          </Belir>
-          {sahne.platformlar?.length ? (
+          {sahne.hesap ? (
+            <Belir baslangic={Math.round(0.95 * fps)} style={{ marginTop: -18 * o }}>
+              <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: 36 * o, color: RENK.vurgu }}>{sahne.hesap}</div>
+            </Belir>
+          ) : null}
+          {sahne.hesaplar?.length ? (
+            <div style={{ display: "flex", gap: 14 * o, flexWrap: "wrap", justifyContent: "center", maxWidth: 880 * o, marginTop: -8 * o }}>
+              {sahne.hesaplar.map((h, i) => (
+                <Belir key={h.platform} baslangic={Math.round((0.95 + i * 0.12) * fps)} kayma={18}>
+                  <HesapHapi platform={h.platform} ad={h.ad} o={o} />
+                </Belir>
+              ))}
+            </div>
+          ) : null}
+          {sahne.platformlar?.length && !sahne.hesaplar?.length ? (
             <Belir baslangic={Math.round(1.2 * fps)} style={{ display: "flex", gap: 10 * o, flexWrap: "wrap", justifyContent: "center", marginTop: -10 * o }}>
               {sahne.platformlar.map((p) => (
                 <span
@@ -172,7 +219,7 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
           </div>
         </Belir>
       ) : null}
-      {sahne.cagri && !sahne.hesap ? (
+      {sahne.cagri && !sahne.hesap && !sahne.hesaplar?.length ? (
         <Belir baslangic={Math.round(1.4 * fps)}>
           <div style={{ fontFamily: BASLIK_FONT, fontWeight: 700, fontSize: YAZI.etiket * o, letterSpacing: 4, color: RENK.vurgu }}>
             {sahne.cagri.toLocaleUpperCase("tr-TR")}

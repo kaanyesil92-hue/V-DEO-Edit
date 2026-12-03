@@ -181,15 +181,29 @@
       "saniye": 4.0,
       "kunye": "ENBİYÂ SÛRESİ · 5. ÂYET",
       "cagri": "Takipte *kalın*",
-      "hesap": "@EnbiyAnaliz",
-      "platformlar": [
-        "Instagram",
-        "Facebook",
-        "TikTok",
-        "X",
-        "YouTube"
-      ],
-      "devamEdecek": "Devam edecek: 6. âyet"
+      "devamEdecek": "Devam edecek: 6. âyet",
+      "hesaplar": [
+        {
+          "platform": "instagram",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "facebook",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "tiktok",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "x",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "youtube",
+          "ad": "EnbiyAnaliz"
+        }
+      ]
     }
   ]
 }

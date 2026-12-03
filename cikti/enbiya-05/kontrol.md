@@ -1,12 +1,11 @@
 # Kalite kontrol – enbiya-05
 
-Tarih: 2026-12-03 17:04
+Tarih: 2026-12-03 17:18
 
-## UYARI (4)
+## UYARI (3)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.
 - **1. sahne (Kanca):** Ses dosyası yok; metin tahminen 4.7 sn sürer ama sahne 4.2 sn.
 - **4. sahne (Değişen etiketler):** Ses dosyası yok; metin tahminen 11.7 sn sürer ama sahne 11 sn.
-- **8. sahne (Kapanış):** Logo dosyası verilmedi; geçici rozet çiziliyor. assets/logo/EnbiyAnaliz-logo-v2.png ekle.
 
 ## BİLGİ (11)
 - **1. sahne (Kanca):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
@@ -19,7 +18,7 @@ Tarih: 2026-12-03 17:04
 - **7. sahne (Dersler):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **süre:** Toplam 60.0 sn.
 - **çıktı › enbiya-05-9x16.mp4:** Ses -18 LUFS (hedef -18), gerçek tepe -7 dBFS. (Ses dinlenemez, yalnız ölçülür.)
-- **çıktı › enbiya-05-9x16.mp4:** 1080x1920, 60.0 sn, 15.4 MB
+- **çıktı › enbiya-05-9x16.mp4:** 1080x1920, 60.0 sn, 15.5 MB
 
 ## Gözle kontrol (insan / kalite-kontrol ajanı)
 - [ ] Arapça metin Tanzil'den alındı ve kullanıcı onayladı

@@ -114,7 +114,29 @@
       "saniye": 4.5,
       "devamEdecek": "Devam edecek: 2. âyet",
       "cagri": "Takipte kalın",
-      "kunye": "ENBİYÂ SÛRESİ · 1. ÂYET"
+      "kunye": "ENBİYÂ SÛRESİ · 1. ÂYET",
+      "hesaplar": [
+        {
+          "platform": "instagram",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "facebook",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "tiktok",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "x",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "youtube",
+          "ad": "EnbiyAnaliz"
+        }
+      ]
     }
   ]
 }

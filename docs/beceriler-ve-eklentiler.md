@@ -50,6 +50,7 @@ Her şeyi sıfırdan kodlamak şart değil; iş daha iyi/hızlı olacaksa hazır
 | LottieFiles ücretsiz animasyonlar | her dosyanın lisansına bak | soyut hareketli öğeler (figürsüz) | gerekince |
 | `flubber` | MIT | iki SVG şekli arasında yumuşak dönüşüm | gerekince kur |
 | Fontsource (Montserrat, Lora, Amiri Quran) | OFL | yerel yazı tipleri | kurulu |
+| `simple-icons` 16.39.0 | CC0-1.0 | sosyal medya simgeleri (kapanış hesap hapları), palete uyarlanır | kurulu (`studio/`) |
 
 Not: Remotion bireysel kullanımda ücretsizdir; kanal bir şirkete dönüşürse lisans koşullarına
 bak (`remotion-license` becerisi).

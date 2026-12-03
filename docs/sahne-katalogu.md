@@ -167,8 +167,12 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
 - `kunye` (sûre adı + âyet no) logonun üstünde küçük altın etiket olarak çıkar.
 - "1/3", "Bölüm 2" gibi numara **yazılmaz**. Serinin son videosunda `devamEdecek: null`.
 - Logo yoksa geçici rozet çizilir ve `npm run kontrol` uyarı verir.
-- Referans tarz: `"cagri": "Takipte *kalın*"`, `"hesap": "@EnbiyAnaliz"`,
-  `"platformlar": ["Instagram", "Facebook", "TikTok", "X", "YouTube"]` → kelime kelime çağrı, altın hesap adı, platform pilleri.
+- `logo` verilmezse varsayılan kanal logosu `logo/EnbiyAnaliz-logo-v2.png` kullanılır.
+- Referans tarz: `"cagri": "Takipte *kalın*"` + `"hesaplar": [{"platform": "instagram", "ad": "EnbiyAnaliz"}, …]`
+  (`instagram` | `facebook` | `tiktok` | `x` | `youtube`) → simgeli hesap hapları, sırayla belirir.
+  Simgeler Simple Icons (CC0), palete uyarlanmış: koyu yeşil yuvarlak, krem simge.
+  Kanalın hesapları (hepsi aynı ad): Instagram, Facebook, TikTok, X, YouTube → **EnbiyAnaliz**.
+  Eski alanlar `hesap` (tek satır) ve `platformlar` (simgesiz pil) hâlâ çalışır.
 
 ## Nesne kütüphanesi (`nesne` alanı)
 

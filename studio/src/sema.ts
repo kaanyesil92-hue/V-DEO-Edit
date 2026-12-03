@@ -216,8 +216,12 @@ export const kapanisSema = z.object({
   ...ortak,
   /** Ör. "Devam edecek: 2. âyet". Serinin son videosunda null bırak. Numara/“1/3” yazılmaz. */
   devamEdecek: z.string().nullable().default("devam edecek…"),
-  /** assets/ altındaki logo PNG'si. Yoksa geçici rozet çizilir ve denetim uyarı verir. */
-  logo: z.string().optional(),
+  /** assets/ altındaki logo PNG'si (varsayılan: kanalın resmî logosu, 2026-12-03). */
+  logo: z.string().default("logo/EnbiyAnaliz-logo-v2.png"),
+  /** Sosyal medya hesapları: simge + hesap adı hapları (Simple Icons, CC0). */
+  hesaplar: z
+    .array(z.object({ platform: z.enum(["instagram", "facebook", "tiktok", "x", "youtube"]), ad: z.string() }))
+    .optional(),
   cagri: z.string().optional(), // ör. "Takipte kalın"
   /** Logonun üstündeki künye: ör. "ENBİYÂ SÛRESİ · 5. ÂYET". */
   kunye: z.string().optional(),

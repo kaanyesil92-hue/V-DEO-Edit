@@ -44,7 +44,8 @@ Teknik
 - Teslim: MP4 sohbete gönderilir; kullanıcının "Video Atolyesi" klasörüne de yazılır
   (bilgisayarı bağlı değilse bunu söyle).
 - Güvenli alan (9:16): üst 220 px, alt 400 px, sağ 150 px, sol 80 px boş.
-- Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (yeni logo). Logo yoksa yerine başka logo çizme;
+- Logo: `assets/logo/EnbiyAnaliz-logo-v2.png` (kullanıcının verdiği resmî logo, 2026-12-03; kapanışta varsayılan).
+- Kapanışta sosyal medya hesapları simgeleriyle: Instagram, Facebook, TikTok, X, YouTube – hepsi **EnbiyAnaliz** (`kapanis.hesaplar`). Logo yoksa yerine başka logo çizme;
   şablon geçici rozet koyar ve kontrol uyarır – kullanıcıdan logoyu iste.
 - Sesi dinleyemezsin, yalnız ölçersin; bunu raporlarda söyle.
 - **Hazır kütüphaneler serbest** (kullanıcı izni): Remotion paketleri, Remotion Elements, Lottie,
