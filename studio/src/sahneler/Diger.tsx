@@ -1,6 +1,6 @@
 import { siFacebook, siInstagram, siTiktok, siX, siYoutube } from "simple-icons";
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, interpolateColors, OffthreadVideo, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Sahne, Zamanlama } from "../sema";
 import { RENK, YAZI } from "../tema";
 import { BASLIK_FONT, MEAL_ITALIK_FONT } from "../fontlar";
@@ -137,6 +137,74 @@ const HesapHapi: React.FC<{ platform: keyof typeof SIMGE; ad: string; o: number 
   </div>
 );
 
+/**
+ * Hesap şeridi: tüm hesaplar aynı adı taşıyorsa büyük simgeler yan yana, altında tek ad.
+ * Simgeler sırayla yaylanarak gelir; sonra altın bir vurgu simgeler üzerinde sırayla dolaşır.
+ */
+const HesapSeridi: React.FC<{ platformlar: (keyof typeof SIMGE)[]; ad: string; o: number; bas: number }> = ({ platformlar, ad, o, bas }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = (frame - bas) / fps;
+  const kart = frame < bas ? 0 : spring({ frame: frame - bas, fps, config: { damping: 16 } });
+  const cap = 124 * o;
+  const adGel = interpolate(t, [0.75, 1.15], [0, 1], { ...klamp, easing: Easing.out(Easing.cubic) });
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 20 * o,
+        padding: `${30 * o}px ${38 * o}px ${26 * o}px`,
+        borderRadius: 44 * o,
+        background: "rgba(255,253,246,0.88)",
+        border: `${3 * o}px solid rgba(154,100,8,0.45)`,
+        boxShadow: "0 14px 30px rgba(90,70,30,0.14)",
+        opacity: Math.min(1, kart * 1.4),
+        scale: String(0.9 + 0.1 * kart),
+        translate: `0 ${(1 - kart) * 30 * o}px`,
+      }}
+    >
+      <div style={{ display: "flex", gap: 22 * o }}>
+        {platformlar.map((p, i) => {
+          const g = bas + Math.round((0.15 + i * 0.11) * fps);
+          const q = frame < g ? 0 : spring({ frame: frame - g, fps, config: { damping: 9, mass: 0.6 } });
+          // altın vurgu: 1,4 sn'den sonra simgeler üzerinde sırayla dolaşır (1,6 sn'de bir tur)
+          const tur = (t - 1.4 - i * 0.22) / 1.6;
+          const vurgu = t < 1.4 ? 0 : Math.max(0, Math.sin(Math.max(0, tur - Math.floor(tur)) * Math.PI * 2.4)) * (tur - Math.floor(tur) < 0.42 ? 1 : 0);
+          const zemin = interpolateColors(vurgu, [0, 1], [RENK.yazi, RENK.vurgu]);
+          return (
+            <div
+              key={p}
+              style={{
+                width: cap,
+                height: cap,
+                borderRadius: 999,
+                background: zemin,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                scale: String(q * (1 + 0.08 * vurgu)),
+                translate: `0 ${(-10 * vurgu + Math.sin(t * 2 + i) * 2) * o}px`,
+                boxShadow: `0 ${8 * o}px ${16 * o}px rgba(23,54,46,${0.22 + 0.1 * vurgu})`,
+                outline: `${4 * o}px solid rgba(250,244,228,0.9)`,
+                outlineOffset: -9 * o,
+              }}
+            >
+              <svg viewBox="0 0 24 24" width={60 * o} height={60 * o} aria-label={SIMGE[p].title}>
+                <path d={SIMGE[p].path} fill="#FAF4E4" />
+              </svg>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 14 * o, opacity: adGel, translate: `0 ${(1 - adGel) * 14 * o}px` }}>
+        <span style={{ fontFamily: BASLIK_FONT, fontWeight: 900, fontSize: 58 * o, color: RENK.vurgu, letterSpacing: 0.5 }}>@{ad}</span>
+      </div>
+    </div>
+  );
+};
+
 export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -164,7 +232,7 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
           }}
         />
         {sahne.logo ? (
-          <Img src={staticFile(sahne.logo)} style={{ width: 600 * o, height: 600 * o, objectFit: "contain", position: "relative" }} />
+          <Img src={staticFile(sahne.logo)} style={{ width: (sahne.hesaplar?.length ? 500 : 600) * o, height: (sahne.hesaplar?.length ? 500 : 600) * o, objectFit: "contain", position: "relative" }} />
         ) : (
           <GeciciRozet boyut={380 * o} />
         )}
@@ -179,7 +247,9 @@ export const Kapanis: React.FC<P<"kapanis">> = ({ sahne }) => {
               <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: 36 * o, color: RENK.vurgu }}>{sahne.hesap}</div>
             </Belir>
           ) : null}
-          {sahne.hesaplar?.length ? (
+          {sahne.hesaplar?.length && new Set(sahne.hesaplar.map((h) => h.ad)).size === 1 ? (
+            <HesapSeridi platformlar={sahne.hesaplar.map((h) => h.platform)} ad={sahne.hesaplar[0].ad} o={o} bas={Math.round(0.85 * fps)} />
+          ) : sahne.hesaplar?.length ? (
             <div style={{ display: "flex", gap: 14 * o, flexWrap: "wrap", justifyContent: "center", maxWidth: 880 * o, marginTop: -8 * o }}>
               {sahne.hesaplar.map((h, i) => (
                 <Belir key={h.platform} baslangic={Math.round((0.95 + i * 0.12) * fps)} kayma={18}>

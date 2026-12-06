@@ -178,7 +178,10 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
 - Logo yoksa geçici rozet çizilir ve `npm run kontrol` uyarı verir.
 - `logo` verilmezse varsayılan kanal logosu `logo/EnbiyAnaliz-logo-v2.png` kullanılır.
 - Referans tarz: `"cagri": "Takipte *kalın*"` + `"hesaplar": [{"platform": "instagram", "ad": "EnbiyAnaliz"}, …]`
-  (`instagram` | `facebook` | `tiktok` | `x` | `youtube`) → simgeli hesap hapları, sırayla belirir.
+  (`instagram` | `facebook` | `tiktok` | `x` | `youtube`). Adların hepsi aynıysa **hesap şeridi**:
+  çerçeveli kartta büyük simgeler yan yana yaylanarak gelir, altında tek ad (`@EnbiyAnaliz`, 58 px altın),
+  sonra altın vurgu simgeler üzerinde sırayla dolaşır; logo 500 px'e küçülür (2026-12-06, kullanıcı isteği).
+  Adlar farklıysa simgeli hesap hapları sırayla belirir.
   Simgeler Simple Icons (CC0), palete uyarlanmış: koyu yeşil yuvarlak, krem simge.
   Kanalın hesapları (hepsi aynı ad): Instagram, Facebook, TikTok, X, YouTube → **EnbiyAnaliz**.
   Eski alanlar `hesap` (tek satır) ve `platformlar` (simgesiz pil) hâlâ çalışır.
