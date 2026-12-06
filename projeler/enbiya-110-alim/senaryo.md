@@ -1,59 +1,59 @@
-# Senaryo – enbiya-110-alim · Âlim ve el-Alîm (v2)
+# Senaryo – enbiya-110-alim · Saklambaç (SOBE!) – v3
 
-**Tek fikir:** Her olaydan önce işaret gelir, olay gerçekleşir, ardında iz kalır. İnsan görünenden görünmeyeni anladığı ölçüde âlimdir; Allah ise el-Alîm'dir: açığı da gizliyi de hakkıyla bilir.
-**Kullanıcı yönlendirmesi (2026-12-06):** "işaret" ve "iz" eş anlamlı kullanılmaz – işaret geleceğin, iz geçmişin habercisi; örnekler önce doğadan sonra insandan; omurga bir bulmaca (yapboz). Hadis ekranda yok (Buhârî 1039 yalnız arka plan kaynağı).
-**Görsel omurga:** `yapboz` – her örnek önce büyük gelir, sonra tahtadaki yerine oturur (bulut · yaprak · ağaç halkası · doktor · olay yeri); ortadaki parça eksik kalır, el-Alîm sahnesinde ışıkla tamamlanır.
-**Akış sapması:** Kavram videosu; âyet örneklerden sonra (7. sahne) doruk olarak gelir. Tilavetsiz toplam ≈ 59.6 sn.
+**Tek fikir:** Hayat bir saklambaç gibidir: her olay bize bir şey anlatır; anlatılandan anlatılmayanı anladığımız ölçüde âlimiz. Allah ise el-Alîm'dir – O'ndan hiçbir şey gizli kalmaz.
+**Kullanıcı yönlendirmesi (2026-12-06):** "iz" ve "işaret" kelimeleri videoda yok; olaylar tesadüf değil, bir örgüyle gelir (önceden görmeyi sağlar); açılış saklambaç, ana vurgu SOBE!; örnekler önce doğa sonra insan. Hadis ekranda yok (Buhârî 1039 yalnız arka plan kaynağı).
+**Görsel:** Tek dünya – `saklambac` çizimi (ağaç, bulut, kesik ağaç, doktor, olay yeri, iki sıralı kıvrımlı yol). Kamera bu dünyada gezer; büyütecin camında saklı olan görünür; her bulunuşta SOBE! damgası basılır; sonunda altın ip damgaları birbirine bağlar.
+**Akış sapması:** Kavram videosu; âyet doruk olarak 7. sahnede. Tilavetsiz toplam ≈ 59.6 sn.
 
-### 1. Kanca (cizim · ayakkabi-yagmur) – 4.0 sn
-EKRAN: Herkes ıslandı…
-EKRAN: *biri* ıslanmadı. *Neden?*
-SES:   Herkes ıslandı… biri ıslanmadı. Neden?
+### 1. Kanca: saklambaç (cizim · saklambac) – 4.6 sn
+EKRAN: Önüm, arkam, sağım, solum…
+EKRAN: *SOBE!* Onu ne ele verdi?
+SES:   Önüm, arkam, sağım, solum… Sobe! Onu ne ele verdi?
 
-### 2. Üç an (cizim · uc-an) – 7.4 sn
-EKRAN: Önce / *işaret* gelir,
-EKRAN: Sonra / *olay* olur,
-EKRAN: Ardından / *iz* kalır.
-EKRAN: İşaret *geleceği*, iz *geçmişi* haber verir.
-SES:   Önce işaret gelir, sonra olay olur, ardından iz kalır. İşaret geleceği, iz geçmişi haber verir.
+### 2. Küçük ipucu (cizim · saklambac · cizimAdim 2) – 4.0 sn
+EKRAN: Küçücük bir *ayakkabı ucu*.
+EKRAN: Görünen küçük, / anlattığı *büyük*.
+SES:   Küçücük bir ayakkabı ucu. Görünen küçük, anlattığı büyük.
 
-### 3. Doğada (cizim · yapboz) – 6.2 sn
-EKRAN: Doğada da böyle: / sararan *yaprak*, kışın *işaretidir*.
-EKRAN: Ağacın halkaları, / geçen yılların *izidir*.
-SES:   Doğada da böyle: sararan yaprak, kışın işaretidir. Ağacın halkaları, geçen yılların izidir.
+### 3. Hayat bir saklambaç (cizim · saklambac · cizimAdim 4) – 12.0 sn
+EKRAN: Hayat da bir *saklambaç*.
+EKRAN: Bulutun ardında / *yağmur*… *SOBE!*
+EKRAN: Halkaların içinde / *yıllar*… *SOBE!*
+EKRAN: Doktor: küçük bir ayrıntıda / *hastalık*… *SOBE!*
+EKRAN: Usta polis: olay yerinde / *o an*… *SOBE!*
+SES:   Hayat da bir saklambaç. Bulutun ardında yağmur… sobe! Halkaların içinde yıllar… sobe! Doktor için küçük bir ayrıntıda hastalık… sobe! Usta polis için olay yerinde o an… sobe!
 
-### 4. İnsanda (cizim · yapboz · cizimAdim 2) – 8.0 sn
-EKRAN: İnsanda da: / doktor *işaretten* hastalığı sezer.
-EKRAN: Çömez polis izi görür, / *usta* polis olay anını okur.
-EKRAN: *Son parça* nerede?
-SES:   Doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Son parça nerede?
+### 4. Olay örgüsü (cizim · saklambac · cizimAdim 9) – 5.4 sn
+EKRAN: Olaylar tesadüf değil, / birbirine *bağlı*.
+EKRAN: Bulutu okuyan, / şemsiyesini *önceden* alır.
+SES:   Olaylar tesadüf değil, birbirine bağlı. Bulutu okuyan, şemsiyesini önceden alır.
 
-### 5. Bulmaca ve kök (cizim · yapboz · cizimAdim 5) – 6.2 sn
-EKRAN: “Âlim” ile “alâmet” / *aynı kökten* gelir.
-EKRAN: Görünenden görünmeyeni / anladığın ölçüde *âlimsin*.
-SES:   Âlim ile alâmet aynı kökten gelir. Görünenden görünmeyeni anladığın ölçüde âlimsin.
+### 5. Âlim (cizim · saklambac · cizimAdim 11) – 6.0 sn
+EKRAN: “Âlim” ile “alâmet” / *aynı kökten*.
+EKRAN: Anlatılandan anlatılmayanı / anladığımız ölçüde *âlimiz*.
+SES:   Âlim ile alâmet aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz.
 
-### 6. el-Alîm (cizim · yapboz · cizimAdim 7) – 6.0 sn
-EKRAN: Ama bizim bulmacamız / hep *eksik* kalır.
+### 6. el-Alîm (cizim · saklambac · cizimAdim 13) – 5.6 sn
+EKRAN: Biz / *tek tek* ararız…
 EKRAN: Allah ise / *el-Alîm*: her şeyi hakkıyla bilen.
-SES:   Ama bulmacamız hep eksik kalır. Allah ise el-Alîm: her şeyi hakkıyla bilen.
+SES:   Biz tek tek ararız… Allah ise el-Alîm: her şeyi hakkıyla bilen.
 
 ### 7. Âyet (ayet) – 7.0 sn
-EKRAN: pil 110. ÂYET · gece kartı · (Enbiyâ, 21/110) · Arapça ekranda yok
+EKRAN: pil 110. ÂYET · gece kartı · (Enbiyâ, 21/110) · Arapça ekranda yok · vurgu: açığa vurulanını, gizlediğinizi
 MEAL:  "Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir." (Diyanet, Açık Kuran)
 SES:   tilavet (kullanıcıdan) → meal okuması
 SES:   Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir.
 
-### 8. Sonuç (cizim · yapboz · cizimAdim 9) – 5.2 sn
-EKRAN: Görünen de görünmeyen de O'nun *bilgisinde*.
-EKRAN: Sen bugün hangi *işareti* okudun?
-SES:   Görünen de görünmeyen de O'nun bilgisinde. Sen bugün hangi işareti okudun?
+### 8. Sonuç (cizim · saklambac · cizimAdim 15) – 5.4 sn
+EKRAN: O'ndan hiçbir şey *gizli* kalmaz.
+EKRAN: Bugün sen hangi olayda *sobe* dedin?
+SES:   O'ndan hiçbir şey gizli kalmaz. Bugün sen hangi olayda sobe dedin?
 
 ### 9. Dersler (dersler) – 5.6 sn
-EKRAN: Dersler
-EKRAN: İşaretleri oku – Önceden hazırlan.
+EKRAN: Dersler (kartlara SOBE! damgası)
+EKRAN: Tesadüf deme – Olayın anlattığını ara.
 EKRAN: Bilgin sınırlı – Tevazu et.
-SES:   İşaretleri oku: önceden hazırlan. Bilgin sınırlı: tevazu et.
+SES:   Tesadüf deme: olayın anlattığını ara. Bilgin sınırlı: tevazu et.
 
 ### 10. Kapanış (kapanis) – 4.0 sn
 EKRAN: ENBİYÂ SÛRESİ · 110. ÂYET · logo · Takipte kalın · sosyal medya simgeleri @EnbiyAnaliz

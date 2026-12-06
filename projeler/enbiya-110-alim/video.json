@@ -1,5 +1,5 @@
 {
-  "baslik": "Âlim ve el-Alîm – görünenden görünmeyeni anlamak",
+  "baslik": "Âlim ve el-Alîm – Saklambaç (SOBE!)",
   "format": "9:16",
   "muzik": {
     "dosya": "ses/fon-sakin-gecici.m4a",
@@ -10,130 +10,132 @@
   "sahneler": [
     {
       "tur": "cizim",
-      "ad": "Kanca",
+      "ad": "Kanca: saklambaç",
       "rol": "kanca",
-      "cizim": "ayakkabi-yagmur",
+      "cizim": "saklambac",
+      "saniye": 4.6,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ana": "Önüm, arkam,\nsağım, solum…"
+        },
+        {
+          "ana": "*SOBE!*\nOnu ne ele verdi?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Önüm, arkam, sağım, solum… Sobe! Onu ne ele verdi?"
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Küçük ipucu",
+      "rol": "aciklama",
+      "cizim": "saklambac",
       "saniye": 4.0,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
-          "ana": "Herkes ıslandı…"
+          "ana": "Küçücük bir\n*ayakkabı ucu*."
         },
         {
-          "ana": "*biri* ıslanmadı.\n*Neden?*"
+          "ust": "Görünen küçük,",
+          "ana": "anlattığı *büyük*."
         }
       ],
       "seslendirme": {
-        "metin": "Herkes ıslandı… biri ıslanmadı. Neden?"
-      }
-    },
-    {
-      "tur": "cizim",
-      "ad": "Üç an",
-      "rol": "aciklama",
-      "cizim": "uc-an",
-      "saniye": 7.4,
-      "cizimOlcek": 1.1,
-      "adimlar": [
-        {
-          "ust": "Önce",
-          "ana": "*işaret* gelir,"
-        },
-        {
-          "ust": "Sonra",
-          "ana": "*olay* olur,"
-        },
-        {
-          "ust": "Ardından",
-          "ana": "*iz* kalır."
-        },
-        {
-          "ana": "İşaret *geleceği*,\niz *geçmişi* haber verir."
-        }
-      ],
-      "seslendirme": {
-        "metin": "Önce işaret gelir, sonra olay olur, ardından iz kalır. İşaret geleceği, iz geçmişi haber verir."
-      }
-    },
-    {
-      "tur": "cizim",
-      "ad": "Doğada",
-      "rol": "aciklama",
-      "cizim": "yapboz",
-      "saniye": 6.2,
-      "cizimOlcek": 1.12,
-      "adimlar": [
-        {
-          "ust": "Doğada da böyle:",
-          "ana": "sararan *yaprak*,\nkışın *işaretidir*."
-        },
-        {
-          "ust": "Ağacın halkaları,",
-          "ana": "geçen yılların *izidir*."
-        }
-      ],
-      "seslendirme": {
-        "metin": "Doğada da böyle: sararan yaprak, kışın işaretidir. Ağacın halkaları, geçen yılların izidir."
-      }
-    },
-    {
-      "tur": "cizim",
-      "ad": "İnsanda",
-      "rol": "aciklama",
-      "cizim": "yapboz",
-      "saniye": 8.0,
-      "cizimOlcek": 1.12,
-      "adimlar": [
-        {
-          "ust": "İnsanda da:",
-          "ana": "doktor *işaretten*\nhastalığı sezer."
-        },
-        {
-          "ust": "Çömez polis izi görür,",
-          "ana": "*usta* polis olay anını okur."
-        },
-        {
-          "ana": "*Son parça* nerede?"
-        }
-      ],
-      "seslendirme": {
-        "metin": "Doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Son parça nerede?"
+        "metin": "Küçücük bir ayakkabı ucu. Görünen küçük, anlattığı büyük."
       },
       "cizimAdim": 2
     },
     {
       "tur": "cizim",
-      "ad": "Bulmaca ve kök",
+      "ad": "Hayat bir saklambaç",
       "rol": "aciklama",
-      "cizim": "yapboz",
-      "saniye": 6.2,
+      "cizim": "saklambac",
+      "saniye": 12.0,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ana": "Hayat da bir *saklambaç*."
+        },
+        {
+          "ust": "Bulutun ardında",
+          "ana": "*yağmur*… *SOBE!*"
+        },
+        {
+          "ust": "Halkaların içinde",
+          "ana": "*yıllar*… *SOBE!*"
+        },
+        {
+          "ust": "Doktor: küçük bir ayrıntıda",
+          "ana": "*hastalık*… *SOBE!*"
+        },
+        {
+          "ust": "Usta polis: olay yerinde",
+          "ana": "*o an*… *SOBE!*"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Hayat da bir saklambaç. Bulutun ardında yağmur… sobe! Halkaların içinde yıllar… sobe! Doktor için küçük bir ayrıntıda hastalık… sobe! Usta polis için olay yerinde o an… sobe!"
+      },
+      "cizimAdim": 4
+    },
+    {
+      "tur": "cizim",
+      "ad": "Olay örgüsü",
+      "rol": "aciklama",
+      "cizim": "saklambac",
+      "saniye": 5.4,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ust": "Olaylar tesadüf değil,",
+          "ana": "birbirine *bağlı*."
+        },
+        {
+          "ust": "Bulutu okuyan,",
+          "ana": "şemsiyesini *önceden* alır."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Olaylar tesadüf değil, birbirine bağlı. Bulutu okuyan, şemsiyesini önceden alır."
+      },
+      "cizimAdim": 9
+    },
+    {
+      "tur": "cizim",
+      "ad": "Âlim",
+      "rol": "aciklama",
+      "cizim": "saklambac",
+      "saniye": 6.0,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
           "ust": "“Âlim” ile “alâmet”",
-          "ana": "*aynı kökten* gelir."
+          "ana": "*aynı kökten*."
         },
         {
-          "ust": "Görünenden görünmeyeni",
-          "ana": "anladığın ölçüde\n*âlimsin*."
+          "ust": "Anlatılandan anlatılmayanı",
+          "ana": "anladığımız ölçüde *âlimiz*."
         }
       ],
       "seslendirme": {
-        "metin": "Âlim ile alâmet aynı kökten gelir. Görünenden görünmeyeni anladığın ölçüde âlimsin."
+        "metin": "Âlim ile alâmet aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz."
       },
-      "cizimAdim": 5
+      "cizimAdim": 11
     },
     {
       "tur": "cizim",
       "ad": "el-Alîm",
       "rol": "aciklama",
-      "cizim": "yapboz",
-      "saniye": 6.0,
+      "cizim": "saklambac",
+      "saniye": 5.6,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
-          "ust": "Ama bizim bulmacamız",
-          "ana": "hep *eksik* kalır."
+          "ust": "Biz",
+          "ana": "*tek tek* ararız…"
         },
         {
           "ust": "Allah ise",
@@ -141,9 +143,9 @@
         }
       ],
       "seslendirme": {
-        "metin": "Ama bulmacamız hep eksik kalır. Allah ise el-Alîm: her şeyi hakkıyla bilen."
+        "metin": "Biz tek tek ararız… Allah ise el-Alîm: her şeyi hakkıyla bilen."
       },
-      "cizimAdim": 7
+      "cizimAdim": 13
     },
     {
       "tur": "ayet",
@@ -179,21 +181,21 @@
       "tur": "cizim",
       "ad": "Sonuç",
       "rol": "sonuc",
-      "cizim": "yapboz",
-      "saniye": 5.2,
+      "cizim": "saklambac",
+      "saniye": 5.4,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
-          "ana": "Görünen de görünmeyen de\nO'nun *bilgisinde*."
+          "ana": "O'ndan hiçbir şey\n*gizli* kalmaz."
         },
         {
-          "ana": "Sen bugün hangi\n*işareti* okudun?"
+          "ana": "Bugün sen hangi olayda\n*sobe* dedin?"
         }
       ],
       "seslendirme": {
-        "metin": "Görünen de görünmeyen de O'nun bilgisinde. Sen bugün hangi işareti okudun?"
+        "metin": "O'ndan hiçbir şey gizli kalmaz. Bugün sen hangi olayda sobe dedin?"
       },
-      "cizimAdim": 9
+      "cizimAdim": 15
     },
     {
       "tur": "dersler",
@@ -202,8 +204,8 @@
       "baslik": "Dersler",
       "maddeler": [
         {
-          "baslik": "İşaretleri oku",
-          "cumle": "Önceden hazırlan."
+          "baslik": "Tesadüf deme",
+          "cumle": "Olayın anlattığını ara."
         },
         {
           "baslik": "Bilgin sınırlı",
@@ -211,8 +213,9 @@
         }
       ],
       "seslendirme": {
-        "metin": "İşaretleri oku: önceden hazırlan. Bilgin sınırlı: tevazu et."
-      }
+        "metin": "Tesadüf deme: olayın anlattığını ara. Bilgin sınırlı: tevazu et."
+      },
+      "damga": "SOBE!"
     },
     {
       "tur": "kapanis",

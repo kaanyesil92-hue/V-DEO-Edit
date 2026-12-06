@@ -122,3 +122,12 @@ KARAR: ONAY – düzeltmeler uygulandı (kök anlamı birincil kaynaktan teyit e
 - "Allah ise el-Alîm: her şeyi hakkıyla bilen." – önceki denetimde TAMAM (Diyanet 21/4, 21/81).
 - Görsel: figür yok (ayakkabılar, yapboz, nesneler); yıldız ve kandil yok; el-Alîm sahnesinde eksik parça yalnız ışık (simge/yazı yok).
 KARAR: ONAY (v2) – yeni dini bilgi eklenmedi; meal ve Arapça değişmedi.
+
+## v3 senaryo (Saklambaç) – yönetmen ön denetimi (2026-12-06)
+- Kök cümlesi yine yalnız "“Âlim” ile “alâmet” *aynı kökten*." (denetimde sağlam bulunan kısım).
+- "Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz." – kullanıcının kendi cümlesi; "biz" diliyle düşünce, sözlük tanımı değil.
+- "O'ndan hiçbir şey gizli kalmaz." – 21/110'un anlamına dayanır ("gizlediğinizi de bilir"); meal gibi tırnakla verilmez.
+- "Olaylar tesadüf değil, birbirine bağlı." – kullanıcının tezi; dini hüküm cümlesi gibi değil, gözlem/çağrı.
+- "İz" ve "işaret" kelimeleri ekranda ve seste yok (kullanıcı isteği).
+- Görsel: insan figürü/siluet yok (ağaç arkasında yalnız tek ayakkabı ucu; "?" işareti); yıldız ve kandil yok; SOBE! damgası düz çift çerçeveli dikdörtgen.
+KARAR: ONAY (v3) – meal ve Arapça değişmedi; yeni dini bilgi eklenmedi.

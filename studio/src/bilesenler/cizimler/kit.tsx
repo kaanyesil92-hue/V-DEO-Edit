@@ -597,17 +597,18 @@ export const AgacKesiti: React.FC<{ x: number; y: number; s?: number; halka?: nu
 );
 
 /** Spor ayakkabı çifti (yan görünüş, sağa bakar). `islak` 0–1: koyulaşır, damlar, altında su birikir. */
-export const AyakkabiCifti: React.FC<{ x: number; y: number; s?: number; islak?: number; t?: number; kuru?: number }> = ({
+export const AyakkabiCifti: React.FC<{ x: number; y: number; s?: number; islak?: number; t?: number; kuru?: number; tek?: boolean }> = ({
   x,
   y,
   s = 1,
   islak = 0,
   t = 0,
   kuru = 0,
+  tek = false,
 }) => {
   const govde = interpolateColors(islak, [0, 1], ["#2F6B58", "#1B3A31"]);
   const taban = interpolateColors(islak, [0, 1], ["#FFF9EA", "#C9CFC8"]);
-  const tek = (dx: number, dy: number, koyu: number) => (
+  const ayak = (dx: number, dy: number, koyu: number) => (
     <g transform={`translate(${dx} ${dy})`}>
       <path
         d="M -62 18 L -62 -6 Q -60 -28 -36 -30 L -12 -32 Q 2 -50 24 -44 Q 34 -24 52 -14 Q 68 -6 66 10 L 66 18 Z"
@@ -633,8 +634,8 @@ export const AyakkabiCifti: React.FC<{ x: number; y: number; s?: number; islak?:
         </g>
       ) : null}
       {kuru > 0 ? <ellipse cx="0" cy="40" rx={110} ry={16} fill="rgba(240,199,96,0.35)" opacity={kuru} /> : null}
-      {tek(-26, -10, 0.5)}
-      {tek(20, 4, 0)}
+      {tek ? null : ayak(-26, -10, 0.5)}
+      {ayak(20, 4, 0)}
       {islak > 0.3
         ? [-30, 10, 50].map((dx, i) => (
             <ellipse key={i} cx={dx} cy={-30 + ((t * 60 + i * 17) % 60)} rx="4" ry="7" fill="#7FA3B0" opacity={islak * 0.9} />
@@ -712,3 +713,60 @@ export const parcaYolu = (c: number, kenar: [number, number, number, number]) =>
   }
   return d + " Z";
 };
+
+/** "SOBE!" damgası: yuvarlak köşeli çift çerçeve (yıldız/dişli yok). `q` 0–1 iniş (büyükten küçülür). */
+export const SobeDamga: React.FC<{ x: number; y: number; s?: number; aci?: number; q?: number; metin?: string }> = ({
+  x,
+  y,
+  s = 1,
+  aci = -10,
+  q = 1,
+  metin = "SOBE!",
+}) => {
+  if (q <= 0) return null;
+  const olcek = s * (1 + 1.1 * (1 - Math.min(1, q)));
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${olcek})`} opacity={Math.min(1, q * 1.8)}>
+      <rect x="-128" y="-52" width="256" height="104" rx="22" fill="#F6E2AE" stroke={K.altin} strokeWidth="8" filter="drop-shadow(0 10px 16px rgba(120,80,10,0.3))" />
+      <rect x="-114" y="-39" width="228" height="78" rx="14" fill="none" stroke={K.altin} strokeWidth="3" />
+      <text y="21" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize="62" letterSpacing="4" fill={K.altin}>
+        {metin}
+      </text>
+    </g>
+  );
+};
+
+/** Fidan: ince gövde, iki yaprak; `b` 0–1 büyüme. */
+export const Fidan: React.FC<{ x: number; y: number; s?: number; b?: number }> = ({ x, y, s = 1, b = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx="0" cy="6" rx="60" ry="12" fill="#C9A66B" opacity={0.5} />
+    <path d={`M 0 0 L 0 ${-110 * b}`} stroke="#5E8F4E" strokeWidth="9" strokeLinecap="round" />
+    {b > 0.4 ? (
+      <g>
+        <path d={`M 0 ${-70 * b} Q -50 ${-100 * b} -60 ${-60 * b} Q -30 ${-50 * b} 0 ${-70 * b} Z`} fill="#6FA35A" stroke={K.cizgi} strokeWidth="4" />
+        <path d={`M 0 ${-100 * b} Q 50 ${-135 * b} 62 ${-92 * b} Q 30 ${-80 * b} 0 ${-100 * b} Z`} fill="#6FA35A" stroke={K.cizgi} strokeWidth="4" />
+      </g>
+    ) : null}
+  </g>
+);
+
+/** Saat ("o an"): yuvarlak kadran, iki ibre. */
+export const Saat: React.FC<{ x: number; y: number; s?: number; t?: number; parlak?: number }> = ({ x, y, s = 1, t = 0, parlak = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {parlak > 0 ? <circle r={70} fill="rgba(240,199,96,0.35)" opacity={parlak} /> : null}
+    <circle r="46" fill={K.kagit} stroke={K.cizgi} strokeWidth="7" filter="drop-shadow(0 8px 10px rgba(60,45,15,0.2))" />
+    <path d={`M 0 0 L ${Math.sin(t * 0.6) * 22} ${-Math.cos(t * 0.6) * 22}`} stroke={K.cizgi} strokeWidth="7" strokeLinecap="round" />
+    <path d={`M 0 0 L ${Math.sin(t * 3) * 32} ${-Math.cos(t * 3) * 32}`} stroke={K.altin} strokeWidth="5" strokeLinecap="round" />
+    <circle r="6" fill={K.altin} />
+  </g>
+);
+
+/** Kalp ritmi ekranı (doktor): koyu çerçeve, krem ekran; çizgi dışarıdan verilir. */
+export const RitimEkrani: React.FC<{ x: number; y: number; s?: number; children?: React.ReactNode }> = ({ x, y, s = 1, children }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x="-130" y="-90" width="260" height="180" rx="26" fill="#1F4A3E" stroke={K.cizgi} strokeWidth="7" filter="drop-shadow(0 12px 16px rgba(30,40,30,0.25))" />
+    <rect x="-108" y="-68" width="216" height="136" rx="14" fill="#FFF9EA" />
+    <path d="M -40 90 L -60 130 M 40 90 L 60 130 M -80 130 L 80 130" stroke={K.cizgi} strokeWidth="8" strokeLinecap="round" />
+    {children}
+  </g>
+);

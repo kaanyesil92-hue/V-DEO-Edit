@@ -1,5 +1,5 @@
 import React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { Sahne, Zamanlama } from "../sema";
 import { RENK, YAZI } from "../tema";
 import { BASLIK_FONT, MEAL_FONT, MEAL_ITALIK_FONT, ARAPCA_FONT } from "../fontlar";
@@ -109,6 +109,40 @@ export const Alinti: React.FC<P<"alinti">> = ({ sahne, z }) => {
   );
 };
 
+/** Karta basılan damga: büyükten küçülerek "pat" diye iner, sonra hafifçe nefes alır. */
+const KartDamgasi: React.FC<{ metin: string; bas: number; o: number }> = ({ metin, bas, o }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (frame < bas) return null;
+  const q = spring({ frame: frame - bas, fps, config: { damping: 11, mass: 0.5 } });
+  const t = frame / fps;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 22 * o,
+        top: "50%",
+        translate: "0 -50%",
+        rotate: "-10deg",
+        scale: String((1.9 - 0.9 * q) * (1 + 0.035 * Math.sin(t * 3))),
+        opacity: Math.min(1, q * 1.6),
+        padding: `${6 * o}px ${16 * o}px`,
+        borderRadius: 14 * o,
+        border: `${5 * o}px double ${RENK.vurgu}`,
+        background: "#F6E2AE",
+        fontFamily: BASLIK_FONT,
+        fontWeight: 900,
+        fontSize: 40 * o,
+        letterSpacing: 2 * o,
+        color: RENK.vurgu,
+        boxShadow: "0 8px 18px rgba(120,80,10,0.22)",
+      }}
+    >
+      {metin}
+    </div>
+  );
+};
+
 /** DERSLER – en çok üç kart; her kartta kısa başlık ve tek cümle. */
 export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
   const { fps } = useVideoConfig();
@@ -134,7 +168,7 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
           key={i}
           style={{
             alignSelf: "stretch",
-            translate: `0 ${Math.sin(t * 1.1 + i * 1.7) * 6 * o}px`,
+            translate: `${Math.sin(t * 0.8 + i * 2.1) * 5 * o}px ${Math.sin(t * 1.1 + i * 1.7) * 9 * o}px`,
             scale: String(1 - 0.03 * geri),
             opacity: 1 - 0.3 * geri,
           }}
@@ -144,6 +178,7 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
           kayma={30}
           style={{
             alignSelf: "stretch",
+            position: "relative",
             display: "flex",
             gap: 26 * o,
             alignItems: "flex-start",
@@ -155,6 +190,7 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
           }}
         >
           <NumaraRozeti n={i + 1} boyut={58 * o} />
+          {sahne.damga ? <KartDamgasi metin={sahne.damga} bas={baslar[i + 1] + Math.round(0.55 * fps)} o={o} /> : null}
           <div style={{ display: "flex", flexDirection: "column", gap: 8 * o }}>
             <div style={{ fontFamily: BASLIK_FONT, fontWeight: 800, fontSize: YAZI.aciklama * o, color: RENK.vurgu }}>{m.baslik}</div>
             <div style={{ fontFamily: BASLIK_FONT, fontWeight: 500, fontSize: YAZI.aciklama * 0.96 * o, color: RENK.yazi, lineHeight: 1.3 }}>{m.cumle}</div>

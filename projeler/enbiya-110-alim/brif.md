@@ -8,7 +8,7 @@ işaretleri okur, olay anında az sorun yaşar, sonra az izi kalır. Allah ise e
 Kullanıcı kararları: 1. senaryo ("Bir tek o ıslanmadı") + 21/110; hadis **videoda kullanılmaz**, yalnız arka plan kaynağı.
 
 ## Tek fikir
-> Âlim, görünen işaretten görünmeyeni anlar; Allah ise el-Alîm'dir – açığı da gizliyi de hakkıyla bilir.
+> Hayat bir saklambaç gibidir: her olay bize bir şey anlatır; anlatılandan anlatılmayanı anladığımız ölçüde âlimiz. Allah ise el-Alîm'dir – O'ndan hiçbir şey gizli kalmaz (21/110: "…gizlediğinizi de bilir").
 
 ## İzleyici ve duygu
 14 yaş (hava durumuna bakmadan çıkıp ıslanmak, dedektif dizileri) · 70 yaş ("bulut kararınca şemsiyeni al",
@@ -24,42 +24,32 @@ tecrübenin değeri). İzledikten sonra: "İşaretlere dikkat edeyim; bilgim sı
 ## Kanca araştırması (viral kanca kuralı – docs/platform-rehberi.md §1)
 | Damar | Bulgu | Kaynak |
 |---|---|---|
-| Âyetin içinden | Karşıtlık: "açığa vurulanı da… gizlediğinizi de bilir" – görünen / görünmeyen | Enbiyâ 21/110 (Diyanet) |
-| Gündelik karşılık (14 / 70 yaş) | Herkesin ıslandığı bir sağanakta kuru kalan tek kişi; "bulut kararınca şemsiyeni al" öğüdü | kullanıcı örneği; gündelik deneyim |
-| İnsanların sorusu | "Âlim ne demek?", "Alîm ile âlim farkı ne?" | tahmin (arama verisi yok) |
-| Yanılgı / beklenmedik açı | "Âlim = çok kitap okuyan" sanılır; kök ise *işaret/iz* (alâmet) anlamı taşır: âlim, işareti okuyandır | İbn Fâris, Mekâyîsü'l-luga, ع ل م (kaynak-denetçisi birebir doğrular) |
+| Âyetin içinden | "…gizlediğinizi de bilir" – saklanan/gizlenen; saklambaç oyununun özü | 21/110 meali (Diyanet) |
+| Gündelik karşılık (14 / 70 yaş) | "Önüm, arkam, sağım, solum… sobe!" – iki kuşağın da çocukluğundan bildiği tekerleme | ortak kültür |
+| İnsanların sorusu | "Olaylar tesadüf mü?" / "Başıma gelenlerin bir anlamı var mı?" | tahmin (yorumlarda sık sorulan tür) |
+| Yanılgı / beklenmedik açı | Saklanan hep küçük bir ipucu bırakır (ayakkabı ucu) – görünen küçük, anlattığı büyük | kullanıcı fikri (saklambaç, sobe) |
 
 ## Kancalar
 | # | Ekran (≤ 8 kelime) | Ses | Kalıp | Bulgu | Nesne | Merak | Açıklık | Ton | Görsel | 14 yaş | 70 yaş | Viral | Toplam |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Herkes ıslandı… *biri* ıslanmadı. *Neden?* | aynı | karşıtlık + soru | gündelik | yağmur, banklar, tek şemsiye | 5 | 5 | 5 | 5 | 5 | 5 | **5** | **35** |
-| 2 | Âlim, çok okuyan *değil* mi? | aynı | yanılgı | kök | kitap → işaret | 4 | 4 | 4 | 3 | 3 | 4 | 4 | 26 |
-| 3 | Bu ağaç kaç yaşında? Cevap *içinde*. | aynı | soru | örnek | kesik ağaç | 4 | 5 | 5 | 5 | 4 | 4 | 4 | 31 |
-| 4 | Aynı ize bakan iki kişi… *aynı şeyi* görmez. | aynı | karşıtlık | örnek | ayak izi + büyüteç | 4 | 4 | 5 | 4 | 4 | 3 | 4 | 28 |
-| 5 | Bulutlara bakıp ne *anlıyorsun?* | aynı | sen-dili | gündelik | bulut | 3 | 4 | 5 | 4 | 3 | 4 | 3 | 26 |
+| 1 | Önüm, arkam, sağım, solum… SOBE! | aynı + "Onu ne ele verdi?" | gündelik bağ + eksik cümle | tekerleme | ağaç, ayakkabı ucu, büyüteç | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 35 |
+| 2 | Saklanan hep bir şeyi unutur. | aynı | şaşırtan gerçek | ipucu | ağaç + ayakkabı | 4 | 4 | 5 | 5 | 4 | 4 | 4 | 30 |
+| 3 | Bir ayakkabı ucu seni ele verir. | aynı | sen-dili | ipucu | ayakkabı ucu | 4 | 5 | 4 | 5 | 5 | 4 | 4 | 31 |
+| 4 | Hiçbir olay tesadüf değil mi? | aynı | soru | insanların sorusu | bulut | 3 | 4 | 5 | 3 | 3 | 4 | 3 | 25 |
+| 5 | Saklambaçta ebeyi ne kazandırır? | aynı | soru | tekerleme | büyüteç | 3 | 3 | 4 | 4 | 4 | 3 | 3 | 24 |
 
 **En iyi iki:** #1 ve #3 (Viral ≥ 4). Seçilen: #1.
 
 ## İlk 3 saniye kurgusu
 | An | Ekran yazısı | Görsel / hareket | Ses |
 |---|---|---|---|
-| 0,00–0,50 sn | **Herkes ıslandı…** | koyu bulut, eğik yağmur, üç çift ayakkabı ıslanır (damlar, su birikir) | "Herkes ıslandı…" (0,15 sn) |
-| ~1,8 sn | ***biri* ıslanmadı. *Neden?*** | çiftler sola kayar, sağdan 4. çift şemsiye altında kuru gelir; şemsiye "pat" diye açılır, altın hâle | "…biri ıslanmadı. Neden?" |
-| 3,0 sn | merak açık | yağmur sürer, şemsiye altı kuru | – |
-| Cevap | 2. sahne: "Önce işaret gelir…" (bulutu okuyan hazırlandı) | ÖNCE · AN · SONRA / İŞARET · OLAY · İZ şeridi | |
+| 0,00–0,50 sn | **Önüm, arkam, sağım, solum…** | büyüteç ağacın önüne, arkasına, sağına, soluna bakar (kelimelerle aynı ritim) | tekerleme (0,15 sn) |
+| ~1,7–2,0 sn | ***SOBE!*** | ağacın yanından ayakkabı ucu çıkar, büyüteç kilitlenir, SOBE! damgası "pat" iner, ekran sarsılır | "Sobe!" |
+| 3,0 sn | **Onu ne ele verdi?** – merak açık | damga nefes alır | soru |
+| Cevap | 2. sahne: "Küçücük bir ayakkabı ucu." | ayakkabı ucuna yakın çekim | |
 
-## Akış (≈ 54 sn, tilavetle ≈ 60)
-| # | Sahne | Tür | ~sn | İçerik |
-|---|---|---|---|---|
-| 1 | Kanca | cizim `yagmur-semsiye` (kanca) | 4 | yukarıdaki kurgu |
-| 2 | Önce · an · sonra | cizim `once-an-sonra` | 8,5 | bulutu okudu → şemsiyeyi aldı → ıslanmadı → geride iz yok |
-| 3 | Kelimenin kökü | cizim `kok-agaci` | 6,8 | ع-ل-م → alâmet (işaret) → ilim → âlim; "görünen işaretten görünmeyeni anlayan" |
-| 4 | İz okuyanlar | cizim `iz-okuma` | 8,5 | usta polis: iz → olay anı · doktor: küçük işaret · ağaç halkası: yaş |
-| 5 | el-Alîm | cizim `el-alim` | 6,5 | biz işaretten tahmin ederiz · Allah el-Alîm: her şeyi hakkıyla bilir |
-| 6 | Âyet | ayet (kart, Arapçasız) | 7 | 21/110 meal (tilavet gelince uzar) |
-| 7 | Sonuç | cizim `el-alim` (adım 2'den) | 4,6 | görünen de görünmeyen de O'nun bilgisinde · "Sen bugün hangi *işareti* okudun?" |
-| 8 | Dersler | dersler | 6 | İşaretleri oku – Önceden hazırlan. · Bilgin sınırlı – Tevazu et. |
-| 9 | Kapanış | kapanis | 4 | ENBİYÂ SÛRESİ · 110. ÂYET · logo · hesap şeridi · devam yok |
+## Akış (≈ 59,6 sn, tilavetsiz)
+Tek dünya (`saklambac` çizimi, durumlar cizimAdim ile sürer): kanca → küçük ipucu → hayat bir saklambaç (bulut · halkalar · doktor · polis, her biri SOBE!) → olay örgüsü (altın ip, şemsiye önceden açılır) → âlim (ع ل م, ölçü halkası) → el-Alîm (sis aynı anda kalkar) → âyet 21/110 → sonuç ("Bugün sen hangi olayda sobe dedin?") → dersler (SOBE! damgalı) → kapanış. Ayrıntı: senaryo.md.
 
 ## Gerekli kaynaklar
 - [x] Meal: Açık Kuran › Diyanet İşleri 21/110 (2026-12-06): "\"Şüphesiz, Allah sözün açığa vurulanını da bilir,
@@ -76,3 +66,6 @@ tecrübenin değeri). İzledikten sonra: "İşaretlere dikkat edeyim; bilgim sı
 
 ## v2 notu (2026-12-06, izleyici gözü)
 Banklar yerine ayakkabı (insanı figürsüz hissettirir); omurga yapboz; örnekler önce doğa sonra insan; "işaret" ve "iz" ayrı roller (işaret → gelecek, iz → geçmiş). Ayrıntı: senaryo.md.
+
+## v3 notu (2026-12-06, kullanıcı yönlendirmesi)
+"İz" ve "işaret" kelimeleri videoda kullanılmaz; yapboz yerine tek bir saklambaç dünyası; ana vurgu SOBE!; olaylar tesadüf değil, birbirine bağlı (örgüyü gören önceden hazırlanır).

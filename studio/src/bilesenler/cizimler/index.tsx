@@ -7,7 +7,7 @@ import React from "react";
 import { Easing, interpolate, interpolateColors, spring } from "remotion";
 import { ARAPCA_FONT, BASLIK_FONT } from "../../fontlar";
 import type { CizimAdi } from "../../sema";
-import { AgacKesiti, AyakIzi, AyakkabiCifti, Bank, Bildirim, Blok, Bulut, Buyutec, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Kalp, KonusmaBalonu, KumSaati, Muhur, OlayYeriSeridi, parcaYolu, Parsomen, Semsiye, SonraNotu, Steteskop, Terazi, YagmurBulutu, Yaprak, Zarf } from "./kit";
+import { AgacKesiti, AyakIzi, AyakkabiCifti, Bank, Bildirim, Blok, Bulut, Buyutec, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Kalp, KonusmaBalonu, KumSaati, Muhur, OlayYeriSeridi, parcaYolu, Parsomen, RitimEkrani, Saat, SobeDamga, Fidan, Semsiye, SonraNotu, Steteskop, Terazi, YagmurBulutu, Yaprak, Zarf } from "./kit";
 
 export type CizimProps = {
   frame: number;
@@ -1853,6 +1853,389 @@ const Yapboz: Cizim = ({ frame, fps, baslar }) => {
   );
 };
 
+/* ───────────── enbiya-110-alim v3: SAKLAMBAÇ – tek dünya, tek oyun ───────────── */
+
+/** Saklambaç ağacı: kalın gövde, yuvarlak taç. */
+const SaklambacAgaci: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M -64 0 Q -46 -20 -42 -60 L -40 -250 Q 0 -270 40 -250 L 42 -60 Q 46 -20 64 0 Z" fill="#8A5A22" stroke={K.cizgi} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M -16 -40 Q -10 -120 -18 -200 M 14 -70 Q 20 -150 12 -220" stroke="#6E4518" strokeWidth="5" fill="none" strokeLinecap="round" />
+    <g transform={`rotate(${Math.sin(t * 0.7) * 1.2} 0 -260)`} filter="drop-shadow(0 14px 18px rgba(30,50,30,0.22))">
+      <circle cx="-100" cy="-300" r="105" fill="#4F7F46" stroke={K.cizgi} strokeWidth="7" />
+      <circle cx="100" cy="-300" r="105" fill="#4F7F46" stroke={K.cizgi} strokeWidth="7" />
+      <circle cx="0" cy="-370" r="135" fill="#5E8F4E" stroke={K.cizgi} strokeWidth="7" />
+      <circle cx="0" cy="-290" r="110" fill="#5E8F4E" />
+      <path d="M -60 -420 Q -20 -450 30 -440" stroke="#8FBF73" strokeWidth="9" fill="none" strokeLinecap="round" opacity={0.7} />
+    </g>
+  </g>
+);
+
+/** Dünya yerleşimi (dünya koordinatı; iki sıra, kıvrılan bir yol). */
+const DY = {
+  agac: { x: 320, y: 540 },
+  ayakkabi: { x: 352, y: 512 },
+  bulut: { x: 960, y: 220 },
+  halka: { x: 1360, y: 410 },
+  doktor: { x: 1240, y: 960 },
+  polis: { x: 720, y: 980 },
+  yarin: { x: 250, y: 1180 },
+};
+const DAMGALAR = [
+  { x: 470, y: 420 },
+  { x: 1130, y: 120 },
+  { x: 1500, y: 300 },
+  { x: 1400, y: 800 },
+  { x: 900, y: 880 },
+];
+const SISLER = [
+  { x: 250, y: 1080, r: 190, ne: "fidan" },
+  { x: 560, y: 690, r: 130, ne: "kumsaati" },
+  { x: 1080, y: 690, r: 130, ne: "zarf" },
+] as const;
+type Kamera = { x: number; y: number; s: number };
+const KAMERA: Kamera[] = [
+  { x: 330, y: 290, s: 1.12 }, // 0 sayış
+  { x: 345, y: 310, s: 1.12 }, // 1 SOBE
+  { x: 380, y: 470, s: 2.0 }, // 2 ayakkabı ucu
+  { x: 330, y: 290, s: 1.12 }, // 3 görünen küçük
+  { x: 620, y: 330, s: 0.72 }, // 4 hayat da bir saklambaç
+  { x: 960, y: 300, s: 1.0 }, // 5 bulut
+  { x: 1370, y: 360, s: 1.05 }, // 6 halka
+  { x: 1260, y: 930, s: 1.0 }, // 7 doktor
+  { x: 760, y: 960, s: 1.0 }, // 8 polis
+  { x: 830, y: 650, s: 0.52 }, // 9 örgü (genel)
+  { x: 960, y: 330, s: 0.9 }, // 10 bulut + şemsiye
+  { x: 830, y: 650, s: 0.52 }, // 11 kök
+  { x: 830, y: 650, s: 0.52 }, // 12 ölçü
+  { x: 830, y: 650, s: 0.52 }, // 13 tek tek
+  { x: 830, y: 650, s: 0.52 }, // 14 ışık
+  { x: 830, y: 650, s: 0.52 }, // 15 gizli kalmaz
+  { x: 360, y: 330, s: 0.95 }, // 16 sobe dedin?
+];
+
+/**
+ * SAKLAMBAÇ – videonun tamamı tek bir oyun ve tek bir dünyada geçer (durumlar cizimAdim ile sürer):
+ * 0 büyüteç "önüm, arkam, sağım, solum" der gibi dört yana bakar · 1 ağacın yanından ayakkabı ucu
+ * görünür → SOBE! · 2 ayakkabı ucuna yakın çekim · 3 geri çekilir, ağacın ardında büyük "?" ·
+ * 4 kamera geri çekilip yola koyulur · 5–8 büyüteç camında saklı olan görünür: bulutun ardında
+ * yağmur, halkalarda yıllar, ekranda küçük bir ritim kayması, olay yerinde o an → her biri SOBE! ·
+ * 9 genel görünüm, altın ip damgaları birbirine bağlar (olay örgüsü) · 10 ip buluttan şemsiyeye
+ * uzanır, şemsiye önceden açılır · 11 büyük büyüteç, camında ع ل م · 12 çevresindeki ölçü halkası
+ * damgalarla dolar ama tamamlanmaz · 13 sisli köşeler, küçük büyüteç tek tek zıplar · 14 ışık bütün
+ * sisi aynı anda kaldırır · 15 aydınlık dünya · 16 ağaca dönüş, SOBE! nefes alır, "yorumlara yaz".
+ */
+const Saklambac: Cizim = ({ frame, fps, baslar }) => {
+  const t = frame / fps;
+  const S = (i: number) => an(baslar, i);
+  const yerel = (i: number) => (Number.isFinite(S(i)) ? (frame - S(i)) / fps : -Infinity);
+  const giris = S(0) < 0 ? 1 : yay(frame, 0, fps, 16);
+  // kamera: her durumda bir öncekinden yenisine 0,8 sn'de süzülür
+  let kam: Kamera = KAMERA[0];
+  for (let i = 1; i < KAMERA.length; i++) {
+    const y = yerel(i);
+    if (y <= 0) break;
+    const q = Easing.inOut(Easing.cubic)(kp(y / 0.8));
+    kam = { x: lerp(kam.x, KAMERA[i].x, q), y: lerp(kam.y, KAMERA[i].y, q), s: lerp(kam.s, KAMERA[i].s, q) };
+  }
+  const ekran = (wx: number, wy: number) => ({ x: 400 + (wx - kam.x) * kam.s, y: 320 + (wy - kam.y) * kam.s });
+  // SOBE anları (dünya damgaları): 0 ağaç (durum 1), 1–4 örnekler (durum 5–8)
+  const sobeAn = [Number.isFinite(S(1)) ? S(1) + 0.35 * fps : Infinity, ...[5, 6, 7, 8].map((i) => (Number.isFinite(S(i)) ? S(i) + 1.25 * fps : Infinity))];
+  const damgaQ = sobeAn.map((b) => (frame < b ? 0 : spring({ frame: frame - b, fps, config: { damping: 11, mass: 0.55 } })));
+  const sars = sobeAn.reduce((a, b) => {
+    const d = Number.isFinite(b) ? darbe(frame, b, fps) : { sars: 0 };
+    return a + d.sars * (b === sobeAn[0] ? 1.6 : 0.7);
+  }, 0);
+  // ayakkabı ucu: 1. durumdan biraz önce görünür
+  const peek = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.35 * fps, S(1)], [0, 1], { ...klamp, easing: Easing.out(Easing.back(1.6)) }) : 0;
+  // büyüteç (dünya): kancada dört yana bakar, sonra ayakkabıya kilitlenir; 5–8'de örneklere gider
+  const bakis = [
+    { x: 320, y: 590 }, // önüm
+    { x: 320, y: 30 }, // arkam
+    { x: 560, y: 300 }, // sağım
+    { x: 80, y: 300 }, // solum
+  ];
+  let lx = 320;
+  let ly = 300;
+  let lensGor = Math.min(1, giris * 2);
+  {
+    const yb = frame / fps;
+    const k = interpolate(yb, [0.15, 0.55, 0.95, 1.35], [0, 1, 2, 3], klamp);
+    const ki = Math.min(2, Math.floor(k));
+    const ease = Easing.inOut(Easing.cubic)(k - ki);
+    lx = lerp(bakis[ki].x, bakis[ki + 1].x, ease);
+    ly = lerp(bakis[ki].y, bakis[ki + 1].y, ease);
+    if (yb < 0.15) {
+      lx = bakis[0].x;
+      ly = bakis[0].y;
+    }
+    const kilit = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.15 * fps, S(1) + 0.2 * fps], [0, 1], { ...klamp, easing: Easing.out(Easing.cubic) }) : 0;
+    lx = lerp(lx, DY.ayakkabi.x + 30, kilit);
+    ly = lerp(ly, DY.ayakkabi.y - 10, kilit);
+    if (yerel(2) > 0) lensGor *= 1 - kp(yerel(2) / 0.3);
+  }
+  // örneklerde büyütecin yolu: (giriş → bulma noktası)
+  const ornekYol: Record<number, { a: { x: number; y: number }; b: { x: number; y: number } }> = {
+    5: { a: { x: 780, y: 470 }, b: { x: 960, y: 360 } },
+    6: { a: { x: 1180, y: 250 }, b: { x: 1360, y: 400 } },
+    7: { a: { x: 1080, y: 820 }, b: { x: 1290, y: 935 } },
+    8: { a: { x: 520, y: 1120 }, b: { x: 860, y: 1050 } },
+  };
+  let aktifOrnek = -1;
+  for (const i of [5, 6, 7, 8]) {
+    const y = yerel(i);
+    const sonra = yerel(i + 1);
+    if (y > 0 && !(sonra > 0)) aktifOrnek = i;
+  }
+  let lensQ = 0; // bulma ilerlemesi
+  if (aktifOrnek > 0) {
+    const y = yerel(aktifOrnek);
+    const yol = ornekYol[aktifOrnek];
+    const m = Easing.inOut(Easing.cubic)(kp((y - 0.35) / 0.75));
+    lx = lerp(yol.a.x, yol.b.x, m);
+    ly = lerp(yol.a.y, yol.b.y, m);
+    lensGor = kp((y - 0.25) / 0.25);
+    lensQ = kp((y - 0.9) / 0.4);
+  } else if (yerel(5) > 0) {
+    lensGor = 0;
+  }
+  // 13: küçük büyüteç damgalar arasında tek tek zıplar
+  const tektek = yerel(13) > 0 && !(yerel(14) > 0.6);
+  let zx = 0;
+  let zy = 0;
+  if (tektek) {
+    const yy = Math.max(0, yerel(13));
+    const k = (yy * 1.6) % DAMGALAR.length;
+    const ki = Math.floor(k);
+    const sonraki = (ki + 1) % DAMGALAR.length;
+    const f = kp((k - ki) * 2.2);
+    zx = lerp(DAMGALAR[ki].x, DAMGALAR[sonraki].x, Easing.inOut(Easing.cubic)(f));
+    zy = lerp(DAMGALAR[ki].y, DAMGALAR[sonraki].y, Easing.inOut(Easing.cubic)(f)) - Math.sin(f * Math.PI) * 120;
+  }
+  const isik = gel(frame, baslar, 14, fps, 18);
+  const sisKalk = kp(yerel(14) / 1.0);
+  const ip = gecis(frame, baslar, 9, fps, 2.2);
+  const semsiye = gel(frame, baslar, 10, fps, 10);
+  const semsiyeIp = gecis(frame, baslar, 10, fps, 0.8);
+  const kok = gel(frame, baslar, 11, fps, 14) * (1 - gecis(frame, baslar, 13, fps, 0.6));
+  const olcu = gecis(frame, baslar, 12, fps, 2.0);
+  const dunyaSoluk = Math.max(kok * 0.82, 0);
+  const davet = gel(frame, baslar, 16, fps, 12);
+  const soru = gel(frame, baslar, 3, fps, 12) * (1 - gecis(frame, baslar, 4, fps, 0.5));
+  const yagmurBul = yerel(5) > 0 ? kp((yerel(5) - 0.9) / 0.4) : 0;
+  const halkaBul = yerel(6) > 0 ? kp((yerel(6) - 0.8) / 0.8) : 0;
+  const ritimBul = yerel(7) > 0 ? kp((yerel(7) - 0.9) / 0.4) : 0;
+  const anBul = yerel(8) > 0 ? kp((yerel(8) - 0.9) / 0.4) : 0;
+  const damgaOlcek = Math.max(1, 0.62 / kam.s);
+  const kok2 = kok; // ekran katmanı görünürlüğü
+  const lensR = 62;
+
+  // büyüteç camında görünen saklı şey (dünya koordinatı)
+  const saklilar = (
+    <g>
+      {/* bulutun ardındaki yağmur */}
+      {Array.from({ length: 16 }, (_, i) => {
+        const p = (((t * 1.4 + i * 0.173) % 1) + 1) % 1;
+        const x = 820 + ((i * 53) % 290) - p * 30;
+        const y = 300 + 200 * p;
+        return <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 34} stroke="#6F98A6" strokeWidth="6" strokeLinecap="round" />;
+      })}
+      {/* doktor: ritimdeki küçük kayma */}
+      <circle cx={1290} cy={930} r={20 + 4 * Math.sin(t * 6)} fill={K.altin} opacity={0.85} />
+      {/* olay yeri: o an */}
+      <Saat x={860} y={1050} s={0.75} t={t} parlak={1} />
+    </g>
+  );
+
+  return (
+    <g transform={`translate(${sars * 6} ${sars * -4})`}>
+      <defs>
+        <clipPath id="saklambac-lens">
+          <circle cx={lx} cy={ly} r={lensR} />
+        </clipPath>
+        {/* dünya bir pencereden görünür: kenarları yumuşakça kaybolur, yazı alanına taşmaz */}
+        <filter id="saklambac-yumusak" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="22" />
+        </filter>
+        <mask id="saklambac-pencere" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1200" height="1040">
+          <rect x="-10" y="-30" width="820" height="680" rx="60" fill="#FFFFFF" filter="url(#saklambac-yumusak)" />
+        </mask>
+      </defs>
+      {/* el-Alîm ışığı (dünyanın arkasında) */}
+      {isik > 0 ? (
+        <g opacity={Math.min(1, isik * 1.3) * (1 - 0.5 * davet)}>
+          <circle cx={400} cy={320} r={520 * isik} fill="rgba(240,199,96,0.16)" />
+          <circle cx={400} cy={320} r={380 * isik + 6 * Math.sin(t * 1.6)} fill="none" stroke={K.altin} strokeWidth="7" />
+          <circle cx={400} cy={320} r={350 * isik} fill="none" stroke={K.altin} strokeWidth="2" strokeDasharray="4 10" transform={`rotate(${t * 8} 400 320)`} />
+        </g>
+      ) : null}
+      <g mask="url(#saklambac-pencere)">
+      <g opacity={Math.min(1, giris * 1.5) * (1 - dunyaSoluk)} transform={`translate(400 320) scale(${kam.s}) translate(${-kam.x} ${-kam.y})`}>
+        {/* yol: iki sırayı bağlayan kıvrım */}
+        <path d="M 60 560 L 1500 560 Q 1600 560 1600 660 L 1600 1100 Q 1600 1200 1500 1200 L 60 1200" fill="none" stroke="#EADBB8" strokeWidth="40" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 60 560 L 1500 560 Q 1600 560 1600 660 L 1600 1100 Q 1600 1200 1500 1200 L 60 1200" fill="none" stroke="#FFF9EA" strokeWidth="5" strokeDasharray="22 22" strokeLinecap="round" />
+        {/* saklı nesneler (sis kalkınca görünür) */}
+        <g opacity={0.25 + 0.75 * sisKalk}>
+          <Fidan x={DY.yarin.x} y={DY.yarin.y - 20} s={1.1} b={0.3 + 0.7 * sisKalk} />
+          <KumSaati x={560} y={690} s={0.55} t={t} akis={1} />
+          <Zarf x={1080} y={690} s={0.6} acik={sisKalk} parlak={sisKalk} />
+        </g>
+        {/* bulut + (öngörü) şemsiye */}
+        <g transform={`translate(${Math.sin(t * 0.5) * 8} 0)`}>
+          <YagmurBulutu x={DY.bulut.x} y={DY.bulut.y} s={1.0} koyu={1} />
+        </g>
+        {yagmurBul > 0 && aktifOrnek !== 5 ? (
+          <g opacity={0.35}>
+            {[840, 910, 980, 1050].map((x, i) => (
+              <line key={i} x1={x} y1={300 + ((t * 60 + i * 30) % 120)} x2={x - 6} y2={326 + ((t * 60 + i * 30) % 120)} stroke="#6F98A6" strokeWidth="5" strokeLinecap="round" strokeDasharray="6 6" />
+            ))}
+          </g>
+        ) : null}
+        {semsiye > 0 ? (
+          <g>
+            <Halka x={960} y={430} q={semsiyeIp > 0.5 ? kp((semsiyeIp - 0.5) * 2) : 0} />
+            <Semsiye x={960} y={440} s={0.75 * (0.6 + 0.4 * semsiye)} acik={semsiye} aci={-4 + Math.sin(t * 1.1) * 2} />
+          </g>
+        ) : null}
+        {/* kesik ağaç */}
+        <AgacKesiti x={DY.halka.x} y={DY.halka.y} s={0.85} halka={9} sayac={halkaBul * 9} />
+        {halkaBul > 0 ? (
+          <g transform={`translate(1360 300) scale(${spring({ frame: Math.max(0, frame - (S(6) + 1.0 * fps)), fps, config: { damping: 11 } })})`}>
+            <rect x="-82" y="-34" width="164" height="68" rx="34" fill={K.altin} stroke="#FFFDF6" strokeWidth="5" />
+            <text y="16" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize="42" fill="#FFFDF6">
+              {Math.round(halkaBul * 9)} yıl
+            </text>
+          </g>
+        ) : null}
+        {/* doktor: steteskop + ritim ekranı */}
+        <Steteskop x={1060} y={980} s={0.95} aci={-6} />
+        <RitimEkrani x={1300} y={910} s={0.95}>
+          <path d="M -100 10 L -50 10 L -38 -20 L -26 34 L -14 10 L 14 10 L 20 -2 L 30 16 L 40 10 L 100 10" stroke={K.cizgi} strokeWidth="6" fill="none" strokeLinejoin="round" />
+          {ritimBul > 0 ? <circle cx={20} cy={4} r={16 + 4 * Math.sin(t * 6)} fill="none" stroke={K.altin} strokeWidth="5" opacity={ritimBul} /> : null}
+        </RitimEkrani>
+        {/* olay yeri */}
+        <OlayYeriSeridi x={720} y={860} w={480} aci={-6} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <AyakIzi key={i} x={500 + i * 80} y={1150 - i * 22 + (i % 2 ? 14 : -14)} s={0.9} aci={75} />
+        ))}
+        {anBul > 0 && aktifOrnek !== 8 ? <Saat x={860} y={1050} s={0.75} t={t} parlak={anBul} /> : null}
+        {/* saklambaç ağacı ve ayakkabı ucu (ağacın arkasında) */}
+        <AyakkabiCifti x={lerp(298, DY.ayakkabi.x, peek)} y={DY.ayakkabi.y + 4} s={0.72} t={t} tek />
+        <SaklambacAgaci x={DY.agac.x} y={DY.agac.y} t={t} />
+        {soru > 0 ? (
+          <g transform={`translate(${DY.agac.x - 150} 150) scale(${soru})`} opacity={soru}>
+            <circle r={70 + 6 * Math.sin(t * 3)} fill="rgba(240,199,96,0.35)" />
+            <text y="34" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize={100} fill={K.altin}>
+              ?
+            </text>
+          </g>
+        ) : null}
+        {/* sisler */}
+        {SISLER.map((f, i) =>
+          sisKalk < 1 ? (
+            <g key={i} opacity={(1 - sisKalk) * 0.92} transform={`translate(${f.x + Math.sin(t * 0.4 + i) * 12} ${f.y})`}>
+              <ellipse rx={f.r * 1.3} ry={f.r * 0.75} fill="#E7E4DC" />
+              <ellipse cx={-f.r * 0.5} cy={-f.r * 0.3} rx={f.r * 0.8} ry={f.r * 0.55} fill="#EFEDE6" />
+              <ellipse cx={f.r * 0.6} cy={-f.r * 0.2} rx={f.r * 0.7} ry={f.r * 0.5} fill="#EFEDE6" />
+            </g>
+          ) : null,
+        )}
+        {/* olay örgüsü: altın ip */}
+        {ip > 0 ? (
+          <g>
+            <path
+              d={`M ${DAMGALAR.map((d) => `${d.x} ${d.y}`).join(" L ")} L ${DY.yarin.x + 40} ${DY.yarin.y - 140}`}
+              stroke={K.altin}
+              strokeWidth={9}
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              pathLength={1}
+              strokeDasharray="1"
+              strokeDashoffset={1 - ip}
+            />
+            {ip > 0.95 ? (
+              <circle cx={DY.yarin.x + 40} cy={DY.yarin.y - 140} r={22 + 6 * Math.sin(t * 3)} fill={K.altin} opacity={0.8} />
+            ) : null}
+          </g>
+        ) : null}
+        {semsiyeIp > 0 ? (
+          <path d={`M ${DAMGALAR[1].x} ${DAMGALAR[1].y} Q 1160 380 ${960 + 60} 400`} stroke={K.altin} strokeWidth={8} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - semsiyeIp} />
+        ) : null}
+        {/* büyüteç: camında saklı olan görünür */}
+        {lensGor > 0 ? (
+          <g opacity={lensGor}>
+            <g clipPath="url(#saklambac-lens)">
+              <circle cx={lx} cy={ly} r={lensR} fill="rgba(255,249,234,0.85)" />
+              {aktifOrnek > 0 ? <g opacity={lensQ}>{saklilar}</g> : null}
+            </g>
+            <Buyutec x={lx} y={ly} s={0.8} aci={-30} />
+          </g>
+        ) : null}
+        {tektek ? (
+          <g opacity={1 - kp(yerel(14) / 0.6)}>
+            <Buyutec x={zx} y={zy} s={1.0} aci={-30} />
+          </g>
+        ) : null}
+        {/* SOBE! damgaları */}
+        {DAMGALAR.map((d, i) =>
+          damgaQ[i] > 0 ? (
+            <g key={i}>
+              <SobeDamga x={d.x} y={d.y} s={(i === 0 ? 1.0 : 0.8) * damgaOlcek * (i === 0 && davet > 0 ? 1 + 0.06 * Math.sin(t * 4) : 1)} aci={i % 2 ? 8 : -10} q={damgaQ[i]} />
+              {Number.isFinite(sobeAn[i]) ? <Halka x={d.x} y={d.y} q={interpolate(frame, [sobeAn[i] + 2, sobeAn[i] + 0.7 * fps], [0, 1], klamp)} /> : null}
+            </g>
+          ) : null,
+        )}
+      </g>
+      </g>
+      {/* kök: büyük büyüteç, camında ع ل م; ölçü halkası dolar ama tamamlanmaz */}
+      {kok2 > 0 ? (
+        <g opacity={Math.min(1, kok2 * 1.4)}>
+          {DAMGALAR.map((d, i) => {
+            const e = ekran(d.x, d.y);
+            const u = kp((olcu * 1.2 - i * 0.15) / 0.5);
+            if (u <= 0 || u >= 1) return null;
+            return <circle key={i} cx={lerp(e.x, 400, u)} cy={lerp(e.y, 300, u)} r={14} fill={K.altin} />;
+          })}
+          <g transform={`translate(400 300) scale(${0.7 + 0.3 * kok2})`}>
+            <circle r="150" fill="#1F4A3E" stroke={K.altin} strokeWidth="10" filter="drop-shadow(0 16px 22px rgba(30,40,30,0.3))" />
+            <rect x="-22" y="150" width="44" height="170" rx="18" fill="#8A5A22" stroke={K.cizgi} strokeWidth="6" transform="rotate(-30)" />
+            <circle r="128" fill="none" stroke={K.altin} strokeWidth="2" strokeDasharray="4 8" transform={`rotate(${t * 10})`} />
+            <text y="32" textAnchor="middle" fontFamily={ARAPCA_FONT} fontSize="96" fill="#FAF4E4" direction="rtl">
+              ع ل م
+            </text>
+            {olcu > 0 ? (
+              <g>
+                <circle r="178" fill="none" stroke={K.kagitKoyu} strokeWidth="16" />
+                <circle r="178" fill="none" stroke={K.altin} strokeWidth="16" strokeLinecap="round" pathLength={1} strokeDasharray={`${0.78 * olcu} 1`} transform="rotate(-90)" />
+              </g>
+            ) : null}
+          </g>
+          {[
+            { m: "âlim", x: 150 },
+            { m: "alâmet", x: 650 },
+          ].map((b, i) => {
+            const q = kp(kok2 * 1.3 - 0.25 - i * 0.1) * (1 - olcu);
+            return q > 0 ? (
+              <g key={b.m} transform={`translate(${b.x} ${92 + Math.sin(t * 1.3 + i) * 4}) scale(${q})`}>
+                <rect x="-104" y="-44" width="208" height="88" rx="44" fill="#F6E2AE" stroke={K.altin} strokeWidth="7" />
+                <text y="16" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize="46" fill={K.altin}>
+                  {b.m}
+                </text>
+              </g>
+            ) : null;
+          })}
+        </g>
+      ) : null}
+      {/* davet: yorumlara yaz */}
+      {davet > 0 ? (
+        <g opacity={davet} transform={`translate(0 ${(1 - davet) * 20})`}>
+          <Etiket x={560} y={70} metin="yorumlara yaz" boyut={34} altin />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
 export const CIZIMLER: Record<CizimAdi, Cizim> = {
   "etiket-yagmuru": EtiketYagmuru,
   "buyutec-geri": BuyutecGeri,
@@ -1872,4 +2255,5 @@ export const CIZIMLER: Record<CizimAdi, Cizim> = {
   "ayakkabi-yagmur": AyakkabiYagmur,
   "uc-an": UcAn,
   yapboz: Yapboz,
+  saklambac: Saklambac,
 };
