@@ -1,4 +1,4 @@
-# Kalite denetimi – enbiya-110-alim (v4 "Yağmurun hikâyesi – SOBE!") · 3. tur
+# Kalite denetimi – enbiya-110-alim (v4 "Yağmurun hikâyesi – SOBE!") · 3.–4. tur
 
 Tarih: 2026-12-06 · Dosya: `cikti/enbiya-110-alim/enbiya-110-alim-9x16.mp4` (render 16:43, **57,8 sn**, sessiz taslak + geçici müzik)
 Kapsam: 2. turdaki S1b, U3, U4, U5 ve tüm çizim adımlarının okuma süreleri. Seslendirme ve tilavetin olmaması bilinen eksik; KALDI sebebi sayılmadı.
@@ -71,6 +71,17 @@ Düzeltme (sanat-yonetmeni):
 - Buhar SONRA panosu gelir gelmez başlamalı.
 - Sahne süresi artmamalı.
 
+### 4. tur – S6 yeniden denetimi (render 16:56, 57,8 sn; 9,5–14,25 sn arası 0,25 sn arayla) → **DÜZELDİ**
+
+| Pano | Ekranda oturmuş | Not |
+|---|---|---|
+| ÖNCE | ~9,75–10,75 sn | Bulutlar toplanıyor (yakınlaşma sırasında da görünüyor) |
+| AN | ~11,0–11,9 sn | Yağış ve birikintiler görünüyor |
+| SONRA | **~12,25–13,6 sn (~1,35 sn)** | Buhar pano gelir gelmez başlıyor, sahne solana kadar görünüyor. Hedef ≥ 1,2 sn karşılanıyor. |
+
+- Yazı "Önce bulutlar toplanır, / yağmur yağar, toprak kokusu gelir." ~10,25–13,6 sn arasında tam okunur (~3,35 sn).
+- Yazı ile pano arasında çakışma yok. Sert kesme yok: 13,75 sn'de solma, 14,0 sn'de dedektif sahnesi geliyor.
+
 ## Genel bakış (0–13, 32–57,75 sn)
 - Kanca: ayakkabı ucu 3–4 sn'de damganın altında görünüyor.
 - "yorumlara yaz" hapı 47 sn'de yazının üstünde, değmiyor.
@@ -98,6 +109,6 @@ Düzeltme (sanat-yonetmeni):
 ## Ses (yalnız ölçüm, dinlenmedi)
 −18 LUFS, gerçek tepe −7 dBTP. Yalnız müzik olduğu için uygun. Seslendirme, tilavet ve gerçek müzik eklendikten sonra −14 LUFS, ≤ −1 dBTP ve tilavette müziğin sustuğu yeniden ölçülmeli. Sesi dinleyemiyorum, yalnız ölçüyorum.
 
-KALDI sebebi yalnız S6. Okuma süreleri ve 2. turdaki tüm maddeler geçiyor. S6 düzeltilince yalnız 9,5–13,6 sn yeniden denetlenecek. Ses eklenip yeniden render alındığında `npm run kontrol` ve bu denetim tekrarlanmalı (U2, U3).
+S6 4. turda düzeldi; engelleyici sorun kalmadı. Bu karar görüntü içindir (sessiz taslak). Ses eklenip yeniden render alındığında `npm run kontrol` ve bu denetim tekrarlanmalı (U2: tilavette müzik susuyor mu; U3: adım başına okuma süresi).
 
-KARAR: KALDI
+KARAR: GEÇTİ
