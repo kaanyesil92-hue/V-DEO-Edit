@@ -23,7 +23,8 @@ Tarz: `.claude/skills/kuran-ayet-reels/SKILL.md` her aşamada bağlayıcı (akı
 âyet özeti] → Âyet → Açıklama → Sonuç → Dersler → Kapanış).
 
 ## 1. Brif → `icerik-stratejisti`
-Çıktı: `projeler/<proje>/brif.md` (tek fikir, açı, 5+ puanlı kanca, akış, gerekli kaynaklar).
+Çıktı: `projeler/<proje>/brif.md` (tek fikir, açı, **kanca araştırması**, 5+ puanlı kanca (Viral ≥ 4),
+**ilk 3 saniye kurgusu**, akış, gerekli kaynaklar). Viral kanca kuralı: `docs/platform-rehberi.md` §1.
 
 ## 2. Senaryo → `senarist`
 Çıktı: `projeler/<proje>/senaryo.md` (sahne sahne EKRAN/SES/NOT, süre tablosu ≤ 60 sn).
@@ -33,7 +34,7 @@ Tarz: `.claude/skills/kuran-ayet-reels/SKILL.md` her aşamada bağlayıcı (akı
 - DÜZELTME → senariste `dogrulama.md` ile geri gönder, sonra yeniden denetle (en fazla 3 tur; sonra kullanıcıya sor).
 
 ## 4. Kullanıcı onayı  ⛔ KAPI
-Kullanıcıya kısa ve tek mesajda göster: seçilen kanca (+ alternatif), tek fikir, sahne akışı + süre,
+Kullanıcıya kısa ve tek mesajda göster: seçilen kanca (+ alternatif) ve hangi araştırma bulgusundan çıktığı, ilk 3 saniye kurgusu, tek fikir, sahne akışı + süre,
 Arapça metin ve meal (kaynaklarıyla) – "Arapça ve meali siz de kontrol eder misiniz?".
 Onay gelmeden 5. aşamaya geçme. (Kullanıcı "onay sormadan bitir" dediyse bu kapıyı atla ama
 Arapça/meal hatırlatmasını teslimde yap.)

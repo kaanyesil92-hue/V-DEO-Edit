@@ -31,7 +31,13 @@ Görsel
 Akış (her video tek âyet)
 - Kanca → [önceki âyetin iki cümlelik özeti] → Âyet → Açıklama → Sonuç → Dersler (≤ 3) → Kapanış.
   `video.json` karşılığı: `kanca` → `ayet` → `aciklama`/`zincir`/`etiketler`/`karsilastirma` → `sonuc` → `dersler` → `kapanis`.
-- İlk 3 saniyede merak kancası. Seri devamıysa kancadan sonra önceki âyetin iki cümlelik özeti.
+- **Viral kanca (ilk 3 sn) – her videoda zorunlu** (kullanıcı kuralı, 2026-12-06): kanca, verilen
+  konunun kendisinden **araştırılarak bulunur** (âyetteki şaşırtıcı ayrıntı, gündelik karşılığı, insanların
+  o konuda sorduğu soru, yaygın yanılgı); genel kalıp cümle olmaz. ≥ 5 kanca, farklı kalıplardan,
+  "kaydırmayı durdurur mu?" puanıyla; ilk 3 saniye saniye saniye kurgulanır (0,15 sn'de kalın yazı +
+  hareketli nesne + ses, ~2 sn'de ikinci vuruş, merak 3. saniyede açık kalır) ve videoda cevaplanır.
+  Ayrıntı: `docs/platform-rehberi.md` §1. Tıklama tuzağı, korkutma, abartı yok; anlam çarpıtılmaz.
+- Seri devamıysa kancadan sonra önceki âyetin iki cümlelik özeti.
 - Kapanış: sûre adı + âyet no (`kunye`), "Devam edecek: N. âyet" + logo.
   "1/3", "Bölüm 2" gibi numara yok. Serinin son videosunda "devam edecek" yok.
 - Tempo sakin (~80 BPM); her satır rahat okunur.

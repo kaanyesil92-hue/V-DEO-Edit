@@ -56,7 +56,7 @@ kullanıcının son sözü → `CLAUDE.md` → bu dosya.
 
 | # | Tarz becerisindeki sahne | `tur` | ~sn | Not |
 |---|---|---|---|---|
-| 1 | **Kanca** – merak sorusu/olay, 2–3 satır, basit çizim | `kanca` (+`nesne`) | 3–4 | İlk kelime 0,15 sn'de ekranda. |
+| 1 | **Kanca** – konudan araştırılmış viral kanca, 2–3 satır, hareketli çizim | `cizim` (`rol: kanca`) ya da `kanca` | 3–4 | İlk kelime 0,15 sn'de; ~2 sn'de ikinci vuruş; merak 3. sn'de açık (viral kanca kuralı). |
 | 1b | **Önceki âyet özeti** (seri devamıysa) – iki cümle | `kanca` + `ustEtiket: "ÖNCEKİ ÂYETTE"` ya da `aciklama` | 5–6 | Serinin ilk videosunda yok. |
 | 2 | **Âyet** – üstte "SÛRE · N. ÂYET", Arapça anlam bölümleri sırayla, meal aynı sırayla birikir, sonda "(Sûre, no/âyet)" | `ayet` | 10–18 | Tilavet kaydının süresine uzar; bölümler okunuşla eşlenir. |
 | 3 | **Açıklama** – olay, hüküm ya da kavram; şema ve numaralı adımlar | `aciklama` · `zincir` · `etiketler` · `karsilastirma` · `gorsel` (Motion Canvas) | 12–20 | Gerekirse ara kanca ("Peki *neden?*"). |
@@ -81,6 +81,10 @@ Kullanıcının önceki EnbiyAnaliz videoları (tanıtım + Bölüm 1) örnek al
 Ayrıntı: `docs/sahne-katalogu.md` › `cizim`, `ayet` + `kart`, `kapanis`.
 
 ## İzleyici gözü
+
+Viral kanca kuralı (kullanıcı kuralı, 2026-12-06) – her videoda: kanca konunun kendisinden araştırılarak
+bulunur (âyetin içinden, gündelik karşılık, insanların sorusu, yanılgı), ≥ 5 kanca "Viral" puanıyla,
+ilk 3 saniye brifte saniye saniye kurgulanır. Ayrıntı: `docs/platform-rehberi.md` §1.
 
 İki izleyici testi (14 yaş genç / 70 yaş teyze) – kullanıcı isteği, her videoda:
 - İlk 0,5 sn'de **kalın** yazı ekranda; kanca izleyiciye yumuşak bir soru ("Hiç…?"), suçlayıcı değil.

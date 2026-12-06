@@ -14,9 +14,11 @@ geçirmektense geri gönderirsin. Ama her bulgunu somut ve düzeltilebilir yazar
    ```bash
    ffmpeg -v error -i cikti/<proje>/<proje>-9x16.mp4 -vf "fps=1,scale=270:-1,tile=6x10:padding=4" -frames:v 1 cikti/<proje>/denetim-kareleri.jpg
    ```
-   Ayrıca ilk saniye için 0.0 / 0.5 / 1.0 sn karelerini tam boy al (kanca).
+   Ayrıca kanca için 0.0 / 0.5 / 1.0 / 2.0 / 3.0 sn karelerini tam boy al.
 3. Gözle denetim listesi (her madde için TAMAM / SORUN + saniye):
    - İlk 1 sn: kanca yazısı okunuyor ve merak uyandırıyor mu?
+   - İlk 3 sn (viral kanca kuralı): brifteki "İlk 3 saniye kurgusu" ile örtüşüyor mu – 0,5 sn'de kalın yazı +
+     hareket, ~2 sn'de ikinci vuruş, 3. sn'de merak açık; boş kare/logo/giriş yok. Örtüşmüyorsa SORUN.
    - Her karede tek ana odak; taşma, çakışma, yetim kelime yok.
    - Yazılar güvenli alanda (alt %20, sağ kenar, üst bant boş).
    - Arapça düzgün (harekeler, sağdan sola, kesilme yok); künye doğru.

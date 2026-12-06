@@ -43,5 +43,7 @@ NOT:     Kronometre ibresi dönerken cümle gelir; "bir süre" altın.
 ## Ayrıca yaz
 - **Kapak metni** (≤ 5 kelime) önerisi.
 - **Alternatif kanca** (brifteki 2. kanca ile açılış), kullanıcı seçsin diye.
+- **İlk 3 saniye:** brifteki "İlk 3 saniye kurgusu" kanca sahnesine birebir aktarılır (1. adım kalın
+  kanca, ~2 sn'de 2. adım; `ust` satırı yok; ilk adımda cevap verilmez). Değiştirmen gerekirse gerekçesini yaz.
 
 Son mesajında: dosya yolu, toplam süre, açık kalan noktalar (eksik meal/Arapça vb.).

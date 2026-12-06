@@ -186,6 +186,29 @@ v.sahneler.forEach((s, i) => {
   }
 });
 
+// Viral kanca kuralı (kullanıcı kuralı, 2026-12-06; docs/platform-rehberi.md §1).
+{
+  const yer = "viral kanca";
+  const brifYolu = path.join(KOK, "projeler", proje, "brif.md");
+  if (!fs.existsSync(brifYolu)) ekle("UYARI", yer, "brif.md yok – kanca araştırması ve ilk 3 saniye kurgusu brifte olmalı.");
+  else {
+    const brif = fs.readFileSync(brifYolu, "utf8");
+    if (!/^##\s*Kanca araştırması/im.test(brif))
+      ekle("UYARI", yer, "Brifte \"Kanca araştırması\" bölümü yok: kanca konunun kendisinden araştırılarak bulunur.");
+    if (!/^##\s*İlk 3 saniye/im.test(brif)) ekle("UYARI", yer, "Brifte \"İlk 3 saniye kurgusu\" bölümü yok.");
+    const kancaBolumu = brif.split(/^##\s*Kancalar/im)[1]?.split(/^##\s/m)[0] ?? "";
+    const satir = kancaBolumu.split("\n").filter((l) => /^\|\s*\d+\s*\|/.test(l)).length;
+    if (satir < 5) ekle("UYARI", yer, `Brifte ${satir} kanca var; en az 5 kanca yazılıp puanlanır.`);
+    if (!/viral/i.test(kancaBolumu)) ekle("UYARI", yer, "Kanca tablosunda \"Viral\" puanı yok.");
+  }
+  const ilk = v.sahneler[0];
+  if (ilk && ilk.tur === "cizim" && ilk.rol === "kanca") {
+    if (ilk.saniye < 2.5 || ilk.saniye > 5) ekle("UYARI", yer, `Kanca sahnesi ${ilk.saniye} sn; ilk 3 saniye kurgusu için 2,5–5 sn olmalı.`);
+    if (kelime(ilk.adimlar[0].ana) > 8) ekle("UYARI", yer, "Kancanın ilk adımı 8 kelimeden uzun.");
+    if (ilk.adimlar.length < 2) ekle("BİLGİ", yer, "Kancada tek adım var; ~2 sn'de ikinci vuruş (yazı/çizim dönüşümü) önerilir.");
+  }
+}
+
 // Akıştaki rol: çizim sahneleri `rol` alanını taşır (kanca, ozet, aciklama, sonuc, paylas).
 const rolu = (s: Sahne): string => (s.tur === "cizim" ? s.rol : s.tur);
 if (v.sahneler[0] && rolu(v.sahneler[0]) !== "kanca") ekle("UYARI", "akış", "Video bir kanca sahnesiyle başlamalı (ilk 3 sn merak).");

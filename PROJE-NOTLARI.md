@@ -27,6 +27,10 @@ Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
   Lisans uygun olmalı, kanal kuralları aynen geçerli, renkler palete uyarlanır. Liste ve koşullar:
   `docs/beceriler-ve-eklentiler.md` › Hazır kütüphaneler.
 
+- **Viral kanca (2026-12-06, kullanıcı):** "Verdiğim konunun kurgusunu yaparken ilk üç saniye için o konuda
+  bulduğun bir hook ile kurgu yap, video viral olsun ki izlensin – bundan sonraki bütün videolarda."
+  → CLAUDE.md, docs/platform-rehberi.md §1 (Viral kanca kuralı), brif şablonu, ajanlar; `npm run kontrol` denetler.
+
 ## Videolar
 ### Bölüm 1 – Hesap yaklaştı (enbiya-bolum-01-sesli.mp4, 64,4 sn) – TAMAM
 Zincir 9–14:

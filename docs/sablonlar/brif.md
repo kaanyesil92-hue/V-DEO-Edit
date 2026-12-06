@@ -18,16 +18,32 @@ Kim izliyor, izledikten sonra ne hissetsin?
 
 **Önerilen:** … — çünkü …
 
-## Kancalar
-| # | Ekran (≤ 8 kelime) | Ses | Nesne | Merak | Açıklık | Ton | Görsel | Toplam |
-|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
-| 4 | | | | | | | | |
-| 5 | | | | | | | | |
+## Kanca araştırması (viral kanca kuralı – docs/platform-rehberi.md §1)
+| Damar | Bulgu | Kaynak |
+|---|---|---|
+| Âyetin içinden | | (âyetin hangi kelimesi) |
+| Gündelik karşılık (14 / 70 yaş) | | |
+| İnsanların sorusu | | (arama/bağlantı ya da "tahmin") |
+| Yanılgı / beklenmedik açı | | |
 
-**En iyi iki:** #… ve #…
+## Kancalar
+| # | Ekran (≤ 8 kelime) | Ses | Kalıp | Bulgu | Nesne | Merak | Açıklık | Ton | Görsel | 14 yaş | 70 yaş | Viral | Toplam |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | | | | | | |
+| 2 | | | | | | | | | | | | | |
+| 3 | | | | | | | | | | | | | |
+| 4 | | | | | | | | | | | | | |
+| 5 | | | | | | | | | | | | | |
+
+**En iyi iki:** #… ve #… (Viral ≥ 4)
+
+## İlk 3 saniye kurgusu
+| An | Ekran yazısı | Görsel / hareket | Ses |
+|---|---|---|---|
+| 0,00–0,50 sn | (kalın kanca, ≤ 8 kelime) | (ana nesne hareketle girer) | (ilk 0,3 sn'de başlar) |
+| ~1,5–2,5 sn | (ikinci adım) | (çizimde dönüşüm) | |
+| 3,0 sn | merak açık | | |
+| Cevap | (videonun hangi sahnesinde karşılanıyor) | | |
 
 ## Akış taslağı (≤ 60 sn)
 | Sahne | Tür | ~sn | İçerik |

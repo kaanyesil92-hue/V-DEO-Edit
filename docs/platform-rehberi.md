@@ -24,7 +24,31 @@ Kanca kuralları:
 - İlk satır ≤ 8 kelime, büyük yazı, ilk kelime 0,15 sn'de ekranda.
 - Görsel ile kanca birbirini desteklemeli (kum saati + "zaman").
 - Kanca, videonun gerçekten cevapladığı bir soru sormalı (söz verip tutmamak güven kaybettirir).
-- Her video için **en az 5 kanca** yazılır, puanlanır (merak, açıklık, ton uyumu, görselleşebilirlik 1–5), en iyi 2'si kullanıcıya sunulur.
+- Her video için **en az 5 kanca** yazılır, puanlanır (merak, açıklık, ton uyumu, görselleşebilirlik,
+  14 yaş, 70 yaş, **viral** 1–5), en iyi 2'si kullanıcıya sunulur.
+
+### Viral kanca kuralı (kullanıcı kuralı, 2026-12-06 – her videoda zorunlu)
+Amaç: kaydıran parmağı ilk 3 saniyede durdurmak ki video izlensin ve paylaşılsın.
+
+1. **Konudan araştır, kalıptan değil.** Kanca, o videonun konusundan bulunur. Brifte
+   "Kanca araştırması" bölümü yazılır; en az şu dört damar taranır ve her birinden bir bulgu not edilir:
+   - *Âyetin içinden:* şaşırtan kelime/ayrıntı, karşıtlık (ör. "dinliyorlar ama duymuyorlar").
+   - *Gündelik karşılık:* 14 ve 70 yaşın bugün yaşadığı an (bildirim, "tamam tamam", arkadan konuşmak).
+   - *İnsanların sorusu:* bu konuda aratılan / yorumlarda sorulan soru (web erişimi varsa arama yap,
+     kaynağını yaz; yoksa "tahmin" diye işaretle – trend ya da sayı **uydurulmaz**).
+   - *Yaygın yanılgı ya da beklenmedik açı:* "çoğu kişi … sanır, oysa …" (doğruysa ve kaynaklıysa).
+2. **≥ 5 kanca, en az 3 farklı kalıptan** (soru, şaşırtan gerçek, gündelik bağ, karşıtlık, eksik cümle,
+   sen-dili). Puan tablosunda **Viral** sütunu: "ekranda yalnız bunu görsem kaydırmayı bırakır mıyım?"
+   Viral puanı 4'ün altında olan kanca seçilmez.
+3. **İlk 3 saniyenin kurgusu** brifte saniye saniye yazılır ve sahneye birebir uygulanır:
+   - 0,00–0,50 sn: kalın kanca yazısı (≤ 8 kelime) + **hareket eden** ana nesne; ses ilk 0,3 sn'de başlar.
+   - ~1,5–2,5 sn: ikinci vuruş – yazının ikinci adımı ya da çizimde dönüşüm (etiket yapışır, balon
+     yükselir…). Boş/sabit kare, logo, başlık kartı, selam/giriş cümlesi **yok**.
+   - 3,0 sn: merak boşluğu **açık** kalır (cevap henüz verilmez).
+4. **Açık döngü:** kancanın sorusu videoda cevaplanır; son soru/kapanış kancaya göz kırpar (tekrar izlenme).
+5. **Sınır:** EnbiyAnaliz tonu önce gelir – tıklama tuzağı, korkutma, abartı, "kimse bilmiyor",
+   âyetin anlamını çarpıtan iddia yok. Viral = samimi ve güçlü merak.
+6. **Teslimde** kullanıcıya: seçilen kanca + hangi araştırma bulgusundan çıktığı + alternatif.
 
 ## 2. Tutma (retention) yapısı
 
