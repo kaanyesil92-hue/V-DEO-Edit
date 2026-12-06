@@ -48,7 +48,7 @@ tecrübenin değeri). İzledikten sonra: "İşaretlere dikkat edeyim; bilgim sı
 | 3,0 sn | **Onu ne ele verdi?** – merak açık | damga nefes alır | soru |
 | Cevap | 2. sahne: "Küçücük bir ayakkabı ucu." | ayakkabı ucuna yakın çekim | |
 
-## Akış (≈ 59,6 sn, tilavetsiz)
+## Akış (v3: ≈ 59,6 sn · v4: ≈ 58,4 sn, tilavetsiz)
 Tek dünya (`saklambac` çizimi, durumlar cizimAdim ile sürer): kanca → küçük ipucu → hayat bir saklambaç (bulut · halkalar · doktor · polis, her biri SOBE!) → olay örgüsü (altın ip, şemsiye önceden açılır) → âlim (ع ل م, ölçü halkası) → el-Alîm (sis aynı anda kalkar) → âyet 21/110 → sonuç ("Bugün sen hangi olayda sobe dedin?") → dersler (SOBE! damgalı) → kapanış. Ayrıntı: senaryo.md.
 
 ## Gerekli kaynaklar
@@ -69,3 +69,8 @@ Banklar yerine ayakkabı (insanı figürsüz hissettirir); omurga yapboz; örnek
 
 ## v3 notu (2026-12-06, kullanıcı yönlendirmesi)
 "İz" ve "işaret" kelimeleri videoda kullanılmaz; yapboz yerine tek bir saklambaç dünyası; ana vurgu SOBE!; olaylar tesadüf değil, birbirine bağlı (örgüyü gören önceden hazırlanır).
+
+## v4 notu (2026-12-06, kullanıcı yönlendirmesi – "ne alaka" itirazı)
+- Kopuk örnekler (ağaç halkası, doktor, polis) çıkarıldı; tek hikâye: **yağmur**. Kanca aynı (saklambaç, SOBE!), ardından köprü cümlesi: "Kara bulut, yağmurun ayakkabı ucudur."
+- Akış: Kanca (saklambaç) → Yağmurun hikâyesi (ÖNCE · AN · SONRA kare kare) → Dedektif (geçmişi tersten çözer, geleceği önceden görür; iki SOBE!) → Âlim (halkalar + "Âlim, âlem, alâmet: aynı kökten") → el-Alîm (film şeridi; birkaç kare / hepsi) → Âyet 21/110 → Sonuç ("Bize meçhul olan, O'na malûm." · "Bugün sen hangi hikâyeyi çözdün?") → Dersler (Tesadüf deme / Bilgin sınırlı – Allahu a'lem de) → Kapanış.
+- Kancanın merakı ("Onu ne ele verdi?") 2. sahnede cevaplanır: ayakkabı ucu → kara bulutun ucu.

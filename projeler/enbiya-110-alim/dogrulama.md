@@ -131,3 +131,14 @@ KARAR: ONAY (v2) – yeni dini bilgi eklenmedi; meal ve Arapça değişmedi.
 - "İz" ve "işaret" kelimeleri ekranda ve seste yok (kullanıcı isteği).
 - Görsel: insan figürü/siluet yok (ağaç arkasında yalnız tek ayakkabı ucu; "?" işareti); yıldız ve kandil yok; SOBE! damgası düz çift çerçeveli dikdörtgen.
 KARAR: ONAY (v3) – meal ve Arapça değişmedi; yeni dini bilgi eklenmedi.
+
+## v4 senaryo (Yağmurun hikâyesi) – yönetmen ön denetimi (2026-12-06)
+- Kök satırı: "Âlim, âlem, alâmet: aynı kökten." – **âlem** için kaynak: Açık Kuran kök sözlüğü (acikkuran.com/21/107, "lil-âlemîn" kelimesi, kök علم / Ayn-Lam-Mim; "Türkçe'ye girmiş türevler: ilim, alem, âlem, … malum, talim …", 2026-12-06 alındı). Alâmet: önceki denetim. Ekranda kökün anlamı/açıklaması yok, yalnız "aynı kökten".
+- "Bize meçhul olan, O'na malûm." – 21/110 ("gizlediğinizi de bilir") ve 21/4'ün ("O, işitendir, bilendir") anlamına dayanır; meal gibi tırnakla verilmez. "Malûm" aynı kökten (yukarıdaki Açık Kuran listesi).
+- Dersler: "Bilgin sınırlı – Allahu a'lem de." – yaygın Türkçe söz ("en doğrusunu Allah bilir"); dini hüküm değil, tevazu çağrısı.
+- "Olaylar tesadüf değil, bir hikâyenin halkaları." / "Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz." – kullanıcının tezi, "biz" diliyle düşünce cümlesi.
+- Yağmur zinciri (bulut → yağmur → toprak kokusu) ve dedektif örneği gündelik gözlem; dini bilgi iddiası yok.
+- "İz" ve "işaret" kelimeleri ekranda, seste ve çizim yazılarında yok (grep ile denetlendi). Hadis ekranda yok.
+- Görsel: insan figürü/siluet yok (dedektif = şapkalı büyüteç; çömez = gri büyüteç; ayakkabı ucu yalnız nesne); yıldız ve kandil yok; madalyon yuvarlak, içinde yalnız ع ل م harfleri.
+- Ekrandaki tek âyet 21/110; Arapça (Tanzil) ve meal (Açık Kuran › Diyanet) değişmedi.
+KARAR: ONAY (v4)

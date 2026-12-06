@@ -8,6 +8,7 @@ import { Easing, interpolate, interpolateColors, spring } from "remotion";
 import { ARAPCA_FONT, BASLIK_FONT } from "../../fontlar";
 import type { CizimAdi } from "../../sema";
 import { AgacKesiti, AyakIzi, AyakkabiCifti, Bank, Bildirim, Blok, Bulut, Buyutec, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Kalp, KonusmaBalonu, KumSaati, Muhur, OlayYeriSeridi, parcaYolu, Parsomen, RitimEkrani, Saat, SobeDamga, Fidan, Semsiye, SonraNotu, Steteskop, Terazi, YagmurBulutu, Yaprak, Zarf } from "./kit";
+import { HIKAYE_CIZIMLERI } from "./hikaye";
 
 export type CizimProps = {
   frame: number;
@@ -2256,4 +2257,5 @@ export const CIZIMLER: Record<CizimAdi, Cizim> = {
   "uc-an": UcAn,
   yapboz: Yapboz,
   saklambac: Saklambac,
+  ...HIKAYE_CIZIMLERI,
 };

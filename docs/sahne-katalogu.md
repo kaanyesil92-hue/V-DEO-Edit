@@ -144,6 +144,14 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
   tomar değişmez → balonlar yükselir), `gok-balonlar` (6 durum: fısıltı → göğe yükselip ışık olur →
   gökte sakin tomar → hâle → her söz yükselir → boş etiketler). Yeni çizim: `kit.tsx` parçalarıyla
   yaz (Parsomen, Etiket, Muhur, KumSaati, SonraNotu, KonusmaBalonu, Bildirim, Kalp…), `CIZIM_ADLARI`na ekle.
+- Hikâye çizimleri (`cizimler/hikaye.tsx`, enbiya-110-alim v4): ortak `HikayeKaresi` (520×440 kare:
+  `deniz`, `buhar`, `once`, `an`, `sonra`, `fidan`, `agac`) her sahnede tekrar kullanılır →
+  `yagmur-hikayesi` (5 durum: çalı ardında ayakkabı ucu → dağ ardında kara bulut ucu → ÖNCE · AN · SONRA
+  kare kare, kamera gezer), `dedektif` (4 durum: oda; çömez = gri büyüteç; usta = şapkalı büyüteç geçmişi
+  tersten çözer, SOBE!; bulutlar gelir, pencere kapanır, SOBE!), `halkalar` (3 durum: halkalı zincir,
+  ع ل م madalyonu, kesik uç halkalar açılır, ölçü çemberi tamamlanmaz), `film-seridi` (4 durum: birkaç
+  aydınlık kare → bütün şerit aynı anda aydınlanır, geçmiş · şimdi · gelecek; sonuçta 2–3: büyüteç + "yorumlara yaz").
+  Kamera yardımcısı (`kamera`) ve yumuşak pencere maskesi (`Pencere`, id çizim başına ayrı) aynı dosyada.
 - `cizimAdim` (varsayılan 0): çizimi bu durumdan başlatır, önceki durumlar baştan bitmiş görünür.
   Aynı çizim kanca (0), açıklama (0/1) ve sonuçta (4) kullanılınca hikâye kaldığı yerden sürer;
   önceki âyetin özeti de o videonun çiziminden bir dilimle verilir (seri bağı).

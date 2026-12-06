@@ -81,11 +81,17 @@ const kareler = async () => {
   fs.rmSync(klasor, { recursive: true, force: true });
   fs.mkdirSync(klasor, { recursive: true });
   // Her sahneden iki kare: girişten hemen sonra (0,8 sn) ve sahnenin %75'i.
+  // --anlar 5.4,6.2,… verilirse yalnız o saniyeler (ayrıntılı inceleme); yoksa sahne başına iki kare.
+  const ozel = bayrak("anlar", null);
   const anlar = [];
-  z.forEach((s, i) => {
-    anlar.push({ kare: s.baslangic + Math.min(Math.round(0.8 * comp.fps), s.kare - 1), ad: `${i + 1}a` });
-    anlar.push({ kare: s.baslangic + Math.round(s.kare * 0.75), ad: `${i + 1}b` });
-  });
+  if (ozel) {
+    ozel.split(",").forEach((x, i) => anlar.push({ kare: Math.round(Number(x) * comp.fps), ad: `k${String(i + 1).padStart(2, "0")}` }));
+  } else {
+    z.forEach((s, i) => {
+      anlar.push({ kare: s.baslangic + Math.min(Math.round(0.8 * comp.fps), s.kare - 1), ad: `${i + 1}a` });
+      anlar.push({ kare: s.baslangic + Math.round(s.kare * 0.75), ad: `${i + 1}b` });
+    });
+  }
   const dosyalar = [];
   for (const a of anlar) {
     const dosya = path.join(klasor, `${a.ad}-${sn(a.kare, comp.fps)}s.jpg`);
@@ -107,7 +113,7 @@ const kareler = async () => {
   // Temas sayfası (contact sheet): tüm kareler tek görselde.
   const sutun = 4;
   const satir = Math.ceil(dosyalar.length / sutun);
-  const sayfa = path.join(cikti, "kareler.jpg");
+  const sayfa = path.join(cikti, ozel ? "kareler-ozel.jpg" : "kareler.jpg");
   execFileSync("ffmpeg", [
     "-v", "error", "-y",
     "-pattern_type", "glob", "-i", path.join(klasor, "*.jpg"),

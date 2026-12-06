@@ -1,59 +1,55 @@
-# Senaryo – enbiya-110-alim · Saklambaç (SOBE!) – v3
+# Senaryo – enbiya-110-alim · Yağmurun hikâyesi (SOBE!) – v4
 
-**Tek fikir:** Hayat bir saklambaç gibidir: her olay bize bir şey anlatır; anlatılandan anlatılmayanı anladığımız ölçüde âlimiz. Allah ise el-Alîm'dir – O'ndan hiçbir şey gizli kalmaz.
-**Kullanıcı yönlendirmesi (2026-12-06):** "iz" ve "işaret" kelimeleri videoda yok; olaylar tesadüf değil, bir örgüyle gelir (önceden görmeyi sağlar); açılış saklambaç, ana vurgu SOBE!; örnekler önce doğa sonra insan. Hadis ekranda yok (Buhârî 1039 yalnız arka plan kaynağı).
-**Görsel:** Tek dünya – `saklambac` çizimi (ağaç, bulut, kesik ağaç, doktor, olay yeri, iki sıralı kıvrımlı yol). Kamera bu dünyada gezer; büyütecin camında saklı olan görünür; her bulunuşta SOBE! damgası basılır; sonunda altın ip damgaları birbirine bağlar.
-**Akış sapması:** Kavram videosu; âyet doruk olarak 7. sahnede. Tilavetsiz toplam ≈ 59.6 sn.
+**Tek fikir:** Olaylar tesadüf değil, bir hikâyenin halkalarıdır. Bir halkasını gören geçmişini de geleceğini de çözer; anlatılandan anlatılmayanı anladığımız ölçüde âlimiz. Allah ise el-Alîm'dir: hikâyenin tamamını bilir.
+**Kullanıcı yönlendirmesi (2026-12-06):** örnekler birbirinden kopuk olmasın; tek hikâye (kara bulut → yağmur → toprak kokusu) bulmaca gibi adım adım çözülsün; dedektif olay yerinden geçmişi ve geleceği çıkarsın. "İz" ve "işaret" kelimeleri yok. Hadis ekranda yok (Buhârî 1039 yalnız arka plan).
+**Görsel:** Her sahnede aynı hikâye kareleri (`hikaye.tsx` › HikayeKaresi): 2. sahnede tek tek gezilir, dedektif odasında tersten okunur (SONRA ← AN ← ÖNCE), âlim sahnesinde zincir halkası olur, el-Alîm sahnesinde uzun film şeridinin aydınlık üç karesidir.
+**Akış sapması:** Kavram videosu; âyet doruk olarak 6. sahnede. Tilavetsiz toplam ≈ 58.4 sn.
 
 ### 1. Kanca: saklambaç (cizim · saklambac) – 4.6 sn
 EKRAN: Önüm, arkam, sağım, solum…
 EKRAN: *SOBE!* Onu ne ele verdi?
 SES:   Önüm, arkam, sağım, solum… Sobe! Onu ne ele verdi?
 
-### 2. Küçük ipucu (cizim · saklambac · cizimAdim 2) – 4.0 sn
-EKRAN: Küçücük bir *ayakkabı ucu*.
-EKRAN: Görünen küçük, / anlattığı *büyük*.
-SES:   Küçücük bir ayakkabı ucu. Görünen küçük, anlattığı büyük.
+### 2. Yağmurun hikâyesi (cizim · yagmur-hikayesi) – 9.0 sn
+EKRAN: Olaylar da *saklambaç* oynar:
+EKRAN: Kara bulut, / yağmurun *ayakkabı ucudur*.
+EKRAN: Önce / bulutlar *toplanır*,
+EKRAN: sonra / yağmur *yağar*,
+EKRAN: ardından / toprak kokusu *yükselir*.
+SES:   Olaylar da saklambaç oynar. Kara bulut, yağmurun ayakkabı ucudur. Önce bulutlar toplanır, sonra yağmur yağar, ardından toprak kokusu yükselir.
 
-### 3. Hayat bir saklambaç (cizim · saklambac · cizimAdim 4) – 12.0 sn
-EKRAN: Hayat da bir *saklambaç*.
-EKRAN: Bulutun ardında / *yağmur*… *SOBE!*
-EKRAN: Halkaların içinde / *yıllar*… *SOBE!*
-EKRAN: Doktor: küçük bir ayrıntıda / *hastalık*… *SOBE!*
-EKRAN: Usta polis: olay yerinde / *o an*… *SOBE!*
-SES:   Hayat da bir saklambaç. Bulutun ardında yağmur… sobe! Halkaların içinde yıllar… sobe! Doktor için küçük bir ayrıntıda hastalık… sobe! Usta polis için olay yerinde o an… sobe!
+### 3. Dedektif (cizim · dedektif) – 10.6 sn
+EKRAN: Şimdi dedektif olalım: / yer *ıslak*, pencere *açık*.
+EKRAN: Çömez / yalnız *ıslaklığı* görür.
+EKRAN: Usta geçmişi çözer: / yağmur içeri dolmuş. *SOBE!*
+EKRAN: Bulutlar yine geliyor: / pencereyi kapat! *SOBE!*
+SES:   Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez yalnız ıslaklığı görür. Usta geçmişi çözer: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!
 
-### 4. Olay örgüsü (cizim · saklambac · cizimAdim 9) – 5.4 sn
-EKRAN: Olaylar tesadüf değil, / birbirine *bağlı*.
-EKRAN: Bulutu okuyan, / şemsiyesini *önceden* alır.
-SES:   Olaylar tesadüf değil, birbirine bağlı. Bulutu okuyan, şemsiyesini önceden alır.
-
-### 5. Âlim (cizim · saklambac · cizimAdim 11) – 6.0 sn
-EKRAN: “Âlim” ile “alâmet” / *aynı kökten*.
+### 4. Âlim (cizim · halkalar) – 7.6 sn
+EKRAN: Olaylar tesadüf değil, / bir hikâyenin *halkaları*.
+EKRAN: Âlim, âlem, alâmet: / *aynı kökten*.
 EKRAN: Anlatılandan anlatılmayanı / anladığımız ölçüde *âlimiz*.
-SES:   Âlim ile alâmet aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz.
+SES:   Olaylar tesadüf değil, bir hikâyenin halkaları. Âlim, âlem, alâmet: aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz.
 
-### 6. el-Alîm (cizim · saklambac · cizimAdim 13) – 5.6 sn
-EKRAN: Biz / *tek tek* ararız…
-EKRAN: Allah ise / *el-Alîm*: her şeyi hakkıyla bilen.
-SES:   Biz tek tek ararız… Allah ise el-Alîm: her şeyi hakkıyla bilen.
+### 5. el-Alîm (cizim · film-seridi) – 5.8 sn
+EKRAN: Biz hikâyenin / *birkaç karesini* görürüz.
+EKRAN: Allah ise / *el-Alîm*: hepsini hakkıyla bilir.
+SES:   Biz hikâyenin birkaç karesini görürüz. Allah ise el-Alîm: hepsini hakkıyla bilir.
 
-### 7. Âyet (ayet) – 7.0 sn
-EKRAN: pil 110. ÂYET · gece kartı · (Enbiyâ, 21/110) · Arapça ekranda yok · vurgu: açığa vurulanını, gizlediğinizi
-MEAL:  "Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir." (Diyanet, Açık Kuran)
-SES:   tilavet (kullanıcıdan) → meal okuması
+### 6. Âyet (ayet) – 7.0 sn
+EKRAN (meal): "Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir."
+KÜNYE: (Enbiyâ, 21/110)
 SES:   Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir.
 
-### 8. Sonuç (cizim · saklambac · cizimAdim 15) – 5.4 sn
-EKRAN: O'ndan hiçbir şey *gizli* kalmaz.
-EKRAN: Bugün sen hangi olayda *sobe* dedin?
-SES:   O'ndan hiçbir şey gizli kalmaz. Bugün sen hangi olayda sobe dedin?
+### 7. Sonuç (cizim · film-seridi · cizimAdim 2) – 5.0 sn
+EKRAN: Bize meçhul olan, *O'na malûm*.
+EKRAN: Bugün sen hangi *hikâyeyi* çözdün?
+SES:   Bize meçhul olan, O'na malûm. Bugün sen hangi hikâyeyi çözdün?
 
-### 9. Dersler (dersler) – 5.6 sn
-EKRAN: Dersler (kartlara SOBE! damgası)
-EKRAN: Tesadüf deme – Olayın anlattığını ara.
-EKRAN: Bilgin sınırlı – Tevazu et.
-SES:   Tesadüf deme: olayın anlattığını ara. Bilgin sınırlı: tevazu et.
+### 8. Dersler (dersler) – 4.8 sn
+EKRAN: Tesadüf deme – Hikâyeyi oku.
+EKRAN: Bilgin sınırlı – Allahu a'lem de.
+SES:   Tesadüf deme: hikâyeyi oku. Bilgin sınırlı: Allahu a'lem de.
 
-### 10. Kapanış (kapanis) – 4.0 sn
-EKRAN: ENBİYÂ SÛRESİ · 110. ÂYET · logo · Takipte kalın · sosyal medya simgeleri @EnbiyAnaliz
+### 9. Kapanış (kapanis) – 4.0 sn
+EKRAN: ENBİYÂ SÛRESİ · 110. ÂYET · Takipte *kalın* · logo + hesaplar
