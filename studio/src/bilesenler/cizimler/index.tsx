@@ -1206,7 +1206,7 @@ const KokAgaci: Cizim = ({ frame, fps, baslar }) => {
   const parla = gel(frame, baslar, 1, fps, 13);
   const iz = gecis(frame, baslar, 1, fps, 1.2);
   const dallar = [
-    { m: "alâmet", alt: "işaret · iz", x: 145, y: 200, d: "M 400 470 C 400 360 200 340 160 250" },
+    { m: "alâmet", alt: "işaret", x: 145, y: 200, d: "M 400 470 C 400 360 200 340 160 250" },
     { m: "ilim", alt: "bilgi", x: 400, y: 95, d: "M 400 470 C 400 360 400 260 400 150" },
     { m: "âlim", alt: "bilen", x: 655, y: 200, d: "M 400 470 C 400 360 600 340 640 250" },
   ];
