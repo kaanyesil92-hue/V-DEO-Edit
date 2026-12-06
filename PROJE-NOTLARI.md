@@ -122,6 +122,13 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Enbiyâ 5'e 4'ün özeti ("Fısıltılarına cevap geldi: Rabbim her sözü bilir.") ve kancada "Üç etiket daha…".
 - Bekleyen: tilavet kayıtları (21/2+3 başı, 3 devamı, 21/4, 21/5), Enbiyâ 1'deki ElevenLabs sesi + onay, gerçek müzik.
 
+### Âlim ve el-Alîm (enbiya-110-alim, 2026-12-06) – GÖRÜNTÜ TAMAM, SES BEKLİYOR
+- Tek başına kavram videosu, âyet Enbiyâ 21/110 ("…sözün açığa vurulanını da bilir, gizlediğinizi de bilir."). 58,0 sn (tilavetsiz).
+- Kanca: "Herkes ıslandı… biri ıslanmadı. Neden?" (yağmur + şemsiye; kullanıcının örneğinden). Akış: önce·an·sonra → kök (ع ل م) → iz okuyanlar (polis, doktor, ağaç halkası) → el-Alîm → âyet → sonuç → dersler → kapanış.
+- Kullanıcı isteği: hadis ekranda yok (Buhârî 1039 yalnız arka plan). Kaplumbağa örneği çıkarıldı (tek ana nesne, süre).
+- Kaynak denetimi: kökün temel anlamı "işaret, iz" (İbn Fâris) birincil kaynaktan birebir doğrulanamadı → ekranda yalnız "aynı kökten · alâmet: işaret"; "âlim = işareti okuyan" tanım değil yorum olarak verildi.
+- Bekleyen: kullanıcının paylaşacağı metin, tilavet 21/110, seslendirme onayı, gerçek müzik. Tilavetle 60 sn aşılabilir.
+
 ## Yeni üretim altyapısı (2026-12-02)
 - Remotion tabanlı şablon motoru: `studio/`. Her video `projeler/<proje>/video.json` tarifi.
 - Ajan ekibi `.claude/agents/` (stratejist, senarist, kaynak denetçisi, sanat yönetmeni,

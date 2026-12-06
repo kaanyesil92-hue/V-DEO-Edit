@@ -4,28 +4,10 @@
  * eskisi soluklaşır. Yeni çizim eklemek: bu dosyaya bileşen + CIZIMLER kaydı + sema.ts listesi.
  */
 import React from "react";
-import { Easing, interpolate, spring } from "remotion";
-import { BASLIK_FONT } from "../../fontlar";
+import { Easing, interpolate, interpolateColors, spring } from "remotion";
+import { ARAPCA_FONT, BASLIK_FONT } from "../../fontlar";
 import type { CizimAdi } from "../../sema";
-import {
-  Bildirim,
-  Blok,
-  Buyutec,
-  Bulut,
-  Etiket,
-  IsaretRozeti,
-  K,
-  KagitUcak,
-  Kalkan,
-  Kalp,
-  KonusmaBalonu,
-  KumSaati,
-  Muhur,
-  Parsomen,
-  SonraNotu,
-  Terazi,
-  Zarf,
-} from "./kit";
+import { AgacKesiti, AyakIzi, Bank, Bildirim, Blok, Bulut, Buyutec, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Kalp, KonusmaBalonu, KumSaati, Muhur, Parsomen, Semsiye, SonraNotu, Steteskop, Terazi, YagmurBulutu, Zarf } from "./kit";
 
 export type CizimProps = {
   frame: number;
@@ -1082,6 +1064,326 @@ const GokBalonlar: Cizim = ({ frame, fps, baslar }) => {
   );
 };
 
+
+/** Eğik yağmur çizgileri; `koru` verilirse şemsiyenin altı kuru kalır. */
+const Yagmur: React.FC<{ t: number; op: number; y0?: number; y1?: number; koru?: { x: number; y: number; w: number } | null }> = ({
+  t,
+  op,
+  y0 = 170,
+  y1 = 600,
+  koru = null,
+}) => {
+  if (op <= 0.01) return null;
+  return (
+    <g opacity={op}>
+      {Array.from({ length: 46 }, (_, i) => {
+        const hiz = 1.25 + (i % 5) * 0.12;
+        const p = (((t * hiz + i * 0.137) % 1) + 1) % 1;
+        const y = y0 + (y1 - y0) * p;
+        const x = 30 + ((i * 97.3) % 740) - (y - y0) * 0.18;
+        if (koru && x > koru.x - koru.w && x < koru.x + koru.w && y > koru.y) return null;
+        return <line key={i} x1={x} y1={y} x2={x - 7} y2={y + 34} stroke="#7FA3B0" strokeWidth="5" strokeLinecap="round" opacity={0.75} />;
+      })}
+    </g>
+  );
+};
+
+/** KANCA: sağanak dört bankı ıslatır; 2. adımda dördüncünün üstünde şemsiye açılır, altı kuru kalır. */
+const YagmurSemsiye: Cizim = ({ frame, fps, baslar }) => {
+  const t = frame / fps;
+  const giris = yay(frame, 0, fps, 16);
+  const acBas = Number.isFinite(an(baslar, 1)) ? an(baslar, 1) + Math.round(0.1 * fps) : Infinity;
+  const acik = Number.isFinite(acBas) ? yay(frame, acBas, fps, 10, 0.6) : 0;
+  const d = Number.isFinite(acBas) ? darbe(frame, acBas, fps) : { halka: 0, sars: 0 };
+  const islak = interpolate(frame, [0.2 * fps, 1.6 * fps], [0.15, 1], klamp);
+  const banklar = [120, 290, 460, 650];
+  return (
+    <g transform={`translate(${d.sars * 5} ${d.sars * -3})`}>
+      <g opacity={Math.min(1, giris * 1.5)} transform={`translate(${Math.sin(t * 0.6) * 10} ${(1 - giris) * -40})`}>
+        <YagmurBulutu x={400} y={120} s={1.45} koyu={1} />
+      </g>
+      <Yagmur t={t} op={Math.min(1, giris * 1.6)} koru={acik > 0.4 ? { x: 650, y: 300, w: 150 * acik } : null} />
+      {banklar.map((x, i) => {
+        const kuru = i === 3 ? acik : 0;
+        return (
+          <g key={i} opacity={Math.min(1, giris * 1.5)}>
+            {i === 3 && acik > 0 ? <ellipse cx={x} cy={500} rx={150} ry={90} fill="rgba(240,199,96,0.22)" opacity={acik} /> : null}
+            <Bank x={x} y={470} s={0.95} islak={islak * (1 - kuru)} t={t} />
+          </g>
+        );
+      })}
+      <Halka x={650} y={300} q={d.halka} />
+      {acik > 0 ? <Semsiye x={650} y={300 + Math.sin(t * 1.4) * 3} s={0.95 * (0.7 + 0.3 * acik)} acik={acik} aci={-4 + Math.sin(t * 1.1) * 2} /> : null}
+    </g>
+  );
+};
+
+/** Önce · an · sonra şeridi (altta üç durak). */
+const Serit: React.FC<{ etkin: number; dolu: number }> = ({ etkin, dolu }) => {
+  const xs = [200, 400, 600];
+  const adlar = ["ÖNCE", "AN", "SONRA"];
+  return (
+    <g>
+      <line x1="200" x2="600" y1="600" y2="600" stroke={K.kagitKoyu} strokeWidth="8" strokeLinecap="round" />
+      <line x1="200" x2={200 + 400 * dolu} y1="600" y2="600" stroke={K.altin} strokeWidth="8" strokeLinecap="round" />
+      {xs.map((x, i) => {
+        const on = Math.max(0, Math.min(1, etkin - i + 1));
+        return (
+          <g key={i}>
+            <circle cx={x} cy="600" r={14 + 6 * on} fill={interpolateColors(on, [0, 1], [K.kagitKoyu, K.altin])} stroke="#FFFDF6" strokeWidth="4" />
+            <text x={x} y="560" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={800} fontSize="30" letterSpacing="2" fill={interpolateColors(on, [0, 1], [K.gri, K.cizgi])}>
+              {adlar[i]}
+            </text>
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/**
+ * ÖNCE · AN · SONRA: 0 bulut toplanır, büyüteç işareti okur · 1 kapalı şemsiye alınır (✓) ·
+ * 2 yağmur başlar, şemsiye açılır, bank kuru · 3 yağmur diner, güneş; geride az iz.
+ */
+const OnceAnSonra: Cizim = ({ frame, fps, baslar }) => {
+  const t = frame / fps;
+  const giris = yay(frame, 0, fps, 16);
+  const koyu = ilerle(frame, 0.1 * fps, 1.4 * fps);
+  const al = gel(frame, baslar, 1, fps, 12);
+  const yagis = gecis(frame, baslar, 2, fps, 0.5);
+  const acik = gel(frame, baslar, 2, fps, 10);
+  const din = gecis(frame, baslar, 3, fps, 1.0);
+  const buyutecGit = Math.max(gecis(frame, baslar, 1, fps, 0.6), 0);
+  const etkin = 1 + yagis + din;
+  const dolu = yagis * 0.5 + din * 0.5;
+  return (
+    <g>
+      <g opacity={Math.min(1, giris * 1.5)} transform={`translate(${Math.sin(t * 0.6) * 8} ${(1 - giris) * -30 - din * 40})`}>
+        <g opacity={1 - din * 0.85}>
+          <YagmurBulutu x={400} y={120} s={lerp(0.9, 1.25, koyu)} koyu={koyu} />
+        </g>
+      </g>
+      {din > 0 ? (
+        <g opacity={din}>
+          <circle cx="620" cy="110" r={70 + 6 * Math.sin(t * 2)} fill="rgba(240,199,96,0.3)" />
+          <circle cx="620" cy="110" r="48" fill="#F0C760" stroke={K.altin} strokeWidth="5" />
+        </g>
+      ) : null}
+      {/* işaret okuyan büyüteç */}
+      <g opacity={1 - buyutecGit}>
+        <Buyutec x={lerp(700, 560, giris) + Math.sin(t * 1.5) * 6} y={150 + buyutecGit * 60} s={0.55} aci={-30} />
+        <circle cx={lerp(700, 560, giris)} cy={150} r={60 + 30 * ((t * 0.8) % 1)} fill="none" stroke={K.altin} strokeWidth="5" opacity={(1 - ((t * 0.8) % 1)) * 0.7 * giris} />
+      </g>
+      <Yagmur t={t} op={yagis * (1 - din)} y0={200} y1={520} koru={acik > 0.4 ? { x: 400, y: 300, w: 150 * acik } : null} />
+      <Bank x={400} y={450} s={0.95} islak={0} t={t} />
+      {din > 0
+        ? [250, 560].map((x, i) => <ellipse key={i} cx={x} cy={510} rx={50 * (1 - din * 0.6)} ry={9} fill="#9DB4BC" opacity={0.5 * (1 - din * 0.5)} />)
+        : null}
+      {al > 0 ? (
+        <g>
+          <Semsiye
+            x={lerp(lerp(700, 400, al), 400, acik)}
+            y={lerp(lerp(360, 300, al), 300, acik) + Math.sin(t * 1.4) * 3}
+            s={0.95 * (0.85 + 0.15 * acik)}
+            acik={acik * (1 - din * 0.85)}
+            aci={lerp(lerp(30, 0, al), -3, acik)}
+          />
+          {acik < 0.2 ? <IsaretRozeti x={520} y={210} s={0.8 * al} ciz={al} /> : null}
+        </g>
+      ) : null}
+      <g opacity={Math.min(1, giris * 1.5)}>
+        <Serit etkin={etkin} dolu={dolu} />
+      </g>
+    </g>
+  );
+};
+
+/** KÖK: ع ل م harfleri köke yerleşir, üç dal büyür: alâmet · ilim · âlim. 2. adımda âlim parlar, alâmetten âlime iz okunur. */
+const KokAgaci: Cizim = ({ frame, fps, baslar }) => {
+  const t = frame / fps;
+  const giris = yay(frame, 0, fps, 15);
+  const dal = ilerle(frame, 0.25 * fps, 1.1 * fps);
+  const parla = gel(frame, baslar, 1, fps, 13);
+  const iz = gecis(frame, baslar, 1, fps, 1.2);
+  const dallar = [
+    { m: "alâmet", alt: "işaret · iz", x: 145, y: 200, d: "M 400 470 C 400 360 200 340 160 250" },
+    { m: "ilim", alt: "bilgi", x: 400, y: 95, d: "M 400 470 C 400 360 400 260 400 150" },
+    { m: "âlim", alt: "bilen", x: 655, y: 200, d: "M 400 470 C 400 360 600 340 640 250" },
+  ];
+  return (
+    <g>
+      {dallar.map((b, i) => {
+        const q = Math.max(0, Math.min(1, dal * 1.4 - i * 0.2));
+        const vurgu = i === 0 ? 1 - parla * 0.4 : i === 2 ? parla : 0.25;
+        return (
+          <g key={i}>
+            <path d={b.d} stroke="#8A5A22" strokeWidth="14" fill="none" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - q} />
+            {q > 0.85 ? (
+              <g transform={`translate(${b.x} ${b.y + Math.sin(t * 1.3 + i) * 4}) scale(${Math.min(1, (q - 0.85) / 0.15)})`}>
+                <rect x="-125" y="-58" width="250" height="116" rx="58" fill={interpolateColors(vurgu, [0, 1], ["#FFFDF6", "#F6E2AE"])} stroke={interpolateColors(vurgu, [0, 1], [K.cizgi, K.altin])} strokeWidth="6" filter="drop-shadow(0 10px 14px rgba(60,45,15,0.2))" />
+                <text y="2" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize="54" fill={interpolateColors(vurgu, [0, 1], [K.cizgi, K.altin])}>
+                  {b.m}
+                </text>
+                <text y="42" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={700} fontSize="30" fill={K.ikincil}>
+                  {b.alt}
+                </text>
+              </g>
+            ) : null}
+          </g>
+        );
+      })}
+      {/* alâmetten âlime: iz okuyan nokta */}
+      {iz > 0 && iz < 1 ? <circle cx={lerp(200, 600, iz)} cy={280 - Math.sin(iz * Math.PI) * 100} r="12" fill={K.altin} /> : null}
+      {iz > 0 ? (
+        <path d="M 200 280 Q 400 80 600 280" stroke={K.altin} strokeWidth="5" strokeDasharray="10 12" fill="none" opacity={0.8} pathLength={1} strokeDashoffset={0} style={{ clipPath: "none" }} />
+      ) : null}
+      {/* kök madalyonu */}
+      <g opacity={Math.min(1, giris * 1.5)} transform={`translate(400 ${520 + (1 - giris) * 40}) scale(${0.9 + 0.1 * giris})`}>
+        <circle r="112" fill="#1F4A3E" stroke={K.altin} strokeWidth="8" filter="drop-shadow(0 14px 18px rgba(30,40,30,0.3))" />
+        <circle r="92" fill="none" stroke={K.altin} strokeWidth="2" strokeDasharray="4 7" />
+        <text y="26" textAnchor="middle" fontFamily={ARAPCA_FONT} fontSize="78" fill="#FAF4E4" direction="rtl">
+          ع ل م
+        </text>
+      </g>
+    </g>
+  );
+};
+
+/** İZ OKUMA: 0 ayak izleri – gri büyüteç ilk izde kalır, altın büyüteç izi sürer, olay yeri belirir ·
+ *  1 steteskop + nabız çizgisi, küçük altın işaret · 2 kesik ağaç, halkalar sayılır. */
+const IzOkuma: Cizim = ({ frame, fps, baslar }) => {
+  const t = frame / fps;
+  const giris = yay(frame, 0, fps, 15);
+  const s1 = gecis(frame, baslar, 1, fps, 0.7);
+  const s2 = gecis(frame, baslar, 2, fps, 0.7);
+  const izler = Array.from({ length: 7 }, (_, i) => ({ x: 80 + i * 90, y: 510 - i * 56 + (i % 2 ? 24 : -24), a: 38 }));
+  const surus = interpolate(frame, [0.6 * fps, (an(baslar, 1) === Infinity ? 3 * fps : an(baslar, 1) - 0.2 * fps)], [0, 1], { ...klamp, easing: Easing.inOut(Easing.cubic) });
+  const k = surus * (izler.length - 1);
+  const ki = Math.min(izler.length - 2, Math.floor(k));
+  const bx = lerp(izler[ki].x, izler[ki + 1].x, k - ki);
+  const by = lerp(izler[ki].y, izler[ki + 1].y, k - ki);
+  const nabizCiz = gecis(frame, baslar, 1, fps, 1.4);
+  const sayac = Number.isFinite(an(baslar, 2)) ? interpolate(frame, [an(baslar, 2) + 0.3 * fps, an(baslar, 2) + 2.2 * fps], [0, 9], klamp) : 0;
+  return (
+    <g>
+      {/* 0: izler */}
+      <g opacity={(1 - s1) * Math.min(1, giris * 1.5)} transform={`translate(${-s1 * 200} 0)`}>
+        {izler.map((p, i) => (
+          <AyakIzi key={i} x={p.x} y={p.y} s={1.55} aci={p.a} op={Math.min(1, Math.max(0, (frame / fps - 0.1 - i * 0.07) * 4))} />
+        ))}
+        {surus > 0.95 ? (
+          <g>
+            <circle cx={705} cy={95} r={52 + 6 * Math.sin(t * 3)} fill="none" stroke={K.altin} strokeWidth="6" strokeDasharray="10 8" />
+            <circle cx={705} cy={95} r={14} fill={K.altin} />
+          </g>
+        ) : null}
+        <path d={`M ${izler[6].x} ${izler[6].y} L 705 95`} stroke={K.altin} strokeWidth="5" strokeDasharray="10 10" opacity={surus > 0.9 ? 0.8 : 0} />
+        <Buyutec x={izler[0].x + 40} y={izler[0].y - 40} s={0.68} aci={-20} soluk={1} />
+        <Buyutec x={bx + 50} y={by - 50} s={0.82} aci={-30} />
+      </g>
+      {/* 1: steteskop + nabız */}
+      {s1 > 0 ? (
+        <g opacity={s1 * (1 - s2)} transform={`translate(${(1 - s1) * 200 - s2 * 200} 0)`}>
+          <Steteskop x={240} y={330} s={1.3} aci={-8} />
+          <path
+            d="M 380 400 L 460 400 L 480 360 L 505 450 L 530 330 L 555 420 L 575 400 L 720 400"
+            stroke={K.altin}
+            strokeWidth="7"
+            fill="none"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            pathLength={1}
+            strokeDasharray="1"
+            strokeDashoffset={1 - nabizCiz}
+          />
+          {nabizCiz > 0.6 ? <circle cx="530" cy="330" r={14 + 6 * Math.sin(t * 5)} fill={K.altin} opacity={0.9} /> : null}
+          {nabizCiz > 0.6 ? <circle cx="530" cy="330" r={34 + 10 * ((t * 1.2) % 1)} fill="none" stroke={K.altin} strokeWidth="4" opacity={1 - ((t * 1.2) % 1)} /> : null}
+        </g>
+      ) : null}
+      {/* 2: ağaç halkaları */}
+      {s2 > 0 ? (
+        <g opacity={s2} transform={`translate(${(1 - s2) * 200} 0)`}>
+          <AgacKesiti x={400} y={300} s={1.4} halka={9} sayac={sayac} />
+          <g transform={`translate(640 110) scale(${0.9 + 0.1 * Math.sin(t * 3)})`}>
+            <circle r="56" fill={K.altin} stroke="#FFFDF6" strokeWidth="6" filter="drop-shadow(0 10px 12px rgba(60,45,15,0.25))" />
+            <text y="20" textAnchor="middle" fontFamily={BASLIK_FONT} fontWeight={900} fontSize="56" fill="#FFFDF6">
+              {Math.floor(sayac)}
+            </text>
+          </g>
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
+/**
+ * el-ALÎM: 0 bulut, iz, ağaç simgeleri yarım (görünmeyen kısım kesik çizgi), büyüteç "tahmin" ·
+ * 1 büyük ışık halkası her şeyi kuşatır, kesik kısımlar tamamlanır · 2 halka nefes alır, simgeler
+ * içinde döner · 3 ortada küçük büyüteç parlar (izleyiciye davet).
+ */
+const ElAlim: Cizim = ({ frame, fps, baslar }) => {
+  const t = frame / fps;
+  const giris = yay(frame, 0, fps, 15);
+  const isik = gel(frame, baslar, 1, fps, 16);
+  const don = gecis(frame, baslar, 2, fps, 1.5);
+  const davet = gel(frame, baslar, 3, fps, 12);
+  const simgeler = [0, 1, 2];
+  const yer = (i: number) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3 + don * t * 0.25;
+    const r = lerp(0, 190, isik);
+    const sira = [
+      [135, 250],
+      [400, 250],
+      [665, 250],
+    ][i];
+    return [lerp(sira[0], 400 + r * Math.cos(a), isik), lerp(sira[1], 300 + r * Math.sin(a), isik)];
+  };
+  return (
+    <g>
+      {isik > 0 ? (
+        <g opacity={Math.min(1, isik * 1.3)}>
+          <circle cx="400" cy="300" r={300 * isik} fill="rgba(240,199,96,0.16)" />
+          <circle cx="400" cy="300" r={275 * isik + 6 * Math.sin(t * 1.6)} fill="none" stroke={K.altin} strokeWidth="8" />
+          <circle cx="400" cy="300" r={250 * isik} fill="none" stroke={K.altin} strokeWidth="2" strokeDasharray="4 9" />
+        </g>
+      ) : null}
+      {simgeler.map((i) => {
+        const [x, y] = yer(i);
+        const tam = isik; // görünmeyen yarı tamamlanır
+        return (
+          <g key={i} opacity={Math.min(1, giris * 1.5)} transform={`translate(${x} ${y + Math.sin(t * 1.3 + i) * 4}) scale(${0.95 - 0.25 * isik})`}>
+            <g clipPath={undefined}>
+              {i === 0 ? <YagmurBulutu x={0} y={30} s={0.6} koyu={0.6} /> : null}
+              {i === 1 ? (
+                <g>
+                  <AyakIzi x={-30} y={20} s={1.4} aci={20} />
+                  <AyakIzi x={30} y={-20} s={1.4} aci={20} op={tam} />
+                  {tam < 1 ? <ellipse cx={30} cy={-20} rx="22" ry="52" fill="none" stroke={K.griKoyu} strokeWidth="4" strokeDasharray="8 8" opacity={1 - tam} transform="rotate(20 30 -20)" /> : null}
+                </g>
+              ) : null}
+              {i === 2 ? <AgacKesiti x={0} y={-10} s={0.55} halka={7} sayac={tam * 7} /> : null}
+            </g>
+            {tam < 1 ? (
+              <circle r="120" fill="none" stroke={K.griKoyu} strokeWidth="4" strokeDasharray="6 10" opacity={0.5 * (1 - tam)} />
+            ) : null}
+          </g>
+        );
+      })}
+      {/* biz: tahmin eden büyüteç */}
+      <g opacity={(1 - isik) * Math.min(1, giris * 1.5)}>
+        <Buyutec x={lerp(150, 650, (Math.sin(t * 0.9) + 1) / 2)} y={450} s={0.72} aci={-25} />
+        <Etiket x={400} y={575} metin="tahmin" boyut={46} soluk={0.5} />
+      </g>
+      {davet > 0 ? (
+        <g transform={`translate(400 300) scale(${davet})`}>
+          <circle r={70 + 6 * Math.sin(t * 3)} fill="rgba(240,199,96,0.35)" />
+          <Buyutec x={0} y={-10} s={0.45} aci={-25} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
 export const CIZIMLER: Record<CizimAdi, Cizim> = {
   "etiket-yagmuru": EtiketYagmuru,
   "buyutec-geri": BuyutecGeri,
@@ -1093,4 +1395,9 @@ export const CIZIMLER: Record<CizimAdi, Cizim> = {
   "tomar-bildirim": TomarBildirim,
   fisilti: Fisilti,
   "gok-balonlar": GokBalonlar,
+  "yagmur-semsiye": YagmurSemsiye,
+  "once-an-sonra": OnceAnSonra,
+  "kok-agaci": KokAgaci,
+  "iz-okuma": IzOkuma,
+  "el-alim": ElAlim,
 };

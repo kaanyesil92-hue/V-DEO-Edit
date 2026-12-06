@@ -498,3 +498,100 @@ export const Kalp: React.FC<{ x: number; y: number; s?: number; aci?: number; so
     </g>
   );
 };
+
+/** Yağmur bulutu: `koyu` 0–1 açık griden koyu gri-yeşile; altı düz. */
+export const YagmurBulutu: React.FC<{ x: number; y: number; s?: number; koyu?: number }> = ({ x, y, s = 1, koyu = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} filter="drop-shadow(0 12px 16px rgba(40,50,45,0.22))">
+    <path
+      d="M -190 50 Q -230 50 -230 10 Q -230 -36 -176 -40 Q -170 -96 -108 -100 Q -76 -150 -10 -138 Q 50 -168 100 -116 Q 170 -126 186 -60 Q 236 -50 232 0 Q 232 50 186 50 Z"
+      fill={interpolateColors(koyu, [0, 1], ["#ECEAE2", "#6F7E77"])}
+      stroke={K.cizgi}
+      strokeWidth="6"
+      strokeLinejoin="round"
+    />
+    <path d="M -150 -30 Q -120 -70 -70 -66" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" fill="none" opacity={0.5 - 0.3 * koyu} />
+  </g>
+);
+
+/** Şemsiye: `acik` 0–1 (kapalıyken dik ince gövde). Kubbe koyu yeşil, altın kenar. */
+export const Semsiye: React.FC<{ x: number; y: number; s?: number; aci?: number; acik?: number }> = ({ x, y, s = 1, aci = 0, acik = 1 }) => {
+  const w = 20 + 150 * acik; // yarı genişlik
+  const h = 120 - 30 * acik;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`} filter="drop-shadow(0 12px 14px rgba(30,40,30,0.25))">
+      <path d={`M 0 ${-h} L 0 150 Q 0 176 -24 176 Q -44 176 -44 156`} stroke="#8A5A22" strokeWidth="10" fill="none" strokeLinecap="round" />
+      <path
+        d={`M ${-w} 0 Q ${-w} ${-h} 0 ${-h} Q ${w} ${-h} ${w} 0 Q ${w * 0.66} ${-18 * acik} ${w / 3} 0 Q 0 ${-18 * acik} ${-w / 3} 0 Q ${-w * 0.66} ${-18 * acik} ${-w} 0 Z`}
+        fill="#1F4A3E"
+        stroke={K.altin}
+        strokeWidth="6"
+        strokeLinejoin="round"
+      />
+      {acik > 0.3 ? (
+        <path d={`M ${-w / 3} 0 Q ${-w / 4} ${-h * 0.7} 0 ${-h} M ${w / 3} 0 Q ${w / 4} ${-h * 0.7} 0 ${-h}`} stroke={K.altin} strokeWidth="3" fill="none" opacity={0.6 * acik} />
+      ) : null}
+      <circle cx="0" cy={-h - 8} r="8" fill={K.altin} />
+    </g>
+  );
+};
+
+/** Park bankı (yan görünüş). `islak` 0–1 altına su birikintisi, oturağa damlalar. */
+export const Bank: React.FC<{ x: number; y: number; s?: number; islak?: number; t?: number }> = ({ x, y, s = 1, islak = 0, t = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {islak > 0 ? <ellipse cx="0" cy="62" rx={30 + 70 * islak} ry={8 + 8 * islak} fill="#9DB4BC" opacity={0.6} /> : null}
+    <rect x="-72" y="-46" width="144" height="16" rx="6" fill="#B07A3A" stroke={K.cizgi} strokeWidth="5" />
+    <rect x="-80" y="-6" width="160" height="16" rx="6" fill="#B07A3A" stroke={K.cizgi} strokeWidth="5" />
+    <path d="M -60 10 L -66 60 M 60 10 L 66 60 M -56 -30 L -56 -6 M 56 -30 L 56 -6" stroke={K.cizgi} strokeWidth="7" strokeLinecap="round" />
+    {islak > 0.2
+      ? [-40, 0, 40].map((dx, i) => (
+          <ellipse key={i} cx={dx} cy={-14 + ((t * 40 + i * 13) % 26)} rx="4" ry="6" fill="#7FA3B0" opacity={islak * 0.9} />
+        ))
+      : null}
+  </g>
+);
+
+/** Ayakkabı izi (taban), `aci` yönü. */
+export const AyakIzi: React.FC<{ x: number; y: number; s?: number; aci?: number; op?: number }> = ({ x, y, s = 1, aci = 0, op = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`} opacity={op}>
+    <path d="M -14 -40 Q 0 -52 14 -40 Q 18 -18 12 0 Q 8 10 -8 10 Q -16 0 -16 -18 Z" fill="#8A6A44" opacity="0.85" />
+    <ellipse cx="0" cy="30" rx="12" ry="14" fill="#8A6A44" opacity="0.85" />
+  </g>
+);
+
+/** Steteskop: kulaklık + hortum + göğüs parçası. */
+export const Steteskop: React.FC<{ x: number; y: number; s?: number; aci?: number }> = ({ x, y, s = 1, aci = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`} filter="drop-shadow(0 12px 14px rgba(30,40,30,0.22))" fill="none" strokeLinecap="round">
+    <path d="M -70 -150 Q -80 -60 0 -40 Q 80 -60 70 -150" stroke={K.cizgi} strokeWidth="12" />
+    <circle cx="-70" cy="-156" r="12" fill={K.altin} stroke={K.cizgi} strokeWidth="4" />
+    <circle cx="70" cy="-156" r="12" fill={K.altin} stroke={K.cizgi} strokeWidth="4" />
+    <path d="M 0 -40 Q 0 40 60 60 Q 130 80 120 140" stroke="#1F4A3E" strokeWidth="12" />
+    <circle cx="120" cy="164" r="34" fill="#D9D6CC" stroke={K.cizgi} strokeWidth="7" />
+    <circle cx="120" cy="164" r="18" fill="#FFFDF6" stroke={K.altin} strokeWidth="4" />
+  </g>
+);
+
+/** Kesik ağaç gövdesi (üstten halkalar). `sayac` 0..halka kaç halkanın altınla belirdiği. */
+export const AgacKesiti: React.FC<{ x: number; y: number; s?: number; halka?: number; sayac?: number }> = ({ x, y, s = 1, halka = 9, sayac = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} filter="drop-shadow(0 14px 16px rgba(60,45,15,0.25))">
+    <path d="M -190 0 L -190 110 Q 0 170 190 110 L 190 0" fill="#8A5A22" stroke={K.cizgi} strokeWidth="6" />
+    <ellipse cx="0" cy="0" rx="190" ry="110" fill="#E9C98E" stroke={K.cizgi} strokeWidth="6" />
+    {Array.from({ length: halka }, (_, i) => {
+      const k = (i + 1) / (halka + 1);
+      const yandi = sayac >= i + 1 ? 1 : Math.max(0, sayac - i);
+      return (
+        <ellipse
+          key={i}
+          cx={3 * Math.sin(i)}
+          cy={2 * Math.cos(i)}
+          rx={190 * k}
+          ry={110 * k}
+          fill="none"
+          stroke={interpolateColors(yandi, [0, 1], ["#B98A4E", K.altin])}
+          strokeWidth={3 + 3 * yandi}
+          opacity={0.7 + 0.3 * yandi}
+        />
+      );
+    })}
+    <circle r="6" fill="#8A5A22" />
+  </g>
+);

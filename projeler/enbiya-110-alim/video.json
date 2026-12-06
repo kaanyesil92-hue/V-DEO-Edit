@@ -1,0 +1,220 @@
+{
+  "baslik": "Âlim ve el-Alîm – görünenden görünmeyeni anlamak",
+  "format": "9:16",
+  "muzik": {
+    "dosya": "ses/fon-sakin-gecici.m4a",
+    "seviye": 1
+  },
+  "altyazi": false,
+  "filigran": true,
+  "sahneler": [
+    {
+      "tur": "cizim",
+      "ad": "Kanca",
+      "rol": "kanca",
+      "cizim": "yagmur-semsiye",
+      "saniye": 4.0,
+      "adimlar": [
+        {
+          "ana": "Herkes ıslandı…"
+        },
+        {
+          "ana": "*biri* ıslanmadı.\n*Neden?*"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Herkes ıslandı… biri ıslanmadı. Neden?"
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Önce · an · sonra",
+      "rol": "aciklama",
+      "cizim": "once-an-sonra",
+      "saniye": 8.2,
+      "adimlar": [
+        {
+          "ust": "Yağmurdan önce",
+          "ana": "bulutlara *baktı*."
+        },
+        {
+          "ust": "İşareti okudu,",
+          "ana": "*şemsiyesini* aldı."
+        },
+        {
+          "ust": "Yağmur gelince",
+          "ana": "*ıslanmadı*."
+        },
+        {
+          "ust": "Sonra da",
+          "ana": "geride *az iz* kaldı."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Yağmurdan önce bulutlara baktı. İşareti okudu, şemsiyesini aldı. Yağmur gelince ıslanmadı. Sonra da geride az iz kaldı."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Kelimenin kökü",
+      "rol": "aciklama",
+      "cizim": "kok-agaci",
+      "saniye": 8.0,
+      "adimlar": [
+        {
+          "ust": "“Âlim” ile “alâmet”",
+          "ana": "*aynı kökten*.\nAlâmet: *işaret*."
+        },
+        {
+          "ust": "Bu kök şunu düşündürür:",
+          "ana": "âlim, *işareti* okuyup\nardındakini *anlar*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Âlim ile alâmet aynı kökten; alâmet, işaret demek. Bu kök şunu düşündürür: âlim, işareti okuyup ardındakini anlar."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "İz okuyanlar",
+      "rol": "aciklama",
+      "cizim": "iz-okuma",
+      "saniye": 9.0,
+      "adimlar": [
+        {
+          "ust": "Çömez polis izi görür,",
+          "ana": "*usta* polis olay anını okur."
+        },
+        {
+          "ust": "Doktor,",
+          "ana": "küçük bir *işaretten*\nhastalığı sezer."
+        },
+        {
+          "ust": "Kesik ağaç,",
+          "ana": "halkalarıyla *yaşını* söyler."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Çömez polis izi görür, usta polis olay anını okur. Doktor, küçük bir işaretten hastalığı sezer. Kesik ağaç, halkalarıyla yaşını söyler."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "el-Alîm",
+      "rol": "aciklama",
+      "cizim": "el-alim",
+      "saniye": 6.0,
+      "adimlar": [
+        {
+          "ust": "Ama biz",
+          "ana": "işaretten *tahmin* ederiz."
+        },
+        {
+          "ust": "Allah ise",
+          "ana": "*el-Alîm*: her şeyi\nhakkıyla bilen."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Ama biz işaretten tahmin ederiz. Allah ise el-Alîm: her şeyi hakkıyla bilen."
+      }
+    },
+    {
+      "tur": "ayet",
+      "ad": "Âyet",
+      "saniye": 7.0,
+      "sureAdi": "Enbiyâ",
+      "ayetNo": 110,
+      "arapca": [
+        "إِنَّهُۥ يَعْلَمُ ٱلْجَهْرَ مِنَ ٱلْقَوْلِ",
+        "وَيَعْلَمُ مَا تَكْتُمُونَ"
+      ],
+      "meal": [
+        "\"Şüphesiz, Allah sözün açığa vurulanını da bilir,",
+        "gizlediğinizi de bilir.\""
+      ],
+      "kunye": "(Enbiyâ, 21/110)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı, 2026-12-06 alındı)",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/110, 2026-12-06 alındı) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir",
+      "seslendirme": {
+        "metin": "Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir."
+      },
+      "kart": {
+        "sahne": "gece",
+        "rozet": "Mekke · 112 âyet"
+      },
+      "arapcaGoster": false,
+      "mealVurgu": [
+        "açığa vurulanını",
+        "gizlediğinizi"
+      ]
+    },
+    {
+      "tur": "cizim",
+      "ad": "Sonuç",
+      "rol": "sonuc",
+      "cizim": "el-alim",
+      "saniye": 5.8,
+      "cizimAdim": 2,
+      "adimlar": [
+        {
+          "ana": "Görünen de görünmeyen de\nO'nun *bilgisinde*."
+        },
+        {
+          "ana": "Sen bugün hangi\n*işareti* okudun?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Görünen de görünmeyen de O'nun bilgisinde. Sen bugün hangi işareti okudun?"
+      }
+    },
+    {
+      "tur": "dersler",
+      "ad": "Dersler",
+      "saniye": 6.0,
+      "baslik": "Dersler",
+      "maddeler": [
+        {
+          "baslik": "İşaretleri oku",
+          "cumle": "Önceden hazırlan."
+        },
+        {
+          "baslik": "Bilgin sınırlı",
+          "cumle": "Tevazu et."
+        }
+      ],
+      "seslendirme": {
+        "metin": "İşaretleri oku: önceden hazırlan. Bilgin sınırlı: tevazu et."
+      }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.0,
+      "kunye": "ENBİYÂ SÛRESİ · 110. ÂYET",
+      "cagri": "Takipte *kalın*",
+      "devamEdecek": null,
+      "hesaplar": [
+        {
+          "platform": "instagram",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "facebook",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "tiktok",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "x",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "youtube",
+          "ad": "EnbiyAnaliz"
+        }
+      ]
+    }
+  ]
+}
