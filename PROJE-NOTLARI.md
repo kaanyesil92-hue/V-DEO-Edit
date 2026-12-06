@@ -123,6 +123,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Bekleyen: tilavet kayıtları (21/2+3 başı, 3 devamı, 21/4, 21/5), Enbiyâ 1'deki ElevenLabs sesi + onay, gerçek müzik.
 
 ### Âlim ve el-Alîm (enbiya-110-alim, 2026-12-06) – GÖRÜNTÜ TAMAM, SES BEKLİYOR
+- **v3 (son): "Saklambaç – SOBE!"** Kullanıcı isteğiyle yeniden kurgulandı: "iz/işaret" kelimeleri yok; tek dünya (`saklambac` çizimi); kanca "Önüm, arkam, sağım, solum… SOBE!"; olaylar tesadüf değil, birbirine bağlı (altın ip, şemsiye önceden açılır); el-Alîm: sis aynı anda kalkar; dersler kartlarına SOBE! damgası. 59,6 sn. Aşağıdaki ilk sürüm notları tarihçedir.
 - Tek başına kavram videosu, âyet Enbiyâ 21/110 ("…sözün açığa vurulanını da bilir, gizlediğinizi de bilir."). 58,0 sn (tilavetsiz).
 - Kanca: "Herkes ıslandı… biri ıslanmadı. Neden?" (yağmur + şemsiye; kullanıcının örneğinden). Akış: önce·an·sonra → kök (ع ل م) → iz okuyanlar (polis, doktor, ağaç halkası) → el-Alîm → âyet → sonuç → dersler → kapanış.
 - Kullanıcı isteği: hadis ekranda yok (Buhârî 1039 yalnız arka plan). Kaplumbağa örneği çıkarıldı (tek ana nesne, süre).

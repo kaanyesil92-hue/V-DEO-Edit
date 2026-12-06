@@ -1896,7 +1896,7 @@ type Kamera = { x: number; y: number; s: number };
 const KAMERA: Kamera[] = [
   { x: 330, y: 290, s: 1.12 }, // 0 sayış
   { x: 345, y: 310, s: 1.12 }, // 1 SOBE
-  { x: 380, y: 470, s: 2.0 }, // 2 ayakkabı ucu
+  { x: 400, y: 480, s: 2.1 }, // 2 ayakkabı ucu
   { x: 330, y: 290, s: 1.12 }, // 3 görünen küçük
   { x: 620, y: 330, s: 0.72 }, // 4 hayat da bir saklambaç
   { x: 960, y: 300, s: 1.0 }, // 5 bulut
@@ -1939,14 +1939,14 @@ const Saklambac: Cizim = ({ frame, fps, baslar }) => {
   }
   const ekran = (wx: number, wy: number) => ({ x: 400 + (wx - kam.x) * kam.s, y: 320 + (wy - kam.y) * kam.s });
   // SOBE anları (dünya damgaları): 0 ağaç (durum 1), 1–4 örnekler (durum 5–8)
-  const sobeAn = [Number.isFinite(S(1)) ? S(1) + 0.35 * fps : Infinity, ...[5, 6, 7, 8].map((i) => (Number.isFinite(S(i)) ? S(i) + 1.25 * fps : Infinity))];
+  const sobeAn = [Number.isFinite(S(1)) ? S(1) + 0.08 * fps : Infinity, ...[5, 6, 7, 8].map((i) => (Number.isFinite(S(i)) ? S(i) + 1.25 * fps : Infinity))];
   const damgaQ = sobeAn.map((b) => (frame < b ? 0 : spring({ frame: frame - b, fps, config: { damping: 11, mass: 0.55 } })));
   const sars = sobeAn.reduce((a, b) => {
     const d = Number.isFinite(b) ? darbe(frame, b, fps) : { sars: 0 };
     return a + d.sars * (b === sobeAn[0] ? 1.6 : 0.7);
   }, 0);
   // ayakkabı ucu: 1. durumdan biraz önce görünür
-  const peek = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.35 * fps, S(1)], [0, 1], { ...klamp, easing: Easing.out(Easing.back(1.6)) }) : 0;
+  const peek = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.55 * fps, S(1) - 0.15 * fps], [0, 1], { ...klamp, easing: Easing.out(Easing.back(1.6)) }) : 0;
   // büyüteç (dünya): kancada dört yana bakar, sonra ayakkabıya kilitlenir; 5–8'de örneklere gider
   const bakis = [
     { x: 320, y: 590 }, // önüm
@@ -1968,7 +1968,7 @@ const Saklambac: Cizim = ({ frame, fps, baslar }) => {
       lx = bakis[0].x;
       ly = bakis[0].y;
     }
-    const kilit = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.15 * fps, S(1) + 0.2 * fps], [0, 1], { ...klamp, easing: Easing.out(Easing.cubic) }) : 0;
+    const kilit = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.4 * fps, S(1)], [0, 1], { ...klamp, easing: Easing.out(Easing.cubic) }) : 0;
     lx = lerp(lx, DY.ayakkabi.x + 30, kilit);
     ly = lerp(ly, DY.ayakkabi.y - 10, kilit);
     if (yerel(2) > 0) lensGor *= 1 - kp(yerel(2) / 0.3);
@@ -2025,7 +2025,7 @@ const Saklambac: Cizim = ({ frame, fps, baslar }) => {
   const halkaBul = yerel(6) > 0 ? kp((yerel(6) - 0.8) / 0.8) : 0;
   const ritimBul = yerel(7) > 0 ? kp((yerel(7) - 0.9) / 0.4) : 0;
   const anBul = yerel(8) > 0 ? kp((yerel(8) - 0.9) / 0.4) : 0;
-  const damgaOlcek = Math.max(1, 0.62 / kam.s);
+  const damgaOlcek = Math.min(Math.max(1, 0.62 / kam.s), 1.1 / kam.s);
   const kok2 = kok; // ekran katmanı görünürlüğü
   const lensR = 62;
 
