@@ -1,9 +1,12 @@
 # Kalite kontrol – enbiya-05
 
-Tarih: 2026-12-06 05:25
+Tarih: 2026-12-06 12:30
 
-## UYARI (1)
+## UYARI (4)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.
+- **viral kanca:** Brifte "Kanca araştırması" bölümü yok: kanca konunun kendisinden araştırılarak bulunur.
+- **viral kanca:** Brifte "İlk 3 saniye kurgusu" bölümü yok.
+- **viral kanca:** Kanca tablosunda "Viral" puanı yok.
 
 ## BİLGİ (11)
 - **1. sahne (Kanca):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
