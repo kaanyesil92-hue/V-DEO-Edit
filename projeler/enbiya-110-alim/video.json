@@ -93,12 +93,11 @@
           "ana": "*usta* polis olay anını okur."
         },
         {
-          "ust": "Peki",
-          "ana": "*son parça* nerede?"
+          "ana": "*Son parça* nerede?"
         }
       ],
       "seslendirme": {
-        "metin": "İnsanda da: doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Peki, son parça nerede?"
+        "metin": "Doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Son parça nerede?"
       },
       "cizimAdim": 2
     },

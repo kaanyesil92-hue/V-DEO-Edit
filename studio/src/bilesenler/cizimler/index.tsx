@@ -1645,11 +1645,18 @@ const Yapboz: Cizim = ({ frame, fps, baslar }) => {
   // her parçanın büyük gösterimi: 0–0,3 belirir · 2,0'a kadar ortada · 2,0–2,6 yerine uçar
   const parcaHal = PARCALAR.map((p) => {
     if (p.durum < 0) return { var: giris, hero: 0, uc: 1, q: 1, oturma: -1 };
-    const yer = sn(p.durum);
+    // önceki parça hâlâ ortadaysa yeni parça 0,35 sn bekler; sonraki durum başlayınca bu parça hemen yerine uçar
+    const once = PARCALAR.find((o) => o.durum === p.durum - 1);
+    const bekle = once && once.durum >= 0 && sn(once.durum) < 2.6 ? 0.35 : 0;
+    const yer = sn(p.durum) - bekle;
     if (yer < 0) return { var: 0, hero: 0, uc: 0, q: 0, oturma: -1 };
-    const uc = interpolate(yer, [2.0, 2.6], [0, 1], { ...klamp, easing: Easing.inOut(Easing.cubic) });
+    const sonraki = sn(p.durum + 1);
+    const zorla = sonraki > -Infinity ? kp(sonraki / 0.35) : 0;
+    const kendi = interpolate(yer, [2.0, 2.6], [0, 1], { ...klamp, easing: Easing.inOut(Easing.cubic) });
+    const uc = Math.max(kendi, Easing.inOut(Easing.cubic)(zorla));
     const hero = kp(yer / 0.3) * (1 - uc);
-    return { var: kp(yer / 0.25), hero, uc, q: kp(yer / 1.8), oturma: yer - 2.6 };
+    const oturma = Math.max(yer - 2.6, sonraki > -Infinity ? sonraki - 0.35 : -Infinity);
+    return { var: kp(yer / 0.25), hero, uc, q: kp(yer / 1.8), oturma };
   });
   const odak = Math.max(0, ...parcaHal.map((h) => (h.var > 0 && h.uc < 1 ? Math.min(h.var, 1 - h.uc) : 0)));
   const soru = gecis(frame, baslar, 4, fps, 0.6);

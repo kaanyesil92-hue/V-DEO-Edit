@@ -25,8 +25,8 @@ SES:   Doğada da böyle: sararan yaprak, kışın işaretidir. Ağacın halkala
 ### 4. İnsanda (cizim · yapboz · cizimAdim 2) – 8.0 sn
 EKRAN: İnsanda da: / doktor *işaretten* hastalığı sezer.
 EKRAN: Çömez polis izi görür, / *usta* polis olay anını okur.
-EKRAN: Peki / *son parça* nerede?
-SES:   İnsanda da: doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Peki, son parça nerede?
+EKRAN: *Son parça* nerede?
+SES:   Doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Son parça nerede?
 
 ### 5. Bulmaca ve kök (cizim · yapboz · cizimAdim 5) – 6.2 sn
 EKRAN: “Âlim” ile “alâmet” / *aynı kökten* gelir.
