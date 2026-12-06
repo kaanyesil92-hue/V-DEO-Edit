@@ -1177,7 +1177,7 @@ const Dedektif2: Cizim = ({ frame, fps, baslar: yazi }) => {
           <OlayYeriSeridi x={170} y={590} w={420} aci={-7} ac={seritAc} />
           {/* çömez: yalnız ıslaklığa bakar */}
           {comezGir > 0 ? (
-            <g opacity={Math.min(1, comezGir * 1.5) * (1 - kp(coz * 1.6))}>
+            <g opacity={Math.min(1, comezGir * 1.5) * (1 - kp(coz * 3))}>
               <ellipse
                 cx="560"
                 cy="520"
@@ -1268,7 +1268,10 @@ const HALKA_TUR: KareTur[] = ["buhar", "once", "an", "sonra", "fidan"];
  * (anlatılmayan) · 1 ع ل م madalyonu iner, altın çizgilerle halkalara bağlanır · 2 dedektif uçlara
  * gider, kesik halkaları açar (geçmiş: buhar, gelecek: fidan); madalyonun ölçü çemberi dolar ama tamamlanmaz.
  */
-const Halkalar: Cizim = ({ frame, fps, baslar }) => {
+const Halkalar: Cizim = ({ frame, fps, baslar: yazi }) => {
+  // yazıda 2 adım; çizimde 3 durum: zincir → (+1 sn) kök madalyonu → 2. adımda uçlar açılır
+  const b0 = an(yazi, 0);
+  const baslar = yazi.length >= 1 ? [b0, b0 + 1.0 * fps, ...yazi.slice(1)] : yazi;
   const t = frame / fps;
   const S = (i: number) => an(baslar, i);
   const giris = S(0) < 0 ? 1 : 1;

@@ -64,8 +64,8 @@
           "ana": "yer *ıslak*, pencere *açık*."
         },
         {
-          "ust": "Çömez ıslaklığı görür, usta geçmişi:",
-          "ana": "yağmur içeri dolmuş. *SOBE!*"
+          "ust": "Çömez ıslaklığı görür,",
+          "ana": "usta çözer: yağmur\niçeri dolmuş. *SOBE!*"
         },
         {
           "ust": "Bulutlar yine geliyor:",
@@ -73,7 +73,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez ıslaklığı görür, usta geçmişi: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!"
+        "metin": "Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez ıslaklığı görür, usta çözer: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!"
       }
     },
     {
@@ -81,16 +81,12 @@
       "ad": "Âlim",
       "rol": "aciklama",
       "cizim": "halkalar",
-      "saniye": 7.6,
+      "saniye": 7.0,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
-          "ust": "Olaylar tesadüf değil,",
-          "ana": "bir hikâyenin *halkaları*."
-        },
-        {
           "ust": "Âlim, âlem, alâmet:",
-          "ana": "*aynı kökten*."
+          "ana": "hepsi *aynı kökten*."
         },
         {
           "ust": "Anlatılandan anlatılmayanı",
@@ -98,7 +94,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Olaylar tesadüf değil, bir hikâyenin halkaları. Âlim, âlem, alâmet: aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz."
+        "metin": "Âlim, âlem, alâmet: hepsi aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz."
       }
     },
     {

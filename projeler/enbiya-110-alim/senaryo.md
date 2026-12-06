@@ -3,7 +3,7 @@
 **Tek fikir:** Olaylar tesadüf değil, bir hikâyenin halkalarıdır. Bir halkasını gören geçmişini de geleceğini de çözer; anlatılandan anlatılmayanı anladığımız ölçüde âlimiz. Allah ise el-Alîm'dir: hikâyenin tamamını bilir.
 **Kullanıcı yönlendirmesi (2026-12-06):** örnekler birbirinden kopuk olmasın; tek hikâye (kara bulut → yağmur → toprak kokusu) bulmaca gibi adım adım çözülsün; dedektif olay yerinden geçmişi ve geleceği çıkarsın. "İz" ve "işaret" kelimeleri yok. Hadis ekranda yok (Buhârî 1039 yalnız arka plan).
 **Görsel:** Her sahnede aynı hikâye kareleri (`hikaye.tsx` › HikayeKaresi): 2. sahnede tek tek gezilir, dedektif odasında tersten okunur (SONRA ← AN ← ÖNCE), âlim sahnesinde zincir halkası olur, el-Alîm sahnesinde uzun film şeridinin aydınlık üç karesidir.
-**Akış sapması:** Kavram videosu; âyet doruk olarak 6. sahnede. Tilavetsiz toplam ≈ 58.4 sn.
+**Akış sapması:** Kavram videosu; âyet doruk olarak 6. sahnede. Tilavetsiz toplam ≈ 57.8 sn.
 
 ### 1. Kanca: saklambaç (cizim · saklambac) – 4.6 sn
 EKRAN: Önüm, arkam, sağım, solum…
@@ -18,15 +18,14 @@ SES:   Olaylar da saklambaç oynar. Kara bulut, yağmurun ayakkabı ucudur. Önc
 
 ### 3. Dedektif (cizim · dedektif) – 10.6 sn
 EKRAN: Şimdi dedektif olalım: / yer *ıslak*, pencere *açık*.
-EKRAN: Çömez ıslaklığı görür, usta geçmişi: / yağmur içeri dolmuş. *SOBE!*
+EKRAN: Çömez ıslaklığı görür, / usta çözer: yağmur içeri dolmuş. *SOBE!*
 EKRAN: Bulutlar yine geliyor: / pencereyi kapat! *SOBE!*
-SES:   Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez ıslaklığı görür, usta geçmişi: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!
+SES:   Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez ıslaklığı görür, usta çözer: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!
 
-### 4. Âlim (cizim · halkalar) – 7.6 sn
-EKRAN: Olaylar tesadüf değil, / bir hikâyenin *halkaları*.
-EKRAN: Âlim, âlem, alâmet: / *aynı kökten*.
+### 4. Âlim (cizim · halkalar) – 7.0 sn
+EKRAN: Âlim, âlem, alâmet: / hepsi *aynı kökten*.
 EKRAN: Anlatılandan anlatılmayanı / anladığımız ölçüde *âlimiz*.
-SES:   Olaylar tesadüf değil, bir hikâyenin halkaları. Âlim, âlem, alâmet: aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz.
+SES:   Âlim, âlem, alâmet: hepsi aynı kökten. Anlatılandan anlatılmayanı anladığımız ölçüde âlimiz.
 
 ### 5. el-Alîm (cizim · film-seridi) – 5.8 sn
 EKRAN: Biz hikâyenin / *birkaç karesini* görürüz.

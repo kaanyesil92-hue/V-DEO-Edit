@@ -26,6 +26,7 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
     bas,
     sure,
     3, // kısa adımlar da okunacak kadar kalsın
+    2, // her adıma sabit pay (giriş/çıkış animasyonu)
   );
   const adim = Math.max(0, baslar.filter((b) => frame >= b).length - 1);
   const Ciz = CIZIMLER[sahne.cizim];
