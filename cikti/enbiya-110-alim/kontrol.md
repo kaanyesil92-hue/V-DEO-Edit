@@ -1,6 +1,6 @@
 # Kalite kontrol – enbiya-110-alim
 
-Tarih: 2026-12-06 16:44
+Tarih: 2026-12-06 16:56
 
 ## UYARI (2)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.

@@ -766,9 +766,9 @@ const HikayeKaresi: React.FC<{
  * 3 altın ip boyunca ikinci kareye (AN): yağmur · 4 üçüncü kareye (SONRA): toprak kokusu, filizler.
  */
 const YagmurHikayesi: Cizim = ({ frame, fps, baslar: yazi }) => {
-  // yazıda 3 adım; çizimde 5 durum: 3. adımın içinde ÖNCE → AN (+1,5 sn) → SONRA (+3 sn)
+  // yazıda 3 adım; çizimde 5 durum: 3. adımın içinde ÖNCE → AN (+1,1 sn) → SONRA (+2,2 sn)
   const b2 = an(yazi, 2);
-  const baslar = Number.isFinite(b2) ? [...yazi.slice(0, 3), b2 + 1.5 * fps, b2 + 3.0 * fps] : yazi;
+  const baslar = Number.isFinite(b2) ? [...yazi.slice(0, 3), b2 + 1.1 * fps, b2 + 2.2 * fps] : yazi;
   const t = frame / fps;
   const S = (i: number) => an(baslar, i);
   const giris = S(0) < 0 ? 1 : yay(frame, 0, fps, 16);
@@ -797,9 +797,9 @@ const YagmurHikayesi: Cizim = ({ frame, fps, baslar: yazi }) => {
   const ayakkabiGir = araq(frame, S(1), fps, 0.0, 0.3);
   const ayakkabi = Math.max(0, ayakkabiCik - ayakkabiGir);
   const peek = araq(frame, S(1), fps, 0.15, 0.5, Easing.out(Easing.back(1.4)));
-  const topla = araq(frame, S(2), fps, 0.25, 1.8, icDis);
-  const yag = araq(frame, S(3), fps, 0.25, 0.8);
-  const koku = araq(frame, S(4), fps, 0.35, 1.6, icDis);
+  const topla = araq(frame, S(2), fps, 0.1, 1.2, icDis);
+  const yag = araq(frame, S(3), fps, 0.1, 0.6);
+  const koku = araq(frame, S(4), fps, 0.05, 0.9, icDis);
   // büyüteç: gezinir → ayakkabıya kilitlenir → bulut ucuna gider → çekilir
   const kilit1 = araq(frame, 0, fps, 0.55, 0.5, icDis);
   const kilit2 = araq(frame, S(1), fps, 0.2, 0.6, icDis);

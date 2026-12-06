@@ -146,7 +146,7 @@ Ayrıntı: `.claude/skills/kuran-ayet-reels/SKILL.md`.
   yaz (Parsomen, Etiket, Muhur, KumSaati, SonraNotu, KonusmaBalonu, Bildirim, Kalp…), `CIZIM_ADLARI`na ekle.
 - Hikâye çizimleri (`cizimler/hikaye.tsx`, enbiya-110-alim v4): ortak `HikayeKaresi` (520×440 kare:
   `deniz`, `buhar`, `once`, `an`, `sonra`, `fidan`, `agac`) her sahnede tekrar kullanılır →
-  `yagmur-hikayesi` (3 yazı adımı, 5 durum: çalı ardında ayakkabı ucu → dağ ardında kara bulut ucu → 3. adımın içinde ~1,5 sn arayla ÖNCE · AN · SONRA
+  `yagmur-hikayesi` (3 yazı adımı, 5 durum: çalı ardında ayakkabı ucu → dağ ardında kara bulut ucu → 3. adımın içinde ~1,1 sn arayla ÖNCE · AN · SONRA
   kare kare, kamera gezer), `dedektif` (3 yazı adımı, 4 durum: oda; 2. adımda önce çömez = gri büyüteç, +1,4 sn usta; usta = şapkalı büyüteç geçmişi
   tersten çözer, SOBE!; bulutlar gelir, pencere kapanır, SOBE!), `halkalar` (3 durum: halkalı zincir,
   ع ل م madalyonu, kesik uç halkalar açılır, ölçü çemberi tamamlanmaz), `film-seridi` (4 durum: birkaç
