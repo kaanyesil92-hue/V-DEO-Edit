@@ -1,6 +1,6 @@
 # Kalite kontrol – enbiya-110-alim
 
-Tarih: 2026-12-06 16:11
+Tarih: 2026-12-06 16:28
 
 ## UYARI (2)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.
@@ -18,7 +18,7 @@ Tarih: 2026-12-06 16:11
 - **8. sahne (Dersler):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **süre:** Toplam 58.4 sn.
 - **çıktı › enbiya-110-alim-9x16.mp4:** Ses -18 LUFS (hedef -18), gerçek tepe -7 dBFS. (Ses dinlenemez, yalnız ölçülür.)
-- **çıktı › enbiya-110-alim-9x16.mp4:** 1080x1920, 58.4 sn, 21.0 MB
+- **çıktı › enbiya-110-alim-9x16.mp4:** 1080x1920, 58.4 sn, 20.8 MB
 
 ## Gözle kontrol (insan / kalite-kontrol ajanı)
 - [ ] Arapça metin Tanzil'den alındı ve kullanıcı onayladı

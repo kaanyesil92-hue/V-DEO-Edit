@@ -20,11 +20,12 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
   const o = useOlcek();
   const pencere = anlatimPenceresi(sahne, z, fps);
   const bas = sahne.rol === "kanca" ? Math.min(pencere.bas, Math.round(0.15 * fps)) : pencere.bas;
-  const sure = z.seslendirmeSn ? pencere.sure / 0.92 : (z.kare - bas) * 0.78;
+  const sure = z.seslendirmeSn ? pencere.sure / 0.92 : (z.kare - bas) * 0.86;
   const baslar = agirlikliBaslangiclar(
     sahne.adimlar.map((a) => `${a.ust ?? ""} ${a.ana}`),
     bas,
     sure,
+    3, // kısa adımlar da okunacak kadar kalsın
   );
   const adim = Math.max(0, baslar.filter((b) => frame >= b).length - 1);
   const Ciz = CIZIMLER[sahne.cizim];

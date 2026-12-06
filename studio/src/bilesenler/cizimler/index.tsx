@@ -1882,7 +1882,7 @@ const DY = {
   yarin: { x: 250, y: 1180 },
 };
 const DAMGALAR = [
-  { x: 470, y: 420 },
+  { x: 545, y: 318 },
   { x: 1130, y: 120 },
   { x: 1500, y: 300 },
   { x: 1400, y: 800 },
@@ -1970,8 +1970,8 @@ const Saklambac: Cizim = ({ frame, fps, baslar }) => {
       ly = bakis[0].y;
     }
     const kilit = Number.isFinite(S(1)) ? interpolate(frame, [S(1) - 0.4 * fps, S(1)], [0, 1], { ...klamp, easing: Easing.out(Easing.cubic) }) : 0;
-    lx = lerp(lx, DY.ayakkabi.x + 30, kilit);
-    ly = lerp(ly, DY.ayakkabi.y - 10, kilit);
+    lx = lerp(lx, DY.ayakkabi.x + 128, kilit);
+    ly = lerp(ly, DY.ayakkabi.y - 74, kilit);
     if (yerel(2) > 0) lensGor *= 1 - kp(yerel(2) / 0.3);
   }
   // örneklerde büyütecin yolu: (giriş → bulma noktası)

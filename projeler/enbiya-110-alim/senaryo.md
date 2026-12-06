@@ -13,17 +13,14 @@ SES:   Önüm, arkam, sağım, solum… Sobe! Onu ne ele verdi?
 ### 2. Yağmurun hikâyesi (cizim · yagmur-hikayesi) – 9.0 sn
 EKRAN: Olaylar da *saklambaç* oynar:
 EKRAN: Kara bulut, / yağmurun *ayakkabı ucudur*.
-EKRAN: Önce / bulutlar *toplanır*,
-EKRAN: sonra / yağmur *yağar*,
-EKRAN: ardından / toprak kokusu *yükselir*.
-SES:   Olaylar da saklambaç oynar. Kara bulut, yağmurun ayakkabı ucudur. Önce bulutlar toplanır, sonra yağmur yağar, ardından toprak kokusu yükselir.
+EKRAN: Önce bulutlar toplanır, / yağmur yağar, *toprak kokusu* gelir.
+SES:   Olaylar da saklambaç oynar. Kara bulut, yağmurun ayakkabı ucudur. Önce bulutlar toplanır, yağmur yağar, toprak kokusu gelir.
 
 ### 3. Dedektif (cizim · dedektif) – 10.6 sn
 EKRAN: Şimdi dedektif olalım: / yer *ıslak*, pencere *açık*.
-EKRAN: Çömez / yalnız *ıslaklığı* görür.
-EKRAN: Usta geçmişi çözer: / yağmur içeri dolmuş. *SOBE!*
+EKRAN: Çömez ıslaklığı görür, usta geçmişi: / yağmur içeri dolmuş. *SOBE!*
 EKRAN: Bulutlar yine geliyor: / pencereyi kapat! *SOBE!*
-SES:   Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez yalnız ıslaklığı görür. Usta geçmişi çözer: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!
+SES:   Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez ıslaklığı görür, usta geçmişi: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!
 
 ### 4. Âlim (cizim · halkalar) – 7.6 sn
 EKRAN: Olaylar tesadüf değil, / bir hikâyenin *halkaları*.

@@ -43,20 +43,12 @@
           "ana": "yağmurun *ayakkabı ucudur*."
         },
         {
-          "ust": "Önce",
-          "ana": "bulutlar *toplanır*,"
-        },
-        {
-          "ust": "sonra",
-          "ana": "yağmur *yağar*,"
-        },
-        {
-          "ust": "ardından",
-          "ana": "toprak kokusu *yükselir*."
+          "ust": "Önce bulutlar toplanır,",
+          "ana": "yağmur yağar,\n*toprak kokusu* gelir."
         }
       ],
       "seslendirme": {
-        "metin": "Olaylar da saklambaç oynar. Kara bulut, yağmurun ayakkabı ucudur. Önce bulutlar toplanır, sonra yağmur yağar, ardından toprak kokusu yükselir."
+        "metin": "Olaylar da saklambaç oynar. Kara bulut, yağmurun ayakkabı ucudur. Önce bulutlar toplanır, yağmur yağar, toprak kokusu gelir."
       }
     },
     {
@@ -72,11 +64,7 @@
           "ana": "yer *ıslak*, pencere *açık*."
         },
         {
-          "ust": "Çömez",
-          "ana": "yalnız *ıslaklığı* görür."
-        },
-        {
-          "ust": "Usta geçmişi çözer:",
+          "ust": "Çömez ıslaklığı görür, usta geçmişi:",
           "ana": "yağmur içeri dolmuş. *SOBE!*"
         },
         {
@@ -85,7 +73,7 @@
         }
       ],
       "seslendirme": {
-        "metin": "Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez yalnız ıslaklığı görür. Usta geçmişi çözer: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!"
+        "metin": "Şimdi dedektif olalım: yer ıslak, pencere açık. Çömez ıslaklığı görür, usta geçmişi: yağmur içeri dolmuş. Sobe! Bulutlar yine geliyor: pencereyi kapat! Sobe!"
       }
     },
     {

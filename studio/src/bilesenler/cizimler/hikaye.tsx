@@ -765,7 +765,10 @@ const HikayeKaresi: React.FC<{
  * 2 kamera geri çekilir: bu bir hikâye karesi (ÖNCE) – bulutlar toplanır, rüzgâr çıkar ·
  * 3 altın ip boyunca ikinci kareye (AN): yağmur · 4 üçüncü kareye (SONRA): toprak kokusu, filizler.
  */
-const YagmurHikayesi: Cizim = ({ frame, fps, baslar }) => {
+const YagmurHikayesi: Cizim = ({ frame, fps, baslar: yazi }) => {
+  // yazıda 3 adım; çizimde 5 durum: 3. adımın içinde ÖNCE → AN (+1,5 sn) → SONRA (+3 sn)
+  const b2 = an(yazi, 2);
+  const baslar = Number.isFinite(b2) ? [...yazi.slice(0, 3), b2 + 1.5 * fps, b2 + 3.0 * fps] : yazi;
   const t = frame / fps;
   const S = (i: number) => an(baslar, i);
   const giris = S(0) < 0 ? 1 : yay(frame, 0, fps, 16);
@@ -775,8 +778,8 @@ const YagmurHikayesi: Cizim = ({ frame, fps, baslar }) => {
     fps,
     baslar,
     [
-      { x: 20, y: 14, s: 1.76 },
-      { x: 34, y: 4, s: 1.76 },
+      { x: 10, y: 14, s: 1.76 },
+      { x: 10, y: 4, s: 1.76 },
       { x: 0, y: -10, s: 1.18 },
       { x: KX[1], y: -10, s: 1.18 },
       { x: KX[2], y: -10, s: 1.18 },
@@ -934,7 +937,10 @@ const Kanat: React.FC<{ hx: number; yon: 1 | -1; acik: number }> = ({
  * pencere pervazı damlaları (AN) → dışarıda uzaklaşan bulut (ÖNCE), SOBE! · 3 yeni kara bulutlar gelir,
  * pencere kapanır, yağmur cama vurur, içerisi kuru kalır, SOBE!
  */
-const Dedektif2: Cizim = ({ frame, fps, baslar }) => {
+const Dedektif2: Cizim = ({ frame, fps, baslar: yazi }) => {
+  // yazıda 3 adım; çizimde 4 durum: 2. adımda önce çömez, +1,4 sn'de usta geçmişi çözer
+  const b1 = an(yazi, 1);
+  const baslar = Number.isFinite(b1) ? [yazi[0], b1, b1 + 1.4 * fps, ...yazi.slice(2)] : yazi;
   const t = frame / fps;
   const S = (i: number) => an(baslar, i);
   const giris = S(0) < 0 ? 1 : yay(frame, 0, fps, 16);
@@ -1171,7 +1177,7 @@ const Dedektif2: Cizim = ({ frame, fps, baslar }) => {
           <OlayYeriSeridi x={170} y={590} w={420} aci={-7} ac={seritAc} />
           {/* çömez: yalnız ıslaklığa bakar */}
           {comezGir > 0 ? (
-            <g opacity={Math.min(1, comezGir * 1.5)}>
+            <g opacity={Math.min(1, comezGir * 1.5) * (1 - kp(coz * 1.6))}>
               <ellipse
                 cx="560"
                 cy="520"
@@ -1218,9 +1224,9 @@ const Dedektif2: Cizim = ({ frame, fps, baslar }) => {
               style={{ strokeDasharray: `${coz} 1` }}
             />
           ) : null}
-          <Hap x={430} y={560} metin="SONRA" q={durak[0]} s={0.82} />
-          <Hap x={770} y={392} metin="AN" q={durak[1]} s={0.82} />
-          <Hap x={760} y={92} metin="ÖNCE" q={durak[2]} s={0.82} />
+          <Hap x={392} y={468} metin="SONRA" q={durak[0] * (1 - ileri)} s={0.82} />
+          <Hap x={770} y={392} metin="AN" q={durak[1] * (1 - ileri)} s={0.82} />
+          <Hap x={760} y={92} metin="ÖNCE" q={durak[2] * (1 - ileri)} s={0.82} />
           {ileri > 0 ? (
             <g opacity={ileri}>
               <path
@@ -1669,7 +1675,7 @@ const FilmSeridi: Cizim = ({ frame, fps, baslar }) => {
             </g>
           ) : null}
           {davet > 0 ? (
-            <Hap x={0} y={600} metin="yorumlara yaz" s={1.5} q={davet} koyu />
+            <Hap x={0} y={520} metin="yorumlara yaz" s={1.5} q={davet} koyu />
           ) : null}
         </g>
         {/* ekran ölçeğinde: geçmiş · şimdi · gelecek */}
