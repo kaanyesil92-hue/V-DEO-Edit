@@ -38,6 +38,9 @@ export const CIZIM_ADLARI = [
   "kok-agaci",
   "iz-okuma",
   "el-alim",
+  "ayakkabi-yagmur",
+  "uc-an",
+  "yapboz",
 ] as const;
 export type CizimAdi = (typeof CIZIM_ADLARI)[number];
 export type NesneAdi = z.infer<typeof nesneSema>;
@@ -220,7 +223,9 @@ export const cizimSema = z.object({
    * Çizimi bu durumdan başlat: önceki durumlar baştan bitmiş görünür. Aynı çizim kanca,
    * açıklama ve sonuçta kullanılırken hikâye kaldığı yerden sürer (ör. sonuçta 4).
    */
-  cizimAdim: z.number().int().min(0).max(6).default(0),
+  cizimAdim: z.number().int().min(0).max(12).default(0),
+  /** Çizim alanı ölçeği (1 = 760×608 px); büyük çizimli sahneler için 1.1–1.2. */
+  cizimOlcek: z.number().min(0.7).max(1.3).default(1),
   adimlar: z
     .array(z.object({ ust: z.string().optional(), ana: z.string() }))
     .min(1)

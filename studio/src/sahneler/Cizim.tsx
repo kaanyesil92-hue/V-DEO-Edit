@@ -45,7 +45,7 @@ export const Cizim: React.FC<P> = ({ sahne, z }) => {
   const kamera = `translate(${400 + dx} ${320 + dy}) scale(${olcek}) translate(-400 -320)`;
   return (
     <GuvenliIcerik bosluk={36}>
-      <div style={{ width: 760 * o, height: 608 * o }}>
+      <div style={{ width: 760 * o * sahne.cizimOlcek, height: 608 * o * sahne.cizimOlcek }}>
         <svg viewBox="0 0 800 640" width="100%" height="100%" style={{ overflow: "visible" }}>
           <g transform={kamera}>
             <Ciz frame={frame} fps={fps} baslar={cizBaslar} adim={adim + sahne.cizimAdim} />

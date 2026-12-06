@@ -27,7 +27,7 @@ export const IkiliYazi: React.FC<{
   const git =
     cikis === null
       ? 0
-      : interpolate(frame, [cikis - 8, cikis + 6], [0, 1], {
+      : interpolate(frame, [cikis - 9, cikis - 1], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
           easing: Easing.in(Easing.quad),
@@ -44,7 +44,7 @@ export const IkiliYazi: React.FC<{
         gap: 14 * o,
         opacity: 1 - git,
         translate: `0 ${-git * 18 * o}px`,
-        filter: `blur(${git * 6}px)`,
+        filter: `blur(${git * 4}px)`,
       }}
     >
       {ust ? (

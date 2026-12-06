@@ -43,10 +43,10 @@ tecrübenin değeri). İzledikten sonra: "İşaretlere dikkat edeyim; bilgim sı
 ## İlk 3 saniye kurgusu
 | An | Ekran yazısı | Görsel / hareket | Ses |
 |---|---|---|---|
-| 0,00–0,50 sn | **Herkes ıslandı…** | koyu bulut, eğik yağmur, üç bankta su birikintisi | "Herkes ıslandı…" (0,15 sn) |
-| ~1,8 sn | ***biri* ıslanmadı. *Neden?*** | 4. bankın üstünde şemsiye "pat" diye açılır, altı kuru, altın hâle | "…biri ıslanmadı. Neden?" |
+| 0,00–0,50 sn | **Herkes ıslandı…** | koyu bulut, eğik yağmur, üç çift ayakkabı ıslanır (damlar, su birikir) | "Herkes ıslandı…" (0,15 sn) |
+| ~1,8 sn | ***biri* ıslanmadı. *Neden?*** | çiftler sola kayar, sağdan 4. çift şemsiye altında kuru gelir; şemsiye "pat" diye açılır, altın hâle | "…biri ıslanmadı. Neden?" |
 | 3,0 sn | merak açık | yağmur sürer, şemsiye altı kuru | – |
-| Cevap | 2. sahne: "Yağmurdan önce bulutlara baktı…" | önce–an–sonra şeridi | |
+| Cevap | 2. sahne: "Önce işaret gelir…" (bulutu okuyan hazırlandı) | ÖNCE · AN · SONRA / İŞARET · OLAY · İZ şeridi | |
 
 ## Akış (≈ 54 sn, tilavetle ≈ 60)
 | # | Sahne | Tür | ~sn | İçerik |
@@ -73,3 +73,6 @@ tecrübenin değeri). İzledikten sonra: "İşaretlere dikkat edeyim; bilgim sı
 - Doğruluk notları: doktor örneği genel tutulur (belirli hastalık iddiası yok); kaplumbağa çıkarıldı (kabuk halkası yaşı
   güvenilir göstermez); figür yok – polis/doktor yalnız nesneyle (büyüteç, ayak izi, steteskop).
 - [ ] Kullanıcının paylaşacağı metin: gelince açıklama sahnelerine işlenir.
+
+## v2 notu (2026-12-06, izleyici gözü)
+Banklar yerine ayakkabı (insanı figürsüz hissettirir); omurga yapboz; örnekler önce doğa sonra insan; "işaret" ve "iz" ayrı roller (işaret → gelecek, iz → geçmiş). Ayrıntı: senaryo.md.

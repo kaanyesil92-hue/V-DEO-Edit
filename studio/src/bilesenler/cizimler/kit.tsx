@@ -595,3 +595,120 @@ export const AgacKesiti: React.FC<{ x: number; y: number; s?: number; halka?: nu
     <circle r="6" fill="#8A5A22" />
   </g>
 );
+
+/** Spor ayakkabı çifti (yan görünüş, sağa bakar). `islak` 0–1: koyulaşır, damlar, altında su birikir. */
+export const AyakkabiCifti: React.FC<{ x: number; y: number; s?: number; islak?: number; t?: number; kuru?: number }> = ({
+  x,
+  y,
+  s = 1,
+  islak = 0,
+  t = 0,
+  kuru = 0,
+}) => {
+  const govde = interpolateColors(islak, [0, 1], ["#2F6B58", "#1B3A31"]);
+  const taban = interpolateColors(islak, [0, 1], ["#FFF9EA", "#C9CFC8"]);
+  const tek = (dx: number, dy: number, koyu: number) => (
+    <g transform={`translate(${dx} ${dy})`}>
+      <path
+        d="M -62 18 L -62 -6 Q -60 -28 -36 -30 L -12 -32 Q 2 -50 24 -44 Q 34 -24 52 -14 Q 68 -6 66 10 L 66 18 Z"
+        fill={interpolateColors(koyu, [0, 1], [govde, "#163029"])}
+        stroke={K.cizgi}
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <rect x="-66" y="16" width="136" height="16" rx="8" fill={taban} stroke={K.cizgi} strokeWidth="5" />
+      <path d="M -2 -36 L 10 -26 M 8 -40 L 20 -30 M 18 -42 L 30 -32" stroke={K.altin} strokeWidth="4" strokeLinecap="round" />
+      <path d="M -50 0 Q -30 6 -6 2" stroke={K.altin} strokeWidth="4" fill="none" strokeLinecap="round" opacity={0.7} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {islak > 0.05 ? (
+        <g>
+          <ellipse cx="0" cy="40" rx={70 + 40 * islak} ry={10 + 6 * islak} fill="#9DB4BC" opacity={0.55 * islak} />
+          {[0, 1].map((i) => {
+            const q = (t * 0.9 + i * 0.5) % 1;
+            return <ellipse key={i} cx={-20 + i * 40} cy="40" rx={10 + 50 * q} ry={3 + 8 * q} fill="none" stroke="#7FA3B0" strokeWidth="3" opacity={islak * (1 - q)} />;
+          })}
+        </g>
+      ) : null}
+      {kuru > 0 ? <ellipse cx="0" cy="40" rx={110} ry={16} fill="rgba(240,199,96,0.35)" opacity={kuru} /> : null}
+      {tek(-26, -10, 0.5)}
+      {tek(20, 4, 0)}
+      {islak > 0.3
+        ? [-30, 10, 50].map((dx, i) => (
+            <ellipse key={i} cx={dx} cy={-30 + ((t * 60 + i * 17) % 60)} rx="4" ry="7" fill="#7FA3B0" opacity={islak * 0.9} />
+          ))
+        : null}
+    </g>
+  );
+};
+
+/** Yaprak: `renk` 0 yeşil → 0.5 sarı → 1 turuncu (sararma). */
+export const Yaprak: React.FC<{ x: number; y: number; s?: number; aci?: number; renk?: number }> = ({ x, y, s = 1, aci = 0, renk = 0 }) => {
+  const dolgu = interpolateColors(renk, [0, 0.5, 1], ["#5E8F4E", "#D9A441", "#C46A1E"]);
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci}) scale(${s})`}>
+      <path d="M 0 60 Q -58 20 -46 -30 Q -30 -70 0 -84 Q 30 -70 46 -30 Q 58 20 0 60 Z" fill={dolgu} stroke={K.cizgi} strokeWidth="5" strokeLinejoin="round" />
+      <path d="M 0 78 L 0 -70 M 0 -10 L -26 -34 M 0 -10 L 26 -34 M 0 20 L -28 -2 M 0 20 L 28 -2" stroke={K.cizgi} strokeWidth="4" fill="none" strokeLinecap="round" opacity={0.6} />
+    </g>
+  );
+};
+
+/** Olay yeri şeridi: çapraz bant, altın/koyu yeşil şeritli. */
+export const OlayYeriSeridi: React.FC<{ x: number; y: number; w?: number; aci?: number; ac?: number }> = ({ x, y, w = 300, aci = -12, ac = 1 }) => {
+  const g = w * ac;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${aci})`}>
+      <clipPath id={`serit-${Math.round(x)}-${Math.round(y)}`}>
+        <rect x={-w / 2} y="-20" width={g} height="40" />
+      </clipPath>
+      <g clipPath={`url(#serit-${Math.round(x)}-${Math.round(y)})`}>
+        <rect x={-w / 2} y="-20" width={w} height="40" fill="#E9B949" stroke={K.cizgi} strokeWidth="4" />
+        {Array.from({ length: Math.ceil(w / 36) }, (_, i) => (
+          <path key={i} d={`M ${-w / 2 + i * 36} 20 L ${-w / 2 + i * 36 + 18} -20 L ${-w / 2 + i * 36 + 32} -20 L ${-w / 2 + i * 36 + 14} 20 Z`} fill={K.cizgi} opacity={0.85} />
+        ))}
+      </g>
+    </g>
+  );
+};
+
+/**
+ * Yapboz parçası yolu: merkez (0,0), kenar `c`. `kenar` = [üst, sağ, alt, sol]; 1 dışa çıkıntı,
+ * -1 içe girinti, 0 düz.
+ */
+export const parcaYolu = (c: number, kenar: [number, number, number, number]) => {
+  const h = c / 2;
+  const kose: [number, number][] = [
+    [-h, -h],
+    [h, -h],
+    [h, h],
+    [-h, h],
+  ];
+  const normal: [number, number][] = [
+    [0, -1],
+    [1, 0],
+    [0, 1],
+    [-1, 0],
+  ];
+  let d = `M ${-h} ${-h}`;
+  for (let k = 0; k < 4; k++) {
+    const [x0, y0] = kose[k];
+    const [x1, y1] = kose[(k + 1) % 4];
+    const e = kenar[k];
+    if (e === 0) {
+      d += ` L ${x1} ${y1}`;
+      continue;
+    }
+    const dx = (x1 - x0) / c;
+    const dy = (y1 - y0) / c;
+    const [nx, ny] = normal[k];
+    const yuk = e * 0.24 * c;
+    const p = (u: number, v: number) => `${x0 + dx * u * c + nx * v} ${y0 + dy * u * c + ny * v}`;
+    d += ` L ${p(0.38, 0)}`;
+    d += ` C ${p(0.34, yuk * 0.5)} ${p(0.28, yuk)} ${p(0.5, yuk)}`;
+    d += ` C ${p(0.72, yuk)} ${p(0.66, yuk * 0.5)} ${p(0.62, 0)}`;
+    d += ` L ${x1} ${y1}`;
+  }
+  return d + " Z";
+};

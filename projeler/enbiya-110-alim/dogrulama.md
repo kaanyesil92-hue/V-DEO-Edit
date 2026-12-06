@@ -113,3 +113,12 @@ KARAR: DÜZELTME GEREKLİ – kök anlamı ("işaret, iz") birincil kaynaktan bi
 5. Kareler üretildi ve gözle bakıldı: figür, yıldız, kandil yok. Tilavet doğrulaması ses gelince yapılacak.
 
 KARAR: ONAY – düzeltmeler uygulandı (kök anlamı birincil kaynaktan teyit edilene kadar ekranda yalnız "aynı kökten" + "alâmet: işaret").
+
+## v2 senaryo – yönetmen ön denetimi (2026-12-06)
+- Kök cümlesi yine yalnız "“Âlim” ile “alâmet” *aynı kökten* gelir." (denetimde sağlam bulunan kısım); kökün temel anlamı iddiası yok.
+- "Görünenden görünmeyeni anladığın ölçüde âlimsin." – kullanıcının kendi tezi; sözlük tanımı gibi değil, sen-diliyle bir düşünce cümlesi olarak duruyor (21/81'de "âlim" kalıbı Allah için de geçer; ekranda "âlim = …" tanımı yok).
+- "İşaret geleceği, iz geçmişi haber verir." – kullanıcının ayrımı; dini hüküm değil, gündelik gözlem.
+- Örnekler (bulut, sararan yaprak, ağaç halkası, doktor, polis) genel ve abartısız; doktor örneği hastalık adı vermiyor.
+- "Allah ise el-Alîm: her şeyi hakkıyla bilen." – önceki denetimde TAMAM (Diyanet 21/4, 21/81).
+- Görsel: figür yok (ayakkabılar, yapboz, nesneler); yıldız ve kandil yok; el-Alîm sahnesinde eksik parça yalnız ışık (simge/yazı yok).
+KARAR: ONAY (v2) – yeni dini bilgi eklenmedi; meal ve Arapça değişmedi.

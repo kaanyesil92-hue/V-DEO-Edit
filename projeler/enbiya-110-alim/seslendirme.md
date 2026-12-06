@@ -6,13 +6,14 @@ Ses: serinin tek sesi – kullanıcıdan teyit. **Üretmeden önce kullanıcı o
 | Dosya | Sahne | Metin |
 |---|---|---|
 | 01-kanca.mp3 | Kanca | Herkes ıslandı… biri ıslanmadı. Neden? |
-| 02-unce-an-sonra.mp3 | Önce · an · sonra | Yağmurdan önce bulutlara baktı. İşareti okudu, şemsiyesini aldı. Yağmur gelince ıslanmadı. Sonra da geride az iz kaldı. |
-| 03-kelimenin-kuku.mp3 | Kelimenin kökü | Âlim ile alâmet aynı kökten; alâmet, işaret demek. Bu kök şunu düşündürür: âlim, işareti okuyup ardındakini anlar. |
-| 04-iz-okuyanlar.mp3 | İz okuyanlar | Çömez polis izi görür, usta polis olay anını okur. Doktor, küçük bir işaretten hastalığı sezer. Kesik ağaç, halkalarıyla yaşını söyler. |
-| 05-el-alim.mp3 | el-Alîm | Ama biz işaretten tahmin ederiz. Allah ise el-Alîm: her şeyi hakkıyla bilen. |
-| 06-ayet.mp3 | Âyet | Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir. |
-| 07-sonuc.mp3 | Sonuç | Görünen de görünmeyen de O'nun bilgisinde. Sen bugün hangi işareti okudun? |
-| 08-dersler.mp3 | Dersler | İşaretleri oku: önceden hazırlan. Bilgin sınırlı: tevazu et. |
+| 02-uc-an.mp3 | Üç an | Önce işaret gelir, sonra olay olur, ardından iz kalır. İşaret geleceği, iz geçmişi haber verir. |
+| 03-dogada.mp3 | Doğada | Doğada da böyle: sararan yaprak, kışın işaretidir. Ağacın halkaları, geçen yılların izidir. |
+| 04-insanda.mp3 | İnsanda | İnsanda da: doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Peki, son parça nerede? |
+| 05-bulmaca-ve-kuk.mp3 | Bulmaca ve kök | Âlim ile alâmet aynı kökten gelir. Görünenden görünmeyeni anladığın ölçüde âlimsin. |
+| 06-el-alim.mp3 | el-Alîm | Ama bulmacamız hep eksik kalır. Allah ise el-Alîm: her şeyi hakkıyla bilen. |
+| 07-ayet.mp3 | Âyet | Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir. |
+| 08-sonuc.mp3 | Sonuç | Görünen de görünmeyen de O'nun bilgisinde. Sen bugün hangi işareti okudun? |
+| 09-dersler.mp3 | Dersler | İşaretleri oku: önceden hazırlan. Bilgin sınırlı: tevazu et. |
 | tilavet-21-110.mp3 | Âyet | Enbiyâ 21/110 tamamı – kullanıcıdan; sûre/âyet doğrulanır |
 
-Toplam ≈ 688 karakter.
+Toplam ≈ 708 karakter.

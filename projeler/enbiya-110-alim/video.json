@@ -12,8 +12,9 @@
       "tur": "cizim",
       "ad": "Kanca",
       "rol": "kanca",
-      "cizim": "yagmur-semsiye",
+      "cizim": "ayakkabi-yagmur",
       "saniye": 4.0,
+      "cizimOlcek": 1.12,
       "adimlar": [
         {
           "ana": "Herkes ıslandı…"
@@ -28,86 +29,112 @@
     },
     {
       "tur": "cizim",
-      "ad": "Önce · an · sonra",
+      "ad": "Üç an",
       "rol": "aciklama",
-      "cizim": "once-an-sonra",
-      "saniye": 8.2,
+      "cizim": "uc-an",
+      "saniye": 7.4,
+      "cizimOlcek": 1.1,
       "adimlar": [
         {
-          "ust": "Yağmurdan önce",
-          "ana": "bulutlara *baktı*."
+          "ust": "Önce",
+          "ana": "*işaret* gelir,"
         },
         {
-          "ust": "İşareti okudu,",
-          "ana": "*şemsiyesini* aldı."
+          "ust": "Sonra",
+          "ana": "*olay* olur,"
         },
         {
-          "ust": "Yağmur gelince",
-          "ana": "*ıslanmadı*."
+          "ust": "Ardından",
+          "ana": "*iz* kalır."
         },
         {
-          "ust": "Sonra da",
-          "ana": "geride *az iz* kaldı."
+          "ana": "İşaret *geleceği*,\niz *geçmişi* haber verir."
         }
       ],
       "seslendirme": {
-        "metin": "Yağmurdan önce bulutlara baktı. İşareti okudu, şemsiyesini aldı. Yağmur gelince ıslanmadı. Sonra da geride az iz kaldı."
+        "metin": "Önce işaret gelir, sonra olay olur, ardından iz kalır. İşaret geleceği, iz geçmişi haber verir."
       }
     },
     {
       "tur": "cizim",
-      "ad": "Kelimenin kökü",
+      "ad": "Doğada",
       "rol": "aciklama",
-      "cizim": "kok-agaci",
+      "cizim": "yapboz",
+      "saniye": 6.2,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ust": "Doğada da böyle:",
+          "ana": "sararan *yaprak*,\nkışın *işaretidir*."
+        },
+        {
+          "ust": "Ağacın halkaları,",
+          "ana": "geçen yılların *izidir*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Doğada da böyle: sararan yaprak, kışın işaretidir. Ağacın halkaları, geçen yılların izidir."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "İnsanda",
+      "rol": "aciklama",
+      "cizim": "yapboz",
       "saniye": 8.0,
+      "cizimOlcek": 1.12,
       "adimlar": [
         {
-          "ust": "“Âlim” ile “alâmet”",
-          "ana": "*aynı kökten*.\nAlâmet: *işaret*."
+          "ust": "İnsanda da:",
+          "ana": "doktor *işaretten*\nhastalığı sezer."
         },
-        {
-          "ust": "Bu kök şunu düşündürür:",
-          "ana": "âlim, *işareti* okuyup\nardındakini *anlar*."
-        }
-      ],
-      "seslendirme": {
-        "metin": "Âlim ile alâmet aynı kökten; alâmet, işaret demek. Bu kök şunu düşündürür: âlim, işareti okuyup ardındakini anlar."
-      }
-    },
-    {
-      "tur": "cizim",
-      "ad": "İz okuyanlar",
-      "rol": "aciklama",
-      "cizim": "iz-okuma",
-      "saniye": 9.0,
-      "adimlar": [
         {
           "ust": "Çömez polis izi görür,",
           "ana": "*usta* polis olay anını okur."
         },
         {
-          "ust": "Doktor,",
-          "ana": "küçük bir *işaretten*\nhastalığı sezer."
-        },
-        {
-          "ust": "Kesik ağaç,",
-          "ana": "halkalarıyla *yaşını* söyler."
+          "ust": "Peki",
+          "ana": "*son parça* nerede?"
         }
       ],
       "seslendirme": {
-        "metin": "Çömez polis izi görür, usta polis olay anını okur. Doktor, küçük bir işaretten hastalığı sezer. Kesik ağaç, halkalarıyla yaşını söyler."
-      }
+        "metin": "İnsanda da: doktor işaretten hastalığı sezer. Çömez polis izi görür, usta polis olay anını okur. Peki, son parça nerede?"
+      },
+      "cizimAdim": 2
+    },
+    {
+      "tur": "cizim",
+      "ad": "Bulmaca ve kök",
+      "rol": "aciklama",
+      "cizim": "yapboz",
+      "saniye": 6.2,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ust": "“Âlim” ile “alâmet”",
+          "ana": "*aynı kökten* gelir."
+        },
+        {
+          "ust": "Görünenden görünmeyeni",
+          "ana": "anladığın ölçüde\n*âlimsin*."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Âlim ile alâmet aynı kökten gelir. Görünenden görünmeyeni anladığın ölçüde âlimsin."
+      },
+      "cizimAdim": 5
     },
     {
       "tur": "cizim",
       "ad": "el-Alîm",
       "rol": "aciklama",
-      "cizim": "el-alim",
+      "cizim": "yapboz",
       "saniye": 6.0,
+      "cizimOlcek": 1.12,
       "adimlar": [
         {
-          "ust": "Ama biz",
-          "ana": "işaretten *tahmin* ederiz."
+          "ust": "Ama bizim bulmacamız",
+          "ana": "hep *eksik* kalır."
         },
         {
           "ust": "Allah ise",
@@ -115,8 +142,9 @@
         }
       ],
       "seslendirme": {
-        "metin": "Ama biz işaretten tahmin ederiz. Allah ise el-Alîm: her şeyi hakkıyla bilen."
-      }
+        "metin": "Ama bulmacamız hep eksik kalır. Allah ise el-Alîm: her şeyi hakkıyla bilen."
+      },
+      "cizimAdim": 7
     },
     {
       "tur": "ayet",
@@ -152,9 +180,9 @@
       "tur": "cizim",
       "ad": "Sonuç",
       "rol": "sonuc",
-      "cizim": "el-alim",
-      "saniye": 5.8,
-      "cizimAdim": 2,
+      "cizim": "yapboz",
+      "saniye": 5.2,
+      "cizimOlcek": 1.12,
       "adimlar": [
         {
           "ana": "Görünen de görünmeyen de\nO'nun *bilgisinde*."
@@ -165,12 +193,13 @@
       ],
       "seslendirme": {
         "metin": "Görünen de görünmeyen de O'nun bilgisinde. Sen bugün hangi işareti okudun?"
-      }
+      },
+      "cizimAdim": 9
     },
     {
       "tur": "dersler",
       "ad": "Dersler",
-      "saniye": 6.0,
+      "saniye": 5.6,
       "baslik": "Dersler",
       "maddeler": [
         {
