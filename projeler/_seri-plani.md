@@ -14,6 +14,9 @@ Durum anahtarı: ✅ yayında / tamam · 🟡 taslak · ⬜ sırada
 | 4 – Rabbim her sözü bilir | 21/4 | 🟡 | projeler/enbiya-04 – görüntü tamam (43,0 sn); tilavet + ses bekliyor |
 | 5 – Etiket değiştirerek reddetmek | 21/5 | 🟡 | projeler/enbiya-05 – 4'ün özeti eklendi, kanca "Üç etiket daha…" (55,3 sn); tilavet + ses bekliyor – ⚠ tilavetle 60 sn'yi aşabilir |
 | 6 – Mucize gelse inanırlar mıydı? | 21/6 | ⬜ | sonraki tur |
+| 11 – Bu tepe, tepe değil | 21/11 | ⬜ | senaryo taslağı: projeler/_enbiya-11-15-senaryo-taslak.md (kullanıcıyla inceleniyor) |
+| 12–13 – Kaçmayın, geri dönün! | 21/12–13 | ⬜ | aynı taslak |
+| 14–15 – Doğru söz, geç kalmış | 21/14–15 | ⬜ | aynı taslak |
 
 ---
 
@@ -159,3 +162,7 @@ gizlice karalıyor → cevap geliyor → etiketler değişiyor → mucize isteni
 - Tilavet ve meal seslendirmesi gelince âyet sahnesi kendiliğinden uzar (tilavet + meal okuması).
   Tahmin: 2 ≈ 51, 3 ≈ 54, 4 ≈ 49 sn. **5'te risk:** 37 kelimelik meal okuması (~16 sn) + tilavet (~10 sn)
   → ~65 sn. Seçenek: 5'te meal ekranda kalır ama seslendirilmez (tilavet + yazı), ya da açıklama kısaltılır.
+
+## Kullanıcı kararları (2026-12-13) – Enbiyâ 11–15
+- 3 video: 11 · 12–13 · 14–15. 11'den önceki âyetlere atıf yapılabilir, özet verilmez.
+- Önce senaryolar ilmek ilmek incelenir; animasyon kalitesi senaryo aşamasında tartılır.
