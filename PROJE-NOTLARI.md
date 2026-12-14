@@ -122,7 +122,9 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Enbiyâ 5'e 4'ün özeti ("Fısıltılarına cevap geldi: Rabbim her sözü bilir.") ve kancada "Üç etiket daha…".
 - Bekleyen: tilavet kayıtları (21/2+3 başı, 3 devamı, 21/4, 21/5), Enbiyâ 1'deki ElevenLabs sesi + onay, gerçek müzik.
 
-### Enbiyâ 11 – "Bu tepe, tepe değil" (enbiya-11, 2026-12-14) – GÖRÜNTÜ TAMAM, SES BEKLİYOR
+### Enbiyâ 11 – "Bu kentte kimse yaşamıyor" (enbiya-11, 2026-12-14) – SENARYO v5, ONAY BEKLİYOR
+- **Kullanıcı (v4 render'ından sonra):** "Senaryodan hiçbir şey anlamadım." + "Hepsi üst üste şehirler değil; helak olmuş bir şehirde bir daha şehir kurulamamış." → höyük fikri bırakıldı. Ders: helak = harabe kalır (Neml 27/52, Kasas 28/58 arka plan); mecaz üstüne mecaz kurma, sessiz izleyen de anlamalı, sembolü ekranda bir kez adlandır.
+- v5: tek kent, düz anlatım – canlıydı → haksızlık → kırılıp geçti → harabe kaldı → başka toplumlar başka yerde → "Sonra gelenler biziz. Peki biz adaletli miyiz?". Aşağıdaki v4 notları tarihçe.
 - 11–15 serisinin 1. videosu (A = 21/11; B = 12–13, C = 14–15). Kanca: genel "höyük" (yer adı yok) – "Bu tepe, *tepe değil*." / "Altında *dört kent* var." Ana nesne: terazi (adalet). Tek höyük dünyası, sahne sahne: kuruldu → kırılıp geçti → başka toplumlar (aynı döngü) → ders almadılar ("10. âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?") → bugün biz de bir katmanın üstündeyiz → dersler → kapanış ("Kaçanlara ne *dendi*?", Devam edecek: 12. âyet).
 - Çizimler `studio/src/bilesenler/cizimler/hoyuk.tsx` (hoyuk-kanca/kuruldu/kirildi/katmanlar/kesit/bugun). Cizim adımına `pay` alanı eklendi (okuma süresine ek kelime ağırlığı). Dersler sahnesine başlık hareketi (donma önleme, tüm videolar).
 - 54,2 sn sessiz taslak + geçici müzik; 0 donma; kontrol yalnız geçici müzik uyarısı. Kalite 1. tur KALDI (damga, binalar, döngü kapanışı, kısa adımlar) → düzeltildi.

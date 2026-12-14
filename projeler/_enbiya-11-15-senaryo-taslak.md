@@ -1,5 +1,11 @@
 # Enbiyâ 11–15 – senaryo v4 (üç video)
 
+> **DÜZELTME (2026-12-14, kullanıcı):** Höyük fikri bırakıldı. Helak edilen kent üst üste yeniden
+> kurulmaz; harabe kalır, yeni toplumlar başka yerde gelir. A'nın yeni senaryosu: `projeler/enbiya-11/senaryo.md` (v5).
+> B ve C'deki "aynı tepe, aynı kent" fikri de buna göre değişecek: B = yıkım gelmeden önceki aynı kent
+> (kaçış), C = aynı kentin tarlası/ocağı → "biçilmiş ekin, sönmüş ateş" (21/15) + bugünün uçağı.
+
+
 Durum: senaryo v4 – puan artırma yöntemleri işlendi (kullanıcı, 2026-12-14: "değişiklikleri yap yeniden senaryoyu gönder").
 Animasyon yok. Önceki turlar ve puanlamalar git geçmişinde (`dfc7d36` 1. tur · `ef4e182` 3. tur · `9ef6139` yöntemler).
 
