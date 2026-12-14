@@ -109,3 +109,55 @@ Kanca adayları:
 ## Açık sorular (kullanıcıyla)
 - C'nin kapanışı: "Devam edecek: 16. âyet" mi, mini serinin sonu mu?
 - A kancasında yer adı (Truva) kullanılsın mı, genel "höyük" mü?
+
+---
+
+## Puanlama – 1. tur (2026-12-14, kullanıcı isteği: "sahneleri 10 üzerinden puanla")
+Ölçüt: izleyiciyi tutar mı + anlam doğru mu + animasyon ekranda gerçekten anlatıyor mu (sabit kare riski).
+"Şimdi" = yukarıdaki taslak; "Hedef" = önerilen düzeltmeyle.
+
+### A – 21/11 (şimdi ort. 6,8 → hedef ≈ 9,1)
+| # | Sahne | Şimdi | Zayıf yan | Düzeltme | Hedef |
+|---|---|---|---|---|---|
+| 1 | Kanca: kesit tepe | 8 | Katmanlar aynı anda çıkarsa sayılmaz; "tepe değil" ilk an bilmece | Katmanlar alttan üste tek tek yanar, sayaç 1-2-3-4; 2. sn: "Altında *dört kent* var." | 9,5 |
+| 2 | Atıf 21/10 | 4 | Asılı soru işareti ≈ sabit kare; kancadan sonra tempo düşer | Buradan kaldır → 7. sahnenin sonuna: terazi hizalanınca "Âyet soruyor: *aklınızı kullanmayacak mısınız?*" | (7'de) |
+| 3 | Âyet | 7 | Kart her videoda aynı | Arkada soluk kesit; "kırıp geçirdik"te ince çatlak, "başka başka toplumlar"da katmanlar soluk yanar | 8,5 |
+| 4 | Kuruldu | 6 | Eğik terazi = haksızlık 2 sn'de çözülmez | Bir kefeye ağır kese iner, öteki kefedeki ekmek havaya kalkar; yazı açık: "Bir kent kuruldu… *haksızlık* başladı." | 9 |
+| 5 | Kırılıp geçti | 8 | Tek seferde çöküş ağırlığı kaçırır | Çatlak terazinin dibinden dal dal yayılır, parçalar ağır çekim iner, toprak dolar, tek ot biter → ot yeni kentin zemini | 9,5 |
+| 6 | Başka toplumlar | 7 | Aynı kent 3 kez = tekrar; "başka başka" görünmüyor | Her kat başka mimari (çadır-kerpiç → taş kemer → sütun → surlu kule); yalnız terazi aynı. Tempo 2 → 1 → 0,7 sn | 9 |
+| 7 | Ders almadılar | 9 | Terazi küçük kalırsa görünmez | Kamera geri çekilir, dört kırık terazi tam hizada, altın çizgi alttan üste bağlar + 21/10 sorusu | 10 |
+| 8 | Sonuç | 6 | "Tarih tekrar değil, uyarı" kalıp; titreyen terazi zayıf | En üst kat = bugünün kenti (apartman, köprü; insan yok), terazimiz dik ama titrer. "Biz de bir katmanın *üstündeyiz*." → "Sen hangi *katmandasın*?" | 9 |
+| 9 | Dersler | 6 | Kart durgun | Her derse küçük ikon hareketi (büyüteç+katman, dikleşen terazi) | 8 |
+| 10 | Kapanış | 7 | standart | – | 7 |
+
+### B – 21/12–13 (şimdi ort. 6,3 → hedef ≈ 8,8)
+| # | Sahne | Şimdi | Zayıf yan | Düzeltme | Hedef |
+|---|---|---|---|---|---|
+| 1 | Kanca: ilk neyi alırsın? | 7 | Soru güçlü, görsel durgun masa; 2. sn'deki "geri dönün" ikinci fikir | 0,15 sn kapı rüzgârla açılır, nesneler sırayla zıplar, her birine seçim halkası; 2. sn: "Onlar kaçtı. Ama '*dönün*' dendi." | 9 |
+| 2 | Atıf 21/11 | 6 | A'yı görmeyen için anlamsız | 1,5 sn: A'nın kesitinden en üst kattaki tek eve zoom; "Kırılıp geçen kentlerden *biri*…" | 8 |
+| 3 | Âyet (iki âyet) | 6 | Tilavet ~10 sn + meal 19 kelime ≈ 19 sn | Meal iki kart (12 / 13), arkada soluk ev; diğer sahneler kısalır | 8 |
+| 4 | Hissettiler | 7 | Kararan gök genel | Kahraman nesne bardaktaki su: halka halka titreşim yakın plan → çatlak duvarda ilerler, ışık soğur | 9 |
+| 5 | Kaçtılar | 5 | Figür yok → toz bulutu rüzgâr sanılır, kaçış okunmaz | Kaçışı düşürülenlerle anlat: kapıdan kent kapısına yol boyu sırayla düşen yastık, kese, yuvarlanan altın; kamera bu dizinin peşinden | 8,5 |
+| 6 | "Dönün" | 6 | Geri sarma "kurtuluş / ikinci şans" gibi okunabilir; âyet "çünkü sorulacaksınız" diye sürer | 6+7 birleşir: eşyalar geri sarılır ama yerine değil, açılan hesap defterinin satırlarına konar, her birine "?" düşer | 9,5 |
+| 7 | Sorulacaksınız | 8 | – | 6 ile birleşir | (6'da) |
+| 8 | Sonuç | 5 | "Saklanacak yer değil" bulanık; nefes alan "?" zayıf | Defterin son sayfası bugün: telefon, anahtar, dolu buzdolabı satırlara düşer. "Bolluk bir sığınak değil, bir *emanet*." → "Senin defterinde hangi *nimet* var?" | 9 |
+| 9 | Dersler | 6 | Kart durgun | ikonlu | 8 |
+| 10 | Kapanış | 7 | standart | – | 7 |
+
+### C – 21/14–15 (şimdi ort. 6,9 → hedef ≈ 8,9)
+| # | Sahne | Şimdi | Zayıf yan | Düzeltme | Hedef |
+|---|---|---|---|---|---|
+| 1 | Kanca | 7 | "Bu cümle" deniyor ama cümle görünmüyor | 0,15 sn balon "*Eyvah bizlere!*" (meal parçası) çatlayarak açılır; 2. sn: "Bu söz doğruydu… ama *geç* kalmıştı." + kum saatinin son tanesi düşer | 9,5 |
+| 2 | Atıf 21/13 | 6 | defter tek başına bağlamsız | B'nin defter sayfası çevrilir, sayfa kum saatine dönüşür (kancaya bağ) | 8 |
+| 3 | Âyet (iki âyet) | 6 | ~17 sn | B ile aynı: iki kart | 8 |
+| 4 | Anladılar | 6 | "Anlamak" görselde yok | İroni: eğik terazi yavaşça düzelir; tam düzeldiği an son kum tanesi düşer – doğru ama geç | 9,5 |
+| 5 | Feryat sürdü | 7 | Balonlar süs gibi kalabilir | Balonlar ayrı sahne değil; 6–7 boyunca küçülerek sürer ("feryatları devam etti… yapıncaya kadar" tek akış) | 9 |
+| 6 | Biçilmiş ekin | 8 | Rüzgârla yatan başak "biçilmiş" değil | Tek parlak yay çizgisi tarlayı geçer, geçtiği yerde başaklar sap sap düşer, kesik uçlu anız kalır | 9,5 |
+| 7 | Sönmüş ateş | 8 | Kül durgun = sabit kare riski | Alev küçülür, kor nefes alır, griye döner; son duman kıvrımı ile son balon birlikte söner; 1 sn sessizlik | 9,5 |
+| 8 | Bizim hâlimiz | 7 | Geçmişten bugüne geçiş sinyali yok; balonun sahibi belirsiz | Renk griden aydınlığa; akan kum saati döner. "Biz sıkıntıda söz veririz…" balon "Bir daha yapmam!" yükselir, buluta karışır → "…geçince *unuturuz*." → "O kentlere *sonrası* kalmadı." (boş anız) | 9,5 |
+| 9 | Sonuç | 8 | – | "Bizim kumumuz hâlâ *akıyor*." kancaya geri dönüş; süre için 8 ile birleşebilir | 9,5 |
+| 10 | Dersler | 6 | Kart durgun | ikonlu | 8 |
+| 11 | Kapanış | 7 | standart | – | 7 |
+
+Ortak sonuç: en zayıf halkalar (≤ 5) – A2 atıf, B5 kaçış, B8 sonuç. En güçlü kareler – A7 dört terazi, B6+7 geri sarılan eşyalar → defter, C4 düzelen terazi + son kum, C6–7 ekin/ateş.
+Süre riski: B ve C'de iki âyet (≈ 17–19 sn) → her biri ≤ 60 sn için sahne birleştirme gerekir (B6+7, C5→6–7, C8+9).
