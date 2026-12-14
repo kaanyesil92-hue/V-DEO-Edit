@@ -155,6 +155,56 @@ Tablolardaki "Puan" sütunu hedefti; bu tur metin + süre + animasyon yükü bir
 
 Düzeltmelerle beklenen: A ≈ 8,9 · B ≈ 8,8 · C ≈ 9,2. Asıl puan animasyon çizilince kareler üzerinden verilir.
 
+## Puan artırma yöntemleri (2026-12-14, kullanıcı isteği: "sahne sahne arttıracak yöntemler")
+
+Ortak yöntemler (her sahnede):
+1. **Kahraman nesne** – her videoda sahneden sahneye geçen tek nesne: A = terazi, B = bir altın para, C = kum saati.
+2. **Kelime = olay** – vurgulu kelimenin ekrana geldiği karede görsel olay olur (ör. "kırılıp" → çatlak başlar).
+3. **İlk kare hareket** – sahne boş açılmaz, olay başlamış olarak açılır.
+4. **Kamera hiç durmaz** – bekleme anlarında yavaş itme (ölçek 1,00 → 1,05).
+5. **Ses vuruşu** – her olaya bir efekt (tık, çatlak, rüzgâr); ~80 BPM'e oturur. (Sesi dinleyemem, ölçerim.)
+6. **Geri çağırma / döngü** – kancadaki görüntü sonda döner; son kare ilk kareye bağlanır → yeniden izlenme.
+7. **Yazı** – adım başına ≤ 7 kelime, en çok 2 satır, ekranda tek yazı.
+
+### A
+| # | Şimdi | Yöntem | Hedef |
+|---|---|---|---|
+| 1 Kanca | 9 | İlk karede altın çizgi kesmeye başlamış olsun; 4. katmanda yarı gömülü kırık terazi ucu görünsün (merak tohumu); her katmana "tık" | 10 |
+| 2 Âyet | 7,5 | Arkada kesite yavaş itme; meal öbek öbek, sesle eş zamanlı; "kırıp geçirdik" → çatlak, "başka başka toplumlar" → katmanlar sırayla | 8,5 |
+| 3 Kuruldu | 8,5 | Kent tek dalgada yükselsin (0,8 sn); kamera teraziye yaklaşsın; kese "tok" sesiyle insin, kefeler yaylanarak otursun; "haksızlık" kelimesi kesenin indiği kare | 9,5 |
+| 4 Kırılıp geçti | 9 | "kırılıp" kelimesi = çatlak başlangıcı; toz taneleri; çöküşten sonra 0,5 sn sessizlik, sonra ot | 10 |
+| 5 Başka toplumlar | 8,5 | "*aynı* haksızlık"; **aynı terazi kattan kata yukarı kayar** (tek ana nesne); kancadaki sayaç döner 2…3…4; tık sesleri hızlanır; 4. kent ≥ 1 sn | 9,5 |
+| 6 Ders almadılar | 9,5 | 21/10 sorusundan önce 1 vuruş sessizlik; altın çizgi sesle birlikte çizilir; soru, çizginin bittiği yerde belirir | 10 |
+| 7 Sonuç | 8 | "Senin katmanında terazi *dik* mi?"; bizim terazimiz eğilmeye başlar, son anda toparlanır; kamera dışarı çıkıp ilk karedeki yeşil tepeye döner (döngü) | 9,5 |
+| 8 Dersler | 8 | Her derse kendi mikro animasyonu (büyüteç katmanda terazi bulur · terazi "tık" ile dikleşir), 0,3 sn arayla | 9 |
+| 9 Kapanış | 8 | "Kaçanlara ne *dendi*?" + B'nin ilk görüntüsü: bir kapı yavaşça aralanır | 9 |
+
+### B
+| # | Şimdi | Yöntem | Hedef |
+|---|---|---|---|
+| 1 Kanca | 8,5 | Taşınabilir eşyalar (kese, ipek kumaş, mücevher kutusu); yazı ilk karede; kapı çarpması = ilk ses; eşyalar vuruşa zıplar; 2. vuruş 2,6 sn | 9,5 |
+| 2 Âyet | 7 | Âyet başına böl: 12 → sahne 3–4, 13 → sahne 5–6; arkada ev, hafif itme | 8,5 |
+| 3 Hissettiler | 8 | Açılışı 0,6 sn'ye indir; tek kahraman: bardaktaki su – kamera su yüzeyine iner, yüzeyde kararan gök yansır, halka halka titrer | 9 |
+| 4 Kaçtılar | 8,5 | Yandan kayan kamera; eşyalar sekerek düşer; **tek altın para** kahraman: yuvarlanır, kamera onu izler, kent kapısında toz | 9,5 |
+| 5 Dönün → defter | 9 | Aynı altın para **geri** yuvarlanır (geri sarma belli olur); eşyalar satırlara "tık" ile konar; son "?" "sorusu" kelimesiyle düşer | 10 |
+| 6 Sonuç | 8,5 | Sayfa yumuşak kıvrılarak çevrilir; telefon ekranı bildirimle yanar (tanıdık an); telefonun "?"i nabız gibi atar; "Senin defterinde hangi *nimet* var?" yoruma davet | 9,5 |
+| 7 Dersler | 8 | "Bollukta *şımarma*"; ikonlar: taşmadan dolan bardak · kapanıp açılan defter | 9 |
+| 8 Kapanış | 8 | "Son sözleri ne *oldu*?" + boş bir konuşma balonu "…" açılır | 9 |
+
+### C
+| # | Şimdi | Yöntem | Hedef |
+|---|---|---|---|
+| 1 Kanca | 9 | Uçak ilk karede sallanıyor (sakin açılış yok); "Ya Rabbi!" balonları sarsıntı vuruşlarıyla çıkar; 2. sn'de **her şey donar** (bulut, balon) → "Peki *inince*?" | 10 |
+| 2 Âyet | 7 | Âyet başına böl: 14 → sahne 3, 15 → sahne 4–5; köprü satırı "Onların sıkıntıdaki son sözü:" | 8,5 |
+| 3 Anladılar | 9 | Defter morfu yok; büyük kum saati; terazi son tanelerle eş zamanlı düzelir; "tık" + 0,5 sn donma | 9,5 |
+| 4 Ekin | 9 | Işık yayı "şık" sesiyle; başaklar domino gibi düşer; alçak kamera tarla boyunca; balonlar arka planda soluk (tek ana nesne başak) | 9,5 |
+| 5 Ateş | 9,5 | Kor, son balonlarla aynı ritimde söner; gerçek 1 sn sessizlik; "Ve *sonrası* kalmadı." o sessizlikte belirir | 10 |
+| 6 Uçak finali | 9,5 | İki vuruş: (1) duman → uçak izi, sert iniş, hafif kamera sarsıntısı, "Bravo kaptan!" (2) kancadakiyle **aynı** "Ya Rabbi!" balonu buluta karışır, pist ucunda kum saati akar | 10 |
+| 7 Dersler | 8,5 | İkonlar: akan kum saati · buluttan geri inen balon | 9 |
+| 8 Kapanış | 8,5 | "Bu dünya bir *oyun* mu?" + yavaşlayıp duran bir topaç | 9 |
+
+Yöntemlerle beklenen ort.: A ≈ 9,5 · B ≈ 9,3 · C ≈ 9,5. Âyet sahneleri doğası gereği 8,5 civarında kalır.
+
 ## Süre riski
 Tilavet süreleri tahmindir. Kayıt uzun gelirse kısaltma sırası: A → 5. sahne (7 → 6 sn) · B → 3. sahnenin yazısız açılışı · C → 3. sahnenin yazısız açılışı.
 
