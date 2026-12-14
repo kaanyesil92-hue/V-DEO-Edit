@@ -114,7 +114,7 @@ const kamTr = (k: Kam) =>
 /* ───────────── ortak parçalar ───────────── */
 
 /** Yumuşak kenarlı pencere: çizim 800×640 alanın dışına (yazı alanına) taşmaz. id her çizimde ayrı. */
-const Pencere: React.FC<{ id: string; children: React.ReactNode }> = ({
+export const Pencere: React.FC<{ id: string; children: React.ReactNode }> = ({
   id,
   children,
 }) => (

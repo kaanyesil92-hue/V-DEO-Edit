@@ -9,6 +9,7 @@ import { ARAPCA_FONT, BASLIK_FONT } from "../../fontlar";
 import type { CizimAdi } from "../../sema";
 import { AgacKesiti, AyakIzi, AyakkabiCifti, Bank, Bildirim, Blok, Bulut, Buyutec, Etiket, IsaretRozeti, K, KagitUcak, Kalkan, Kalp, KonusmaBalonu, KumSaati, Muhur, OlayYeriSeridi, parcaYolu, Parsomen, RitimEkrani, Saat, SobeDamga, Fidan, Semsiye, SonraNotu, Steteskop, Terazi, YagmurBulutu, Yaprak, Zarf } from "./kit";
 import { HIKAYE_CIZIMLERI } from "./hikaye";
+import { HOYUK_CIZIMLERI } from "./hoyuk";
 
 export type CizimProps = {
   frame: number;
@@ -2258,4 +2259,5 @@ export const CIZIMLER: Record<CizimAdi, Cizim> = {
   yapboz: Yapboz,
   saklambac: Saklambac,
   ...HIKAYE_CIZIMLERI,
+  ...HOYUK_CIZIMLERI,
 };

@@ -46,6 +46,12 @@ export const CIZIM_ADLARI = [
   "dedektif",
   "halkalar",
   "film-seridi",
+  "hoyuk-kanca",
+  "hoyuk-kuruldu",
+  "hoyuk-kirildi",
+  "hoyuk-katmanlar",
+  "hoyuk-kesit",
+  "hoyuk-bugun",
 ] as const;
 export type CizimAdi = (typeof CIZIM_ADLARI)[number];
 export type NesneAdi = z.infer<typeof nesneSema>;

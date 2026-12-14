@@ -1,0 +1,205 @@
+{
+  "baslik": "Enbiyâ 11 – Bu tepe, tepe değil",
+  "format": "9:16",
+  "muzik": {
+    "dosya": "ses/fon-sakin-gecici.m4a",
+    "seviye": 1
+  },
+  "altyazi": false,
+  "filigran": true,
+  "sahneler": [
+    {
+      "tur": "cizim",
+      "ad": "Kanca: höyük",
+      "rol": "kanca",
+      "cizim": "hoyuk-kanca",
+      "saniye": 4.0,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ana": "Bu tepe,\n*tepe değil*."
+        },
+        {
+          "ana": "Altında\n*dört kent* var."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Bu tepe, tepe değil. Altında dört kent var."
+      }
+    },
+    {
+      "tur": "ayet",
+      "ad": "Âyet",
+      "saniye": 9.0,
+      "sureAdi": "Enbiyâ",
+      "ayetNo": 11,
+      "arapca": [
+        "وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً وَأَنشَأْنَا بَعْدَهَا قَوْمًا ءَاخَرِينَ"
+      ],
+      "meal": [
+        "Biz zulmetmekte olan nice memleketleri kırıp geçirdik",
+        "ve onlardan sonra başka başka toplumlar meydana getirdik."
+      ],
+      "kunye": "(Enbiyâ, 21/11)",
+      "arapcaKaynak": "Tanzil.net – Uthmani metin (npm 'quran' 0.0.9 paketindeki Tanzil veritabanı)",
+      "mealKaynak": "Açık Kuran (acikkuran.com/21/11, 2026-12-14 alındı) › Diyanet İşleri, Kur'an-ı Kerim Türkçe Meali – birebir",
+      "seslendirme": {
+        "metin": "Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik."
+      },
+      "kart": {
+        "sahne": "gece",
+        "rozet": "Mekke · 112 âyet"
+      },
+      "arapcaGoster": false,
+      "mealVurgu": [
+        "kırıp geçirdik",
+        "başka başka toplumlar"
+      ]
+    },
+    {
+      "tur": "cizim",
+      "ad": "Kuruldu",
+      "rol": "aciklama",
+      "cizim": "hoyuk-kuruldu",
+      "saniye": 5.0,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ana": "Bir kent\n*kuruldu*…"
+        },
+        {
+          "ana": "*haksızlık*\nbaşladı."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Bir kent kuruldu… haksızlık başladı."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Kırılıp geçti",
+      "rol": "aciklama",
+      "cizim": "hoyuk-kirildi",
+      "saniye": 5.0,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ana": "Ve *kırılıp*\ngeçti."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Ve kırılıp geçti."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Başka toplumlar",
+      "rol": "aciklama",
+      "cizim": "hoyuk-katmanlar",
+      "saniye": 7.5,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ana": "Ardından başka\ntoplumlar geldi:"
+        },
+        {
+          "ana": "*başka* kent,\n*aynı* haksızlık."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Ardından başka toplumlar geldi: başka kent, aynı haksızlık."
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Ders almadılar",
+      "rol": "aciklama",
+      "cizim": "hoyuk-kesit",
+      "saniye": 7.0,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ust": "Yıkıntının üstünde yaşadılar,",
+          "ana": "ama *ders* almadılar."
+        },
+        {
+          "ust": "Önceki âyet soruyor (21/10):",
+          "ana": "Hâlâ *aklınızı*\nkullanmayacak mısınız?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Yıkıntının üstünde yaşadılar, ama ders almadılar. Önceki âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?"
+      }
+    },
+    {
+      "tur": "cizim",
+      "ad": "Sonuç",
+      "rol": "sonuc",
+      "cizim": "hoyuk-bugun",
+      "saniye": 6.5,
+      "cizimOlcek": 1.12,
+      "adimlar": [
+        {
+          "ust": "Bugün biz de",
+          "ana": "bir katmanın *üstündeyiz*."
+        },
+        {
+          "ust": "Senin katmanında",
+          "ana": "terazi *dik* mi?"
+        }
+      ],
+      "seslendirme": {
+        "metin": "Bugün biz de bir katmanın üstündeyiz. Senin katmanında terazi dik mi?"
+      }
+    },
+    {
+      "tur": "dersler",
+      "ad": "Dersler",
+      "saniye": 5.0,
+      "baslik": "Dersler",
+      "maddeler": [
+        {
+          "baslik": "Geçmişi oku",
+          "cumle": "Yıkıntı da konuşur."
+        },
+        {
+          "baslik": "Terazini koru",
+          "cumle": "Kent adaletle ayakta durur."
+        }
+      ],
+      "seslendirme": {
+        "metin": "Geçmişi oku: yıkıntı da konuşur. Terazini koru: kent adaletle ayakta durur."
+      }
+    },
+    {
+      "tur": "kapanis",
+      "ad": "Kapanış",
+      "saniye": 4.5,
+      "kunye": "ENBİYÂ SÛRESİ · 11. ÂYET",
+      "cagri": "Kaçanlara ne *dendi*?",
+      "devamEdecek": "Devam edecek: 12. âyet",
+      "hesaplar": [
+        {
+          "platform": "instagram",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "facebook",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "tiktok",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "x",
+          "ad": "EnbiyAnaliz"
+        },
+        {
+          "platform": "youtube",
+          "ad": "EnbiyAnaliz"
+        }
+      ]
+    }
+  ]
+}
