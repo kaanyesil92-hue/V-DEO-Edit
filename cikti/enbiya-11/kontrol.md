@@ -1,6 +1,6 @@
 # Kalite kontrol – enbiya-11
 
-Tarih: 2026-12-14 19:53
+Tarih: 2026-12-14 20:15
 
 ## UYARI (1)
 - **müzik:** Geçici (kodla üretilmiş) fon müziği kullanılıyor; yayından önce gerçek müzik koy.
@@ -17,7 +17,7 @@ Tarih: 2026-12-14 19:53
 - **8. sahne (Dersler):** Seslendirme dosyası henüz yok (ses-yonetmeni üretecek).
 - **süre:** Toplam 54.2 sn.
 - **çıktı › enbiya-11-9x16.mp4:** Ses -18 LUFS (hedef -18), gerçek tepe -7 dBFS. (Ses dinlenemez, yalnız ölçülür.)
-- **çıktı › enbiya-11-9x16.mp4:** 1080x1920, 54.2 sn, 15.5 MB
+- **çıktı › enbiya-11-9x16.mp4:** 1080x1920, 54.2 sn, 15.2 MB
 
 ## Gözle kontrol (insan / kalite-kontrol ajanı)
 - [ ] Arapça metin Tanzil'den alındı ve kullanıcı onayladı
