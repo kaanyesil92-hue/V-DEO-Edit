@@ -156,7 +156,7 @@ const sonKodlama = (giris, cikis, taslak) => {
 
 const kapak = async (hazir) => {
   const { serveUrl, inputProps, comp } = hazir ?? (await hazirla());
-  const saniye = Number(bayrak("sn", 1.6));
+  const saniye = Number(bayrak("sn", tarif.kapakSn ?? 1.6));
   const dosya = path.join(cikti, `${proje}-kapak-${format.replace(":", "x")}.png`);
   await renderStill({
     serveUrl,

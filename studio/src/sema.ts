@@ -306,6 +306,8 @@ export const videoSema = z.object({
   guvenliAlanGoster: z.boolean().default(false),
   /** Altta küçük "EnbiyAnaliz" filigranı (kapanışta çekilir). */
   filigran: z.boolean().default(true),
+  /** Kapak (thumbnail) karesinin saniyesi; `npm run render`/`kapak` bunu kullanır (--sn önceliklidir). */
+  kapakSn: z.number().min(0).optional(),
   sahneler: z.array(sahneSema).min(1),
 });
 export type VideoTarifi = z.infer<typeof videoSema>;

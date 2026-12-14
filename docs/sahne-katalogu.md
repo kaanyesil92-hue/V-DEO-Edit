@@ -15,6 +15,7 @@ geçiş koyar, sesleri yerleştirir ve müziği otomatik kısar. Şemanın kesin
 | `altyazi` | bool | Seslendirmeyi alt şerit altyazı olarak gösterir. Ekranda zaten yazı varsa kapalı tut. |
 | `guvenliAlanGoster` | bool | Yalnız önizleme. `npm run kareler` bunu otomatik açar. |
 | `filigran` | bool | Varsayılan `true`: altta küçük "EnbiyAnaliz" yazısı (logo yerine geçmez); kapanışta söner. |
+| `kapakSn` | sayı | Kapak (thumbnail) karesinin saniyesi; yoksa 1,6. Sayaç/rozet gibi "bölüm numarası" gibi okunabilecek öğelerin görünmediği bir an seç. |
 | `sahneler` | dizi | Aşağıdaki sahne türleri. |
 
 ## Her sahnede ortak alanlar
