@@ -179,4 +179,56 @@ Diğer adımlar: Kırılıp geçti 4,6 sn. Kapanışta "Kaçanlara ne dendi?" 51
 ### Özet (2. tur)
 S1, S3 ve S4 giderildi. S2'nin pencere çakışması düzeldi, ama kefeler hâlâ bina çizgilerine biniyor ve 1. turda istenen boşluk yok. Üstelik ağaçlar ve dış bina köşeleri havada kaldı (gerileme, kancayı da etkiliyor). Ayrıca 1. turda gözden kaçan bir render kusuru bulundu (S5): kancada ve döngü tutuşunda da yanıp sönen tek karelik tam genişlik çizgiler. İkisi de sanat-yönetmeninin alanında ve küçük işler. Düzeltmeden sonra 3. turda bakılacaklar: 38,9–44,4 sn ve 3–4 sn kefe/ağaç/bina oturması, tüm videonun çizgi taraması, U10 süreleri.
 
-KARAR: KALDI
+2. tur sonucu: KALDI
+
+## 3. tur
+
+Tarih: 2026-12-14 · Dosya: `cikti/enbiya-11/enbiya-11-9x16.mp4` (render 20:15, **54,2 sn**, sessiz taslak + geçici müzik). Sesi **dinleyemiyorum**, yalnız ölçüyorum.
+Kapsam: yalnız S2, S5 ve yeni bir gerileme olup olmadığı. U1–U10 olduğu gibi geçerli.
+
+### Otomatik
+- `npm run kontrol -- enbiya-11` (20:15): HATA yok. Tek UYARI geçici fon müziği.
+- freezedetect (n=0,002, d=0,8, 270 px): **0 donma.**
+- `denetim-kareleri.jpg` yeni render'dan yeniden üretildi.
+
+### S2 · Bugünün kenti: **GİDERİLDİ**
+Yeni yerleşim: ağaç, bina, terazi, bina, ağaç. Kareler tam boy alındı (39,0 / 41,9 / 44,0 / 0,0 / 3,0 / 3,5 sn) ve piksel olarak ölçüldü.
+
+- **Kefe–bina boşluğu:**
+  - 39,0 sn (terazi dengede): solda 38 px, sağda 38 px.
+  - 41,9 sn: solda 43 px, sağda 42 px.
+  - 38,8–44,4 arası 0,28 sn arayla bakıldı. En çok eğildiği an (~42,1 sn) dahil hiçbir karede kefe bina çizgisine yaklaşmıyor. 1. turda istenen ~30–40 px tutuyor.
+- **Gövde dibi ile toprak arası:**
+  - 39,0 ve 41,9 sn: iki ağacın gövdesi doğrudan toprağa oturuyor (gövde dibinin hemen altında toprak rengi var, krem boşluk 0 px).
+  - Kancada 0,0 / 3,0 / 3,5 sn: gövdelerin hemen altında tepe çizgisi ya da toprak var. 3,5 sn'deki dalışta sol ağaç düzlüğün üstünde.
+  - 2. turdaki ~33 px boşluk giderildi.
+- **Bina tabanları:** 39,0 sn'de dört köşenin hepsinde koyu çizginin bitişi ile toprak arası 2–3 px. Bu kenar yumuşatma payı, binalar havada değil.
+- **Kapalı tepe dikişi:** 44,0 sn'de, ortada tam boyda bakıldı. Dikiş çizgisi yok, yeşil yüzey kesintisiz.
+- Terazi ölçeği 0,24'e indi ama kahraman nesne hâlâ açıkça okunuyor. Yalnız iki bina kaldığı için sahne daha sade, odak terazide.
+
+### S5 · Tek karelik ince çizgiler: **GİDERİLDİ**
+- **Tarama 1:** 1626 karenin tamamı tam çözünürlükte satır satır tarandı. Ölçüt: 1 px satır, komşularından ≥ 40 seviye koyu, genişliğin ≥ %70'i. Sonuç: **0 kare**.
+- **Tarama 2:** daha gevşek ölçütle (komşudan ≥ 15 seviye koyu, genişliğin ≥ %50'si) tekrarlandı. Sonuç yine **0 kare**.
+- 2. turda çizgi görülen saniyelerin kareleri tam boyda tek tek açıldı: 0,87 / 2,03 / 15,2 / 38,1 / 43,9 / 44,2. Çizgi yok. Toprağın ekran dışına uzatılması görüntüde fark yaratmıyor: höyüğün altı ve çizim penceresinin kenarı 2. turdaki gibi.
+
+### Gerileme kontrolü
+- Genel tablo (1 sn arayla) 2. turla yan yana kondu. Sahne sırası, yazılar, kanca akışı, âyet kartı, Dersler ve Kapanış aynı.
+- Kanca: 0,5 sn'de kalın yazı ve açılan tepe, 2 sn'de "4" ve ikinci vuruş, 3 sn'de "Altında dört kent var." ve dalış. Değişmemiş.
+- Toplam süre 54,2 sn. Donma 0.
+- Yeni bir çakışma, taşma, figür, yıldız ya da kandil yok.
+- **Gerileme yok.**
+
+### Ses (ölçüm, dinlenmedi)
+Değişiklik yok. −18 LUFS, yalnız müzik var, hedef −18. Tilavet ve seslendirme gelince 1. turdaki ölçüm planı geçerli.
+
+### Kalan açık konular (geçişi engellemez)
+- **Kullanıcı onayı / ses aşaması:**
+  - Seslendirme ve tilavet yok. Gelince: −14 LUFS ±1, tepe ≤ −1 dBTP, âyet sahnesinde müziğin sustuğu RMS ile ölçülecek, süre ≤ 60 sn kalmalı (U6), adım süreleri yeniden ölçülecek (U10).
+  - Geçici müzik değiştirilmeli (U9).
+  - Kanca sesleri eklenmeli (U7).
+- **Senaryo / kaynak:** U3 (sonda iki soru), U4 (21/10 alıntısının künyesi), U5 ("Hâlâ" yazımı).
+- **Cila:** U1 (geçişlerde boş krem kare), U2 (dalışta pencere kenarı).
+- **Önizleme dosyaları (U8):** `kareler.jpg`, `kareler-ozel.jpg` ve `kareler/` güncel değil. Kullanıcıya gösterilmeden önce `npm run kareler -- enbiya-11` ile yenilenmeli.
+- Bu karar **sessiz taslak görüntüsü** için. Ses eklenince yeni render için ses ve süre denetimi ayrıca yapılacak.
+
+KARAR: GEÇTİ
