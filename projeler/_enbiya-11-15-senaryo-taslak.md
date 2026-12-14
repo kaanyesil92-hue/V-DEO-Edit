@@ -144,6 +144,17 @@ Karşıtlık: onların "eyvah"ı son durak oldu; bizim türbülansımız vakit v
 
 ---
 
+## Puanlama – 3. tur (2026-12-14, eleştirel yeniden okuma)
+Tablolardaki "Puan" sütunu hedefti; bu tur metin + süre + animasyon yükü birlikte tartıldı.
+
+| Video | Sahne puanları (1→son) | Ort. | Kalan sorunlar → öneri |
+|---|---|---|---|
+| A | 9 · 7,5 · 8,5 · 9 · 8,5 · 9,5 · 8 · 8 · 8 | 8,4 | A5 "aynı terazi" belirsiz → "*başka* kent, *aynı* haksızlık." · A5 4. kent 0,7 sn'de okunmaz → 1 sn · A7 "Sen hangi katmandasın?" cevabı belli (en üst) → "Senin katmanında terazi *dik* mi?" · A2 14 sn durgun blok |
+| B | 8,5 · 7 · 8 · 8,5 · 9 · 8,5 · 8 · 8 | 8,2 | B1 sofra kaçarken alınmaz → kese, ipek kumaş, mücevher kutusu; 2. vuruş 1. satır okunmadan gelir → 2,6 sn · B2 21 sn tek blok → âyet başına böl: 12 (tilavet+meal) → sahne 3–4 · 13 (tilavet+meal) → sahne 5–6 · B3 1 sn açılış + 3 olay 4 sn'ye sıkışık · B7 "Şımarma" sert → "Bollukta *şımarma*" |
+| C | 9 · 7 · 9 · 9 · 9,5 · 9,5 · 8,5 · 8,5 | 8,75 | C2 âyet başına böl: 14 → sahne 3 · 15 → sahne 4–5 · uçaktan eski kente geçiş kopuk → âyet kartı üstünde "Onların sıkıntıdaki son sözü:" · C3 B'nin defteri morfu B'yi görmeyen için anlamsız → kaldır, kum saati doğrudan · C6 9,5 sn'de 5 olay (iz, iniş, alkış, balon, kum saati) → iniş + alkış birlikte, balon ile kum saati birlikte (iki vuruş) |
+
+Düzeltmelerle beklenen: A ≈ 8,9 · B ≈ 8,8 · C ≈ 9,2. Asıl puan animasyon çizilince kareler üzerinden verilir.
+
 ## Süre riski
 Tilavet süreleri tahmindir. Kayıt uzun gelirse kısaltma sırası: A → 5. sahne (7 → 6 sn) · B → 3. sahnenin yazısız açılışı · C → 3. sahnenin yazısız açılışı.
 
