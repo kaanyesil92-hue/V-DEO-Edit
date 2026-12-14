@@ -394,12 +394,12 @@ const BugunKent: React.FC<{ q?: number }> = ({ q = 1 }) => {
   };
   return (
     <g>
-      {agac(240, 0)}
-      {apt(282, 40, 96, 1)}
-      {apt(330, 36, 70, 2)}
-      {apt(470, 36, 78, 2)}
-      {apt(518, 40, 104, 1)}
-      {agac(560, 0)}
+      {agac(212, 0)}
+      {apt(250, 40, 96, 1)}
+      {apt(294, 34, 70, 2)}
+      {apt(506, 34, 78, 2)}
+      {apt(550, 40, 104, 1)}
+      {agac(588, 0)}
     </g>
   );
 };
@@ -772,16 +772,16 @@ const HoyukBugun: Cizim = ({ frame, fps, baslar }) => {
   const b1 = sn(baslar, 1, fps);
   const terQ = yayT(t, 0.7, fps, 11, 0.6);
   const egBas = Number.isFinite(b1) ? b1 : 3;
-  const egil = ara(t, egBas, egBas + 0.7, icDis) * (1 - ara(t, egBas + 0.9, egBas + 1.5, icDis));
-  const titre = t > egBas + 1.5 ? Math.sin(t * 7) * 1.6 * Math.max(0, 1 - (t - egBas - 1.5) / 3) : 0;
-  const kapanBas = egBas + 2.0;
-  const kapan = ara(t, kapanBas, kapanBas + 1.3, icDis);
+  const egil = ara(t, egBas, egBas + 0.5, icDis) * (1 - ara(t, egBas + 0.6, egBas + 1.0, icDis));
+  const titre = t > egBas + 1.0 ? Math.sin(t * 7) * 1.6 * Math.max(0, 1 - (t - egBas - 1.0) / 2) : 0;
+  const kapanBas = egBas + 1.0;
+  const kapan = ara(t, kapanBas, kapanBas + 0.85, icDis);
   const cizgiQ = 1 - ara(t, 0, 0.9);
   const kam = kamZaman(t, [
     { t: 0, x: 400, y: 575, s: 0.88 },
     { t: 1.1, x: 400, y: UST - 60, s: 1.55 },
     { t: kapanBas, x: 400, y: UST - 66, s: 1.6 },
-    { t: kapanBas + 1.3, x: 400, y: 600, s: 0.8 },
+    { t: kapanBas + 0.85, x: 400, y: 600, s: 0.8 },
   ]);
   return (
     <Pencere id={id}>
@@ -797,7 +797,7 @@ const HoyukBugun: Cizim = ({ frame, fps, baslar }) => {
               ) : null}
               {terQ > 0 ? (
                 <g transform={`translate(400 ${UST}) scale(${terQ}) translate(-400 ${-UST})`}>
-                  <KentTerazisi x={400} zemin={UST} s={0.3} egim={-14 * egil + titre} kese={0} ekmek={false} parla={0.5 * (1 - egil)} />
+                  <KentTerazisi x={400} zemin={UST} s={0.28} egim={-14 * egil + titre} kese={0} ekmek={false} parla={0.5 * (1 - egil)} />
                 </g>
               ) : null}
               <Deri id={id} ac={1 - kapan} kes={0} t={t} />

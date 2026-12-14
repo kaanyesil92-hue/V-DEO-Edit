@@ -18,7 +18,7 @@ SES:   tilavet → meal
 EKRAN: Bir kent kuruldu… / *haksızlık* başladı.
 SES:   Bir kent kuruldu… haksızlık başladı.
 
-### 4. Kırılıp geçti (cizim · hoyuk-kirildi) – 5.0 sn
+### 4. Kırılıp geçti (cizim · hoyuk-kirildi) – 4.6 sn
 EKRAN: Ve *kırılıp* geçti.
 SES:   Ve kırılıp geçti.
 
@@ -27,12 +27,12 @@ EKRAN: Ardından başka toplumlar geldi:
 EKRAN: *başka* kent, *aynı* haksızlık.
 SES:   Ardından başka toplumlar geldi: başka kent, aynı haksızlık.
 
-### 6. Ders almadılar (cizim · hoyuk-kesit) – 7.0 sn
+### 6. Ders almadılar (cizim · hoyuk-kesit) – 7.5 sn
 EKRAN: Yıkıntının üstünde yaşadılar, / ama *ders* almadılar.
 EKRAN: 10. âyet soruyor: / *Hâlâ aklınızı kullanmayacak mısınız?*
 SES:   Yıkıntının üstünde yaşadılar, ama ders almadılar. Onuncu âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?
 
-### 7. Sonuç (cizim · hoyuk-bugun) – 6.5 sn
+### 7. Sonuç (cizim · hoyuk-bugun) – 6.8 sn
 EKRAN: Bugün biz de / bir katmanın *üstündeyiz*.
 EKRAN: Senin katmanında / terazi *dik* mi?
 SES:   Bugün biz de bir katmanın üstündeyiz. Senin katmanında terazi dik mi?
@@ -42,7 +42,7 @@ EKRAN: Geçmişi oku / Yıkıntı da konuşur.
 EKRAN: Terazini koru / Kent adaletle ayakta durur.
 SES:   Geçmişi oku: yıkıntı da konuşur. Terazini koru: kent adaletle ayakta durur.
 
-### 9. Kapanış (kapanis) – 4.5 sn
+### 9. Kapanış (kapanis) – 4.0 sn
 EKRAN: Kaçanlara ne *dendi*?
 KÜNYE: ENBİYÂ SÛRESİ · 11. ÂYET · Devam edecek: 12. âyet
 SES:   Kaçanlara ne dendi? Devam edecek.

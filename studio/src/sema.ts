@@ -240,7 +240,14 @@ export const cizimSema = z.object({
   /** Çizim alanı ölçeği (1 = 760×608 px); büyük çizimli sahneler için 1.1–1.2. */
   cizimOlcek: z.number().min(0.7).max(1.3).default(1),
   adimlar: z
-    .array(z.object({ ust: z.string().optional(), ana: z.string() }))
+    .array(
+      z.object({
+        ust: z.string().optional(),
+        ana: z.string(),
+        /** Adıma ek süre payı (kelime cinsinden; + uzatır, − kısaltır). Okuma süresi dengesi için. */
+        pay: z.number().min(-4).max(8).optional(),
+      }),
+    )
     .min(1)
     .max(6),
 });

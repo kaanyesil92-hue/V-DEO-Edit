@@ -80,7 +80,7 @@
       "ad": "Kırılıp geçti",
       "rol": "aciklama",
       "cizim": "hoyuk-kirildi",
-      "saniye": 5.0,
+      "saniye": 4.6,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
@@ -115,12 +115,13 @@
       "ad": "Ders almadılar",
       "rol": "aciklama",
       "cizim": "hoyuk-kesit",
-      "saniye": 7.0,
+      "saniye": 7.5,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
           "ust": "Yıkıntının üstünde yaşadılar,",
-          "ana": "ama *ders* almadılar."
+          "ana": "ama *ders* almadılar.",
+          "pay": 3
         },
         {
           "ust": "10. âyet soruyor:",
@@ -136,12 +137,13 @@
       "ad": "Sonuç",
       "rol": "sonuc",
       "cizim": "hoyuk-bugun",
-      "saniye": 6.5,
+      "saniye": 6.8,
       "cizimOlcek": 1.12,
       "adimlar": [
         {
           "ust": "Bugün biz de",
-          "ana": "bir katmanın *üstündeyiz*."
+          "ana": "bir katmanın *üstündeyiz*.",
+          "pay": 2
         },
         {
           "ust": "Senin katmanında",
@@ -169,13 +171,12 @@
       ],
       "seslendirme": {
         "metin": "Geçmişi oku: yıkıntı da konuşur. Terazini koru: kent adaletle ayakta durur."
-      },
-      "damga": "DİK DUR!"
+      }
     },
     {
       "tur": "kapanis",
       "ad": "Kapanış",
-      "saniye": 4.5,
+      "saniye": 4.0,
       "kunye": "ENBİYÂ SÛRESİ · 11. ÂYET",
       "cagri": "Kaçanlara ne *dendi*?",
       "devamEdecek": "Devam edecek: 12. âyet",
