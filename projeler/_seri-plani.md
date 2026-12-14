@@ -14,7 +14,7 @@ Durum anahtarı: ✅ yayında / tamam · 🟡 taslak · ⬜ sırada
 | 4 – Rabbim her sözü bilir | 21/4 | 🟡 | projeler/enbiya-04 – görüntü tamam (43,0 sn); tilavet + ses bekliyor |
 | 5 – Etiket değiştirerek reddetmek | 21/5 | 🟡 | projeler/enbiya-05 – 4'ün özeti eklendi, kanca "Üç etiket daha…" (55,3 sn); tilavet + ses bekliyor – ⚠ tilavetle 60 sn'yi aşabilir |
 | 6 – Mucize gelse inanırlar mıydı? | 21/6 | ⬜ | sonraki tur |
-| 11 – Bu tepe, tepe değil | 21/11 | ⬜ | senaryo taslağı: projeler/_enbiya-11-15-senaryo-taslak.md (kullanıcıyla inceleniyor) |
+| 11 – Bu tepe, tepe değil | 21/11 | 🟡 | projeler/enbiya-11 – görüntü tamam (54,2 sn), ses/tilavet/müzik bekliyor |
 | 12–13 – Kaçmayın, geri dönün! | 21/12–13 | ⬜ | aynı taslak |
 | 14–15 – Doğru söz, geç kalmış | 21/14–15 | ⬜ | aynı taslak |
 
