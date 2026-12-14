@@ -1,4 +1,4 @@
-# Enbiyâ 11–15 – senaryo taslağı (2. tur, puanlama düzeltmeleri işlendi)
+# Enbiyâ 11–15 – senaryo taslağı (3. tur: C'ye uçak döngüsü)
 
 Durum: taslak v2 – kullanıcı onayı (2026-12-14: "onay veriyorum yeniden yaz"); animasyon yok.
 1. tur sahneler + 10 üzerinden puanlama: git `dfc7d36` (bu dosyanın önceki sürümü).
@@ -13,7 +13,7 @@ Durum: taslak v2 – kullanıcı onayı (2026-12-14: "onay veriyorum yeniden yaz
 ## Kullanıcı çıkarımları
 1. Kentler yıkılıyor, yerine yenileri geliyor; ama insan öğüt almıyor, önceki halkın yaşadığından ders çıkarmıyor. → A5–A6
 2. Baskı (sıkıntı) gelince hatasını anlıyor. → B3, C3
-3. Baskı üzerinden kalkınca yeniden bildiğini okuyor. → C6 (âyete bağlanmaz: bu kentlere "sonrası" kalmadı, 15; bugünkü insanın hâli olarak **karşıtlık**)
+3. Baskı üzerinden kalkınca yeniden bildiğini okuyor. → C1 + C6, uçak döngüsü (âyete bağlanmaz: bu kentlere "sonrası" kalmadı, 15; bugünkü insanın hâli olarak **karşıtlık**)
 4. Konu güzel olsa da animasyon yetersizse video eksik kalır → her sahnenin animasyonu puanlanır.
 
 ## Mealler (Açık Kuran › Diyanet İşleri, mütercim adı denetlenerek)
@@ -104,41 +104,48 @@ Not: 21/13'teki "dönün" sözünün nasıl anlaşıldığı ekranda açıklanma
 
 ---
 
-## C – 21/14–15 · "Doğru söz, geç kalmış" (≈ 58 sn)
-**Tek fikir:** Pişmanlık doğruydu ama geç kaldı; vakit varken dönmek, sıkıntı geçince unutmamak.
+## C – 21/14–15 · "Doğru söz, geç kalmış" (≈ 58,5 sn) – v3: uçak döngüsü
+**Tek fikir:** Onların pişmanlığı geç kaldı; bizim sıkıntımız bir hatırlatma – kum hâlâ akarken unutmamak.
+Kullanıcı fikri (2026-12-14): sıkıntıda insan gerçeği daha iyi görür, sıkıntı kalkınca rahatlık tuzağına düşer –
+uçak kalkarken dua, havada unutma, türbülansta yeniden hatırlama, zor inişten sonra kaptanı alkışlayıp yine unutma.
+Kurgu: döngü **ikiye bölünür** – türbülans kancada açılır ("Peki inince?"), iniş ve unutma 6. sahnede kapanır
+(süre ≤ 60 sn kalır; kalkış vuruşu süre için yok). Ekranda yalnız uçağın dışı, pencereler, balonlar; insan, el, emniyet kemeri
+ikonu (insan simgesi taşır) ve havayolu logosu yok. Ton: alkışlayanla alay yok – "sebebe teşekkür güzel, asıl indireni unutmamak".
+Kaynak notu (ekranda değil): aynı örnek Kur'an'da gemi üzerinden anlatılır (Ankebût 65, Yûnus 22–23, Lokmân 32, İsrâ 67);
+seri kuralı gereği ekranda yalnız Enbiyâ – benzetme bizim, âyete atfedilmez.
 
 Kanca adayları:
-1. "*Eyvah bizlere!*" → "Bu söz doğruydu… ama *geç* kalmıştı." – **5 (seçilen)**
-2. "'Son pişmanlık fayda etmez.' Ama *neden*?" (bilinen söz) – 4
-3. "Sıkıntı geçince verdiğin sözü *hatırlıyor* musun?" – 4
-4. "Bir feryat… ateş sönene kadar sürdü." – 3
+1. Uçak sallanır: "Uçak sallanınca *dua* başlar." → "Peki *inince*?" – **5 (seçilen;** herkesin yaşadığı an, döngü sonda kapanır)
+2. "*Eyvah bizlere!*" → "Bu söz doğruydu… ama *geç* kalmıştı." – 5 (âyetin kendi sözü; v2'nin kancası)
+3. "'Son pişmanlık fayda etmez.' Ama *neden*?" – 4
+4. "Sıkıntı geçince verdiğin sözü *hatırlıyor* musun?" – 4
 5. "Pişmanlığın da bir *son günü* var." – 3
 
 **İlk 3 saniye:**
-- 0,00–0,15 karanlık zemin, ortada kum saati, son taneler akıyor
-- 0,15 büyük balon "*Eyvah bizlere!*" çatlayarak açılır; ses: kısa vuruş
-- 2,0 ikinci vuruş: "Bu söz doğruydu…"
-- 3,0 "…ama *geç* kalmıştı." + kum saatinin son tanesi düşer, "tık"
-- merak açık: "Neden geç?" (3'te cevaplanır)
+- 0,00–0,15 bulutlu gök, ışıklı pencereleriyle bir yolcu uçağı süzülür
+- 0,15 uçak sert sarsılır, bulut içinde yumuşak şimşek; kalın yazı "Uçak sallanınca *dua* başlar." + pencerelerden "Ya Rabbi!" balonları tek tek fırlar; ses: gümbürtü
+- 2,0 sarsıntı birden durur, balonlar havada asılı kalır; ikinci vuruş: "Peki *inince*?"
+- merak açık – 6. sahnede cevaplanır
 
 | # | Sahne | sn | Ekran | Animasyon | Puan |
 |---|---|---|---|---|---|
-| 1 | Kanca | 4,5 | yukarıdaki üç vuruş | yukarıdaki kurgu | 9,5 |
+| 1 | Kanca | 4,5 | "Uçak sallanınca *dua* başlar." → "Peki *inince*?" | yukarıdaki kurgu | 9,5 |
 | 2 | Âyet 21/14–15 | ≈ 20 | tilavet (≈ 11 sn) → meal iki kart: 14 · 15 | gece kartı; arkada soluk tarla | 8 |
-| 3 | Anladılar (çıkarım 2) | 5,5 | "Hatayı *anladılar*… / ama azap gelince." | yazısız açılış (1 sn): B'nin defter sayfası çevrilir, sayfa kum saatine dönüşür. A'nın eğik terazisi yavaşça **düzelir**; tam düzeldiği an son kum tanesi düşer – doğru ama geç | 9,5 |
-| 4 | Feryat · ekin | 5,0 | "Feryat sürdü… / biçilmiş *ekin* gibi," | altın tarla; "eyvah… eyvah…" yankı balonları her biri öncekinden küçük süzülür. Tek parlak ışık yayı tarlayı soldan sağa geçer, geçtiği yerde başaklar sap sap düşer, kesik uçlu anız kalır | 9,5 |
-| 5 | Ateş · sonrası yok | 6,0 | "…sönmüş *ateş* gibi olana dek." → "Ve *sonrası* kalmadı." | balonlar hâlâ küçülerek sürer; ocak ateşi küçülür, kor nefes alır, griye döner; son duman kıvrımı ile son balon birlikte söner; 1 sn sessizlik (müzik de susar); kamera boş anıza ve küle bakar | 9,5 |
-| 6 | Bizim hâlimiz (çıkarım 3) + sonuç | 8,0 | "Biz ise sıkıntıda söz veririz:" → "…geçince *unuturuz*." → "Bizim kumumuz hâlâ *akıyor*." | renk griden aydınlığa döner. "Bir daha yapmam!" balonu belirir; gök açılır, balon yükselip buluta karışır, kaybolur. Sonra kum saati ters döner, altın kum yeniden akar | 9,5 |
-| 7 | Dersler | 5,0 | Pişmanlığı erteleme / Vakit varken dön · Rahatlayınca unutma / Sözünü tut | ikon: akan kum saati · buluttan geri inen balon | 8 |
-| 8 | Kapanış | 4,5 | "Bu dünya bir *oyun* mu?" · ENBİYÂ SÛRESİ · 14–15. ÂYET · Devam edecek: 16. âyet | logo + hesaplar | 8 |
+| 3 | Anladılar (çıkarım 2) | 5,0 | "Onlar da hatayı *anladı*… / ama azap gelince." | yazısız açılış (0,8 sn): B'nin defter sayfası çevrilir, kum saatine dönüşür. A'nın eğik terazisi yavaşça **düzelir**; tam düzeldiği an son kum tanesi düşer – doğru ama geç | 9,5 |
+| 4 | Feryat · ekin | 5,0 | "Feryat sürdü… / biçilmiş *ekin* gibi," | yankı balonları ("eyvah…") her biri öncekinden küçük süzülür; tek parlak ışık yayı tarlayı geçer, başaklar sap sap düşer, kesik uçlu anız kalır | 9,5 |
+| 5 | Ateş · sonrası yok | 6,0 | "…sönmüş *ateş* gibi olana dek." → "Ve *sonrası* kalmadı." | ocak ateşi → kor → kül; son duman kıvrımı ile son balon birlikte söner; 1 sn sessizlik (müzik de susar) | 9,5 |
+| 6 | Bizim hâlimiz (çıkarım 3) + sonuç | 9,5 | "İnince kaptanı *alkışlarız*…" → "…Rabbimizi yine *unuturuz*." → "Türbülans bir *hatırlatma*. / Bizim kumumuz hâlâ *akıyor*." | külden yükselen son duman kıvrımı uzayıp **uçağın beyaz izine** dönüşür (geçmişten bugüne kesmesiz geçiş, renk griden aydınlığa). Uçak sert iner: tekerlekte duman, küçük sıçrama; pencerelerden "Bravo kaptan!" balonları + alkış sesi. Güneşli pistte uçak yavaşlarken kancadaki "Ya Rabbi!" balonu yükselir, buluta karışıp kaybolur. Sonra pistin ucunda kum saati belirir, altın kum akmaya devam eder | 10 |
+| 7 | Dersler | 4,5 | Pişmanlığı erteleme / Vakit varken dön · Rahatlayınca unutma / İnince de hatırla | ikon: akan kum saati · buluttan geri inen balon | 8 |
+| 8 | Kapanış | 4,0 | "Bu dünya bir *oyun* mu?" · ENBİYÂ SÛRESİ · 14–15. ÂYET · Devam edecek: 16. âyet | logo + hesaplar | 8 |
 
-Toplam ≈ 58,5 sn · ort. puan ≈ 9,0
-Not: 4–5 sahnelerinde ekran yazısı meal değil, âyetin anlatımıdır (meal 2. sahnede birebir). "Ve sonrası kalmadı" 15. âyetin anlamından. Sonuç sorusu ("Sıkıntı geçince verdiğin sözü hatırlıyor musun?") süre için çıkarıldı; anlamı 2. ders taşır.
+Toplam ≈ 58,5 sn · ort. puan ≈ 9,1
+Not: 4–5 sahnelerinde ekran yazısı meal değil, âyetin anlatımıdır (meal 2. sahnede birebir). "Ve sonrası kalmadı" 15. âyetin anlamından.
+Karşıtlık: onların "eyvah"ı son durak oldu; bizim türbülansımız vakit varken gelen bir hatırlatma.
 
 ---
 
 ## Süre riski
-Tilavet süreleri tahmindir. Kayıt uzun gelirse kısaltma sırası: A → 5. sahne (7 → 6 sn) · B → 3. sahnenin yazısız açılışı · C → 6. sahnenin 1. adımı.
+Tilavet süreleri tahmindir. Kayıt uzun gelirse kısaltma sırası: A → 5. sahne (7 → 6 sn) · B → 3. sahnenin yazısız açılışı · C → 3. sahnenin yazısız açılışı.
 
 ## Sıradaki adımlar
 1. Kullanıcı çıkarımları / yorum → v3 (gerekirse)
