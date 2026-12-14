@@ -99,4 +99,84 @@ Görüntüde dört düzeltme gerekiyor, hepsi sanat-yönetmeninin alanında:
 
 S1'deki "DİK DUR!" metni senaryoda yok, ayrıca onay gerekiyor. Düzeltmeden sonra 2. turda 38–50 sn ve 31–34 sn yeniden denetlenecek. Ses eklenince ayrıca şunlar yapılacak: tilavette müziğin sustuğu ölçülecek, −14 LUFS kontrol edilecek, süre ≤ 60 sn olmalı, adım süreleri yeniden ölçülecek.
 
+1. tur sonucu: KALDI
+
+## 2. tur
+
+Tarih: 2026-12-14 · Dosya: `cikti/enbiya-11/enbiya-11-9x16.mp4` (render 19:52, **54,2 sn**, sessiz taslak + geçici müzik).
+Seslendirme ve tilavet hâlâ yok, kullanıcı onayı bekleniyor. Bu, KALDI sebebi sayılmadı. Sesi **dinleyemiyorum**, yalnız ölçüyorum.
+
+Yöntem:
+- 1 sn arayla genel tablo yenilendi: `denetim-kareleri.jpg`.
+- 30–44,6 sn arası 0,25 sn arayla kareler alındı. Döngü kapanışı (42,7–43,4) kare kare incelendi. Terazi eğilmesi (41,3–42,7) 0,2 sn arayla tam çözünürlükte, kefe/bina temas noktaları 6 kat büyütülerek incelendi. Kapanış (50–54,2) 0,25 sn arayla incelendi.
+- Adım süreleri, yazı bandındaki (y 1030–1330) koyu piksel sayısının kare kare değişiminden ölçüldü.
+- Tüm video kare kare tarandı. Amaç, tam genişlikte tek piksellik çizgileri bulmaktı (S5).
+- `node scripts/uret.mjs kareler enbiya-11 --anlar 15.2,38.1,0.8667` çalıştırıldı. Bu komut `cikti/enbiya-11/kareler/` ve `kareler-ozel.jpg` dosyalarının **üzerine yazdı**. Şu an bu dosyalarda yalnız S5'in üç denetim karesi var.
+
+### Otomatik rapor (`npm run kontrol -- enbiya-11`, 19:53)
+- **HATA yok.** Tek UYARI: geçici fon müziği. BİLGİ: 8 sahnenin seslendirmesi yok, tilavet yok. "Okuma süresi" uyarısı yok.
+- Teknik: 1080×1920, 54,2 sn, 15,5 MB. Ses −18 LUFS (yalnız müzik var, hedef −18), gerçek tepe −7 dBTP. Tamam.
+- freezedetect (n=0,002, d=0,8, 270 px): **0 donma.**
+
+### 1. tur sorunlarının durumu
+| # | Durum | Kanıt |
+|---|---|---|
+| S1 · Dersler damgası | **GİDERİLDİ** | 44,4–50,2 sn arasında "DİK DUR!" yok. Kartlarda çakışma ve kesik kelime yok: "Yıkıntı da konuşur.", "Kent adaletle ayakta durur." tam okunuyor (46,0 / 48,0 / 49,5 sn). Başlık hareketli, donma 0. |
+| S2 · Bugünün terazisi ve binalar | **KISMEN – SORUN sürüyor** | Kefeler artık pencere ızgarasının üstüne binmiyor. Terazi 39 sn'de rahat okunuyor, bu tarafı düzeldi. Ama kefe ağızlarının uçları iç binaların dış çizgisine **değiyor, hatta çizginin üstüne biniyor**. 39,0 sn (dengede): sol kefenin sol ucu 2. binanın sağ çizgisinin üstünden ~5–7 px geçiyor. Sağ kefenin sağ ucu 4. binanın sol çizgisini ~2 px aşıyor. 41,9 sn (tam eğik): sol kefe yine çizginin üstünde, sağ kefe çizgiye teğet. Bu durum terazi göründüğü sürece (38,9–44,4 sn) ve küçük ölçekte kapalı tepenin üstünde (43,3–44,4) devam ediyor. 1. turda kefe açıklığına ~40 px pay istenmişti. Şu an pay 0 ya da eksi. Kahraman nesne binalara yapışık görünüyor. **Ayrıca düzeltme bir gerileme getirdi:** dış ağaçlar (212/588) tepenin düzlüğünden çıkıp omuzdaki eğimin üstüne gelmiş. 39,0 sn'de iki gövdenin dibi (y 792) ile toprak yüzeyi (y ~828) arasında **~33 px krem boşluk** var, ağaçlar havada duruyor. 1. tur render'ında aynı yerde boşluk ~2–3 px'ti. Dış binaların dış köşeleri de omuzda 10–12 px havada. Aynı kent kancada da var (`hoyuk-bugun`): 0,0 sn'de küçük ölçekte, 3,0–4,0 sn dalışında belirgin biçimde ağaç gövdesi eğimin üstünde asılı. |
+| S3 · Döngü kapanışı | **GİDERİLDİ** | Kapanma 42,7 sn'de başlıyor. Uzaklaşma, yeşil örtü ve şeridin kapanması kesintisiz sürüyor. Kesik şerit 43,37 sn'de tamamen kayboluyor. Kapalı tepe 43,37–44,43 arasında **~1,07 sn** görünüyor (≥ 0,8 istenmişti). 44,0 sn karesi 0,0 sn karesiyle aynı tepe biçiminde. Üstte bu kez bugünün kenti ve terazi var, döngü okunuyor. Tepenin sol üstündeki ot öbeği 0,0 sn karesinde de aynı yerde, kasıtlı. |
+| S4 · Adım okuma süreleri | **GİDERİLDİ (sınırda)** | Aşağıdaki tablo. İki 1. adım hedefe ulaştı. Payı veren 2. adımlar kısaldı ama formülü karşılıyor. Seslendirme gelince yeniden ölçülecek. |
+
+#### Adım süreleri (kare hassasiyetinde)
+*Görünür*: ilk harfin belirmesinden solmanın bitmesine kadar. *Tam*: kalın satırın tam opak olduğu süre. *Okuma* = kelime/2,4. *Formül* = okuma + 0,6.
+
+| Sn | Adım | Kelime | Görünür | Tam | Okuma | Formül | 1. tur | Durum |
+|---|---|---|---|---|---|---|---|---|
+| 30,53–34,00 | Yıkıntının üstünde yaşadılar, ama ders almadılar. | 6 | 3,47 | 2,53 (31,40–33,93) | 2,5 | 3,1 | 2,25 / 1,4 | **TAMAM** (hedef ≥ 3,0 / ≥ 2,5) |
+| ~34,2–37,70 | 10. âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız? | 7 | ~3,5 | 2,53 (35,17–37,70) | 2,9 | 3,5 | 4,1 / 3,25 | sınırda: görünür süre formülü karşılıyor. Tam süre okumadan 0,37 sn kısa, ama ilk 3 kelime ("10. âyet soruyor:") 34,4'ten itibaren okunuyor. Etkin süre ~3,3 sn > 2,9. Kabul (U10). |
+| 38,07–41,40 | Bugün biz de bir katmanın üstündeyiz. | 6 | 3,33 | 2,50 (38,85–41,35) | 2,5 | 3,1 | 2,75 / 1,85 | **TAMAM** (hedefe tam eşit) |
+| ~41,55–44,47 | Senin katmanında terazi dik mi? | 5 | ~2,9 | 2,07 (42,40–44,47) | 2,1 | 2,7 | 3,1 / 2,25 | sınırda: görünür süre formülü karşılıyor, tam süre okumadan 0,03 sn kısa. Kabul (U10). |
+
+Diğer adımlar: Kırılıp geçti 4,6 sn. Kapanışta "Kaçanlara ne dendi?" 51,0–54,2 arası tam (3,2 sn), "Devam edecek: 12. âyet" 51,25–54,2 (2,95 sn). Hesap pili 52,0'de tamamlanıyor. Tamam.
+
+### Yeni bulgu
+**S5 · tek karelik, tam genişlikte ince koyu çizgi.** Video boyunca **en az 30 karede**, ekranı soldan sağa kesen 1 px kalınlığında koyu bir çizgi tek kare (33 ms) boyunca beliriyor. Çizginin grisi ~85/255, zemininki ~190–220. Böylece ekranda kısa bir "çizik" yanıp sönüyor. Tespit eşiği sıkıydı, gerçek sayı daha fazla olabilir.
+- Saniye (y px): **kanca 0,87 (1297) · 1,10 (1303) · 1,70 (1328) · 2,03 (1338) · 2,93 (1348) · 3,13 (1425)** · 13,63 (1479) · 14,30 (1510) · 15,20 (1724) · 15,67 (1825) · 16,23 (1825) · 17,87 (1840) · 18,47 (1706) · 18,83 (1622) · 20,07 (1575) · 20,10 (1572) · 23,60 (1622) · 24,13 (1625) · 24,30 (1626) · 24,97 (1630) · 28,97 (1875) · 30,97 (1333) · 32,80 (1336) · 33,20 (1338) · 36,13 (1374) · 38,10 (1703) · 38,13 (1783) · **döngü tutuşu 43,90 (1307) · 44,20 (1308) · 44,40 (1309)**.
+- Çizginin y konumu bir sahne içinde kamerayla birlikte yavaşça kayıyor (kancada 1297 → 1425, 5. sahnede 1622 → 1630). Bu yüzden kamera dönüşümüne bağlı bir katmanın kenarı gibi duruyor. Yalnız höyük çizimi olan sahnelerde görülüyor (kanca dahil). Âyet kartı (4–13 sn), Dersler ve Kapanış'ta yok.
+- **Bu yeni bir gerileme değil.** 19:24 render'ında (1. tur) aynı çizgi ~18 sn'ye kadar birebir aynı saniyelerde var, sonrasında da benzer yerlerde. 1. turda gözden kaçmıştı.
+- Kaynak şablonda, kodlayıcıda değil. `renderStill` (0,5 ölçek) üç kareden birinde, 38,1 sn'de, çizgiyi aynı yerde üretiyor (y 851×2 ≈ 1702). 15,2 ve 0,87 sn'de üretmiyor. Varsayım: ölçek farkı yüzünden alt piksel kenar ya da yuvarlama değişiyor. Bu doğrulanmadı.
+- Etki: ilk 3 saniyede 5 kez (kanca sahnesinde 6 kez) ve döngü tutuşunda 3 kez yanıp sönüyor. Telefonda "ekran çizik / bozuk render" izlenimi verir.
+
+### Gözle denetim (2. tur, değişen ve yeniden bakılan maddeler)
+| Madde | Sonuç | Saniye / kanıt |
+|---|---|---|
+| İlk 1 sn / ilk 3 sn kancası | TAMAM (S2 ve S5 notuyla) | 0,0 / 0,5 / 1,0 / 2,0 / 3,0 / 3,5 sn tam boyda yeniden alındı, 1. tur kareleriyle yan yana kondu. Akış aynı: 0,5 sn'de "Bu tepe, tepe değil." beliriyor, tepe açılıyor; 1,0 sn'de sayaç "1"; 2,0 sn'de "4" ve ikinci vuruş geçişi; 3,0 sn'de "Altında dört kent var." ve dalış başlıyor. Değişen tek şey, tepedeki kentin yeni yerleşimi. Dalışta (3–4 sn) sol ağaç eğimin üstünde asılı (S2). Ayrıca 0,87 / 1,10 / 1,70 / 2,03 / 2,93 sn'de S5 çizgisi var. |
+| Her karede tek ana odak, taşma, çakışma, yetim kelime | **SORUN** (S2) | Dersler temiz (S1 giderildi). Sonuç'ta kefeler bina çizgilerine biniyor. Yetim kelime ve taşma yok. |
+| Güvenli alan | TAMAM | Yeni yerleşimde yazılar aynı bantta. En geniş satır yine "kullanmayacak mısınız?" (35–37,7 sn). Kapanışta künye, logo ve hesaplar yerinde. |
+| Arapça / künye | TAMAM / UYGULANMAZ | Değişiklik yok. 1. tur kaydı geçerli (Arapça ekranda yok, künyeler doğru). |
+| Figür / yıldız / kandil | TAMAM | Yeni çizimde (sonuç kenti, terazi, ağaçlar) figür, siluet, yıldız ve kandil yok. |
+| Sabit/donmuş kare, sert kesme | TAMAM | freezedetect 0. Kapanma ~0,6 sn sürüyor, hızlı ama kesintisiz (42,7–43,33, kare kare bakıldı). Sert kesme yok. |
+| Görüntü bütünlüğü | **SORUN** (S5) | Tek karelik ince çizgiler, yukarıdaki liste. |
+| Kapanış: logo, "devam edecek", numara | TAMAM | Resmî logo (geçici rozet değil), 5 simge, @EnbiyAnaliz, "Devam edecek: 12. âyet". Numara yok. |
+| Meal = `dogrulama.md` | TAMAM | Meal sahnesi değişmedi (4–13 sn karelerinde aynı metin). |
+| İki izleyici: 14 yaş genç | TAMAM | Tempo 1. turdaki gibi, 2–3 sn'de bir olay oluyor. Yeni kapanma hareketi (42,7) son sahneye bir vuruş daha ekliyor. |
+| İki izleyici: 70 yaş teyze | TAMAM (sınırda) | 1. adımlar artık rahat okunuyor (2,5 sn tam). "terazi dik mi?" sorusu ~2,1 sn tam kalıyor ve tam o sırada tepe kapanıyor, göz ikiye bölünüyor (U10). |
+| Sonda tek soru | UYARI (U3 sürüyor) | Değişiklik yok. |
+| Donmuş an ölçümü | TAMAM | 0 donma. |
+
+### Ses (ölçüm, dinlenmedi)
+−18 LUFS, gerçek tepe −7 dBTP. Yalnız müzik olduğu için hedef −18, tamam. Tilavet olmadığı için "tilavette müzik susuyor" ölçümü yapılamadı. Seslendirme ve tilavet gelince 1. turdaki ölçüm planı geçerli (−14 LUFS ±1, tepe ≤ −1 dBTP, âyet sahnesinde RMS).
+
+### Sorunlar (2. tur – düzeltilmeden geçmez)
+| # | Sahne · sn | Sorun | Düzeltme | Ajan |
+|---|---|---|---|---|
+| S2 (sürüyor) | 7. Sonuç · 38,9–44,4 (aynı kent: kanca 0–4) | (a) Kefe ağızlarının uçları iç binaların dış çizgisine biniyor: 39,0 sn'de solda ~5–7 px, sağda ~2 px. Eğik konumda (41,9) bir kefe üstte, öbürü teğet. (b) **Gerileme:** dış ağaçlar omuz eğiminin üstünde ~33 px havada, dış bina köşeleri 10–12 px havada. Bu 39 sn'de ve kancadaki dalışta (3–4 sn) görülüyor. | Kısıtlar: (1) kefe ile bina arasında her iki yanda, dengede ve tam eğikken, **en az ~30–40 px (ekran) boşluk** olsun; (2) bütün binalar ve ağaçlar tepe düzlüğünün üstüne otursun, hiçbir gövde ya da köşe havada kalmasın. Düzlükte yer kalmadığı için "her şeyi biraz daha dışa it" yolu muhtemelen işe yaramaz. Önce `hoyuk.tsx`'te düzlüğün x aralığını oku. Sonra gerekirse bir binayı kaldır ya da daralt, terazi ölçeğini biraz küçült (s 0,28 → ~0,24–0,25) ya da ağaçları binaların arkasına/içine al. Kontrol: 39,0 / 41,9 / 44,0 ve 3,5 sn karelerini tam boyda al, gövde dibiyle toprak arasındaki boşluğu ve kefe-bina boşluğunu ölç. | sanat-yonetmeni (`studio/src/bilesenler/cizimler/hoyuk.tsx` › hoyuk-bugun) | sanat-yonetmeni (`studio/src/bilesenler/cizimler/hoyuk.tsx`) |
+| S5 (yeni bulgu, 1. turda da vardı) | höyük çizimli sahneler · 0,87–44,40 (≥ 30 kare) | Tek karelik, tam genişlikte, 1 px koyu çizgi. Liste yukarıda. Şablon kaynaklı (`renderStill` 38,1'de üretiyor). | Kamera dönüşümü alan `cizim` katmanının ya da tam genişlikteki bir kapsayıcının alt kenarını bul: `Cizim.tsx` kamera/pencere sarmalayıcısı, `hikaye.tsx` maske/pencere kenarı ya da `Zemin`. Şu yollardan biri denenebilir: kenara 1–2 px taşma payı, `transform` değerlerini tam piksele yuvarlamak, kenar çizgisini/gölgesini kaldırmak. Düzelttikten sonra şu kareleri 1080 px tam boyda `renderStill` ile al ve satır taraması yap: 0,87 / 15,20 / 38,10 / 44,20 sn (kare 26 / 456 / 1143 / 1326). Sonra tüm MP4'ü yeniden tara. Hedef 0 kare. | sanat-yonetmeni |
+
+### Uyarılar
+- **U1–U9 (1. tur):** hepsi geçerli. U8 güncellemesi: `kareler.jpg` (19:34) 19:52 render'ından eski. `kareler-ozel.jpg` ve `kareler/` klasörü şu an yalnız S5 denetim karelerini içeriyor. Kullanıcıya göstermeden önce `npm run kareler -- enbiya-11` ile yenilenmeli → sanat-yonetmeni.
+- **U10 · adım süreleri sınırda (sessiz taslak):** "10. âyet soruyor: Hâlâ…" tam okunma süresi 2,53 sn (okuma 2,9). "Senin katmanında terazi dik mi?" 2,07 sn (okuma 2,1). Bu ikincisi yoruma davet eden soru. Tam okunduğu sırada (42,7–43,3) tepe kapanıyor ve kamera uzaklaşıyor. Seslendirme gelince adımlar sese göre yeniden dağıtılacak. O zaman bu soru hareketten önce en az ~0,5 sn sakin kalsın, ya da kapanma 0,3–0,5 sn geç başlasın (kapalı tepe süresi 1,07 sn, bu pay var) → sanat-yonetmeni.
+
+### Özet (2. tur)
+S1, S3 ve S4 giderildi. S2'nin pencere çakışması düzeldi, ama kefeler hâlâ bina çizgilerine biniyor ve 1. turda istenen boşluk yok. Üstelik ağaçlar ve dış bina köşeleri havada kaldı (gerileme, kancayı da etkiliyor). Ayrıca 1. turda gözden kaçan bir render kusuru bulundu (S5): kancada ve döngü tutuşunda da yanıp sönen tek karelik tam genişlik çizgiler. İkisi de sanat-yönetmeninin alanında ve küçük işler. Düzeltmeden sonra 3. turda bakılacaklar: 38,9–44,4 sn ve 3–4 sn kefe/ağaç/bina oturması, tüm videonun çizgi taraması, U10 süreleri.
+
 KARAR: KALDI

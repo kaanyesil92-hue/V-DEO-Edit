@@ -386,7 +386,7 @@ const BugunKent: React.FC<{ q?: number }> = ({ q = 1 }) => {
   const agac = (x: number, k: number) => {
     const qq = kp(q * 1.6 - k * 0.15);
     return (
-      <g key={`a${x}`} transform={`translate(${x} ${z}) scale(${qq})`}>
+      <g key={`a${x}`} transform={`translate(${x} ${z + 3}) scale(${qq})`}>
         <rect x={-4} y={-26} width={8} height={26} fill="#7A4E1E" />
         <circle cx={0} cy={-38} r={18} fill="#5E8C4E" stroke={K.cizgi} strokeWidth="3" />
       </g>
@@ -394,12 +394,11 @@ const BugunKent: React.FC<{ q?: number }> = ({ q = 1 }) => {
   };
   return (
     <g>
-      {agac(212, 0)}
-      {apt(250, 40, 96, 1)}
-      {apt(294, 34, 70, 2)}
-      {apt(506, 34, 78, 2)}
-      {apt(550, 40, 104, 1)}
-      {agac(588, 0)}
+      {/* Hepsi tepe düzlüğünde (x 262–538; ağaç dipleri kenar kıvrımında, y≈332). Ortada terazi için boşluk. */}
+      {agac(246, 0)}
+      {apt(281, 32, 100, 1)}
+      {apt(519, 32, 86, 1)}
+      {agac(554, 0)}
     </g>
   );
 };
@@ -439,7 +438,7 @@ const Deri: React.FC<{ id: string; ac: number; kes: number; t: number }> = ({ id
           <stop offset="1" stopColor="#56744A" />
         </linearGradient>
         <clipPath id={`${id}-sol`}>
-          <rect x="-100" y="0" width="500" height="1000" />
+          <rect x="-100" y="0" width="502" height="1000" />
         </clipPath>
         <clipPath id={`${id}-sag`}>
           <rect x="400" y="0" width="500" height="1000" />
@@ -497,12 +496,14 @@ const Dunya: React.FC<{ id: string; d: Durum; t: number; children?: React.ReactN
     <defs>
       <clipPath id={`${id}-hoyuk`}>
         <path d={HOYUK_YOL} />
-        <rect x="-200" y="896" width="1200" height="400" />
+        <rect x="-1600" y="896" width="4000" height="4000" />
       </clipPath>
     </defs>
     {/* düzlük ve taban toprak */}
-    <rect x="-300" y="896" width="1400" height="400" fill="#6B4E33" />
-    <rect x="-300" y="890" width="1400" height="10" fill="#5E8C4E" />
+    {/* Toprak ekranın çok dışına uzanır: Chromium maskesi içeriğin en alt satırını 1 px sızdırabiliyor
+        (tam genişlikte ince çizgi); o satır böylece hep ekran dışında kalır. */}
+    <rect x="-1600" y="896" width="4000" height="4000" fill="#6B4E33" />
+    <rect x="-1600" y="890" width="4000" height="10" fill="#5E8C4E" />
     <g clipPath={`url(#${id}-hoyuk)`}>
       {[0, 1, 2, 3].map((i) => (
         <Toprak key={i} i={i} dolu={d.dolu[i]} t={t} />
@@ -797,7 +798,7 @@ const HoyukBugun: Cizim = ({ frame, fps, baslar }) => {
               ) : null}
               {terQ > 0 ? (
                 <g transform={`translate(400 ${UST}) scale(${terQ}) translate(-400 ${-UST})`}>
-                  <KentTerazisi x={400} zemin={UST} s={0.28} egim={-14 * egil + titre} kese={0} ekmek={false} parla={0.5 * (1 - egil)} />
+                  <KentTerazisi x={400} zemin={UST} s={0.24} egim={-14 * egil + titre} kese={0} ekmek={false} parla={0.5 * (1 - egil)} />
                 </g>
               ) : null}
               <Deri id={id} ac={1 - kapan} kes={0} t={t} />
