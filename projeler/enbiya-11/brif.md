@@ -4,12 +4,12 @@ Seri: Enbiyâ 11–15, üç videonun ilki (A). Sonraki: enbiya-12-13 (B), enbiya
 **Kullanıcı düzeltmesi (2026-12-14):** "Senaryodan hiçbir şey anlamadım." ve "hepsi üst üste şehirler değil,
 hatta helak olmuş bir şehirde bir daha şehir kurulamamış." → höyük fikri (v4) bırakıldı.
 
-**Tek fikir:** Haksızlık yüzünden yıkılan kent harabe kaldı; yerine başkaları geldi. Harabe, sonra
-gelenlere (bize) ders olsun diye duruyor.
+**Tek fikir:** Haksızlık yüzünden yıkılan kent harabe kaldı; onlardan sonra başkaları geldi. Bu harabede
+sonra gelenlere (bize) bir ders var.
 **Kullanıcı çıkarımı:** Kentler yıkılıyor, yerine başka toplumlar geliyor; insan önceki halkın başına
 gelenden ders almalı.
 **Açı:** Issız harabe – herkesin bildiği "terk edilmiş köy/kasaba" duygusu. Bir kent, düz anlatım:
-canlıydı → haksızlık → yıkıldı → harabe kaldı → başkaları başka yerde geldi → biz.
+canlıydı → haksızlık → yıkıldı → harabe kaldı → onlardan sonra başkaları geldi → biz.
 **Dil:** düz cümle; terazi = adalet ekranda bir kez yazılır; mecaz üstüne mecaz yok.
 **Kahraman nesne:** terazi.
 
@@ -17,7 +17,7 @@ canlıydı → haksızlık → yıkıldı → harabe kaldı → başkaları baş
 | Damar | Bulgu | Kaynak |
 |---|---|---|
 | Âyetin içinden | "kırıp geçirdik … onlardan sonra başka başka toplumlar" – yıkılan kent ile gelen toplum ayrı | 21/11 meali (Diyanet) |
-| Kur'an'daki ayrıntı | helak edilenlerin yurtları harabe kaldı, "pek az oturuldu" | Neml 27/52, Kasas 28/58 (arka plan, ekranda değil) |
+| Kur'an'daki ayrıntı | helak edilenlerin yurtları harabe kaldı, "pek az oturulmuş" | Neml 27/52, Kasas 28/58 (arka plan, ekranda değil) |
 | Gündelik karşılık (14 / 70 yaş) | terk edilmiş köy, ıssız kasaba, kimsenin oturmadığı ev – herkesin içini ürperten görüntü | ortak deneyim |
 | İnsanların sorusu | "Orada neden kimse yaşamıyor?" | sık sorulan tür |
 
@@ -26,7 +26,7 @@ canlıydı → haksızlık → yıkıldı → harabe kaldı → başkaları baş
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Bu kentte kimse yaşamıyor. → Yıkıldığı günden beri. | aynı | şaşırtan gerçek + zaman | harabe kaldı | sallanan kırık kapı, savrulan kum, gömülü kırık terazi | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 35 |
 | 2 | Kapısı duruyor, yolu duruyor… ama içinde kimse yok. | aynı | sahne betimi | harabe kaldı | kapı, yol | 4 | 4 | 5 | 5 | 4 | 5 | 4 | 31 |
-| 3 | Bazı harabelere bir daha kimse yerleşmez. Neden? | aynı | soru | pek az oturuldu | harabe | 4 | 5 | 4 | 3 | 4 | 4 | 4 | 28 |
+| 3 | Bazı harabelere bir daha kimse yerleşmez. Neden? | aynı | soru | pek az oturulmuş | harabe | 4 | 5 | 4 | 3 | 4 | 4 | 4 | 28 |
 | 4 | Haritada yeri var, içinde tek insan yok. | aynı | ters köşe | harabe kaldı | harita → harabe | 4 | 4 | 4 | 4 | 4 | 3 | 4 | 27 |
 | 5 | Bu sessizlik bir ceza mı? | aynı | soru | helak | harabe | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 21 |
 

@@ -1,113 +1,87 @@
-# Kaynak doğrulama – enbiya-11 · "Bu tepe, tepe değil" (Enbiyâ 21/11)
+# Kaynak doğrulama – enbiya-11 · "Bu kentte kimse yaşamıyor" (Enbiyâ 21/11) – v5
 
-Denetlenen: `projeler/enbiya-11/senaryo.md` (v4), `projeler/enbiya-11/brif.md`, seri bağlamı
-`projeler/_enbiya-11-15-senaryo-taslak.md`. `video.json` henüz yok; tilavet kaydı henüz yok.
-Denetim tarihi: 2026-12-14.
+Denetlenen: `projeler/enbiya-11/senaryo.md` (v5) ve `brif.md` (v5). `video.json` ile `yayin.md` hâlâ v4 (höyük) sürümünde,
+aşağıya bakın. Tilavet kaydı yok. Denetim tarihi: 2026-12-14.
+v4 (höyük) denetimi git geçmişinde: commit `421ef64`, `projeler/enbiya-11/dogrulama.md`. C videosunun gemi âyetleri
+(Ankebût 29/65, Yûnus 10/22–23, Lokmân 31/32, İsrâ 17/67) orada doğrulanmış duruyor.
 
 ## Enbiyâ 21/11 (videonun âyeti)
-**Arapça** – Tanzil Uthmani metni, yerel kopyadan: npm `quran` 0.0.9 paketindeki Tanzil veritabanı
-(`qurandb`, tablo `ar`), 2026-12-14 okundu. tanzil.net bu oturumda denenmedi; api.alquran.cloud ağ
-kuralı yüzünden erişilemedi. Çapraz kontrol: QuranEnc Uthmani metni (npm `quran-json` 3.1.2) – betikle
-harf harf aynı; yalnız sükûn/tenvin işaretlerinin kodlaması farklı (iki yazım geleneği). Açık Kuran sayfasındaki Arapça yalnız gözle
-bakıldı: kelimeler aynı, ama orada imlâ farklı (ör. `ءَاخَرِينَ` yerine `آخَرِينَ`, Türk mushafı yazımında `مِنْ`, `اٰخَر۪ينَ`); bu bir doğrulama sayılmadı.
+**Arapça.** tanzil.net ve api.alquran.cloud bu oturumda ağ kuralı yüzünden **erişilemedi** (403). Karşılaştırma,
+Tanzil'den türetilmiş yerel veritabanıyla yapıldı: npm `quran` 0.0.9 (`data/qurandb`, tablo `ar`; paketin README'si
+"based on Quran Text … made available by tanzil.net" diyor), 2026-12-14 okundu. Çapraz kontrol için QuranEnc Uthmani
+metni (npm `quran-json` 3.1.2) kullanıldı: betikle bakıldığında harfler aynı, yalnız sükûn ve tenvin işaretlerinin kodlaması farklı.
 > وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً وَأَنشَأْنَا بَعْدَهَا قَوْمًا ءَاخَرِينَ
 
-Arapça ekranda gösterilmez (seri kuralı); metin tilavet eşlemesi ve `arapca` alanı için.
+`video.json` içindeki `arapca[0]` bu metinle **bayt bayt aynı** (89 karakter). Ekranda gösterilmiyor (`arapcaGoster: false`, seri kuralı).
 
-**Anlam bölümleri** (iki öbek; birleştirilince meal karakter karakter aynı):
+**Anlam bölümleri:** iki öbek, birleştirilince meal karakter karakter aynı.
 1. وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً → "Biz zulmetmekte olan nice memleketleri kırıp geçirdik"
 2. وَأَنشَأْنَا بَعْدَهَا قَوْمًا ءَاخَرِينَ → "ve onlardan sonra başka başka toplumlar meydana getirdik."
 
-**Meal** – Açık Kuran › Diyanet İşleri (https://acikkuran.com/21/11, 2026-12-14 alındı; sayfada 23 mütercim var,
-yalnız yazar adı "Diyanet İşleri" olan metin alındı, id 11):
+**Meal.** Kaynak: Açık Kuran › Diyanet İşleri, "Kur'an-ı Kerim Türkçe Meali" (https://acikkuran.com/21/11, mütercim id 11), 2026-12-14 yeniden alındı.
 > Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.
 
-`senaryo.md` 2. sahnedeki meal bu metinle **betikle karakter karakter aynı** (taslakta da aynı). `kismi: false`.
+Betikle karşılaştırıldı: `senaryo.md` 2. sahnedeki meal, `video.json` içindeki `meal` (iki satır birleşince) ve
+seslendirme metni bu metinle **birebir aynı**. Meal tam âyet: `kismi: false`.
 
-`video.json` yazılırken: `arapcaKaynak: "Tanzil – Uthmani (npm quran 0.0.9 yerel veritabanı), 2026-12-14 alındı"`,
-`mealKaynak: "Açık Kuran › Diyanet İşleri (acikkuran.com/21/11), 2026-12-14 alındı"`.
+## Arka plan âyetleri (ekranda değil)
+Hepsi Açık Kuran › Diyanet İşleri sayfasından, 2026-12-14 tarihinde alındı (her sayfada yalnız "Diyanet İşleri" mütercimi kullanıldı).
+| Âyet | Diyanet İşleri meali | Senaryodaki alıntı |
+|---|---|---|
+| Neml 27/52 | İşte zulümleri yüzünden harabeye dönmüş evleri! Şüphesiz bunda bilen bir kavim için bir ibret vardır. | "İşte zulümleri yüzünden harabeye dönmüş evleri!" mealin **birebir parçası** (betikle kontrol edildi) |
+| Kasas 28/58 | Biz nimetler içinde şımaran nice memleket halkını helak etmişizdir. İşte kendilerinden sonra içlerinde pek az oturulmuş yurtları! (O yurtlara) biz varis olduk, biz. | "…İşte kendilerinden sonra içlerinde pek az oturulmuş yurtları!" mealin **birebir parçası** (betikle kontrol edildi) |
+| İbrâhîm 14/45 | "Kendilerine zulmedenlerin yerlerinde oturdunuz. Onlara ne yaptığımız ise size belli olmuştu. Size misaller de vermiştik." | senaryoda yok. **Genelleme karşı-örneği** (5. sahneye bakın) |
+| Yûnus 10/14 | Sonra, nasıl davranacağınızı görelim diye, onların ardından yeryüzünde sizi onların yerine getirdik. | senaryoda yok. 7. sahnedeki "Sonra gelenler biziz" için **doğrudan dayanak** |
+| Hac 22/45 | Halkı zulmetmekteyken helak ettiğimiz, böylece duvarları, çökmüş çatılarının üzerine yıkılmış nice memleketler, nice kullanılmaz kuyular, nice muhteşem saraylar vardır! | harabe görüntüsünün dayanağı |
+| Tâhâ 20/128 | Yurtlarında dolaşıp durdukları, kendilerinden önceki nice nesilleri helak etmiş olmamız, onları doğru yola iletmedi mi? Şüphesiz bunda akıl sahipleri için ibretler vardır. | ibret dayanağı |
+| Ankebût 29/35 | Andolsun biz, aklını kullanacak bir kavm için o memleketten ibret alınacak apaçık bir delil bıraktık. | "ders olsun diye" (amaç) dayanağı |
+| Zâriyât 51/37 | Orada, elem dolu azaptan korkacaklar için bir ibret bıraktık. | "ders olsun diye" (amaç) dayanağı |
+| Enbiyâ 21/12 | Onlar azabımızı hissedince, hemen oradan süratle kaçıyorlardı. | kapanıştaki merak sorusunun dayanağı |
 
-## Enbiyâ 21/10 (6. sahnede alıntı)
-**Arapça** – aynı kaynak (Tanzil Uthmani, yerel; quran-json ile harfler aynı). Ekranda yok.
-> لَقَدْ أَنزَلْنَآ إِلَيْكُمْ كِتَٰبًا فِيهِ ذِكْرُكُمْ أَفَلَا تَعْقِلُونَ
-
-**Meal** – Açık Kuran › Diyanet İşleri (https://acikkuran.com/21/10, 2026-12-14 alındı, id 11):
-> Andolsun, size öyle bir kitap indirdik ki sizin bütün şeref ve şanınız ondadır. Hala aklınızı kullanmayacak mısınız?
-
-Ekranda yalnız son cümle: "Hala aklınızı kullanmayacak mısınız?" → mealin **birebir parçası** (kısmî alıntı).
-
-**"Hala" / "Hâlâ" yazımı – çözülemedi:**
-- kuran.diyanet.gov.tr bu oturumda **erişilemedi** (ağ kuralı, 403). Diyanet'in resmî sitesindeki yazımı doğrulayamadım; ezberden yazmıyorum.
-- Açık Kuran'daki Diyanet metni şapkayı sistemli olarak atıyor (aynı kaynakta: "rüzgarla" 10/22, "ayetlerimizi … inkar" 31/32,
-  "helak" 20/128). Yani oradaki "Hala", Diyanet'in kendi yazımı hakkında bir şey söylemiyor. Aynı sayfada Erhan Aktaş mealinde "Hâlâ" var.
-- Türkçede "hâlâ" (henüz, yine) ile "hala" (babanın kız kardeşi) şapkayla ayrılır; kanalın yazım kuralı da şapkalıdır.
-- **Öneri:** Ekranda ve seslendirme metninde **"Hâlâ"**. Gerekçe: anlam karışıklığı ve ElevenLabs'in "hala" (akraba) vurgusuyla okuma riski.
-  Bu tek harf işareti değişikliği meal kelimelerini değiştirmez, ama karar **kullanıcının**: kuran.diyanet.gov.tr'de 21/10'a bakıp onaylamasını rica ederim.
+Not: 27/52, 29/35 ve 51/37'nin her biri **belirli bir kavmin** yurdundan söz eder. Hangi kavim olduğu bu meal parçalarında
+yazmıyor, bu yüzden burada adını vermedim. Bu âyetler "harabe bir ibrettir" fikrini **Kur'an'ın genel anlatımı** olarak
+destekler, ama 21/11'in sözü değildir. Bu fikir ekranda 21/11'e atfedilmediği sürece uygundur.
 
 ## Bulgular
 | Seviye | Yer | Bulgu | Düzeltme / ajan |
 |---|---|---|---|
-| TAMAM | Sûre/âyet | Âyet Enbiyâ 21/11; künye `(Enbiyâ, 21/11)` doğru biçimde. Kapanış künyesi "ENBİYÂ SÛRESİ · 11. ÂYET" | – |
-| TAMAM | Meal 21/11 | Açık Kuran Diyanet İşleri metniyle karakter karakter aynı (betik). `brif.md`'deki "kırıp geçirdik … onlardan sonra başka başka toplumlar meydana getirdik" "…" ile işaretli kısmî alıntı; parçalar birebir | – |
-| TAMAM | Arapça 21/10–11 | Tanzil Uthmani (yerel) ile QuranEnc Uthmani betikle harf harf aynı (Açık Kuran Arapçası yalnız gözle, imlâsı farklı) | – |
-| UYARI | 6. sahne, 21/10 alıntısı | Âyetten kısmî alıntı ekranda **künyesiz**: yalnız "Önceki âyet soruyor:" var. Taslakta (`_enbiya-11-15-senaryo-taslak.md`, A6) "(21/10)" yazılı, `senaryo.md`'de düşmüş. Kurallarda alıntılanan komşu âyet için açık bir künye maddesi yok, ama meal metni künyesiz kalmasın | senarist → alıntının altına küçük künye `(Enbiyâ, 21/10)`; sanat-yönetmeni `video.json`'da alıntıyı **kısmî** olarak işaretlesin (mealin yalnız son cümlesi) |
-| **HATA** (kullanıcı kararı) | 6. sahne, "Hala" yazımı | Diyanet resmî yazımı doğrulanamadı (site erişilemedi); "Hala" anlam ve telaffuz bakımından riskli | kullanıcı kuran.diyanet.gov.tr'de kontrol etsin; öneri "Hâlâ" → senarist (ekran + seslendirme), ses-yönetmeni (telaffuz) |
-| UYARI | 6. sahne, muhatap | 21/10 "size … kitap indirdik" diyerek Kur'an'ın muhataplarına sesleniyor, yıkılan kentlere değil. "…ders almadılar." hemen ardından gelen soru, âyet o kentlere soruyormuş gibi okunabilir. Senaryodaki kurgu (altın çizgi en üste, bugünün katına varınca soru belirir) doğru yönde | senarist (isteğe bağlı): soru, kamera **bugünün katına** varınca gelsin ya da çerçeve "Önceki âyet bize soruyor:" olsun; anlam yine korunur |
-| TAMAM | "Önceki âyet" | 21/10 ile 21/11 ardışık; "önceki âyet" doğru | – |
-| TAMAM | 3. sahne "Bir kent kuruldu… haksızlık başladı." | Âyetin anlatımı: "zulmetmekte olan … memleket". "Haksızlık", "zulüm" kelimesinin sade karşılığı (kitabi terim kuralına uygun) | – |
-| UYARI | Terazi motifi (kese ↓, ekmek ↑) | Zulmü ekonomik haksızlığa daraltıyor; âyetteki zulüm daha geniş (21/14'te kendileri "zalim kimseler idik" der). Simge olarak kabul edilebilir; ekranda "sebep yalnız buydu" denmesin | sanat-yönetmeni / yayın-editörü: açıklamada zulmü yalnız terazi/para ile sınırlama |
-| TAMAM (not) | 4. sahne "Ve kırılıp geçti." | Âyette fail Allah: "Biz … kırıp geçirdik". Ekranda edilgen/öznesiz; "kırılıp geçmek" Türkçede "toptan yok olmak" anlamında doğru. Meal hemen önce gösterildiği için fail kaybolmuyor. Çatlağın teraziden başlaması "zulüm → yıkım" ilişkisini simgeliyor, âyetle uyumlu | – |
-| TAMAM | 5. sahne 1. satır "Ardından başka toplumlar geldi:" | "onlardan sonra başka başka toplumlar meydana getirdik"in anlatımı | – |
-| UYARI | 5. sahne 2. satır "*başka* kent, *aynı* haksızlık." ve 6. sahne "Yıkıntının üstünde yaşadılar, / ama *ders* almadılar." | **Kullanıcı çıkarımı** (çıkarım 1), 21/11'in metninde yok: âyet, sonraki toplumların da zulmettiğini ya da aynı yere kurulduğunu söylemez. Ekranda âyete atfedilmiyor (tırnak/künye yok) → anlatım olarak **uygun**. Kur'an'da aynı fikrin dayanağı var (aşağıda "Çıkarımın Kur'an'daki dayanağı"). Böyle kalabilir; ama hiçbir yerde "âyet diyor ki…" diye sunulmasın | yayın-editörü: açıklamada bu cümleleri âyetin meali gibi yazma |
-| UYARI | Höyük (kanca, 5–7. sahneler) | Höyük = üst üste kurulmuş yerleşimlerin oluşturduğu tepe: doğru, genel bilgi. "Dört kent" ve katmanların yıkılışı **temsilî**; gerçek höyük katmanlarının âyette anılan helâk edilen toplumlar olduğu iddia edilmemeli. Yer adı yok (iyi) | yayın-editörü: `yayin.md`'de "bu höyükteki kentler helâk edildi" gibi bir iddia yok; "temsilî çizim" anlatımı |
-| TAMAM | 7–8. sahneler, sonuç ve dersler | "Senin katmanında terazi dik mi?", "Geçmişi oku / Yıkıntı da konuşur", "Terazini koru / Kent adaletle ayakta durur": âyete atfedilmeyen davet ve öğüt; ton yumuşak, korkutma yok | – |
-| TAMAM | 9. sahne, kapanış | "Kaçanlara ne *dendi*?" 21/12–13'e dayanıyor (Açık Kuran Diyanet: 21/12 "…süratle kaçıyorlardı", 21/13 "…denildi"). "Devam edecek: 12. âyet"; "1/3", "Bölüm" yok | – |
-| TAMAM | Tefsir / hadis | Tefsir bilgisi yok, hadis yok. Kullanıcı isteği: "kaynaklarda nakledildiğine göre" ifadesi senaryo, brif ve taslakta **yok** (betikle arandı) | – |
-| TAMAM | Dil | Sade, kitabi terim yok ("zulüm" yalnız meal içinde; anlatımda "haksızlık"), korkutucu dil yok | – |
-| TAMAM | Görsel kurallar (senaryo/taslak tarifleri) | İnsan figürü/siluet/el yok ("insan yok" açıkça yazılı); kandil yok; yıldız şekli yok. Gece kartındaki nokta yıldızlar şablonun kabul edilmiş hâli (yıldız şekli değil) | sanat-yönetmeni: kemer, sütun başı, sur süslemelerinde **yıldız/sekiz köşe motifi kullanma**; kanca sayacı "1-2-3-4" tek rakam olsun, "1/4" biçiminde değil |
-| TAMAM | Seslendirme "Hazreti" | Bu videoda peygamber adı geçmiyor; kural uygulanmıyor | – |
-| BİLGİ | Tilavet | Kayıt yok (sessiz taslak). Gelince dosya adı/etiketi **21/11** mi (başka sûrenin 11. âyeti değil) kontrol edilecek. Sesi dinleyemem; yalnız etiket ve kaynak doğrulanabilir | ses-yönetmeni |
-
-## Çıkarımın Kur'an'daki dayanağı (ekranda değil – arka plan)
-"Yıkıntının üstünde yaşadılar, ama ders almadılar" fikri Kur'an'ın başka âyetlerinde açıkça var. Hepsi Açık Kuran › Diyanet İşleri, 2026-12-14 alındı:
-- **İbrâhîm 14/45:** "Kendilerine zulmedenlerin yerlerinde oturdunuz. Onlara ne yaptığımız ise size belli olmuştu. Size misaller de vermiştik."
-- **Tâhâ 20/128:** Yurtlarında dolaşıp durdukları, kendilerinden önceki nice nesilleri helak etmiş olmamız, onları doğru yola iletmedi mi? Şüphesiz bunda akıl sahipleri için ibretler vardır.
-- **Hac 22/45:** Halkı zulmetmekteyken helak ettiğimiz, böylece duvarları, çökmüş çatılarının üzerine yıkılmış nice memleketler, nice kullanılmaz kuyular, nice muhteşem saraylar vardır!
-- **Hac 22/46** (parantez içindeki "Dolaştılar, ama ibret almadılar" mütercimin açıklamasıdır, Arapçada yok): Yeryüzünde gezip dolaşmadılar mı ki, düşünecek kalpleri, işitecek kulakları olsun? (Dolaştılar, ama ibret almadılar). Çünkü gerçekte gözler değil, göğüslerdeki kalpler (kalp gözleri) kör olur.
-- **Secde 32/26:** Yurtlarında gezip dolaştıkları nice nesilleri helak etmiş olmamız, onlar için yol gösterici olmadı mı? Şüphesiz bunda ibretler vardır. Hala duymayacaklar mı?
-
-Sonuç: çıkarım Kur'an'ın genel anlatımıyla uyumlu; ama bu âyetler Enbiyâ dışı olduğu için ekranda gösterilmez,
-anlatım âyete (21/11) atfedilmez. Kanal kuralı gereği "kaynaklarda nakledildiğine göre" kalıbı da kullanılmaz.
-
-## C videosu için gemi örneği âyetleri (ekranda değil – arka plan doğrulaması)
-Taslaktaki not: "aynı örnek Kur'an'da gemi üzerinden geçer (Ankebût 65, Yûnus 22–23, Lokmân 32, İsrâ 67)".
-Açık Kuran › Diyanet İşleri, 2026-12-14 alındı (her sayfada yalnız "Diyanet İşleri" mütercimi):
-
-| Âyet | Diyanet İşleri meali (Açık Kuran) | Sonuç |
-|---|---|---|
-| Ankebût 29/65 | Gemiye bindikleri zaman dini Allah'a has kılarak O'na dua ederler. Onları kurtarıp karaya çıkardığı zaman ise bir de bakarsın ki, Allah'a ortak koşuyorlar. | **Tam uyuyor:** gemi + içtenlikle dua + kurtulunca şirk |
-| Yûnus 10/22 | O, sizi karada ve denizde gezdirip dolaştırandır. Öyle ki gemilerle denize açıldığınız ve gemilerinizin içindekilerle birlikte uygun bir rüzgarla seyrettiği, yolcuların da bununla sevindikleri bir sırada ona şiddetli bir fırtına gelip çatar ve her taraftan dalgalar onlara hücum eder de çepeçevre kuşatıldıklarını (batıp boğulacaklarını) anlayınca dini Allah'a has kılarak "Andolsun, eğer bizi bundan kurtarırsan, mutlaka şükredenlerden olacağız" diye Allah'a yalvarırlar. | **Uyuyor:** gemi + fırtına + içtenlikle yalvarma + "şükredenlerden olacağız" sözü (uçak örneğine en yakın âyet) |
-| Yûnus 10/23 | Fakat onları kurtarınca, bir de bakarsın ki yeryüzünde haksız yere taşkınlık yapıyorlar. Ey İnsanlar! Sizin taşkınlığınız, sırf kendi aleyhinizedir. (Bununla) sadece dünya hayatının yararını elde edersiniz. Sonunda dönüşünüz bizedir. (Biz de) bütün yaptıklarınızı size haber vereceğiz. | **Uyuyor, ama** kurtulunca olan "haksız yere taşkınlık" (verilen sözü unutmak); kelimesi kelimesine "şirk" değil |
-| Lokmân 31/32 | Onları, (denizde) bir dalga gölgelikler gibi kapladığında, dini Allah'a has kılarak O'na yalvarırlar. Allah, onları kurtarıp karaya çıkarınca, onlardan bir kısmı orta yolu tutar. Bizim ayetlerimizi ise ancak son derece kaypak, son derece nankör olanlar inkar eder. | **Kısmen:** deniz/dalga + içtenlikle yalvarma + kurtuluş var; ama "bir kısmı orta yolu tutar" – **herkes unutmaz**. "Denizde" mealde parantez içinde (açıklama) |
-| İsrâ 17/67 | Denizde size bir sıkıntı dokunduğunda bütün taptıklarınız (sizi yüzüstü bırakıp) kaybolur, yalnız Allah kalır. Fakat sizi kurtarıp karaya çıkarınca yüz çevirirsiniz. Zaten insan çok nankördür. | **Uyuyor:** denizde sıkıntı (gemi adı geçmez) + yalnız Allah'a yönelme + kurtulunca yüz çevirme |
-
-C için not: Lokmân 31/32 "bir kısmı orta yolu tutar" dediğinden, C'deki "…Rabbimizi yine *unuturuz*." genellemesi
-herkesi kapsıyormuş gibi okunmasın; "biz" dili zaten kendini de katan yumuşak bir dil, ama C denetiminde bu ince ayar tekrar bakılmalı.
-C'nin finali âyete bağlanmıyor (taslaktaki karar); bu âyetler ekrana konacaksa Enbiyâ dışı olduğu için konmaz – yalnız arka plan.
+| TAMAM | Sûre/âyet, künye | Ekrandaki tek âyet Enbiyâ 21/11. Künye `(Enbiyâ, 21/11)`, kapanış "ENBİYÂ SÛRESİ · 11. ÂYET · Devam edecek: 12. âyet". "1/3" ya da "Bölüm" yok | – |
+| TAMAM | Meal 21/11 | Açık Kuran › Diyanet İşleri metniyle senaryo, `video.json` ve seslendirme birebir aynı (betikle kontrol edildi) | – |
+| TAMAM | Arapça (`video.json`) | Tanzil kaynaklı yerel veritabanıyla bayt bayt aynı, QuranEnc ile harfleri aynı. tanzil.net'in kendisine bu oturumda erişilemedi | sanat-yönetmeni: `arapcaKaynak` alanına tarih ekle: "Tanzil – Uthmani (npm quran 0.0.9 yerel veritabanı, tanzil.net kaynaklı), 2026-12-14 alındı" |
+| TAMAM | Ekranda yalnız Enbiyâ | Neml 27/52 ve Kasas 28/58 yalnız "Kaynak notları"nda duruyor, ekranda ya da seslendirmede yok. İki alıntı Diyanet mealinin birebir parçası | – |
+| **HATA** | 5. sahne: "Yerine bir daha kent *kurulmadı*." | Meal gösterildikten hemen sonra ekrana kesin bir hüküm olarak geliyor. "Temsilî kent" kaydı yalnız ekran dışındaki notta var. İzleyici bunu âyetin anlattığı şey sanır. Oysa 21/11 yer bildirmez ("onlardan sonra" zaman bildirir). Kasas 28/58 "**pek az** oturulmuş" der, "hiç" demez. İbrâhîm 14/45 ise "zulmedenlerin **yerlerinde oturdunuz**" diyor. Yani "helak edilen yere bir daha kent kurulmaz" genel bir Kur'an hükmü değil. Bu cümle kullanıcının düzeltmesinden geldiği için kararı kullanıcıya bırakıyorum | **kullanıcı** seçsin, sonra **senarist** uygulasın. Öneriler: (a) "Kent bir daha eski hâline *dönmedi*." (senaryo başlığındaki ifade) · (b) "Işıkları bir daha *yanmadı*." (görselle birebir) · (c) "Evleri boş *kaldı*." (27/52 ve 28/58 ile uyumlu). İkinci satır "Harabesi öylece *kaldı*." kalabilir |
+| UYARI | 1. sahne (kanca): "Bu kentte *kimse* yaşamıyor. / Yıkıldığı *günden beri*." | Tek bir çizilmiş harabeyi anlatıyor; yer adı yok, bu yüzden savunulabilir. Ama "günden beri" mutlak bir ifade ve Kasas 28/58'deki "pek az oturulmuş" kaydıyla tam örtüşmüyor | kullanıcı 5. sahneyle birlikte karar versin. Yumuşak seçenek: "Bu kentte artık *kimse* yaşamıyor." + "Yıkıldığından beri *ıssız*." Kanca gücü korunur |
+| UYARI | 6. sahne: "Onlardan sonra *başka* toplumlar geldi." + görsel (yeni kent başka tepede) | Metin âyetle uyumlu. Âyette fail Allah'tır ("meydana getirdik"); burada fiil öznesiz kalıyor, ama meal hemen önce gösterildiği için anlam kaybolmuyor. **Görsel âyete yer bilgisi ekliyor**: âyet yeni toplumun nerede kurulduğunu söylemiyor, 14/45 da aynı yerde oturulduğunu bildiriyor. Bunu çizim olarak kabul ediyorum, ama yazıyla ya da seslendirmeyle "başka yerde kuruldu" denmesin. Senaryo başlığındaki "Yeni toplumlar başka yerde gelir." cümlesi genel kural gibi; `yayin.md`'ye taşınmasın | senarist: başlık notunu "bu videoda yeni kent başka tepede çizilir (temsilî)" diye düzelt. sanat-yönetmeni: "harabenin üstünde değil" vurgusunu (ör. ok, karşılaştırma) ekleme, uzakta yanan ışıklar yeterli |
+| UYARI | 7. sahne: "Harabe, sonra gelenlere *ders* olsun diye duruyor." | Kur'an'da dayanağı var: 27/52 "bunda … bir ibret vardır", 29/35 ve 51/37 "ibret bıraktık", 22/45, 20/128. Ama "olsun diye" bir **amaç hükmü** veriyor ve 21/11'in sözü değil. Kabul edilebilir; daha yumuşak ve 27/52'ye daha yakın bir söyleyiş önerilir | senarist (isteğe bağlı): "Bu harabede, sonra gelenlere bir *ders* var." |
+| TAMAM | 7. sahne: "Sonra gelenler *biziz*. Peki biz *adaletli* miyiz?" | Yûnus 10/14 ile doğrudan uyumlu ("nasıl davranacağınızı görelim diye … sizi onların yerine getirdik"). Davet eden bir soru, korkutma yok | – |
+| UYARI | 3. sahne: kese kefeye düşer, terazi eğilir | Zulmü ekonomik haksızlığa daraltıyor; âyetteki zulüm daha geniş bir anlam taşıyor. Simge olarak kabul edilir. Ekranda "haksızlık" geçiyor, bu "zulüm" kelimesinin sade karşılığı ve uygun | yayın-editörü: açıklamada zulmü para ya da terazi ile sınırlama |
+| TAMAM | 4. sahne "Ve kent *kırılıp* geçti." · 8. sahne "Haksızlık bir kenti bile *yıkar*." | Âyette fail Allah'tır ("Biz … kırıp geçirdik"). Ekranda fiil edilgen ya da mecazlı kullanılıyor; meal hemen önce gösterildiği için anlam kayması yok. "Haksızlık yıkar" sade bir öğüt cümlesi ve âyete atfedilmiyor | – |
+| TAMAM | 9. sahne: "Yıkım gelince ne *yaptılar*?" | 21/12 ("azabımızı hissedince … süratle kaçıyorlardı") ile uyumlu, merak 12. âyete bağlanıyor | senarist (isteğe bağlı): "Yıkımı *sezince* ne yaptılar?" 21/12'deki "hissedince"ye daha yakın |
+| TAMAM | Tefsir / hadis | Tefsir bilgisi ve hadis yok. "kaynaklarda nakledildiğine göre" kalıbı ekranda ve seslendirmede yok (kullanıcı isteği). Bu ifade yalnız senaryo notunda "kalıp yok" demek için geçiyor | – |
+| TAMAM | Dil | Sade, düz cümleler. Kitabi terim yok ("helak", "zulüm" yalnız ekran dışındaki notlarda ve meal alıntısında geçiyor). Tıklama tuzağı ve korkutucu dil yok. "Hazreti" gerekmiyor (peygamber adı geçmiyor) | – |
+| UYARI | Görsel kurallar | Figür yok, yıldız yok, kandil yok (senaryoda yazılı). Riskli noktalar: "pencerelerde ışık" kandil biçiminde çizilmemeli, yalnız pencere parıltısı olmalı. "Pazar tenteleri" insansız olmalı. "Güneş–ay döner": ay hilal ya da daire olsun, gökte yıldız **şekli** olmasın (nokta olabilir). Kemer süslerinde yıldız ya da sekiz köşe motifi olmasın | sanat-yönetmeni |
+| **HATA** (kapsam) | `video.json` | Hâlâ **v4 (höyük)**: başlık "Bu tepe, tepe değil", höyük sahneleri, 21/10 alıntısı, kapanışta "Kaçanlara ne *dendi*?". Bu sürümle render alınmamalı. Yalnız `ayet` sahnesi (arapca, meal, kunye, seslendirme, mealKaynak) doğrulandı ve v5'e aynen taşınabilir | sanat-yönetmeni: v5 senaryosundan yeniden yaz |
+| UYARI | `yayin.md` | Hâlâ v4: "Bu tepe, tepe değil", höyük, katman ve "kaçanlara ne dendi" geçiyor | yayın-editörü: v5'e göre yeniden yaz. "Helak edilen yere kent kurulmaz" gibi genel bir hüküm yazma |
+| UYARI | `brif.md` | Kanca tablosunda tırnak içinde "pek az oturuldu" yazıyor, Diyanet meali "pek az oturulmuş". Ekranda değil | senarist/stratejist: tırnağı mealdeki biçimle düzelt ya da tırnağı kaldır |
+| BİLGİ | Tilavet | Kayıt yok. Geldiğinde dosya adı ve etiketinin **Enbiyâ 21/11** olduğu kontrol edilecek (başka sûrenin 11. âyeti olmamalı). Sesi dinleyemem, yalnız etiketi ve kaynağı doğrulayabilirim | ses-yönetmeni |
 
 ## Düzeltme listesi
-1. **senarist:** 6. sahnedeki 21/10 alıntısının altına künye `(Enbiyâ, 21/10)`. İsteğe bağlı: soru bugünün katında belirsin ya da "Önceki âyet bize soruyor:".
-2. **kullanıcı:** kuran.diyanet.gov.tr'de 21/10 yazımı: "Hala" mı "Hâlâ" mı? Öneri "Hâlâ". Karara göre **senarist** ekranı ve seslendirme metnini (`senaryo.md`, ayrıca `brif.md` ve `_enbiya-11-15-senaryo-taslak.md` tutarlı kalsın), **ses-yönetmeni** telaffuzu ("hâlâ") ayarlar.
-3. **yayın-editörü** (yayin.md yazılırken): çıkarım cümlelerini âyet meali gibi sunma; höyük çizimi temsilî; zulmü yalnız ekonomik haksızlığa daraltma.
-4. **sanat-yönetmeni:** `video.json`'da `arapcaKaynak` / `mealKaynak` alanlarına yukarıdaki gerçek kaynaklar; mimari süslemede yıldız motifi yok.
+1. **Kullanıcı ve senarist (yayını durduruyor):** 5. sahnedeki "Yerine bir daha kent kurulmadı." cümlesini yumuşatın.
+   Öneriler (a) "Kent bir daha eski hâline dönmedi.", (b) "Işıkları bir daha yanmadı.", (c) "Evleri boş kaldı.".
+   Kancadaki "Yıkıldığı günden beri" ifadesine de aynı kararla bakın. Ekran ve seslendirme aynı kalsın.
+2. **Sanat-yönetmeni (yayını durduruyor):** `video.json` dosyasını v5'e göre yeniden yazın. `ayet` sahnesini aynen taşıyın ve
+   `arapcaKaynak` alanına tarih ekleyin. Görselde yeni kentin yerini vurgulamayın; ayrıca kandil, yıldız ve figür olmasın.
+3. **Yayın-editörü:** `yayin.md` dosyasını v5'e göre yeniden yazın.
+4. İsteğe bağlı: 7. sahneyi "Bu harabede, sonra gelenlere bir ders var.", kapanışı "Yıkımı sezince ne yaptılar?" yapın.
+   Senaryo başlık notunu ve brif tırnağını düzeltin.
 
-Yayını durduran yalnız 2. madde (doğrulanamayan yazım). 1. madde önerilir. İkisi düzelince yeniden denetim kısa sürer: yalnız 6. sahne.
+1. ve 2. madde düzelince yeniden denetim kısa sürer: yalnız 5. sahne ve yeni `video.json`.
 
 ## Kullanıcıya not
-Arapça metni ve meali yayından önce lütfen siz de kontrol edin. Özellikle 21/10'daki "Hala/Hâlâ" yazımını
-kuran.diyanet.gov.tr'de kontrol etmenizi rica ederim; bu oturumda o siteye erişemedim. Tilavet kaydı henüz yok;
+Arapça metni ve meali yayından önce lütfen siz de kontrol edin. tanzil.net'e bu oturumda erişemedim; Arapça metin
+Tanzil kaynaklı yerel veritabanından doğrulandı. Bilginize: Kur'an, helak edilen yerlere hiç oturulmadığını genel bir kural
+olarak söylemiyor. Kasas 28/58 "pek az oturulmuş" diyor, İbrâhîm 14/45 ise "zulmedenlerin yerlerinde oturdunuz" diyor.
+Bu yüzden 5. sahnedeki cümle için yukarıdaki yumuşak seçeneklerden birini seçmenizi rica ederim. Tilavet kaydı henüz yok;
 geldiğinde de sesi dinleyemem, yalnız etiketini ve kaynağını doğrulayabilirim.
-
-Düzeltilecek: kullanıcı "Hala/Hâlâ" yazımını kuran.diyanet.gov.tr'den onaylasın (öneri "Hâlâ") → senarist ekran + seslendirme, ses-yönetmeni telaffuz; senarist 6. sahneye künye `(Enbiyâ, 21/10)` eklesin.
 
 KARAR: DÜZELTME GEREKLİ

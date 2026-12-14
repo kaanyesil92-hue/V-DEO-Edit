@@ -1,11 +1,13 @@
 # Senaryo – enbiya-11 · "Bu kentte kimse yaşamıyor" (Enbiyâ 21/11) – v5
 
 **Kullanıcı düzeltmesi (2026-12-14):** v4 anlaşılmadı ve fikri yanlıştı. Höyük (aynı yere üst üste kurulan
-kentler) helakı anlatmaz: helak edilen kent harabe kalır, bir daha eski hâline dönmez. Yeni toplumlar
-başka yerde gelir. v4 (höyük) git geçmişinde.
+kentler) bu videonun anlatmak istediğini vermiyor: helak edilen kent harabe kalır, bir daha eski hâline
+dönmez. Yeni kent görselde başka bir tepede yükselir; bu yalnız çizimdir, yazıda/seste "başka yerde" denmez
+(âyet "onlardan sonra" der, yer bildirmez; İbrâhîm 14/45 zalimlerin yerlerinde oturulduğunu da söyler).
+v4 (höyük) git geçmişinde.
 
-**Tek fikir:** Haksızlık yüzünden yıkılan kent harabe kaldı; yerine başkaları geldi. Harabe, sonra
-gelenlere (bize) ders olsun diye duruyor.
+**Tek fikir:** Haksızlık yüzünden yıkılan kent harabe kaldı; onlardan sonra başkaları geldi. Bu harabede
+sonra gelenlere (bize) bir ders var.
 **Dil:** düz cümle, mecaz üstüne mecaz yok. Terazinin adalet olduğu ekranda bir kez yazılır.
 **Görsel dünya:** tek bir kent, yan yana bir manzara (üst üste katman yok). Kahraman nesne: terazi.
 Figür yok, yıldız yok, kandil yok. Seslendirme = ekran yazısı.
@@ -40,9 +42,9 @@ SES:   Ve kent kırılıp geçti.
 ### 5. Harabe kaldı – 6,0 sn
 GÖRÜNTÜ: zaman hızla akar (güneş–ay döner, kum birikir, ot bitip kurur); harabe değişmez, hiçbir
 pencerede ışık yanmaz.
-EKRAN: Yerine bir daha kent *kurulmadı*.
+EKRAN: Işıkları bir daha *yanmadı*.
 EKRAN: Harabesi öylece *kaldı*.
-SES:   Yerine bir daha kent kurulmadı. Harabesi öylece kaldı.
+SES:   Işıkları bir daha yanmadı. Harabesi öylece kaldı.
 
 ### 6. Başka toplumlar – 5,5 sn
 GÖRÜNTÜ: kamera geri çekilir; harabe önde küçük kalır, uzaktaki başka bir tepede yeni ışıklar yanar,
@@ -52,9 +54,9 @@ SES:   Onlardan sonra başka toplumlar geldi.
 
 ### 7. Sonuç – 7,0 sn
 GÖRÜNTÜ: yeni kentten harabeye uzanan yol; yeni kentin ortasında aynı terazi, dengede ama hafifçe titriyor.
-EKRAN: Harabe, sonra gelenlere *ders* olsun diye duruyor.
+EKRAN: Bu harabede, sonra gelenlere bir *ders* var.
 EKRAN: Sonra gelenler *biziz*. Peki biz *adaletli* miyiz?
-SES:   Harabe, sonra gelenlere ders olsun diye duruyor. Sonra gelenler biziz. Peki biz adaletli miyiz?
+SES:   Bu harabede, sonra gelenlere bir ders var. Sonra gelenler biziz. Peki biz adaletli miyiz?
 
 ### 8. Dersler – 5,0 sn
 EKRAN: Haksızlık / bir kenti bile *yıkar*.
@@ -84,7 +86,9 @@ SES:   Yıkım gelince ne yaptılar? Devam edecek.
 - "Harabe kaldı" fikrinin Kur'an'daki dayanağı (yalnız arka plan; ekranda yalnız Enbiyâ):
   Neml 27/52 "İşte zulümleri yüzünden harabeye dönmüş evleri!"; Kasas 28/58 "…İşte kendilerinden
   sonra içlerinde pek az oturulmuş yurtları!" (Açık Kuran › Diyanet İşleri).
-- Kasas 28/58 "pek az oturulmuş" der, "hiç" demez. Ekrandaki "Yerine bir daha kent kurulmadı" temsilî
-  kent içindir; genel bir hüküm gibi sunulmaz.
+- Kasas 28/58 "pek az oturulmuş" der, "hiç" demez; İbrâhîm 14/45 "Kendilerine zulmedenlerin yerlerinde
+  oturdunuz." der. Bu yüzden ekranda "yerine bir daha kent kurulmadı" gibi genel hüküm yok; 5. sahne yalnız
+  çizilen kenti anlatır ("Işıkları bir daha yanmadı"). Kaynak denetimi v5, 2026-12-14.
+- "Sonra gelenler biziz": Yûnus 10/14 "…onların ardından yeryüzünde sizi onların yerine getirdik."
 - "Yıkım gelince ne yaptılar?" 12. âyete bağlanır (azabı sezince kaçmaları).
 - 21/10 atfı ve "kaynaklarda nakledildiğine göre" kalıbı yok.
