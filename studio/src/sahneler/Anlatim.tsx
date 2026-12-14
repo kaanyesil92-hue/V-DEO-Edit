@@ -163,8 +163,8 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          translate: `0px ${Math.sin(t * 1.3) * 10 * o}px`,
-          scale: String(1 + 0.025 * Math.sin(t * 0.9)),
+          translate: `0px ${Math.sin(t * 1.7) * 18 * o}px`,
+          scale: String(1 + 0.04 * Math.sin(t * 1.2)),
         }}
       >
         <KelimeKelime metin={sahne.baslik} baslangic={baslar[0]} boyut={YAZI.altBaslik * 1.05 * o} agirlik={900} />
