@@ -168,7 +168,7 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
           key={i}
           style={{
             alignSelf: "stretch",
-            translate: `${Math.sin(t * 0.8 + i * 2.1) * 5 * o}px ${Math.sin(t * 1.1 + i * 1.7) * 9 * o}px`,
+            translate: `${Math.sin(t * 0.8 + i * 2.1) * 7 * o}px ${Math.sin(t * 1.1 + i * 1.7) * 13 * o}px`,
             scale: String(1 - 0.03 * geri),
             opacity: 1 - 0.3 * geri,
           }}

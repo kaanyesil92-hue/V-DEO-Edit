@@ -123,12 +123,12 @@
           "ana": "ama *ders* almadılar."
         },
         {
-          "ust": "Önceki âyet soruyor (21/10):",
+          "ust": "10. âyet soruyor:",
           "ana": "Hâlâ *aklınızı*\nkullanmayacak mısınız?"
         }
       ],
       "seslendirme": {
-        "metin": "Yıkıntının üstünde yaşadılar, ama ders almadılar. Önceki âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?"
+        "metin": "Yıkıntının üstünde yaşadılar, ama ders almadılar. Onuncu âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?"
       }
     },
     {
@@ -155,7 +155,7 @@
     {
       "tur": "dersler",
       "ad": "Dersler",
-      "saniye": 5.0,
+      "saniye": 5.8,
       "baslik": "Dersler",
       "maddeler": [
         {
@@ -169,7 +169,8 @@
       ],
       "seslendirme": {
         "metin": "Geçmişi oku: yıkıntı da konuşur. Terazini koru: kent adaletle ayakta durur."
-      }
+      },
+      "damga": "DİK DUR!"
     },
     {
       "tur": "kapanis",

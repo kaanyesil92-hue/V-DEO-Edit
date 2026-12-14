@@ -29,15 +29,15 @@ SES:   Ardından başka toplumlar geldi: başka kent, aynı haksızlık.
 
 ### 6. Ders almadılar (cizim · hoyuk-kesit) – 7.0 sn
 EKRAN: Yıkıntının üstünde yaşadılar, / ama *ders* almadılar.
-EKRAN: Önceki âyet soruyor (21/10): / *Hâlâ aklınızı kullanmayacak mısınız?*
-SES:   Yıkıntının üstünde yaşadılar, ama ders almadılar. Önceki âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?
+EKRAN: 10. âyet soruyor: / *Hâlâ aklınızı kullanmayacak mısınız?*
+SES:   Yıkıntının üstünde yaşadılar, ama ders almadılar. Onuncu âyet soruyor: Hâlâ aklınızı kullanmayacak mısınız?
 
 ### 7. Sonuç (cizim · hoyuk-bugun) – 6.5 sn
 EKRAN: Bugün biz de / bir katmanın *üstündeyiz*.
 EKRAN: Senin katmanında / terazi *dik* mi?
 SES:   Bugün biz de bir katmanın üstündeyiz. Senin katmanında terazi dik mi?
 
-### 8. Dersler (dersler) – 5.0 sn
+### 8. Dersler (dersler) – 5.8 sn
 EKRAN: Geçmişi oku / Yıkıntı da konuşur.
 EKRAN: Terazini koru / Kent adaletle ayakta durur.
 SES:   Geçmişi oku: yıkıntı da konuşur. Terazini koru: kent adaletle ayakta durur.
