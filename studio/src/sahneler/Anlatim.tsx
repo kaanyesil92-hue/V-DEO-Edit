@@ -157,8 +157,19 @@ export const Dersler: React.FC<P<"dersler">> = ({ sahne, z }) => {
   );
   return (
     <GuvenliIcerik bosluk={34}>
-      <KelimeKelime metin={sahne.baslik} baslangic={baslar[0]} boyut={YAZI.altBaslik * 1.05 * o} agirlik={900} />
-      <AltinAyrac baslangic={baslar[0] + 8} genislik={360 * o} />
+      {/* Başlık da hafifçe nefes alır: ilk kart gelene kadar sabit kare kalmaz. */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          translate: `0px ${Math.sin(t * 1.3) * 10 * o}px`,
+          scale: String(1 + 0.025 * Math.sin(t * 0.9)),
+        }}
+      >
+        <KelimeKelime metin={sahne.baslik} baslangic={baslar[0]} boyut={YAZI.altBaslik * 1.05 * o} agirlik={900} />
+        <AltinAyrac baslangic={baslar[0] + 8} genislik={360 * o} />
+      </div>
       {sahne.maddeler.map((m, i) => {
         // Kartlar hafifçe süzülür; okunan kart öne çıkar, öncekiler biraz geri çekilir.
         const sonraki = baslar[i + 2];
