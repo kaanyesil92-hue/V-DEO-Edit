@@ -106,9 +106,10 @@ Kanca adayları:
 | 10 | Dersler | Pişmanlığı erteleme – vakit varken dön · Rahatlayınca unutma – sözünü tut | kart + damga |
 | 11 | Kapanış | ENBİYÂ SÛRESİ · 14–15. ÂYET · Devam edecek: 16. âyet | |
 
-## Açık sorular (kullanıcıyla)
-- C'nin kapanışı: "Devam edecek: 16. âyet" mi, mini serinin sonu mu?
-- A kancasında yer adı (Truva) kullanılsın mı, genel "höyük" mü?
+## Kararlar (kullanıcı, 2026-12-14)
+- A kancası: yer adı yok, genel **höyük**.
+- C'nin sonu: **devam edecek** (mini seri kapanmıyor).
+- Açık: kapanışta âyet numarası yazılsın mı? Öneri: evet, küçük punto ("Devam edecek: 16. âyet"), istenirse üstüne tek satırlık merak cümlesi.
 
 ---
 
