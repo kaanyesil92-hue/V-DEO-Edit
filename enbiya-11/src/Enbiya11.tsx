@@ -8,7 +8,7 @@ import '@fontsource/press-start-2p/400.css';
 import React from 'react';
 import {AbsoluteFill, Sequence, continueRender, delayRender, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, FONT, PIXEL, fade, ip, pop} from './lib';
-import {Ambul, Arcade, Ayet, Crack, Crash, Ders, End, Freeze, Hook, Junction, Overtake} from './scenes';
+import {Arcade, Ayet, Confess, Crack, Crash, End, Fines, Freeze, Rule, Town, Warn} from './scenes';
 import score from './score.json';
 
 const fontHandle = delayRender('fonts');
@@ -26,16 +26,16 @@ const useT = () => {
 };
 
 const SCENES: Record<string, React.FC<{t: number}>> = {
-	hook: Hook,
 	arcade: Arcade,
 	crack: Crack,
-	overtake: Overtake,
-	junction: Junction,
-	amb: Ambul,
+	rule: Rule,
+	warn: Warn,
+	fines: Fines,
 	freeze: Freeze,
 	crash: Crash,
+	confess: Confess,
+	town: Town,
 	ayet: Ayet,
-	ders: Ders,
 	end: End,
 };
 
@@ -77,16 +77,16 @@ const Captions: React.FC = () => {
 
 const Hud: React.FC = () => {
 	const t = useT();
-	const [a] = score.scenes.crack;
+	const [a] = score.scenes.warn;
 	const [, b] = score.scenes.freeze;
-	if (t < a + 0.9 || t >= b) return null;
+	if (t < a || t >= b) return null;
 	const val = score.score.filter((s) => s.t <= t).reduce((s, x) => s + x.add, 0);
 	const last = [...score.score].reverse().find((s) => s.t <= t);
 	const bump = last ? 1 + 0.25 * (1 - ip(t, [last.t, last.t + 0.4], [0, 1])) : 1;
 	const zulum = t >= score.scenes.freeze[0] + 0.3;
 	const zk = zulum ? pop(t, score.scenes.freeze[0] + 0.3, 0.4) : 0;
 	return (
-		<div style={{position: 'absolute', right: 70, top: 420, opacity: ip(t, [a + 0.9, a + 1.3], [0, 1])}}>
+		<div style={{position: 'absolute', right: 70, top: 420, opacity: ip(t, [a, a + 0.4], [0, 1])}}>
 			<div
 				style={{
 					background: zulum ? '#7d0f14' : 'rgba(12,10,36,0.88)',
@@ -99,7 +99,8 @@ const Hud: React.FC = () => {
 				}}
 			>
 				<div style={{color: '#fff', fontSize: 24, marginBottom: 12}}>{zulum ? 'SKOR =' : 'SKOR'}</div>
-				<div style={{color: zulum ? '#fff' : '#FFE14D', fontSize: zulum ? 42 : 34}}>{zulum ? 'ZULÜM' : String(val).padStart(6, '0')}</div>
+				{zulum ? <div style={{color: '#fff', fontSize: 30, marginBottom: 12}}>CEZA PUANI</div> : null}
+				<div style={{color: zulum ? '#FFE14D' : '#FFE14D', fontSize: zulum ? 40 : 34}}>{String(val).padStart(6, '0')}</div>
 			</div>
 		</div>
 	);

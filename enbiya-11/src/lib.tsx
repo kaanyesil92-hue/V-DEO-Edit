@@ -173,14 +173,14 @@ export const Ambulance: React.FC<{x: number; y: number; t: number; rot?: number}
 };
 
 /** crumpled wreck */
-export const Wreck: React.FC<{x: number; y: number; rot?: number; s?: number; airbag?: number}> = ({x, y, rot = 0, s = 1, airbag = 0}) => (
+export const Wreck: React.FC<{x: number; y: number; rot?: number; s?: number; airbag?: number; color?: string}> = ({x, y, rot = 0, s = 1, airbag = 0, color = C.red}) => (
 	<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`}>
 		<path
 			d="M-56,-40 L-40,-70 L-18,-58 L2,-80 L24,-60 L48,-74 L58,-30 L56,90 Q56,102 40,102 L-40,102 Q-56,102 -56,90 Z"
 			fill="rgba(0,0,0,0.25)"
 			transform="translate(6,10)"
 		/>
-		<path d="M-56,-40 L-40,-70 L-18,-58 L2,-80 L24,-60 L48,-74 L58,-30 L56,90 Q56,102 40,102 L-40,102 Q-56,102 -56,90 Z" fill={C.red} />
+		<path d="M-56,-40 L-40,-70 L-18,-58 L2,-80 L24,-60 L48,-74 L58,-30 L56,90 Q56,102 40,102 L-40,102 Q-56,102 -56,90 Z" fill={color} />
 		<path d="M-40,-62 L-18,-48 L2,-66 L24,-50 L44,-62" fill="none" stroke="#7d1116" strokeWidth={6} strokeLinejoin="round" />
 		<path d="M-44,-20 L44,-24 L40,10 L-40,12 Z" fill="#1E2A33" opacity={0.85} />
 		<path d="M-30,-18 L-8,4 M10,-20 L22,6" stroke="#c9d3da" strokeWidth={3} />
@@ -290,3 +290,121 @@ export const Road: React.FC<{
 		</g>
 	);
 };
+
+/** gray "+N" loss text floating up (someone else's loss) */
+export const LossText: React.FC<{t: number; t0: number; x: number; y: number; text: string; label?: string}> = ({t, t0, x, y, text, label}) => {
+	if (t < t0 - (label ? 1.2 : 0) || t > t0 + 1.5) return null;
+	const pk = ip(t, [t0, t0 + 1.3], [0, 1], Easing.out(Easing.quad));
+	const o = 1 - ip(t, [t0 + 1.0, t0 + 1.45], [0, 1]);
+	return (
+		<g opacity={o}>
+			{label && t < t0 + 0.35 ? (
+				<g opacity={t < t0 ? 1 : 1 - ip(t, [t0, t0 + 0.35], [0, 1])}>
+					<rect x={x - 80} y={y - 34} width={160} height={46} rx={12} fill="#fff" stroke={C.green} strokeWidth={4} />
+					<text x={x} y={y - 2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={C.green}>
+						{label}
+					</text>
+				</g>
+			) : null}
+			{t >= t0 ? (
+				<text x={x} y={y - pk * 90} textAnchor="middle" fontFamily={PIXEL} fontSize={36} fill="#9AA1A8" stroke="#2f3438" strokeWidth={3} paintOrder="stroke">
+					{text}
+				</text>
+			) : null}
+		</g>
+	);
+};
+
+/** traffic fine receipt */
+export const Makbuz: React.FC<{x: number; y: number; rot?: number; s?: number; o?: number}> = ({x, y, rot = 0, s = 1, o = 1}) => (
+	<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+		<rect x={-61} y={-79} width={132} height={172} rx={8} fill="rgba(0,0,0,0.18)" />
+		<rect x={-66} y={-86} width={132} height={172} rx={8} fill="#FFFDF4" stroke="#C9BFA6" strokeWidth={3} />
+		<path d="M-66,-78 Q-66,-86 -58,-86 L58,-86 Q66,-86 66,-78 L66,-40 L-66,-40 Z" fill="#C3141C" />
+		<text x={0} y={-51} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill="#fff" letterSpacing={3}>
+			CEZA
+		</text>
+		{[-16, 4, 24, 44].map((yy, i) => (
+			<rect key={i} x={-48} y={yy} width={i % 2 ? 66 : 96} height={8} rx={4} fill="#B9B3A3" />
+		))}
+		<rect x={-48} y={62} width={52} height={14} rx={4} fill="#20262b" />
+	</g>
+);
+
+/** brick made of a folded receipt */
+export const Brick: React.FC<{x: number; y: number; w?: number; h?: number; n?: string; rot?: number; s?: number; o?: number}> = ({
+	x,
+	y,
+	w = 140,
+	h = 64,
+	n,
+	rot = 0,
+	s = 1,
+	o = 1,
+}) => (
+	<g transform={`translate(${x},${y}) rotate(${rot}) scale(${s})`} opacity={o}>
+		<rect x={-w / 2 + 4} y={-h / 2 + 5} width={w} height={h} rx={6} fill="rgba(0,0,0,0.22)" />
+		<rect x={-w / 2} y={-h / 2} width={w} height={h} rx={6} fill="#F3EBD6" stroke="#7d1116" strokeWidth={4} />
+		<rect x={-w / 2 + 2} y={-h / 2 + 2} width={w * 0.3} height={h - 4} rx={4} fill="#C3141C" />
+		{n ? (
+			<text x={-w / 2 + w * 0.15 + 2} y={h * 0.2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={h * 0.55} fill="#fff">
+				{n}
+			</text>
+		) : null}
+		<text x={w * 0.15} y={h * 0.14} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={h * 0.36} fill="#C3141C" letterSpacing={1}>
+			CEZA
+		</text>
+	</g>
+);
+
+/** roadside signs: uyari (yellow diamond), ceza (orange plate), q (red round "?") */
+export const RoadSign: React.FC<{x: number; y: number; kind: 'uyari' | 'ceza' | 'q'; s?: number; o?: number}> = ({x, y, kind, s = 1, o = 1}) => (
+	<g transform={`translate(${x},${y}) scale(${s})`} opacity={o}>
+		<rect x={-8} y={70} width={16} height={190} fill="#6b7178" />
+		{kind === 'uyari' ? (
+			<>
+				<g transform="rotate(45)">
+					<rect x={-80} y={-80} width={160} height={160} rx={14} fill={C.yellow} stroke="#20262b" strokeWidth={9} />
+				</g>
+				<text x={0} y={38} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={110} fill="#20262b">
+					!
+				</text>
+				<rect x={-100} y={132} width={200} height={60} rx={10} fill={C.yellow} stroke="#20262b" strokeWidth={6} />
+				<text x={0} y={174} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#20262b">
+					UYARI
+				</text>
+			</>
+		) : kind === 'ceza' ? (
+			<>
+				<rect x={-100} y={-100} width={200} height={170} rx={16} fill="#F28C28" stroke="#20262b" strokeWidth={9} />
+				<Makbuz x={0} y={-16} s={0.62} rot={-6} />
+				<rect x={-100} y={132} width={200} height={60} rx={10} fill="#F28C28" stroke="#20262b" strokeWidth={6} />
+				<text x={0} y={174} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#20262b">
+					CEZA
+				</text>
+			</>
+		) : (
+			<>
+				<circle r={104} fill="#fff" stroke="#20262b" strokeWidth={8} />
+				<circle r={88} fill="#C3141C" />
+				<text x={0} y={42} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={124} fill="#fff">
+					?
+				</text>
+			</>
+		)}
+	</g>
+);
+
+/** small yellow UYARI tag shown above a car */
+export const UyariTag: React.FC<{x: number; y: number; s?: number; o?: number}> = ({x, y, s = 1, o = 1}) => (
+	<g transform={`translate(${x},${y}) scale(${s})`} opacity={o}>
+		<rect x={-118} y={-38} width={236} height={76} rx={16} fill={C.yellow} stroke="#20262b" strokeWidth={6} />
+		<path d="M-96,22 L-70,-24 L-44,22 Z" fill="#20262b" />
+		<text x={-70} y={16} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={30} fill={C.yellow}>
+			!
+		</text>
+		<text x={26} y={13} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={38} fill="#20262b">
+			UYARI
+		</text>
+	</g>
+);

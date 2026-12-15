@@ -79,17 +79,64 @@ def bell():
     n = int(2.5 * SR); t = T(n)
     return sum(np.sin(2 * np.pi * f * t) * a for f, a in [(note(76), 1), (note(83), 0.5), (note(88), 0.3), (note(95), 0.15)]) * np.exp(-t / 0.9) * 0.22
 
+def boom8():
+    n = int(0.6 * SR); t = T(n)
+    x = np.repeat(noise(n // 40 + 1), 40)[:n]
+    return (x * 0.6 + sq(60 - 30 * t, t) * 0.5) * np.exp(-t / 0.18) * 0.7
+def gameover():
+    out = np.zeros(int(1.0 * SR))
+    for k, m in enumerate([72, 67, 64, 60]):
+        n = int(0.2 * SR); t = T(n); i = int(k * 0.2 * SR)
+        out[i:i + n] += sq(note(m), t, 0.5) * np.exp(-t / 0.25) * 0.22
+    return out
+def blip():
+    n = int(0.12 * SR); t = T(n)
+    return sq(note(81), t, 0.5) * np.exp(-t / 0.06) * 0.25
+def sign(m=69):
+    n = int(0.35 * SR); t = T(n)
+    return (np.sin(2 * np.pi * note(m) * t) * 0.5 + np.sin(2 * np.pi * note(m + 7) * t) * 0.25) * np.exp(-t / 0.12) * 0.5 + lp(noise(n), 0.3) * np.exp(-t / 0.01) * 0.3
+def warn():
+    n = int(0.3 * SR); t = T(n)
+    return sq(np.where(t < 0.12, 880, 660), t, 0.5) * np.exp(-t / 0.2) * 0.12
+def snap():
+    n = int(0.4 * SR); t = T(n)
+    clk = noise(n) * np.exp(-t / 0.006) * 0.6
+    zap = np.sin(2 * np.pi * np.cumsum(3000 - 2500 * t / 0.4) / SR) * np.exp(-t / 0.1) * 0.12
+    return clk + zap
+def paper():
+    n = int(0.18 * SR); t = T(n)
+    x = noise(n); x = x - lp(x, 0.2)
+    return x * np.exp(-t / 0.03) * 0.5
+def whoosh():
+    n = int(0.45 * SR); t = T(n)
+    return lp(noise(n), 0.08) * np.sin(np.pi * t / 0.45) ** 2 * 0.9
+def thud():
+    n = int(0.35 * SR); t = T(n)
+    return np.sin(2 * np.pi * (110 - 60 * t) * t) * np.exp(-t / 0.09) * 0.8 + lp(noise(n), 0.15) * np.exp(-t / 0.02) * 0.3
+def nocont():
+    n = int(0.6 * SR); t = T(n)
+    return sq(np.where(t < 0.2, 220, 165), t, 0.5) * np.exp(-t / 0.35) * 0.16
+def deep():
+    n = int(2.5 * SR); t = T(n)
+    return (np.sin(2 * np.pi * 41 * t) + 0.5 * np.sin(2 * np.pi * 82 * t)) * np.exp(-t / 0.9) * 0.6 * np.clip(t / 0.02, 0, 1)
+def rumble():
+    n = int(1.6 * SR); t = T(n)
+    return lp(noise(n), 0.03) * np.sin(np.pi * t / 1.6) * 1.2
+
 lib = {'stamp': stamp, 'rewind': rewind, 'coin': coin, 'glass': glass, 'horn': horn, 'horn2': lambda: horn(0.7), 'lose': lose,
-       'freeze': freeze, 'crash': crash, 'chime': chime, 'bell': bell}
+       'freeze': freeze, 'crash': crash, 'chime': chime, 'bell': bell, 'boom8': boom8, 'gameover': gameover, 'blip': blip,
+       'sign': sign, 'sign2': lambda: sign(62), 'warn': warn, 'snap': snap, 'paper': paper, 'whoosh': whoosh, 'thud': thud,
+       'nocont': nocont, 'deep': deep, 'rumble': rumble}
+sc = S['scenes']
 for e in S['sfx']:
     k = e['k']
     if k == 'siren':
-        a, b = S['scenes']['amb']; at(sfx, e['t'], siren(b - e['t']) * np.clip((b - e['t'] - T(int((b - e['t']) * SR))) / 0.3, 0, 1))
+        b = sc['fines'][1]; L = b - e['t']
+        at(sfx, e['t'], siren(L) * np.clip((L - T(int(L * SR))) / 0.3, 0, 1))
     else:
         at(sfx, e['t'], lib[k]())
 
 # ---------- MUSIC ----------
-sc = S['scenes']
 def pad(t0, t1, chords, sec=4.0, g=0.08):
     n = int((t1 - t0) * SR); t = T(n); x = np.zeros(n)
     for k in range(int((t1 - t0) / sec) + 1):
@@ -102,22 +149,23 @@ def pad(t0, t1, chords, sec=4.0, g=0.08):
     fe = np.clip(t / 0.8, 0, 1) * np.clip((t1 - t0 - t) / 1.0, 0, 1)
     at(mus, t0, x * fe)
 
-# hook: low drone
-pad(0, sc['hook'][1], [[45, 52, 57]], sec=3, g=0.10)
-# arcade chiptune, 150 bpm
-a, b = sc['arcade']; n = int((b - a) * SR); t = T(n); x = np.zeros(n)
+# arcade chiptune 150 bpm until the arcade crash
+a, b = 0.0, 2.2; n = int((b - a) * SR); t = T(n); x = np.zeros(n)
 beat = 60 / 150 / 2
 mel = [76, 79, 83, 79, 81, 84, 88, 84, 76, 79, 83, 86, 88, 86, 83, 79]
 bas = [45, 45, 52, 52, 41, 41, 48, 48]
-for i in range(int((b - a) / beat)):
+for i in range(int((b - a) / beat) + 1):
     s = int(i * beat * SR); m = int(beat * SR * 0.9); tt = T(m)
-    x[s:s + m] += sq(note(mel[i % 16]), tt, 0.25) * np.exp(-tt / 0.15) * 0.10
+    seg = sq(note(mel[i % 16]), tt, 0.25) * np.exp(-tt / 0.15) * 0.10
+    x[s:s + m] += seg[:max(0, min(m, n - s))]
     if i % 2 == 0:
-        mm = int(beat * 2 * SR * 0.95); t2 = T(mm)
-        x[s:s + mm] += tri(note(bas[(i // 2) % 8]), t2) * 0.16
-at(mus, a, x * np.clip((b - a - t) / 0.05, 0, 1))
-# car stereo riff 9 -> 29, louder in steps
-a, b = sc['overtake'][0], sc['amb'][1]; n = int((b - a) * SR); t = T(n)
+        mm = int(beat * 2 * SR * 0.95); t2 = T(mm); seg = tri(note(bas[(i // 2) % 8]), t2) * 0.16
+        x[s:s + mm] += seg[:max(0, min(mm, n - s))]
+at(mus, a, x * np.clip((b - a - t) / 0.03, 0, 1))
+# low drone under the road + rule signs
+pad(5.2, sc['rule'][1] + 0.3, [[45, 52, 57]], sec=4, g=0.09)
+# car stereo riff, louder in steps
+a, b = sc['warn'][0], sc['fines'][1]; n = int((b - a) * SR); t = T(n)
 bpm = 100; st = 60 / bpm / 2; riff = [40, 40, 52, 40, 43, 43, 55, 45]
 x = np.zeros(n)
 for i in range(int((b - a) / st)):
@@ -125,22 +173,26 @@ for i in range(int((b - a) / st)):
     saw = 2 * ((tt * f) % 1) - 1 + 0.6 * (2 * ((tt * f * 1.005) % 1) - 1)
     x[s:s + m] += saw * np.exp(-tt / 0.18)
 x = lp(x, 0.08)
-lvl = np.interp(t + a, [9, 13.5, 14.3, 19.4, 20.2, 27.0, 27.8, 29], [0.08, 0.08, 0.13, 0.13, 0.19, 0.19, 0.30, 0.30])
+lvl = np.interp(t + a, [9, 12.0, 12.6, 15.8, 16.4, 23.5, 24.1, 25], [0.08, 0.08, 0.13, 0.13, 0.19, 0.19, 0.30, 0.30])
 at(mus, a, x * lvl * np.clip((b - a - t) / 0.03, 0, 1))
-# freeze: eerie pad, then tension rise
+# freeze: eerie pad then tension rise to the crash
 a, b = sc['freeze']
-pad(a, a + 2.6, [[41, 48, 53, 56]], sec=2.6, g=0.10)
-n = int((b - a - 2.5) * SR); t = T(n)
+pad(a, a + 2.5, [[41, 48, 53, 56]], sec=2.5, g=0.10)
+n = int((b - a - 2.4) * SR); t = T(n)
 rise = np.sin(2 * np.pi * np.cumsum(110 + 220 * (t / t[-1]) ** 2) / SR) * 0.08 * (t / t[-1])
 eng = lp(sq(60 + 90 * t / t[-1], t, 0.3), 0.1) * 0.12
-at(mus, a + 2.5, (rise + eng) * np.clip((t[-1] - t) / 0.02, 0, 1))
-# calm reprise after crash
-pad(sc['ayet'][0] - 0.5, DUR, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], g=0.13)
+at(mus, a + 2.4, (rise + eng) * np.clip((t[-1] - t) / 0.02, 0, 1))
+# somber minor pad: confession + town
+pad(sc['crash'][0] + 1.4, sc['town'][1] - 0.4, [[50, 57, 62], [46, 53, 58], [48, 55, 60], [45, 52, 57]], sec=3, g=0.11)
+# calm pad: ayet to end
+pad(sc['ayet'][0] - 0.4, DUR, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], g=0.13)
 
 # silence before crash
 c0 = sc['crash'][0]
-gap = (np.arange(N) / SR >= c0) & (np.arange(N) / SR < c0 + 0.88)
-mus[gap] = 0
+tt = np.arange(N) / SR
+mus[(tt >= c0) & (tt < c0 + 1.4)] = 0
+mus[(tt >= 4.35) & (tt < 5.2)] = 0
+sfx[(tt >= c0) & (tt < c0 + 0.5)] = 0
 mix = mus + sfx * 0.9
 mix /= np.abs(mix).max() * 1.12
 st = np.stack([mix, np.roll(mix, int(0.008 * SR))], 1)
