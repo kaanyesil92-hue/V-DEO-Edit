@@ -149,31 +149,34 @@ def pad(t0, t1, chords, sec=4.0, g=0.08):
     fe = np.clip(t / 0.8, 0, 1) * np.clip((t1 - t0 - t) / 1.0, 0, 1)
     at(mus, t0, x * fe)
 
+M = S['music']
+A0 = lambda k: sc[k][0]
 # arcade chiptune 150 bpm until the arcade crash
-a, b = 0.0, 2.2; n = int((b - a) * SR); t = T(n); x = np.zeros(n)
+a, b = 0.0, A0('arcade') + 2.9; n = int((b - a) * SR); t = T(n); x = np.zeros(n)
 beat = 60 / 150 / 2
 mel = [76, 79, 83, 79, 81, 84, 88, 84, 76, 79, 83, 86, 88, 86, 83, 79]
 bas = [45, 45, 52, 52, 41, 41, 48, 48]
 for i in range(int((b - a) / beat) + 1):
-    s = int(i * beat * SR); m = int(beat * SR * 0.9); tt = T(m)
+    s0 = int(i * beat * SR); m = int(beat * SR * 0.9); tt = T(m)
     seg = sq(note(mel[i % 16]), tt, 0.25) * np.exp(-tt / 0.15) * 0.10
-    x[s:s + m] += seg[:max(0, min(m, n - s))]
+    x[s0:s0 + m] += seg[:max(0, min(m, n - s0))]
     if i % 2 == 0:
         mm = int(beat * 2 * SR * 0.95); t2 = T(mm); seg = tri(note(bas[(i // 2) % 8]), t2) * 0.16
-        x[s:s + mm] += seg[:max(0, min(mm, n - s))]
+        x[s0:s0 + mm] += seg[:max(0, min(mm, n - s0))]
 at(mus, a, x * np.clip((b - a - t) / 0.03, 0, 1))
 # low drone under the road + rule signs
-pad(5.2, sc['rule'][1] + 0.3, [[45, 52, 57]], sec=4, g=0.09)
+pad(M['crackMute'][1], sc['rule'][1] + 0.3, [[45, 52, 57]], sec=4, g=0.09)
 # car stereo riff, louder in steps
 a, b = sc['warn'][0], sc['fines'][1]; n = int((b - a) * SR); t = T(n)
 bpm = 100; st = 60 / bpm / 2; riff = [40, 40, 52, 40, 43, 43, 55, 45]
 x = np.zeros(n)
 for i in range(int((b - a) / st)):
-    s = int(i * st * SR); m = int(st * SR); tt = T(m); f = note(riff[i % 8])
+    s0 = int(i * st * SR); m = int(st * SR); tt = T(m); f = note(riff[i % 8])
     saw = 2 * ((tt * f) % 1) - 1 + 0.6 * (2 * ((tt * f * 1.005) % 1) - 1)
-    x[s:s + m] += saw * np.exp(-tt / 0.18)
+    x[s0:s0 + m] += saw * np.exp(-tt / 0.18)
 x = lp(x, 0.08)
-lvl = np.interp(t + a, [9, 12.0, 12.6, 15.8, 16.4, 23.5, 24.1, 25], [0.08, 0.08, 0.13, 0.13, 0.19, 0.19, 0.30, 0.30])
+s1, s2, s3 = M['stereoSteps']
+lvl = np.interp(t + a, [a, s1, s1 + 0.6, s2, s2 + 0.6, s3, s3 + 0.6, b], [0.08, 0.08, 0.13, 0.13, 0.19, 0.19, 0.30, 0.30])
 at(mus, a, x * lvl * np.clip((b - a - t) / 0.03, 0, 1))
 # freeze: eerie pad then tension rise to the crash
 a, b = sc['freeze']
@@ -187,15 +190,35 @@ pad(sc['crash'][0] + 1.4, sc['town'][1] - 0.4, [[50, 57, 62], [46, 53, 58], [48,
 # calm pad: ayet to end
 pad(sc['ayet'][0] - 0.4, DUR, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], g=0.13)
 
-# silence before crash
 c0 = sc['crash'][0]
 tt = np.arange(N) / SR
 mus[(tt >= c0) & (tt < c0 + 1.4)] = 0
-mus[(tt >= 4.35) & (tt < 5.2)] = 0
+mus[(tt >= M['crackMute'][0]) & (tt < M['crackMute'][1])] = 0
 sfx[(tt >= c0) & (tt < c0 + 0.5)] = 0
-mix = mus + sfx * 0.9
-mix /= np.abs(mix).max() * 1.12
-st = np.stack([mix, np.roll(mix, int(0.008 * SR))], 1)
+bed = mus + sfx * 0.9
+
+# ---------- VOICE ----------
+import subprocess
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, '..', S['voFile']), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                     capture_output=True, check=True).stdout
+src = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+voice = np.zeros(N); duck = np.zeros(N)
+for c in S['vo']:
+    i0, i1 = int(c['a'] * SR), min(len(src), int(c['b'] * SR))
+    seg = src[i0:i1].copy(); L = len(seg); f = int(0.015 * SR)
+    seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+    j = int(c['at'] * SR); k = min(N, j + L)
+    voice[j:k] += seg[:k - j]; duck[max(0, j - int(0.15 * SR)):min(N, k + int(0.25 * SR))] = 1
+# smooth duck envelope
+kn = int(0.2 * SR); duck = np.convolve(duck, np.ones(kn) / kn, mode='same')
+act = np.abs(voice) > 1e-4
+vrms = np.sqrt(np.mean(voice[act] ** 2)); voice *= 0.12 / vrms
+brms = np.sqrt(np.mean(bed ** 2)) + 1e-9
+bed *= (0.12 * 10 ** (-11 / 20)) / brms          # bed ~11 dB under voice
+bed *= 1 - 0.45 * duck                             # extra duck while speaking
+mix = voice + bed
+mix /= max(1.0, np.abs(mix).max() / 0.95)
+st = np.stack([mix, mix], 1)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mix.wav')
 w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()

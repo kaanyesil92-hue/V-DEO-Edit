@@ -1,68 +1,510 @@
 {
-  "fps": 30,
-  "duration": 57.5,
-  "scenes": {
-    "arcade": [0, 4],
-    "crack": [4, 6.5],
-    "rule": [6.5, 9],
-    "warn": [9, 17],
-    "fines": [17, 25],
-    "freeze": [25, 30],
-    "crash": [30, 32.5],
-    "confess": [32.5, 35.5],
-    "town": [35.5, 44.5],
-    "ayet": [44.5, 53.5],
-    "end": [53.5, 57.5]
-  },
-  "captions": [
-    {"t0": 0.0, "t1": 3.95, "text": "Atari oyununda makas atarsın, puan toplarsın. Çarparsan… baştan başlarsın."},
-    {"t0": 4.5, "t1": 6.4, "text": "Ama hayat, atari oyunu gibi değildir."},
-    {"t0": 6.6, "t1": 8.9, "text": "Önce uyarı gelir… sonra ceza."},
-    {"t0": 9.2, "t1": 16.8, "text": "Korna, selektör… O duymaz, müziği açar."},
-    {"t0": 17.2, "t1": 24.8, "text": "Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez."},
-    {"t0": 25.2, "t1": 27.4, "text": "Bunun adı zulüm: başkasının hakkını yemek."},
-    {"t0": 27.5, "t1": 29.9, "text": "Ama o hâlâ “Kim soracak?” diyordu."},
-    {"t0": 32.8, "t1": 35.3, "text": "Evet… zalimmişim."},
-    {"t0": 35.7, "t1": 38.4, "text": "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer."},
-    {"t0": 38.6, "t1": 41.4, "text": "Hiçbir topluluk uyarılmadan helak olmadı."},
-    {"t0": 41.6, "t1": 44.4, "text": "Ama onlar öğüt almadılar, ders çıkarmadılar."},
-    {"t0": 44.6, "t1": 46.5, "text": "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:"},
-    {"t0": 53.6, "t1": 55.3, "text": "Peki azabı hissedince ne yaptılar?"}
+ "fps": 30,
+ "duration": 59.55,
+ "scenes": {
+  "arcade": [
+   0.0,
+   4.9
   ],
-  "score": [
-    {"t": 11.5, "add": 200},
-    {"t": 15.0, "add": 300},
-    {"t": 23.35, "add": 500}
+  "crack": [
+   4.9,
+   7.6
   ],
-  "meal": "Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.",
-  "mealRef": "(Enbiyâ, 11)",
-  "mealHighlight": ["zulmetmekte", "olan", "kırıp", "geçirdik"],
-  "sfx": [
-    {"t": 0.5, "k": "coin"}, {"t": 1.2, "k": "coin"}, {"t": 1.9, "k": "coin"},
-    {"t": 2.2, "k": "boom8"},
-    {"t": 2.45, "k": "gameover"},
-    {"t": 2.9, "k": "blip"}, {"t": 3.25, "k": "blip"}, {"t": 3.6, "k": "blip"},
-    {"t": 4.35, "k": "glass"},
-    {"t": 6.75, "k": "sign"}, {"t": 7.3, "k": "sign"}, {"t": 7.85, "k": "sign2"},
-    {"t": 10.5, "k": "horn"}, {"t": 10.8, "k": "horn"},
-    {"t": 11.5, "k": "lose"}, {"t": 11.7, "k": "warn"},
-    {"t": 14.9, "k": "horn"}, {"t": 15.0, "k": "lose"}, {"t": 15.1, "k": "horn2"}, {"t": 15.3, "k": "horn"}, {"t": 15.4, "k": "warn"}, {"t": 15.5, "k": "horn"},
-    {"t": 17.5, "k": "snap"}, {"t": 18.05, "k": "paper"}, {"t": 18.6, "k": "whoosh"}, {"t": 19.2, "k": "thud"},
-    {"t": 19.5, "k": "snap"}, {"t": 19.8, "k": "paper"}, {"t": 19.95, "k": "whoosh"}, {"t": 20.3, "k": "thud"},
-    {"t": 20.1, "k": "snap"}, {"t": 20.35, "k": "paper"}, {"t": 20.45, "k": "whoosh"}, {"t": 20.75, "k": "thud"},
-    {"t": 21.0, "k": "siren"},
-    {"t": 23.35, "k": "lose"},
-    {"t": 25.0, "k": "freeze"},
-    {"t": 25.4, "k": "stamp"},
-    {"t": 26.2, "k": "whoosh"},
-    {"t": 27.1, "k": "thud"},
-    {"t": 30.5, "k": "crash"},
-    {"t": 31.7, "k": "nocont"},
-    {"t": 35.9, "k": "horn"}, {"t": 36.3, "k": "horn2"}, {"t": 36.7, "k": "horn"}, {"t": 37.2, "k": "horn"}, {"t": 37.6, "k": "horn2"},
-    {"t": 43.6, "k": "deep"},
-    {"t": 43.8, "k": "freeze"},
-    {"t": 48.0, "k": "rumble"},
-    {"t": 49.5, "k": "chime"}, {"t": 50.0, "k": "chime"}, {"t": 50.5, "k": "chime"},
-    {"t": 55.8, "k": "bell"}
+  "rule": [
+   7.6,
+   10.15
+  ],
+  "warn": [
+   10.15,
+   16.55
+  ],
+  "fines": [
+   16.55,
+   24.55
+  ],
+  "freeze": [
+   24.55,
+   29.85
+  ],
+  "crash": [
+   29.85,
+   32.35
+  ],
+  "confess": [
+   32.35,
+   34.95
+  ],
+  "town": [
+   34.95,
+   44.45
+  ],
+  "ayet": [
+   44.45,
+   55.65
+  ],
+  "end": [
+   55.65,
+   59.55
   ]
+ },
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 5.3,
+   "text": "Atari oyununda makas atarsın, puan toplarsın. Çarparsan… baştan başlarsın."
+  },
+  {
+   "t0": 5.35,
+   "t1": 7.55,
+   "text": "Ama hayat, atari oyunu gibi değildir."
+  },
+  {
+   "t0": 7.6,
+   "t1": 9.98,
+   "text": "Önce uyarı gelir… sonra ceza."
+  },
+  {
+   "t0": 10.3,
+   "t1": 13.78,
+   "text": "Korna, selektör… O duymaz, müziği açar."
+  },
+  {
+   "t0": 16.75,
+   "t1": 22.33,
+   "text": "Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez."
+  },
+  {
+   "t0": 24.75,
+   "t1": 27.349999999999998,
+   "text": "Bunun adı zulüm: başkasının hakkını yemek."
+  },
+  {
+   "t0": 27.4,
+   "t1": 29.98,
+   "text": "Ama o hâlâ “Kim soracak?” diyordu."
+  },
+  {
+   "t0": 32.5,
+   "t1": 34.42,
+   "text": "Evet… zalimmişim."
+  },
+  {
+   "t0": 35.05,
+   "t1": 38.61,
+   "text": "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer."
+  },
+  {
+   "t0": 38.95,
+   "t1": 41.400000000000006,
+   "text": "Hiçbir topluluk uyarılmadan helak olmadı."
+  },
+  {
+   "t0": 41.45,
+   "t1": 44.400000000000006,
+   "text": "Ama onlar öğüt almadılar, ders çıkarmadılar."
+  },
+  {
+   "t0": 44.45,
+   "t1": 48.07,
+   "text": "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:"
+  },
+  {
+   "t0": 55.65,
+   "t1": 57.99,
+   "text": "Peki azabı hissedince ne yaptılar?"
+  }
+ ],
+ "score": [
+  {
+   "t": 12.15,
+   "add": 200
+  },
+  {
+   "t": 14.95,
+   "add": 300
+  },
+  {
+   "t": 22.9,
+   "add": 500
+  }
+ ],
+ "meal": "Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.",
+ "mealRef": "(Enbiyâ, 11)",
+ "mealHighlight": [
+  "zulmetmekte",
+  "olan",
+  "kırıp",
+  "geçirdik"
+ ],
+ "sfx": [
+  {
+   "t": 0.5,
+   "k": "coin"
+  },
+  {
+   "t": 1.2,
+   "k": "coin"
+  },
+  {
+   "t": 1.9,
+   "k": "coin"
+  },
+  {
+   "t": 2.5,
+   "k": "coin"
+  },
+  {
+   "t": 2.9,
+   "k": "boom8"
+  },
+  {
+   "t": 3.15,
+   "k": "gameover"
+  },
+  {
+   "t": 3.6,
+   "k": "blip"
+  },
+  {
+   "t": 3.95,
+   "k": "blip"
+  },
+  {
+   "t": 4.3,
+   "k": "blip"
+  },
+  {
+   "t": 5.25,
+   "k": "glass"
+  },
+  {
+   "t": 7.85,
+   "k": "sign"
+  },
+  {
+   "t": 8.5,
+   "k": "sign"
+  },
+  {
+   "t": 9.1,
+   "k": "sign2"
+  },
+  {
+   "t": 11.35,
+   "k": "horn"
+  },
+  {
+   "t": 11.59,
+   "k": "horn"
+  },
+  {
+   "t": 12.15,
+   "k": "lose"
+  },
+  {
+   "t": 12.31,
+   "k": "warn"
+  },
+  {
+   "t": 14.87,
+   "k": "horn"
+  },
+  {
+   "t": 14.95,
+   "k": "lose"
+  },
+  {
+   "t": 15.03,
+   "k": "horn2"
+  },
+  {
+   "t": 15.19,
+   "k": "horn"
+  },
+  {
+   "t": 15.27,
+   "k": "warn"
+  },
+  {
+   "t": 15.35,
+   "k": "horn"
+  },
+  {
+   "t": 17.05,
+   "k": "snap"
+  },
+  {
+   "t": 17.6,
+   "k": "paper"
+  },
+  {
+   "t": 18.15,
+   "k": "whoosh"
+  },
+  {
+   "t": 18.65,
+   "k": "snap"
+  },
+  {
+   "t": 18.75,
+   "k": "thud"
+  },
+  {
+   "t": 18.95,
+   "k": "paper"
+  },
+  {
+   "t": 19.05,
+   "k": "whoosh"
+  },
+  {
+   "t": 19.3,
+   "k": "snap"
+  },
+  {
+   "t": 19.35,
+   "k": "thud"
+  },
+  {
+   "t": 19.55,
+   "k": "paper"
+  },
+  {
+   "t": 19.65,
+   "k": "whoosh"
+  },
+  {
+   "t": 20.05,
+   "k": "thud"
+  },
+  {
+   "t": 20.55,
+   "k": "siren"
+  },
+  {
+   "t": 22.9,
+   "k": "lose"
+  },
+  {
+   "t": 24.55,
+   "k": "freeze"
+  },
+  {
+   "t": 24.95,
+   "k": "stamp"
+  },
+  {
+   "t": 25.75,
+   "k": "whoosh"
+  },
+  {
+   "t": 26.65,
+   "k": "thud"
+  },
+  {
+   "t": 30.35,
+   "k": "crash"
+  },
+  {
+   "t": 31.55,
+   "k": "nocont"
+  },
+  {
+   "t": 35.35,
+   "k": "horn"
+  },
+  {
+   "t": 35.75,
+   "k": "horn2"
+  },
+  {
+   "t": 36.15,
+   "k": "horn"
+  },
+  {
+   "t": 36.65,
+   "k": "horn"
+  },
+  {
+   "t": 37.05,
+   "k": "horn2"
+  },
+  {
+   "t": 43.75,
+   "k": "deep"
+  },
+  {
+   "t": 43.95,
+   "k": "freeze"
+  },
+  {
+   "t": 50.27,
+   "k": "rumble"
+  },
+  {
+   "t": 52.55,
+   "k": "chime"
+  },
+  {
+   "t": 53.05,
+   "k": "chime"
+  },
+  {
+   "t": 53.55,
+   "k": "chime"
+  },
+  {
+   "t": 58.45,
+   "k": "bell"
+  }
+ ],
+ "speed": {
+  "warn": 1.25
+ },
+ "vo": [
+  {
+   "name": "A1",
+   "a": 0.0,
+   "b": 2.8,
+   "at": 0
+  },
+  {
+   "name": "A2",
+   "a": 2.9,
+   "b": 5.25,
+   "at": 2.77
+  },
+  {
+   "name": "B",
+   "a": 5.4,
+   "b": 7.7,
+   "at": 5.35
+  },
+  {
+   "name": "C",
+   "a": 7.8,
+   "b": 10.15,
+   "at": 7.6
+  },
+  {
+   "name": "D",
+   "a": 10.25,
+   "b": 13.55,
+   "at": 10.35
+  },
+  {
+   "name": "E1",
+   "a": 13.65,
+   "b": 15.2,
+   "at": 16.78
+  },
+  {
+   "name": "E2",
+   "a": 15.3,
+   "b": 17.35,
+   "at": 18.41
+  },
+  {
+   "name": "E3",
+   "a": 17.4,
+   "b": 19.05,
+   "at": 20.61
+  },
+  {
+   "name": "F1",
+   "a": 19.1,
+   "b": 21.85,
+   "at": 24.77
+  },
+  {
+   "name": "F2",
+   "a": 21.95,
+   "b": 24.5,
+   "at": 27.37
+  },
+  {
+   "name": "G",
+   "a": 24.6,
+   "b": 26.4,
+   "at": 32.5
+  },
+  {
+   "name": "H1",
+   "a": 26.5,
+   "b": 29.95,
+   "at": 34.99
+  },
+  {
+   "name": "H2",
+   "a": 30.0,
+   "b": 32.55,
+   "at": 38.93
+  },
+  {
+   "name": "H3",
+   "a": 32.6,
+   "b": 35.5,
+   "at": 41.45
+  },
+  {
+   "name": "I",
+   "a": 35.6,
+   "b": 39.1,
+   "at": 44.45
+  },
+  {
+   "name": "J1",
+   "a": 39.15,
+   "b": 42.5,
+   "at": 47.9
+  },
+  {
+   "name": "J2",
+   "a": 42.55,
+   "b": 46.0,
+   "at": 51.3
+  },
+  {
+   "name": "K1",
+   "a": 46.1,
+   "b": 48.4,
+   "at": 55.63
+  },
+  {
+   "name": "K2",
+   "a": 48.5,
+   "b": 49.55,
+   "at": 57.76
+  }
+ ],
+ "voFile": "audio/kanca1.mp3",
+ "mealTimes": [
+  3.6,
+  3.8,
+  4.64,
+  4.78,
+  5.1,
+  5.82,
+  6.12,
+  6.98,
+  7.04,
+  7.5,
+  7.9,
+  8.36,
+  8.68,
+  9.26,
+  9.6
+ ],
+ "mealRefT": 10.29,
+ "music": {
+  "stereoSteps": [
+   12.71,
+   15.43,
+   23.37
+  ],
+  "crackMute": [
+   5.25,
+   6.15
+  ]
+ }
 }

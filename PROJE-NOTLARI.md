@@ -66,20 +66,20 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 11 – Trafik canavarı (assets/video/enbiya-11-trafik-canavari-taslak.mp4, 57,5 sn) – SENARYO v5 ÇİZİLDİ, SES BEKLİYOR
-Senaryo: enbiya-11/SENARYO-v5.md (onaylandı). Kod: enbiya-11/ (Remotion 4, React/SVG);
-metin ve zamanlar `enbiya-11/src/score.json`.
-Ses: `python3 enbiya-11/audio/sound.py out.wav` (davulsuz müzik + efektler, numpy).
-Çizim: `cd enbiya-11 && npx remotion render Enbiya11 out.mp4`; mux'ta `volume=10.6dB,alimiter=limit=0.8` → ~-13,6 LUFS.
-Kurgu: Hayat atari oyunu değil → önce UYARI, sonra CEZA (makbuz → tuğla) → kendi makbuzlarından
-örülmüş duvara çarpma → "Evet… zalimmişim." → topluluk aynı yolda, UYARI levhaları, önceki
-kasabaların yıkıntıları → HELAK tabelası → 11. âyet meali (kasaba yıkılır, yeni kasaba kurulur) →
-"Peki azabı hissedince ne yaptılar? Devam edecek…" + logo.
+### Enbiyâ 11 – Trafik canavarı (assets/video/enbiya-11-trafik-canavari-sesli.mp4, 59,55 sn) – SESLİ İLK SÜRÜM
+Senaryo: enbiya-11/SENARYO-v5.md. Seslendirme: enbiya-11/audio/kanca1.mp3 (kullanıcının kaydı, 49,5 sn),
+Whisper ile kelime zamanları: audio/kanca1-words.json (metinle birebir eşleşti).
+Zamanlama tek yerden: `python3 enbiya-11/plan.py` → src/score.json (sahne süreleri, ses parçalarının
+yerleri, altyazılar, efektler, meal kelime zamanları). Ses cümle cümle kesilip sahnelere yerleştirilir;
+kaza sahnesi konuşmasız.
+Ses: `python3 enbiya-11/audio/sound.py out.wav` (ses + davulsuz müzik/efekt, konuşurken müzik kısılır).
+Çizim: `cd enbiya-11 && npx remotion render Enbiya11 out.mp4`; mux'ta `volume=2dB,alimiter=limit=0.89` → -14,2 LUFS.
+Eski sessiz taslak: assets/video/enbiya-11-trafik-canavari-taslak.mp4.
 Meal (Diyanet, yayın öncesi doğrulanacak): "Biz zulmetmekte olan nice memleketleri kırıp
 geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik." (Enbiyâ, 11)
 "Hiçbir topluluk uyarılmadan helak olmadı" anlatıcı cümlesi (Şuarâ 208 / İsrâ 15 anlamı), meal gibi gösterilmiyor.
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
-Seslendirme sonra yapılacak; gelince score.json'daki sahne/altyazı zamanları kayda göre ayarlanacak.
+Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
 
 ## Eksik (bu repoda henüz yok)
 Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), logo PNG'leri, kaynak videolar

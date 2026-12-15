@@ -39,11 +39,11 @@ const SCENES: Record<string, React.FC<{t: number}>> = {
 	end: End,
 };
 
-const Scene: React.FC<{C: React.FC<{t: number}>}> = ({C: Comp}) => {
+const Scene: React.FC<{C: React.FC<{t: number}>; speed?: number}> = ({C: Comp, speed = 1}) => {
 	const t = useT();
 	return (
 		<AbsoluteFill>
-			<Comp t={t} />
+			<Comp t={t * speed} />
 		</AbsoluteFill>
 	);
 };
@@ -112,7 +112,7 @@ export const Enbiya11: React.FC = () => {
 		<AbsoluteFill style={{background: C.cream}}>
 			{Object.entries(score.scenes).map(([k, [s, e]]) => (
 				<Sequence key={k} name={k} from={Math.round(s * fps)} durationInFrames={Math.round((e - s) * fps)}>
-					<Scene C={SCENES[k]} />
+					<Scene C={SCENES[k]} speed={(score.speed as Record<string, number>)[k] ?? 1} />
 				</Sequence>
 			))}
 			<Hud />

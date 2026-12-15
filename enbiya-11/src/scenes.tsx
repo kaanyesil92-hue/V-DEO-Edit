@@ -42,10 +42,14 @@ const ARC_X: [number, number][] = [
 	[1.0, 320],
 	[1.5, 320],
 	[1.7, 540],
-	[2.2, 540],
+	[2.15, 540],
+	[2.3, 760],
+	[2.6, 760],
+	[2.75, 540],
+	[2.9, 540],
 ];
-const ARC_PASS = [0.5, 1.2, 1.9];
-const ARC_CRASH = 2.2;
+const ARC_PASS = [0.5, 1.2, 1.9, 2.5];
+const ARC_CRASH = 2.9;
 const ARC_CARS = [
 	{x: 540, tp: 0.5, c: '#2BD9FE'},
 	{x: 320, tp: 0.55, c: '#FFD23F'},
@@ -53,7 +57,9 @@ const ARC_CARS = [
 	{x: 760, tp: 1.25, c: '#FF6BD6'},
 	{x: 760, tp: 1.9, c: '#2BD9FE'},
 	{x: 320, tp: 1.95, c: '#FFD23F'},
-	{x: 540, tp: 2.385, c: '#FF8A3D'},
+	{x: 540, tp: 2.5, c: '#7CFF6B'},
+	{x: 320, tp: 2.55, c: '#FF6BD6'},
+	{x: 540, tp: 3.085, c: '#FF8A3D'},
 ];
 const PIX = new Array(26).fill(0).map((_, i) => ({
 	a: random('pa' + i) * Math.PI * 2,
@@ -70,12 +76,12 @@ export const Arcade: React.FC<{t: number}> = ({t}) => {
 	const trafficY = (tp: number) => redY + (tm - tp) * 1100;
 	const scroll = tm * 1400;
 	const passes = ARC_PASS.filter((p) => t >= p).length;
-	const reset = t >= 3.3;
+	const reset = t >= 4.0;
 	const scoreVal = reset ? 0 : passes * 100;
 	const rot = crashed ? 18 : (redX - kf(tm - 0.05, ARC_X, Easing.inOut(Easing.quad))) * 0.6;
 	const boom = ip(t, [ARC_CRASH, ARC_CRASH + 0.6], [0, 1], Easing.out(Easing.cubic));
-	const go = t >= 2.45 ? pop(t, 2.45, 0.3) : 0;
-	const cd = t >= 2.9 ? Math.max(1, 3 - Math.floor((t - 2.9) / 0.35)) : 0;
+	const go = t >= 3.15 ? pop(t, 3.15, 0.3) : 0;
+	const cd = t >= 3.6 ? Math.max(1, 3 - Math.floor((t - 3.6) / 0.35)) : 0;
 	return (
 		<Svg>
 			<rect width={W} height={H} fill="#0C0A24" />
@@ -148,7 +154,7 @@ export const Arcade: React.FC<{t: number}> = ({t}) => {
 				</g>
 			) : null}
 			{cd > 0 ? (
-				<g transform={`translate(540,1100) scale(${pop(t, 2.9, 0.3)})`} fontFamily={PIXEL}>
+				<g transform={`translate(540,1100) scale(${pop(t, 3.6, 0.3)})`} fontFamily={PIXEL}>
 					<rect x={-300} y={-110} width={600} height={210} fill="#000" stroke="#2BD9FE" strokeWidth={8} />
 					<text x={0} y={-18} textAnchor="middle" fontSize={64} fill="#fff" opacity={Math.floor(t * 4) % 2 ? 1 : 0.55}>
 						DEVAM?
@@ -223,12 +229,12 @@ const RoadA: React.FC<{scroll: number; children?: React.ReactNode}> = ({scroll, 
 );
 
 export const Crack: React.FC<{t: number}> = ({t}) => {
-	if (t < 0.35) return <Arcade t={4 + t} />;
+	if (t < 0.35) return <Arcade t={4.9 + t} />;
 	if (t < 0.95) {
 		const k = ip(t, [0.35, 0.45], [0, 1]);
 		return (
 			<>
-				<Arcade t={4.35} />
+				<Arcade t={5.25} />
 				<Svg>
 					<Flash o={ip(t, [0.35, 0.5], [0.8, 0])} />
 					<g opacity={k}>
@@ -270,8 +276,8 @@ export const Rule: React.FC<{t: number}> = ({t}) => {
 	const sc = (1.25 + t) * 500;
 	const signs: {k: 'uyari' | 'ceza' | 'q'; y: number; t0: number}[] = [
 		{k: 'uyari', y: 640, t0: 0.25},
-		{k: 'ceza', y: 1050, t0: 0.8},
-		{k: 'q', y: 1460, t0: 1.35},
+		{k: 'ceza', y: 1050, t0: 0.9},
+		{k: 'q', y: 1460, t0: 1.5},
 	];
 	return (
 		<Svg>
@@ -413,8 +419,8 @@ export const Warn: React.FC<{t: number}> = ({t}) => (t < 4 ? <Overtake t={t} /> 
 type MK = {tf: number; fly: [number, number]; stick: number; thr: [number, number]; morph: [number, number]; slide: [number, number]; bx: number; n: string};
 const MKS: MK[] = [
 	{tf: 0.5, fly: [0.55, 1.05], stick: 1.6, thr: [1.6, 2.2], morph: [2.2, 2.5], slide: [2.7, 3.2], bx: 540, n: '1'},
-	{tf: 2.5, fly: [2.55, 2.8], stick: 2.95, thr: [2.95, 3.3], morph: [3.3, 3.45], slide: [3.5, 3.9], bx: 400, n: '2'},
-	{tf: 3.1, fly: [3.15, 3.35], stick: 3.45, thr: [3.45, 3.75], morph: [3.75, 3.85], slide: [3.95, 4.3], bx: 680, n: '3'},
+	{tf: 2.1, fly: [2.15, 2.4], stick: 2.5, thr: [2.5, 2.8], morph: [2.8, 2.95], slide: [3.0, 3.4], bx: 400, n: '2'},
+	{tf: 2.75, fly: [2.8, 3.0], stick: 3.1, thr: [3.1, 3.5], morph: [3.5, 3.6], slide: [3.7, 4.05], bx: 680, n: '3'},
 ];
 const FR = {x: 680, y: 1250};
 const BY = 600;
@@ -635,12 +641,14 @@ export const Freeze: React.FC<{t: number}> = ({t}) => {
 		);
 	}
 	const tt = t - 2.9;
-	const signY = kf(tt, [[0.7, -260], [2.1, 1500]], (x) => x);
+	const signY = kf(tt, [[0.7, -260], [2.4, 1500]], (x) => x);
 	return (
-		<Svg style={{opacity: ip(tt, [0, 0.2], [0, 1])}}>
+		<>
+		{tt < 0.25 ? <Freeze t={2.85} /> : null}
+		<Svg style={{opacity: ip(tt, [0, 0.25], [0, 1])}}>
 			<Road x0={270} x1={810} scroll={tt * 1500} lanes={[{x: 540, kind: 'dash'}]}>
 				<Car x={680} y={1150} color={C.red} />
-				<g transform={`translate(${680 - 230},${1000}) scale(${pop(tt, 0.2)})`}>
+				<g transform={`translate(${680 - 230},${1000}) scale(${pop(tt, 0.8)})`}>
 					<path d="M-170,-70 L170,-70 Q190,-70 190,-50 L190,20 Q190,40 170,40 L120,40 L160,100 L60,40 L-170,40 Q-190,40 -190,20 L-190,-50 Q-190,-70 -170,-70 Z" fill="#fff" stroke="#20262b" strokeWidth={6} />
 					<text x={0} y={-2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill="#20262b">
 						Kim soracak?
@@ -650,6 +658,7 @@ export const Freeze: React.FC<{t: number}> = ({t}) => {
 			</Road>
 			<Speedo tt={tt} />
 		</Svg>
+		</>
 	);
 };
 
@@ -827,13 +836,13 @@ export const HelakSign: React.FC<{y: number; o?: number; s?: number}> = ({y, o =
 		</text>
 	</g>
 );
-const HELAK_STOP = 8.3;
+const HELAK_STOP = 9.0;
 export const TOWN_SIGN_Y = 480;
 export const Town: React.FC<{t: number}> = ({t}) => {
 	const tm = Math.min(t, HELAK_STOP);
 	const zoom = kf(t, [[0, 1.9], [1.4, 1]], Easing.out(Easing.cubic));
 	const sc = tm * 520;
-	const signY = kf(tm, [[6.4, -300], [8.2, TOWN_SIGN_Y]], Easing.out(Easing.cubic));
+	const signY = kf(tm, [[7.0, -300], [8.9, TOWN_SIGN_Y]], Easing.out(Easing.cubic));
 	const frozen = t >= HELAK_STOP;
 	return (
 		<Svg style={{filter: frozen ? `saturate(${1 - ip(t, [HELAK_STOP, HELAK_STOP + 0.3], [0, 0.35])})` : undefined}}>
@@ -850,19 +859,19 @@ export const Town: React.FC<{t: number}> = ({t}) => {
 					]}
 				>
 					{/* UYARI signs on verges (3–6.6) */}
-					{tm > 2.8 && tm < 7.2
+					{tm > 3.9 && tm < 7.4
 						? new Array(10).fill(0).map((_, j) => {
-								const y = (((tm - 2.8) * 900 + j * 480) % 2400) - 1200 + (j % 2) * 240;
-								const o = ip(tm, [2.8, 3.1], [0, 1]) * ip(tm, [6.6, 7.2], [1, 0]);
+								const y = (((tm - 3.9) * 900 + j * 480) % 2400) - 1200 + (j % 2) * 240;
+								const o = ip(tm, [3.9, 4.2], [0, 1]) * ip(tm, [6.8, 7.4], [1, 0]);
 								return <RoadSign key={j} x={j % 2 ? 1000 : 82} y={y} kind="uyari" s={0.5} o={o} />;
 							})
 						: null}
 					{/* ruins of earlier towns (6+) */}
-					{tm > 5.6
+					{tm > 6.3
 						? RUINS.map((r, j) => {
-								const y = (((tm - 5.6) * 700 + r.off) % 2600) - 1300;
+								const y = (((tm - 6.3) * 700 + r.off) % 2600) - 1300;
 								return (
-									<g key={j} opacity={ip(tm, [5.6, 6.0], [0, 1])}>
+									<g key={j} opacity={ip(tm, [6.3, 6.7], [0, 1])}>
 										<Ruin x={r.side ? 1000 : 80} y={y} s={r.s} />
 									</g>
 								);
@@ -877,8 +886,8 @@ export const Town: React.FC<{t: number}> = ({t}) => {
 						return (
 							<g key={i}>
 								<Car x={x} y={y} rot={rot} color={c.c} w={96} h={176} />
-								{tm < 6.2 ? <Horn t={tm} t0={hornT0} x={x + 50} y={y - 30} /> : null}
-								{c.angry && tm < 6.2 ? <Anger x={x - 50} y={y - 110} s={0.7 + Math.sin(tm * 10 + i) * 0.06} /> : null}
+								{tm < 6.6 ? <Horn t={tm} t0={hornT0} x={x + 50} y={y - 30} /> : null}
+								{c.angry && tm < 6.6 ? <Anger x={x - 50} y={y - 110} s={0.7 + Math.sin(tm * 10 + i) * 0.06} /> : null}
 							</g>
 						);
 					})}
@@ -904,8 +913,9 @@ const LINES = [
 	['başka', 'başka', 'toplumlar'],
 	['meydana', 'getirdik.'],
 ];
-const W0 = 2.0;
-const WS = 0.28;
+const MT: number[] = score.mealTimes;
+const T_KIRIP = MT[5];
+const T_BASKA = MT[10];
 const OLD = new Array(9).fill(0).map((_, i) => ({
 	x: 90 + i * 112 + (random('ox' + i) - 0.5) * 20,
 	w: 90 + random('ow' + i) * 30,
@@ -946,10 +956,10 @@ const MiniCar: React.FC<{x: number; y: number; c: string; amb?: boolean; t?: num
 	</g>
 );
 const TownStrip: React.FC<{t: number}> = ({t}) => {
-	const col = ip(t, [W0 + 5 * WS + 0.1, W0 + 6 * WS + 0.6], [0, 1], Easing.in(Easing.quad));
-	const rub = ip(t, [4.8, 5.4], [1, 0]);
-	const dust = ip(t, [3.5, 5.0], [0, 1]);
-	const ambX = kf(t, [[6.6, -120], [8.8, 1200]], (x) => x);
+	const col = ip(t, [T_KIRIP, T_KIRIP + 0.8], [0, 1], Easing.in(Easing.quad));
+	const rub = ip(t, [T_BASKA - 0.9, T_BASKA - 0.2], [1, 0]);
+	const dust = ip(t, [T_KIRIP, T_KIRIP + 1.4], [0, 1]);
+	const ambX = kf(t, [[T_BASKA + 1.1, -120], [T_BASKA + 3.3, 1200]], (x) => x);
 	return (
 		<g>
 			<rect x={0} y={GROUND} width={W} height={18} fill="#C9BFA6" />
@@ -969,24 +979,24 @@ const TownStrip: React.FC<{t: number}> = ({t}) => {
 				: null}
 			{/* new town rises */}
 			{NEW.map((h, i) => {
-				const k = ip(t, [5.0 + i * 0.12, 5.6 + i * 0.12], [0, 1], Easing.out(Easing.back(1.4)));
+				const k = ip(t, [T_BASKA + i * 0.12, T_BASKA + 0.6 + i * 0.12], [0, 1], Easing.out(Easing.back(1.4)));
 				return k > 0 ? <House key={i} x={h.x} w={h.w} h={h.h} c={h.c} roof={h.roof} sy={k} /> : null;
 			})}
 			{/* neat queue pulled aside + ambulance passing */}
-			{t > 6.0
+			{t > T_BASKA + 0.6
 				? [0, 1, 2, 3, 4].map((i) => (
-						<g key={i} opacity={ip(t, [6.0 + i * 0.1, 6.3 + i * 0.1], [0, 1])}>
+						<g key={i} opacity={ip(t, [T_BASKA + 0.6 + i * 0.1, T_BASKA + 0.9 + i * 0.1], [0, 1])}>
 							<MiniCar x={720 - i * 120} y={GROUND + 112} c={[C.blue, C.teal, C.ochre, C.gray, '#6B5CA5'][i]} />
 						</g>
 					))
 				: null}
-			{t > 6.6 ? <MiniCar x={ambX} y={GROUND + 64} c="#F7F7F2" amb t={t} /> : null}
+			{t > T_BASKA + 1.1 ? <MiniCar x={ambX} y={GROUND + 64} c="#F7F7F2" amb t={t} /> : null}
 		</g>
 	);
 };
 const AyetBg: React.FC<{t: number}> = ({t}) => (
 	<>
-		<Town t={9} />
+		<Town t={9.5} />
 		<Svg>
 			<rect width={W} height={H} fill={C.cream} opacity={ip(t, [0, 0.7], [0, 0.86])} />
 			<g opacity={ip(t, [0, 0.7], [0, 0.55])}>
@@ -1024,7 +1034,7 @@ const Meal: React.FC<{t: number; o?: number}> = ({t, o = 1}) => {
 					}}
 				>
 					{ln.map((w, wi) => {
-						const t0 = W0 + idx * WS;
+						const t0 = MT[idx] - 0.1;
 						idx++;
 						const op = ip(t, [t0, t0 + 0.35], [0, 1]);
 						const isH = hl.has(w);
@@ -1050,7 +1060,7 @@ const Meal: React.FC<{t: number; o?: number}> = ({t, o = 1}) => {
 					})}
 				</div>
 			))}
-			<div style={{position: 'absolute', left: 0, right: 0, top: y0 + LINES.length * lineH + 16, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 40, color: C.sub, opacity: ip(t, [6.6, 7.1], [0, 1])}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: y0 + LINES.length * lineH + 16, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 40, color: C.sub, opacity: ip(t, [score.mealRefT, score.mealRefT + 0.4], [0, 1])}}>
 				{score.mealRef}
 			</div>
 		</div>
@@ -1067,12 +1077,13 @@ export const Ayet: React.FC<{t: number}> = ({t}) => (
    11 END (53.5–57.5)
    ========================================================= */
 export const End: React.FC<{t: number}> = ({t}) => {
-	const cream = ip(t, [1.6, 2.1], [0, 1]);
-	const logo = ip(t, [2.3, 3.0], [0, 1], Easing.out(Easing.back(1.4)));
+	const AL = score.scenes.ayet[1] - score.scenes.ayet[0];
+	const cream = ip(t, [1.9, 2.3], [0, 1]);
+	const logo = ip(t, [2.7, 3.3], [0, 1], Easing.out(Easing.back(1.4)));
 	return (
 		<>
-			<AyetBg t={9 + t} />
-			<Meal t={9} o={ip(t, [0, 0.4], [1, 0])} />
+			<AyetBg t={AL + t} />
+			<Meal t={AL} o={ip(t, [0, 0.4], [1, 0])} />
 			<Svg>
 				<rect width={W} height={H} fill={C.cream} opacity={cream} />
 			</Svg>
@@ -1087,8 +1098,8 @@ export const End: React.FC<{t: number}> = ({t}) => {
 					fontWeight: 800,
 					fontSize: 74,
 					color: C.green,
-					opacity: ip(t, [1.8, 2.2], [0, 1]),
-					transform: `translateY(${(1 - ip(t, [1.8, 2.3], [0, 1])) * 30}px)`,
+					opacity: ip(t, [2.15, 2.5], [0, 1]),
+					transform: `translateY(${(1 - ip(t, [2.15, 2.6], [0, 1])) * 30}px)`,
 				}}
 			>
 				Devam edecek…
