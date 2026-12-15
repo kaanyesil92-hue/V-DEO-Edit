@@ -1,4 +1,4 @@
-# Enbiyâ 11 – Trafik canavarı · Senaryo v6 (sade sürüm, onay bekliyor — çizime geçilmedi)
+# Enbiyâ 11 – Trafik canavarı · Senaryo v6 (sade sürüm + 9. sahne C — onaylandı, animasyonu yapıldı)
 
 **Ana fikir:** Zulüm tanım cümlesiyle değil, olayın kendisiyle anlatılıyor.
 - Yol hakkı aslında onlarındı: karşıdan gelenin, sırada bekleyenlerin, ambulansın.
@@ -22,7 +22,7 @@
 6. **"DEVAM?" yazısı:** Başta çatlar, kazada hiç çıkmaz, en sonda "Devam edecek…"e dönüşür.
 7. **HELAK tabelası:** Topluluğun yolu: UYARI → UYARI → UYARI → HELAK.
 
-**Süre:** ~63 sn (ses kaydına göre netleşecek).
+**Süre:** ~71 sn (9. sahne C seçeneğiyle uzadı; ses kaydına göre netleşecek).
 
 | # | Sahne | Süre | Seslendirme | Görsel ve ses |
 |---|---|---|---|---|
@@ -38,10 +38,10 @@
 | 7 | Azap | 31,5–34 | — (0,5 sn sessizlik, tek darbe) | Kendi makbuzlarından örülmüş duvara çarpar. "DEVAM?" belirmeye çalışır, bozulup kaybolur. Ekran kararır. |
 | 7b | Ambulans | 34–37 | — (konuşma yok, sadece görüntü) | Karanlıktan **siren (2. kez)** yükselir. 5. sahnedeki aynı ambulans onu taşıyor. Yoldaki bütün araçlar tek tek kenara çekilir; plakaları sahiplerinin üstünde kalır. Kamera ambulansın arkasından, yol açılırken. |
 | 8 | İtiraf, hastanede | 37–40,5 | "Evet… zalimmişim." (iç ses, kısık, hafif yankılı) | Hastane odası, monitör bip sesi. Yataktaki kişi yalnızca siluet ve bandajlı bir el (kan ya da sert görüntü yok). Pencereden yoldaki araçların sırayla beklediği görünür. (Sürücünün kendi sözü, meal değil.) |
-| 9 | Topluluk → Helak | 40,5–48,3 | | Kamera hastane penceresinden dışarı çıkıp yükselir; kesintisiz geçişle bütün kasaba görünür. |
-|   | 9a | | "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer." | Bütün kasaba aynı şekilde sürüyor; plakalar söner. |
-|   | 9b | | "Hiçbir topluluk uyarılmadan helak olmadı." | Art arda sarı UYARI levhaları. |
-|   | 9c | | "Ama onlar öğüt almadılar, ders çıkarmadılar." | Önceki kasabaların yıkıntıları; yolun sonunda **HELAK** tabelası, görüntü donar. |
+| 9 | Topluluk → Helak (C) | ~14 sn | | Kamera hastane penceresinden dışarı çıkıp yükselir; kesintisiz geçişle bütün kasaba görünür. Zincir: bir kişi → bulaşır → çoğunluk olur → kilitlenir → uyarılar dinlenmez → HELAK. |
+|   | 9a | | "Önce biri yapar… Sonra arkasındaki 'Herkes yapıyor' der." | Kasabada araçlar düzenli, plakalar yanık. Bir araç sıradakinin önüne kırar, onun plakası söner. Arkasındaki bunu görür, o da yapar. Sonra plakalar araçtan araca dalga dalga söner, araçlar zikzak çizmeye başlar. |
+|   | 9b | | "Herkes hakkı alınca, kimsenin hakkı kalmaz. Yol kilitlenir." | Kavşak: her yönden herkes aynı anda girer, kavşak kilitlenir. Korna sesleri üst üste biner, sonra kesilir. Ambulans sırada sıkışmış (ışıkları yanıyor, siren yok). Hiçbir yerde plaka kalmamış. |
+|   | 9c | | "Hiçbir topluluk uyarılmadan helak olmadı. Ama onlar öğüt almadılar, ders çıkarmadılar." | Yol kenarlarında art arda UYARI levhaları, araçlar yanlarından geçer. Önceki kasabaların yıkıntıları; yolun sonunda **HELAK** tabelası, görüntü donar. |
 | 10 | Âyet | 48,3–59,2 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | **Meal öne çıkar**, kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. Kasaba ekranın alt kısmında, sakin: "kırıp geçirdik"te yıkılır, "başka başka toplumlar"da yeni kasaba kurulur; araçlar sırada bekler, ambulans **sirensiz** geçerken herkes yol verir, plakalar sahiplerinin üstünde kalır. Müzik yumuşak. |
 | 11 | Kapanış | 59,2–62,8 | "Peki azabı hissedince ne yaptılar? Devam edecek…" | Başlangıçtaki atari yazısı **"DEVAM?"** belirir, harf harf **"Devam edecek…"**e dönüşür; ardından logo. |
 
@@ -59,13 +59,17 @@ anlamı); meal gibi gösterilmez.
 > Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez.
 > Oysa yol, onların hakkıydı. Hakları olan yolu vermeyerek onlara zulmetti. Ama o hâlâ "Kim soracak?" diyordu.
 > Evet… zalimmişim.
-> Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer. Hiçbir topluluk uyarılmadan helak olmadı. Ama onlar öğüt almadılar, ders çıkarmadılar.
+> Önce biri yapar… Sonra arkasındaki "Herkes yapıyor" der. Herkes hakkı alınca, kimsenin hakkı kalmaz. Yol kilitlenir. Hiçbir topluluk uyarılmadan helak olmadı. Ama onlar öğüt almadılar, ders çıkarmadılar.
 > İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur: Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.
 > Peki azabı hissedince ne yaptılar? Devam edecek…
 
-**Ses notu:** Mevcut kayıttan (kanca1) yalnızca 6. sahnenin ilk iki cümlesi değişti. Sadece bunları
-yeniden kaydetmek yeterli: "Oysa yol, onların hakkıydı. Hakları olan yolu vermeyerek onlara zulmetti."
-Diğer cümleler kanca1'den kullanılabilir. Tek blok halinde yeniden kaydedilirse de olur.
+**Ses notu:** Mevcut kayıttan (kanca1) dört cümle değişti; yalnızca bunları kaydetmek yeterli:
+1. "Oysa yol, onların hakkıydı."
+2. "Hakları olan yolu vermeyerek onlara zulmetti."
+3. "Önce biri yapar… Sonra arkasındaki 'Herkes yapıyor' der."
+4. "Herkes hakkı alınca, kimsenin hakkı kalmaz. Yol kilitlenir."
+Diğer cümleler kanca1'den kullanılabilir ("Böyle insanlar çoğalınca…" cümlesi artık kullanılmıyor).
+Tek blok halinde yeniden kaydedilirse de olur.
 "Evet… zalimmişim" kanca1'deki kayıttan alınır, iç ses etkisi (kısık + hafif yankı) sonradan eklenir.
 Ekran yazısı "Hayat atari olsaydı…" seslendirilmez.
 

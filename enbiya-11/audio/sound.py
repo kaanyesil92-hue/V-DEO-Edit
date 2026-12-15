@@ -123,16 +123,25 @@ def rumble():
     n = int(1.6 * SR); t = T(n)
     return lp(noise(n), 0.03) * np.sin(np.pi * t / 1.6) * 1.2
 
+def off():  # plate goes dark: soft falling two-tone
+    n = int(0.42 * SR); t = T(n)
+    f = np.where(t < 0.14, 784, 523)
+    return np.sin(2 * np.pi * f * t) * np.exp(-((t % 0.14) / 0.09)) * 0.22 * np.clip((0.42 - t) / 0.05, 0, 1)
+def beep():
+    n = int(0.16 * SR); t = T(n)
+    return np.sin(2 * np.pi * 988 * t) * np.clip(t / 0.005, 0, 1) * np.clip((0.16 - t) / 0.03, 0, 1) * 0.09
+
 lib = {'stamp': stamp, 'rewind': rewind, 'coin': coin, 'glass': glass, 'horn': horn, 'horn2': lambda: horn(0.7), 'lose': lose,
        'freeze': freeze, 'crash': crash, 'chime': chime, 'bell': bell, 'boom8': boom8, 'gameover': gameover, 'blip': blip,
        'sign': sign, 'sign2': lambda: sign(62), 'warn': warn, 'snap': snap, 'paper': paper, 'whoosh': whoosh, 'thud': thud,
-       'nocont': nocont, 'deep': deep, 'rumble': rumble}
+       'nocont': nocont, 'deep': deep, 'rumble': rumble, 'off': off, 'beep': beep}
 sc = S['scenes']
 for e in S['sfx']:
     k = e['k']
     if k == 'siren':
-        b = sc['fines'][1]; L = b - e['t']
-        at(sfx, e['t'], siren(L) * np.clip((L - T(int(L * SR))) / 0.3, 0, 1))
+        L = e['len']; tt_ = T(int(L * SR)); x = siren(L) * np.clip((L - tt_) / 0.3, 0, 1)
+        if e.get('rise'): x *= np.clip(tt_ / e['rise'], 0, 1) ** 2
+        at(sfx, e['t'], x)
     else:
         at(sfx, e['t'], lib[k]())
 
@@ -179,12 +188,13 @@ s1, s2, s3 = M['stereoSteps']
 lvl = np.interp(t + a, [a, s1, s1 + 0.6, s2, s2 + 0.6, s3, s3 + 0.6, b], [0.08, 0.08, 0.13, 0.13, 0.19, 0.19, 0.30, 0.30])
 at(mus, a, x * lvl * np.clip((b - a - t) / 0.03, 0, 1))
 # freeze: eerie pad then tension rise to the crash
-a, b = sc['freeze']
-pad(a, a + 2.5, [[41, 48, 53, 56]], sec=2.5, g=0.10)
-n = int((b - a - 2.4) * SR); t = T(n)
+a, b = sc['zulum']
+pad(a, b + 0.3, [[41, 48, 53, 56], [40, 47, 52, 55]], sec=3.3, g=0.10)
+a, b = sc['kim']
+n = int((b - a) * SR); t = T(n)
 rise = np.sin(2 * np.pi * np.cumsum(110 + 220 * (t / t[-1]) ** 2) / SR) * 0.08 * (t / t[-1])
 eng = lp(sq(60 + 90 * t / t[-1], t, 0.3), 0.1) * 0.12
-at(mus, a + 2.4, (rise + eng) * np.clip((t[-1] - t) / 0.02, 0, 1))
+at(mus, a, (rise + eng) * np.clip((t[-1] - t) / 0.02, 0, 1) * np.clip(t / 0.2, 0, 1))
 # somber minor pad: confession + town
 pad(sc['crash'][0] + 1.4, sc['town'][1] - 0.4, [[50, 57, 62], [46, 53, 58], [48, 55, 60], [45, 52, 57]], sec=3, g=0.11)
 # calm pad: ayet to end
@@ -194,6 +204,8 @@ c0 = sc['crash'][0]
 tt = np.arange(N) / SR
 mus[(tt >= c0) & (tt < c0 + 1.4)] = 0
 mus[(tt >= M['crackMute'][0]) & (tt < M['crackMute'][1])] = 0
+j0, j1 = M['jamMute']  # gridlock: horns stop, music drops out for "Yol kilitlenir"
+mus *= 1 - np.clip((tt - j0) / 0.25, 0, 1) * np.clip((j1 - tt) / 0.4, 0, 1)
 sfx[(tt >= c0) & (tt < c0 + 0.5)] = 0
 bed = mus + sfx * 0.9
 
@@ -207,6 +219,12 @@ for c in S['vo']:
     i0, i1 = int(c['a'] * SR), min(len(src), int(c['b'] * SR))
     seg = src[i0:i1].copy(); L = len(seg); f = int(0.015 * SR)
     seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+    if c.get('fx') == 'inner':  # iç ses: kısık, yumuşak, hafif yankı
+        dry = lp(seg, 0.35) * 0.8
+        tail = int(0.6 * SR); out_ = np.concatenate([dry, np.zeros(tail)]); wet = lp(dry, 0.2)
+        for d, g in [(0.083, 0.30), (0.131, 0.22), (0.197, 0.16), (0.271, 0.10), (0.37, 0.06)]:
+            k_ = int(d * SR); out_[k_:k_ + len(wet)] += wet * g
+        seg = out_; L = len(seg)
     j = int(c['at'] * SR); k = min(N, j + L)
     voice[j:k] += seg[:k - j]; duck[max(0, j - int(0.15 * SR)):min(N, k + int(0.25 * SR))] = 1
 # smooth duck envelope

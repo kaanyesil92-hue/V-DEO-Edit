@@ -7,14 +7,15 @@ import {
 	Car,
 	FONT,
 	Horn,
-	LossText,
 	Makbuz,
 	Note,
 	PIXEL,
+	Plate,
 	Road,
 	RoadSign,
 	Smoke,
 	UyariTag,
+	Vermedi,
 	Wreck,
 	fade,
 	ip,
@@ -272,27 +273,38 @@ export const Crack: React.FC<{t: number}> = ({t}) => {
 /* =========================================================
    3 RULE (6.5–9): UYARI · CEZA · ?
    ========================================================= */
+/* signs fly past on the verge; they slow and glow for a beat at the moment the word is spoken */
+const RULE_SIGNS: {k: 'uyari' | 'ceza'; tc: number}[] = [
+	{k: 'uyari', tc: 0.45},
+	{k: 'ceza', tc: 1.7},
+];
 export const Rule: React.FC<{t: number}> = ({t}) => {
 	const sc = (1.25 + t) * 500;
-	const signs: {k: 'uyari' | 'ceza' | 'q'; y: number; t0: number}[] = [
-		{k: 'uyari', y: 640, t0: 0.25},
-		{k: 'ceza', y: 1050, t0: 0.9},
-		{k: 'q', y: 1460, t0: 1.5},
-	];
 	return (
 		<Svg>
 			<RoadA scroll={sc}>
 				<Car x={320} y={700 + (t + 1.25) * 500} rot={180} color={C.teal} />
 				<Car x={560 + Math.sin(t * 3) * 6} y={1350} color={C.red} />
 			</RoadA>
-			{signs.map((s, i) => (
-				<g key={i}>
-					<RoadSign x={890} y={s.y - 90} kind={s.k} s={0.95 * pop(t, s.t0, 0.4)} o={t >= s.t0 ? 1 : 0} />
-				</g>
-			))}
-			{[0, 1].map((i) => (
-				<path key={i} d={`M890,${640 + i * 410 + 150} l0,60`} stroke={C.sub} strokeWidth={6} strokeDasharray="10 10" opacity={t > signs[i + 1].t0 ? 0.6 : 0} />
-			))}
+			{RULE_SIGNS.map((s, i) => {
+				const y = kf(
+					t,
+					[
+						[s.tc - 0.55, -320],
+						[s.tc - 0.05, 860],
+						[s.tc + 0.3, 960],
+						[s.tc + 0.95, 2400],
+					],
+					(x) => x,
+				);
+				const glow = ip(t, [s.tc - 0.15, s.tc + 0.05], [0, 1]) * ip(t, [s.tc + 0.25, s.tc + 0.5], [1, 0]);
+				return (
+					<g key={i}>
+						{glow > 0 ? <circle cx={870} cy={y} r={170} fill={s.k === 'uyari' ? C.yellow : '#F28C28'} opacity={glow * 0.45} /> : null}
+						<RoadSign x={870} y={y} kind={s.k} s={1.05 + glow * 0.1} />
+					</g>
+				);
+			})}
 		</Svg>
 	);
 };
@@ -360,15 +372,9 @@ const Overtake: React.FC<{t: number}> = ({t}) => {
 				<Car x={redX} y={redY} rot={(redX - kf(t - 0.08, OT_RX)) * 0.35} color={C.red} />
 				<Horn t={t} t0={1.5} x={blueX + 60} y={blueY + 40} />
 				<Horn t={t} t0={1.8} x={blueX + 60} y={blueY + 40} />
-				<LossText t={t} t0={2.5} x={blueX + 40} y={blueY - 150} text="+200" />
+				<Plate x={blueX} y={blueY - 160} t={t} tOff={2.5} s={0.95} />
 				<UyariTag x={redX} y={redY - 190} s={pop(t, 2.7)} o={fade(t, 2.7, 4.0, 0.2)} />
 				{note > 0 ? <Note x={redX + 110} y={redY + 20} s={note} rot={Math.sin(t * 10) * 10} /> : null}
-				<g opacity={ip(t, [0.3, 0.6], [0, 1]) * ip(t, [1.6, 1.9], [1, 0])}>
-					<rect x={560} y={1000} width={250} height={64} rx={14} fill={C.green} />
-					<text x={685} y={1043} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill={C.cream}>
-						ÇİFT ÇİZGİ
-					</text>
-				</g>
 			</Road>
 		</Svg>
 	);
@@ -401,7 +407,9 @@ const Queue: React.FC<{t: number}> = ({t}) => {
 						<Horn t={t} t0={1.9 + i * 0.2} x={480} y={y - 60} />
 					</g>
 				))}
-				<LossText t={t} t0={2.0} x={420} y={QUEUE[1] - 130} text="+300" />
+				{QUEUE.map((y, i) => (
+					<Plate key={'p' + i} x={215} y={y} t={t} tOff={2.0 + i * 0.08} s={0.72} />
+				))}
 				<Car x={redX} y={redY} rot={(redX - kf(t - 0.08, QR_X)) * 0.4} color={C.red} />
 				<UyariTag x={610} y={redY + 100} s={pop(t, 2.4)} o={fade(t, 2.4, 4.0, 0.2)} />
 				{note > 0 ? <Note x={redX - 120} y={redY + 70} s={note} rot={Math.sin(t * 12) * 12} /> : null}
@@ -514,7 +522,7 @@ const AmbRoad: React.FC<{children?: React.ReactNode; scroll: number}> = ({childr
 		{children}
 	</Road>
 );
-export const Ambul: React.FC<{t: number}> = ({t}) => {
+export const Ambul: React.FC<{t: number; hidePlate?: boolean}> = ({t, hidePlate}) => {
 	const zip = (y: number) => ip(t, [0.8 + (1600 - y) / 1600, 1.6 + (1600 - y) / 1600], [0, 1]);
 	const ambY = kf(t, [[0, 2150], [2.8, 1220], [8, 1160]], Easing.out(Easing.quad));
 	const r = ambRed(t);
@@ -531,15 +539,7 @@ export const Ambul: React.FC<{t: number}> = ({t}) => {
 				})}
 				<Ambulance x={540} y={ambY} t={t} />
 				<Car x={r.x} y={r.y} color={C.red} />
-				<LossText t={t} t0={5.2} x={540} y={ambY - 170} text="+500" label="ZAMAN" />
-				{t > 3.8 ? (
-					<g transform={`translate(700,${ambY - 120}) scale(${pop(t, 3.8)})`}>
-						<path d="M-150,-70 L150,-70 Q170,-70 170,-50 L170,20 Q170,40 150,40 L-40,40 L-90,90 L-80,40 L-150,40 Q-170,40 -170,20 L-170,-50 Q-170,-70 -150,-70 Z" fill="#fff" stroke="#D7262E" strokeWidth={6} />
-						<text x={0} y={-2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={42} fill="#D7262E">
-							YOL VERİN!
-						</text>
-					</g>
-				) : null}
+				{!hidePlate ? <Plate x={540} y={ambY - 188} t={t} tOff={5.2} s={1.3} /> : null}
 				{note > 0 ? (
 					<g>
 						<Note x={r.x + 130} y={r.y - 30} s={note} rot={Math.sin(t * 14) * 14} />
@@ -596,68 +596,106 @@ const WallBricks: React.FC<{id: string; x0: number; x1: number; y: number; numbe
 		</g>
 	);
 };
-const Speedo: React.FC<{tt: number}> = ({tt}) => {
-	const needle = kf(tt, [[0, -100], [1.2, 40], [2.1, 62]], Easing.out(Easing.cubic)) + Math.sin(tt * 30) * 2;
-	return (
-		<g transform="translate(250,1480)">
-			<circle r={150} fill="#1d2226" stroke="#fff" strokeWidth={8} />
-			<path d="M-110,60 A125,125 0 1 1 110,60" fill="none" stroke="#3a4148" strokeWidth={26} />
-			<path d="M70,-103 A125,125 0 0 1 110,60" fill="none" stroke="#E5383B" strokeWidth={26} />
-			<g transform={`rotate(${needle})`}>
-				<path d="M-8,0 L0,-118 L8,0 Z" fill="#FF4040" />
+/* 6a–6b ZULÜM: frozen frame, three "yol hakkı" cards, VERMEDİ stamps, ZALİM tag on his car */
+const CARD_X = [200, 540, 880];
+const CARD_Y = 1250;
+const CARD_IN = [0.45, 0.75, 1.05];
+export const ZUL_STAMP = [5.35, 5.6, 5.85];
+const ZUL_TAG = 6.1;
+const FROZEN_AMB = 7.32;
+const ChildSeat: React.FC = () => (
+	<path d="M-16,-29 L-16,-39 Q-16,-42 -13,-42 L-9,-42 Q-6,-42 -6,-39 L-6,-34 L-2,-34 L-2,-29 Z" fill="#F28C28" stroke="#fff" strokeWidth={0.8} />
+);
+const CardIcon: React.FC<{i: number; t: number}> = ({i, t}) => {
+	if (i === 0)
+		return (
+			<g transform="translate(0,118) scale(2.4)">
+				<MiniCar x={0} y={0} c={C.blue} />
+				<ChildSeat />
 			</g>
-			<circle r={16} fill="#fff" />
-			<text y={95} textAnchor="middle" fontFamily={PIXEL} fontSize={26} fill="#fff">
-				{Math.round(ip(needle, [-100, 62], [40, 190], (x) => x))}
-			</text>
+		);
+	if (i === 1)
+		return (
+			<g>
+				{[-92, 0, 92].map((x, k) => (
+					<g key={k} transform={`translate(${x},128) scale(1.12)`}>
+						<MiniCar x={0} y={0} c={[C.teal, C.ochre, C.gray][k]} />
+					</g>
+				))}
+			</g>
+		);
+	return (
+		<g transform="translate(0,118) scale(2.4)">
+			<MiniCar x={0} y={0} c="#F7F7F2" amb t={t} />
 		</g>
 	);
 };
-export const Freeze: React.FC<{t: number}> = ({t}) => {
-	if (t < 2.9) {
-		const p = ip(t, [1.2, 2.1], [0, 1], Easing.inOut(Easing.cubic));
-		const gray = `grayscale(${ip(t, [0, 0.3], [0, 0.85])}) contrast(1.05)`;
-		const settle = t > 2.1 ? 1 + 0.06 * Math.sin((t - 2.1) * 20) * Math.exp(-(t - 2.1) * 5) : 1;
-		return (
-			<>
-				<div style={{position: 'absolute', inset: 0, filter: gray, transform: `translateY(${p * H}px)`}}>
-					<Ambul t={8} />
-				</div>
-				<div style={{position: 'absolute', inset: 0, filter: gray, transform: `translateY(${(p - 1) * H}px)`}}>
-					<Svg>
-						<AmbRoad scroll={8 * 120} />
-					</Svg>
-				</div>
-				<Svg style={{transform: `translateY(${(p - 1) * H}px)`}}>
-					<g transform={`translate(540,1100) scale(${settle}) translate(-540,-1100)`}>
-						<WallBricks id="wf" x0={225} x1={855} y={1000} numbered />
-					</g>
-					<rect width={W} height={H} fill="#000" opacity={0} />
-				</Svg>
-				<Svg>
-					<rect width={W} height={H} fill="#000" opacity={ip(t, [0, 0.3], [0, 0.2]) * (1 - p * 0.6)} />
-				</Svg>
-			</>
-		);
-	}
-	const tt = t - 2.9;
-	const signY = kf(tt, [[0.7, -260], [2.4, 1500]], (x) => x);
+export const Zulum: React.FC<{t: number}> = ({t}) => {
+	const r = ambRed(FROZEN_AMB);
+	const tagY = kf(t, [[ZUL_TAG, -160], [ZUL_TAG + 0.22, 520]], Easing.in(Easing.quad));
+	const swing = t > ZUL_TAG + 0.22 ? 7 * Math.sin((t - ZUL_TAG - 0.22) * 13) * Math.exp(-(t - ZUL_TAG - 0.22) * 4) : 0;
+	const land = t > ZUL_TAG + 0.22 && t < ZUL_TAG + 0.42 ? (random('zs' + Math.floor(t * 30)) - 0.5) * 18 : 0;
 	return (
 		<>
-		{tt < 0.25 ? <Freeze t={2.85} /> : null}
-		<Svg style={{opacity: ip(tt, [0, 0.25], [0, 1])}}>
-			<Road x0={270} x1={810} scroll={tt * 1500} lanes={[{x: 540, kind: 'dash'}]}>
-				<Car x={680} y={1150} color={C.red} />
-				<g transform={`translate(${680 - 230},${1000}) scale(${pop(tt, 0.8)})`}>
-					<path d="M-170,-70 L170,-70 Q190,-70 190,-50 L190,20 Q190,40 170,40 L120,40 L160,100 L60,40 L-170,40 Q-190,40 -190,20 L-190,-50 Q-190,-70 -170,-70 Z" fill="#fff" stroke="#20262b" strokeWidth={6} />
-					<text x={0} y={-2} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill="#20262b">
-						Kim soracak?
-					</text>
+			<div style={{position: 'absolute', inset: 0, filter: `grayscale(${ip(t, [0, 0.3], [0, 0.9])})`}}>
+				<Ambul t={FROZEN_AMB} hidePlate />
+			</div>
+			<Svg>
+				<g transform={`translate(${land},${land * 0.5})`}>
+					<rect width={W} height={H} fill={C.cream} opacity={ip(t, [0.1, 0.5], [0, 0.66])} />
+					<Car x={r.x} y={r.y} color={C.red} />
+					{CARD_X.map((x, i) => {
+						const k = ip(t, [CARD_IN[i], CARD_IN[i] + 0.4], [0, 1], Easing.out(Easing.back(1.6)));
+						if (k <= 0) return null;
+						const st = ZUL_STAMP[i];
+						const shake = t > st && t < st + 0.3 ? Math.sin((t - st) * 70) * 10 * (1 - (t - st) / 0.3) : 0;
+						return (
+							<g key={i} transform={`translate(${x + shake},${CARD_Y + (1 - k) * 260})`} opacity={Math.min(1, k * 1.4)}>
+								<rect x={-142} y={-192} width={296} height={400} rx={28} fill="rgba(0,0,0,0.18)" />
+								<rect x={-150} y={-200} width={300} height={400} rx={28} fill="#fff" stroke={C.cream2} strokeWidth={6} />
+								<Plate x={0} y={-118} t={t} tOff={st + 0.06} s={1.12} noFall />
+								<CardIcon i={i} t={t} />
+								<Vermedi x={0} y={-118} t={t} t0={st} s={0.82} />
+							</g>
+						);
+					})}
+					{t >= ZUL_TAG ? (
+						<g>
+							<path d={`M${r.x - 120},${tagY + 50} L${r.x - 30},${r.y - 100} M${r.x + 120},${tagY + 50} L${r.x + 30},${r.y - 100}`} stroke="#20262b" strokeWidth={5} />
+							<g transform={`translate(${r.x},${tagY}) rotate(${swing})`}>
+								<rect x={-174} y={-62} width={348} height={124} rx={18} fill="rgba(0,0,0,0.22)" transform="translate(6,8)" />
+								<rect x={-174} y={-62} width={348} height={124} rx={18} fill="#C3141C" stroke="#fff" strokeWidth={8} />
+								<text x={0} y={28} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={80} fill="#fff" letterSpacing={8}>
+									ZALİM
+								</text>
+							</g>
+						</g>
+					) : null}
 				</g>
-				<RoadSign x={945} y={signY} kind="q" s={0.8} />
-			</Road>
-			<Speedo tt={tt} />
-		</Svg>
+				<Flash o={ip(t, [0, 0.2], [0.5, 0])} />
+			</Svg>
+		</>
+	);
+};
+
+/* 6c KİM SORACAK: motion returns, his own wall approaches */
+export const Kim: React.FC<{t: number}> = ({t}) => {
+	const wallY = kf(t, [[0.15, -420], [2.6, WALL_Y]], Easing.inOut(Easing.quad));
+	return (
+		<>
+			{t < 0.25 ? <Zulum t={6.6} /> : null}
+			<Svg style={{opacity: ip(t, [0, 0.25], [0, 1])}}>
+				<Road x0={270} x1={810} scroll={t * 1100} lanes={[{x: 540, kind: 'dash'}]}>
+					<WallBricks id="wk" x0={270} x1={810} y={wallY} />
+					<Car x={600 + Math.sin(t * 9) * 4} y={1150} color={C.red} />
+					<g transform={`translate(400,1010) scale(${pop(t, 0.45)})`}>
+						<path d="M-190,-70 L190,-70 Q210,-70 210,-50 L210,20 Q210,40 190,40 L150,40 L205,100 L90,40 L-190,40 Q-210,40 -210,20 L-210,-50 Q-210,-70 -190,-70 Z" fill="#fff" stroke="#20262b" strokeWidth={6} />
+						<text x={0} y={-1} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={52} fill="#20262b">
+							Kim soracak?
+						</text>
+					</g>
+				</Road>
+			</Svg>
 		</>
 	);
 };
@@ -678,7 +716,7 @@ const DEVAM_SLICES = [0, 1, 2, 3, 4];
 export const Crash: React.FC<{t: number}> = ({t}) => {
 	const impact = 0.5;
 	const crashed = t >= impact;
-	const carY = kf(t, [[0, 2150], [impact, 880]], Easing.in(Easing.quad));
+	const carY = kf(t, [[0, 1150], [impact, 880]], Easing.in(Easing.quad));
 	const sh = t > impact && t < impact + 0.5 ? (random('sh' + Math.floor(t * 30)) - 0.5) * 44 * (1 - (t - impact) / 0.5) : 0;
 	const burst = ip(t, [impact, impact + 1.0], [0, 1], Easing.out(Easing.cubic));
 	const dv = t >= 1.2 && t < 2.15;
@@ -708,6 +746,7 @@ export const Crash: React.FC<{t: number}> = ({t}) => {
 				</Road>
 			</g>
 			<Flash o={crashed ? ip(t, [impact, impact + 0.2], [0.75, 0]) : 0} />
+			<Flash o={ip(t, [2.05, 2.45], [0, 1])} color="#000" />
 			{dvO > 0 ? (
 				<g opacity={dvO} fontFamily={PIXEL}>
 					{DEVAM_SLICES.map((k) => {
@@ -735,65 +774,138 @@ export const Crash: React.FC<{t: number}> = ({t}) => {
 };
 
 /* =========================================================
-   8 CONFESS (32.5–35.5): side view, head bows, receipts fall
+   7b RIDE: the same ambulance now carries him; everyone pulls aside
    ========================================================= */
-const FALL = new Array(11).fill(0).map((_, i) => ({
-	x: 120 + i * 85 + (random('cx' + i) - 0.5) * 40,
-	d: random('cd' + i) * 1.6,
-	v: 520 + random('cv' + i) * 200,
-	rest: 1330 + random('cr' + i) * 60,
-	r0: (random('cr0' + i) - 0.5) * 60,
-}));
-export const Confess: React.FC<{t: number}> = ({t}) => {
-	const bow = ip(t, [0.2, 0.9], [0, 1], Easing.inOut(Easing.cubic));
+const RIDE_CARS = [
+	{lane: 0, y0: 380, c: C.blue},
+	{lane: 2, y0: 60, c: C.ochre},
+	{lane: 1, y0: -380, c: C.teal},
+	{lane: 0, y0: -760, c: C.gray},
+	{lane: 2, y0: -1100, c: '#6B5CA5'},
+	{lane: 1, y0: -1500, c: C.ochre},
+	{lane: 0, y0: -1900, c: C.teal},
+	{lane: 2, y0: -2250, c: C.blue},
+];
+export const Ride: React.FC<{t: number}> = ({t}) => {
+	const v = 900;
 	return (
-		<Svg style={{opacity: ip(t, [0, 0.25], [0, 1])}}>
-			<defs>
-				<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#F1E7CF" />
-					<stop offset="1" stopColor="#E2D3B0" />
-				</linearGradient>
-			</defs>
-			<rect width={W} height={H} fill="url(#sky)" />
-			<rect x={0} y={1360} width={W} height={H - 1360} fill={C.asphalt} />
-			<rect x={0} y={1350} width={W} height={18} fill="#C9BFA6" />
-			{/* bricks pile */}
-			{[0, 1, 2, 3, 4, 5].map((i) => (
-				<Brick key={i} x={900 + (i % 3) * 60 + (i > 2 ? 35 : 0)} y={1320 - (i > 2 ? 60 : 0)} s={0.55} rot={(random('bp' + i) - 0.5) * 30} />
-			))}
-			{/* wreck, side view */}
-			<g transform="translate(700,1290)">
-				<Smoke x={170} y={-120} t={t + 1} n={6} o={0.55} dark={false} />
-				<path
-					d="M-240,40 L-240,-18 Q-236,-50 -200,-56 L-120,-62 L-70,-132 L80,-132 L140,-66 L196,-56 L214,-34 L198,-18 L222,0 L204,18 L218,40 Z"
-					fill={C.red}
-				/>
-				<path d="M-58,-120 L-100,-66 L-10,-66 L-10,-120 Z M6,-120 L6,-66 L118,-66 L72,-120 Z" fill="#1E2A33" opacity={0.85} />
-				<path d="M20,-112 L46,-80 M60,-110 L70,-84" stroke="#c9d3da" strokeWidth={3} />
-				<path d="M150,-60 L178,-40 L160,-28" fill="none" stroke="#7d1116" strokeWidth={5} />
-				<circle cx={-150} cy={44} r={44} fill="#20262b" />
-				<circle cx={-150} cy={44} r={18} fill="#8C949C" />
-				<circle cx={140} cy={48} r={40} fill="#20262b" transform="rotate(8 140 48)" />
-				<circle cx={140} cy={48} r={16} fill="#8C949C" />
+		<Svg>
+			<AmbRoad scroll={t * v}>
+				{RIDE_CARS.map((c, i) => {
+					const y = c.y0 + t * v;
+					if (y < -300 || y > 2200) return null;
+					const z = ip(y, [-200, 420], [0, 1]);
+					const tx = c.lane === 0 ? 290 : c.lane === 2 ? 790 : i % 2 ? 790 : 290;
+					const x = LX[c.lane] + (tx - LX[c.lane]) * z;
+					const side = tx < 540 ? -1 : 1;
+					return (
+						<g key={i}>
+							<Car x={x} y={y} rot={side * 9 * Math.sin(z * Math.PI)} color={c.c} brake={1} />
+							<Plate x={x} y={y - 158} s={0.6} />
+						</g>
+					);
+				})}
+				<Ambulance x={540} y={1260} t={t} />
+			</AmbRoad>
+			<Flash o={ip(t, [0, 0.7], [1, 0])} color="#000" />
+		</Svg>
+	);
+};
+
+/* =========================================================
+   8 HOSPITAL: silhouette in bed, monitor, window onto a patient queue
+   ========================================================= */
+const WIN = {x: 600, y: 380, w: 400, h: 520};
+const Ecg: React.FC<{t: number}> = ({t}) => {
+	const pts: string[] = [];
+	for (let i = 0; i <= 60; i++) {
+		const x = 160 + i * 3.7;
+		const ph = ((i / 60) * 1.6 + t * 1.1) % 1;
+		const y = ph > 0.42 && ph < 0.46 ? -38 : ph >= 0.46 && ph < 0.49 ? 26 : ph >= 0.49 && ph < 0.52 ? -10 : 0;
+		pts.push(`${x.toFixed(1)},${(560 + y).toFixed(1)}`);
+	}
+	return <polyline points={pts.join(' ')} fill="none" stroke="#3BE37A" strokeWidth={5} strokeLinejoin="round" />;
+};
+export const Hospital: React.FC<{t: number}> = ({t}) => {
+	const z = t < 2.45 ? 1.05 - 0.05 * (t / 2.45) : ip(t, [2.45, 3.3], [1, 3.3], Easing.in(Easing.cubic));
+	const cx = WIN.x + WIN.w / 2;
+	const cy = WIN.y + WIN.h / 2;
+	const look = ip(t, [0.3, 1.0], [0, 1]);
+	return (
+		<Svg style={{opacity: ip(t, [0, 0.3], [0, 1])}}>
+			<g transform={`translate(${cx},${cy}) scale(${z}) translate(${-cx},${-cy})`}>
+				<rect width={W} height={H} fill="#E4ECE7" />
+				<rect x={0} y={1150} width={W} height={270} fill="#D3DED7" />
+				<rect x={0} y={1150} width={W} height={8} fill="#C2CFC7" />
+				<rect x={0} y={1420} width={W} height={H - 1420} fill="#CFC6B2" />
+				{[1500, 1620, 1780].map((y) => (
+					<rect key={y} x={0} y={y} width={W} height={3} fill="#BDB39C" />
+				))}
+				{/* light from the window */}
+				<path d={`M${WIN.x},${WIN.y + WIN.h} L${WIN.x + WIN.w},${WIN.y + WIN.h} L${WIN.x + WIN.w - 60},1900 L${WIN.x - 320},1900 Z`} fill="#FFF8DC" opacity={0.25} />
+				{/* window: a street where cars wait their turn */}
+				<rect x={WIN.x - 20} y={WIN.y - 20} width={WIN.w + 40} height={WIN.h + 40} rx={10} fill="#fff" />
+				<defs>
+					<clipPath id="win">
+						<rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} />
+					</clipPath>
+				</defs>
+				<g clipPath="url(#win)">
+					<rect x={WIN.x} y={WIN.y} width={WIN.w} height={WIN.h} fill="#CFE6F2" />
+					{[0, 1, 2, 3, 4].map((i) => (
+						<rect key={i} x={WIN.x + i * 84} y={WIN.y + 190 - (i % 2) * 40} width={74} height={200 + (i % 2) * 40} fill={['#E9DFC6', '#D9E3D6', '#EFD9B0'][i % 3]} />
+					))}
+					<rect x={WIN.x} y={WIN.y + 380} width={WIN.w} height={14} fill="#C9BFA6" />
+					<rect x={WIN.x} y={WIN.y + 394} width={WIN.w} height={WIN.h - 394} fill={C.asphalt} />
+					<rect x={WIN.x} y={WIN.y + 460} width={WIN.w} height={5} fill={C.line} opacity={0.6} />
+					{[0, 1, 2].map((i) => {
+						const x = WIN.x + 300 - i * 118;
+						return (
+							<g key={i}>
+								<g transform={`translate(${x},${WIN.y + 450}) scale(0.95)`}>
+									<MiniCar x={0} y={0} c={[C.blue, C.teal, C.ochre][i]} />
+								</g>
+								<Plate x={x} y={WIN.y + 382} s={0.36} />
+							</g>
+						);
+					})}
+					<g transform={`translate(${WIN.x + 375},${WIN.y + 300})`}>
+						<rect x={-4} y={0} width={8} height={150} fill="#3a3f44" />
+						<rect x={-16} y={-60} width={32} height={66} rx={8} fill="#22272b" />
+						<circle cx={0} cy={-42} r={10} fill="#FF2D2D" />
+						<circle cx={0} cy={-14} r={10} fill="#33D17A" opacity={0.2} />
+					</g>
+				</g>
+				<rect x={WIN.x + WIN.w / 2 - 5} y={WIN.y} width={10} height={WIN.h} fill="#fff" />
+				<rect x={WIN.x} y={WIN.y + 250} width={WIN.w} height={10} fill="#fff" />
+				<path d={`M${WIN.x - 60},${WIN.y - 40} L${WIN.x + 30},${WIN.y - 40} Q${WIN.x + 10},${WIN.y + 300} ${WIN.x + 40},${WIN.y + WIN.h + 60} L${WIN.x - 60},${WIN.y + WIN.h + 60} Z`} fill="#BFD6CC" />
+				{/* monitor */}
+				<rect x={262} y={650} width={12} height={770} fill="#8C949C" />
+				<rect x={140} y={460} width={260} height={190} rx={18} fill="#1D2A2E" />
+				<rect x={156} y={476} width={228} height={158} rx={8} fill="#0E1719" />
+				<Ecg t={t} />
+				<circle cx={364} cy={496} r={8} fill="#3BE37A" opacity={Math.floor(t * 1.1 + 0.6) % 1 === 0 && (t * 1.1 + 0.6) % 1 < 0.15 ? 1 : 0.35} />
+				{/* bed */}
+				<rect x={90} y={1020} width={30} height={300} rx={8} fill="#8C9BA3" />
+				<rect x={100} y={1230} width={720} height={44} rx={8} fill="#9AA7AE" />
+				<rect x={100} y={1160} width={720} height={74} rx={18} fill="#F7F7F2" />
+				{[140, 780].map((x) => (
+					<g key={x}>
+						<rect x={x - 6} y={1270} width={12} height={130} fill="#8C9BA3" />
+						<circle cx={x} cy={1408} r={14} fill="#5d666c" />
+					</g>
+				))}
+				{/* faceless silhouette, lying; bandaged hand */}
+				<ellipse cx={205} cy={1150} rx={92} ry={30} fill="#FFFFFF" stroke="#E2E2DA" strokeWidth={3} />
+				<circle cx={222 + look * 8} cy={1108 - look * 4} r={44} fill="#2E3A40" />
+				<path d="M262,1168 Q300,1090 380,1092 L760,1112 Q800,1116 806,1168 Z" fill="#A9C7D9" />
+				<path d="M262,1168 Q300,1090 380,1092" fill="none" stroke="#8FB0C4" strokeWidth={6} />
+				<path d="M300,1112 Q400,1098 488,1104" fill="none" stroke="#2E3A40" strokeWidth={26} strokeLinecap="round" />
+				<g transform="translate(500,1104) rotate(4)">
+					<rect x={-26} y={-19} width={56} height={38} rx={14} fill="#FBFBF7" stroke="#D9D9D0" strokeWidth={3} />
+					<path d="M-12,-17 L-12,17 M4,-17 L4,17 M18,-15 L18,15" stroke="#E4E1D6" strokeWidth={3} />
+				</g>
 			</g>
-			{/* faceless person sitting on the curb, knees up, head bowed */}
-			<g transform="translate(170,1352)" fill="none" stroke="#2E3A40" strokeLinecap="round" strokeLinejoin="round">
-				<ellipse cx={50} cy={6} rx={110} ry={12} fill="rgba(0,0,0,0.2)" stroke="none" />
-				<path d="M0,-18 L78,-66" strokeWidth={38} />
-				<path d="M78,-66 L104,-6" strokeWidth={32} />
-				<ellipse cx={116} cy={-4} rx={26} ry={12} fill="#2E3A40" stroke="none" />
-				<path d={`M0,-24 L${ip(bow, [0, 1], [14, 44])},${ip(bow, [0, 1], [-140, -118])}`} strokeWidth={50} />
-				<path d={`M${ip(bow, [0, 1], [18, 46])},${ip(bow, [0, 1], [-128, -108])} L76,-78 L${ip(bow, [0, 1], [96, 100])},${ip(bow, [0, 1], [-100, -84])}`} strokeWidth={22} />
-				<circle cx={ip(bow, [0, 1], [26, 74])} cy={ip(bow, [0, 1], [-188, -150])} r={36} fill="#2E3A40" stroke="none" />
-			</g>
-			{FALL.map((f, i) => {
-				const y = Math.min(f.rest, -150 + (t - f.d) * f.v);
-				if (t < f.d) return null;
-				const landed = y >= f.rest;
-				const rot = landed ? f.r0 : f.r0 + Math.sin((t - f.d) * 5 + i) * 35;
-				const x = f.x + (landed ? 0 : Math.sin((t - f.d) * 3 + i) * 40);
-				return <Makbuz key={i} x={x} y={y} rot={rot} s={0.42} />;
-			})}
 		</Svg>
 	);
 };
@@ -838,7 +950,7 @@ export const HelakSign: React.FC<{y: number; o?: number; s?: number}> = ({y, o =
 );
 const HELAK_STOP = 9.0;
 export const TOWN_SIGN_Y = 480;
-export const Town: React.FC<{t: number}> = ({t}) => {
+const TownRoad: React.FC<{t: number}> = ({t}) => {
 	const tm = Math.min(t, HELAK_STOP);
 	const zoom = kf(t, [[0, 1.9], [1.4, 1]], Easing.out(Easing.cubic));
 	const sc = tm * 520;
@@ -891,15 +1003,209 @@ export const Town: React.FC<{t: number}> = ({t}) => {
 							</g>
 						);
 					})}
-					{[0.8, 1.6, 2.4].map((t0, i) => (
-						<LossText key={i} t={tm} t0={t0} x={TL[(i * 2 + 1) % 4]} y={900 + i * 260} text={['+100', '+200', '+300'][i]} />
-					))}
 				</Road>
 				<HelakSign y={signY} />
 			</g>
 			{frozen ? <rect width={W} height={H} fill="#000" opacity={ip(t, [HELAK_STOP, HELAK_STOP + 0.2], [0, 0.12])} /> : null}
 			<Flash o={ip(t, [0, 0.3], [1, 0])} color={C.cream} />
 		</Svg>
+	);
+};
+
+
+/* 9a SPREAD: orderly town -> one cuts in -> the one behind copies -> everyone */
+type SpCar = {l: number; y: number; c: string; role?: 'L' | 'F' | 'V1' | 'V2'};
+const SPREAD: SpCar[] = [
+	{l: 0, y: 300, c: C.blue},
+	{l: 0, y: 700, c: C.teal},
+	{l: 0, y: 1150, c: C.ochre},
+	{l: 0, y: 1600, c: C.gray, role: 'V2'},
+	{l: 1, y: 150, c: '#6B5CA5'},
+	{l: 1, y: 520, c: C.blue},
+	{l: 1, y: 920, c: C.red, role: 'L'},
+	{l: 1, y: 1320, c: '#C2453D', role: 'F'},
+	{l: 1, y: 1720, c: C.ochre},
+	{l: 2, y: 330, c: C.ochre},
+	{l: 2, y: 760, c: C.gray},
+	{l: 2, y: 1150, c: C.blue, role: 'V1'},
+	{l: 2, y: 1580, c: C.teal},
+	{l: 3, y: 220, c: C.teal},
+	{l: 3, y: 640, c: '#6B5CA5'},
+	{l: 3, y: 1080, c: C.blue},
+	{l: 3, y: 1520, c: C.ochre},
+];
+const L_CUT: [number, number] = [1.3, 1.75];
+const F_CUT: [number, number] = [2.85, 3.25];
+const waveT = (c: SpCar) => {
+	if (c.role === 'V1') return L_CUT[1];
+	if (c.role === 'V2') return F_CUT[1];
+	const d = Math.hypot(TL[c.l] - 540, c.y - 1000);
+	return 3.45 + 0.75 * Math.min(1, d / 1000) + random('wv' + c.l + c.y) * 0.12;
+};
+const TownSpread: React.FC<{t: number}> = ({t}) => {
+	const zoom = kf(t, [[0, 1.9], [1.25, 1]], Easing.out(Easing.cubic));
+	return (
+		<Svg>
+			<g transform={`translate(540,1050) scale(${zoom}) translate(-540,-1050)`}>
+				<Road
+					x0={TR.x0}
+					x1={TR.x1}
+					scroll={t * 520}
+					trees={false}
+					lanes={[
+						{x: 355, kind: 'dash'},
+						{x: 540, kind: 'dash'},
+						{x: 725, kind: 'dash'},
+					]}
+				>
+					{SPREAD.map((c, i) => {
+						let x = TL[c.l];
+						let y = c.y + Math.sin(t * 1.3 + i) * 6;
+						let rot = 0;
+						let brake = 0;
+						if (c.role === 'L') {
+							const k = ip(t, L_CUT, [0, 1]);
+							x = TL[1] + (TL[2] - TL[1]) * k + (t > L_CUT[1] ? Math.sin((t - L_CUT[1]) * 3) * 18 : 0);
+							y = 920 + 34 * k;
+							rot = 26 * Math.sin(k * Math.PI);
+						} else if (c.role === 'F') {
+							const k = ip(t, F_CUT, [0, 1]);
+							x = TL[1] + (TL[0] - TL[1]) * k + (t > F_CUT[1] ? Math.sin((t - F_CUT[1]) * 3) * 18 : 0);
+							y = 1320 + 55 * k;
+							rot = -26 * Math.sin(k * Math.PI);
+						} else {
+							const tw = waveT(c);
+							if (c.role === 'V1' || c.role === 'V2') {
+								y += ip(t, [tw - 0.15, tw + 0.35], [0, 70]);
+								brake = t > tw - 0.15 && t < tw + 1.2 ? 1 : 0;
+							}
+							const amp = c.role ? ip(t, [3.6, 4.2], [0, 40]) : ip(t, [tw, tw + 0.6], [0, 50]);
+							x += amp * Math.sin(t * 2.4 + i * 1.7);
+							rot = amp * 0.22 * Math.cos(t * 2.4 + i * 1.7);
+						}
+						const tw = c.role === 'L' || c.role === 'F' ? 0 : waveT(c);
+						return (
+							<g key={i}>
+								<Car x={x} y={y} rot={rot} color={c.c} w={96} h={176} brake={brake} />
+								{c.role !== 'L' && c.role !== 'F' ? <Plate x={x} y={y - 124} t={t} tOff={tw} s={0.52} /> : null}
+								{!c.role && t > tw + 0.2 && i % 3 === 0 ? <Horn t={t} t0={tw + 0.2} x={x + 50} y={y - 30} /> : null}
+								{!c.role && t > tw + 0.1 && i % 2 === 1 ? <Anger x={x - 48} y={y - 100} s={0.65 * pop(t, tw + 0.1)} /> : null}
+							</g>
+						);
+					})}
+				</Road>
+			</g>
+			<Flash o={ip(t, [0, 0.35], [1, 0])} color={C.cream} />
+		</Svg>
+	);
+};
+
+/* 9b JAM: everyone takes the right of way at once -> the crossing locks; the ambulance is stuck */
+type JC = {from: [number, number]; to: [number, number]; rot: number; rot0: number; c: string; d: number; lead?: boolean};
+const JAM: JC[] = [
+	// leads nose into the box
+	{from: [435, -200], to: [452, 905], rot0: 180, rot: 205, c: C.blue, d: 0.1, lead: true},
+	{from: [645, 2100], to: [628, 1040], rot0: 0, rot: 22, c: C.red, d: 0.15, lead: true},
+	{from: [1250, 865], to: [690, 862], rot0: -90, rot: -62, c: C.ochre, d: 0.05, lead: true},
+	{from: [-170, 1075], to: [392, 1082], rot0: 90, rot: 116, c: C.teal, d: 0.2, lead: true},
+	// queues behind
+	{from: [435, -500], to: [435, 640], rot0: 180, rot: 180, c: C.gray, d: 0.35},
+	{from: [435, -800], to: [435, 420], rot0: 180, rot: 180, c: '#6B5CA5', d: 0.55},
+	{from: [435, -1100], to: [435, 200], rot0: 180, rot: 180, c: C.ochre, d: 0.75},
+	{from: [1550, 865], to: [905, 865], rot0: -90, rot: -90, c: C.blue, d: 0.35},
+	{from: [1850, 865], to: [1110, 865], rot0: -90, rot: -90, c: C.teal, d: 0.6},
+	{from: [-470, 1075], to: [175, 1075], rot0: 90, rot: 90, c: C.gray, d: 0.4},
+	{from: [-770, 1075], to: [-35, 1075], rot0: 90, rot: 90, c: C.ochre, d: 0.6},
+	{from: [645, 2700], to: [645, 1640], rot0: 0, rot: 0, c: C.blue, d: 0.6},
+];
+const JAM_AMB = {from: 2400, to: 1370};
+const Building: React.FC<{x: number; y: number; w: number; h: number; c: string}> = ({x, y, w, h, c}) => (
+	<g>
+		<rect x={x + 8} y={y + 10} width={w} height={h} rx={10} fill="rgba(0,0,0,0.15)" />
+		<rect x={x} y={y} width={w} height={h} rx={10} fill={c} />
+		<rect x={x + 18} y={y + 18} width={w - 36} height={h - 36} rx={6} fill="#ffffff" opacity={0.18} />
+	</g>
+);
+const Jam: React.FC<{t: number}> = ({t}) => {
+	const zoom = kf(t, [[0, 1.12], [1.6, 1]], Easing.out(Easing.cubic));
+	const locked = ip(t, [2.9, 3.4], [0, 1]);
+	return (
+		<Svg style={{filter: `saturate(${1 - 0.35 * locked})`}}>
+			<g transform={`translate(540,970) scale(${zoom}) translate(-540,-970)`}>
+				<rect width={W} height={H} fill={C.verge} />
+				<Building x={20} y={120} w={260} h={560} c="#D9C9A3" />
+				<Building x={800} y={150} w={250} h={520} c="#C8D6C4" />
+				<Building x={20} y={1260} w={260} h={560} c="#C8D6C4" />
+				<Building x={800} y={1270} w={250} h={540} c="#E2CFA6" />
+				<rect x={330} y={0} width={420} height={H} fill={C.asphalt} />
+				<rect x={0} y={760} width={W} height={420} fill={C.asphalt} />
+				{[30, 210, 390, 570].map((y) => (
+					<rect key={'v' + y} x={535} y={y} width={10} height={90} fill={C.line} />
+				))}
+				{[1240, 1420, 1600, 1780].map((y) => (
+					<rect key={'w' + y} x={535} y={y} width={10} height={90} fill={C.line} />
+				))}
+				{[20, 180].map((x) => (
+					<rect key={'h' + x} x={x} y={965} width={90} height={10} fill={C.line} />
+				))}
+				{[810, 970].map((x) => (
+					<rect key={'k' + x} x={x} y={965} width={90} height={10} fill={C.line} />
+				))}
+				{[0, 1, 2, 3].map((k) => (
+					<g key={k} opacity={0.75}>
+						{[0, 1, 2, 3, 4].map((m) => (
+							<rect
+								key={m}
+								x={k < 2 ? 345 + m * 80 : k === 2 ? 300 : 760}
+								y={k === 0 ? 720 : k === 1 ? 1190 : 775 + m * 80}
+								width={k < 2 ? 50 : 20}
+								height={k < 2 ? 20 : 50}
+								fill={C.line}
+							/>
+						))}
+					</g>
+				))}
+				{JAM.map((c, i) => {
+					const k = ip(t, [c.d, c.d + 1.3], [0, 1], Easing.out(Easing.cubic));
+					const x = c.from[0] + (c.to[0] - c.from[0]) * k;
+					const y = c.from[1] + (c.to[1] - c.from[1]) * k;
+					const rot = c.rot0 + (c.rot - c.rot0) * ip(k, [0.6, 1], [0, 1]);
+					const honk = c.lead || i % 3 === 0;
+					return (
+						<g key={i}>
+							<Car x={x} y={y} rot={rot} color={c.c} w={96} h={176} brake={k > 0.9 ? 1 : 0} />
+							{honk && t > 1.5 && t < 2.95 ? <Horn t={t} t0={1.5 + (i % 4) * 0.25} x={x + 40} y={y - 40} /> : null}
+							{c.lead && t > 1.4 && t < 3.0 ? <Anger x={x - 40} y={y - 90} s={0.7 * pop(t, 1.4 + i * 0.1)} /> : null}
+						</g>
+					);
+				})}
+				<Ambulance x={645} y={kf(t, [[0.25, JAM_AMB.from], [1.7, JAM_AMB.to]], Easing.out(Easing.cubic))} t={t} />
+			</g>
+			<rect width={W} height={H} fill="#000" opacity={0.1 * locked} />
+		</Svg>
+	);
+};
+
+const TOWN_OLD: number = score.townOld;
+const Layer: React.FC<{o: number; children: React.ReactNode}> = ({o, children}) => <div style={{position: 'absolute', inset: 0, opacity: o}}>{children}</div>;
+export const Town: React.FC<{t: number}> = ({t}) => {
+	if (t < 4.3) return <TownSpread t={t} />;
+	if (t < 8.45)
+		return (
+			<>
+				{t < 4.6 ? <TownSpread t={t} /> : null}
+				<Layer o={ip(t, [4.3, 4.6], [0, 1])}>
+					<Jam t={t - 4.3} />
+				</Layer>
+			</>
+		);
+	return (
+		<>
+			{t < 8.75 ? <Jam t={t - 4.3} /> : null}
+			<Layer o={ip(t, [8.45, 8.75], [0, 1])}>
+				<TownRoad t={t - TOWN_OLD} />
+			</Layer>
+		</>
 	);
 };
 
@@ -987,6 +1293,7 @@ const TownStrip: React.FC<{t: number}> = ({t}) => {
 				? [0, 1, 2, 3, 4].map((i) => (
 						<g key={i} opacity={ip(t, [T_BASKA + 0.6 + i * 0.1, T_BASKA + 0.9 + i * 0.1], [0, 1])}>
 							<MiniCar x={720 - i * 120} y={GROUND + 112} c={[C.blue, C.teal, C.ochre, C.gray, '#6B5CA5'][i]} />
+							<Plate x={720 - i * 120} y={GROUND + 42} s={0.34} />
 						</g>
 					))
 				: null}
@@ -996,7 +1303,7 @@ const TownStrip: React.FC<{t: number}> = ({t}) => {
 };
 const AyetBg: React.FC<{t: number}> = ({t}) => (
 	<>
-		<Town t={9.5} />
+		<TownRoad t={9.5} />
 		<Svg>
 			<rect width={W} height={H} fill={C.cream} opacity={ip(t, [0, 0.7], [0, 0.86])} />
 			<g opacity={ip(t, [0, 0.7], [0, 0.55])}>
@@ -1076,33 +1383,45 @@ export const Ayet: React.FC<{t: number}> = ({t}) => (
 /* =========================================================
    11 END (53.5–57.5)
    ========================================================= */
+const DEVAM_TXT = 'Devam edecek…';
 export const End: React.FC<{t: number}> = ({t}) => {
 	const AL = score.scenes.ayet[1] - score.scenes.ayet[0];
-	const cream = ip(t, [1.9, 2.3], [0, 1]);
-	const logo = ip(t, [2.7, 3.3], [0, 1], Easing.out(Easing.back(1.4)));
+	const cream = ip(t, [1.25, 1.65], [0, 1]);
+	const logo = ip(t, [2.95, 3.55], [0, 1], Easing.out(Easing.back(1.4)));
+	const box = t >= 1.6 ? pop(t, 1.6, 0.35) : 0;
+	const boxO = ip(t, [2.2, 2.4], [1, 0]);
+	const glitch = t > 2.15 && t < 2.4 ? (random('eg' + Math.floor(t * 30)) - 0.5) * 40 : 0;
+	const n = Math.round(ip(t, [2.25, 2.85], [0, DEVAM_TXT.length], (x) => x));
 	return (
 		<>
 			<AyetBg t={AL + t} />
 			<Meal t={AL} o={ip(t, [0, 0.4], [1, 0])} />
 			<Svg>
 				<rect width={W} height={H} fill={C.cream} opacity={cream} />
+				{box > 0 && boxO > 0 ? (
+					<g transform={`translate(${540 + glitch},600) scale(${box})`} opacity={boxO} fontFamily={PIXEL}>
+						<rect x={-300} y={-95} width={600} height={170} fill="#0C0A24" stroke="#2BD9FE" strokeWidth={8} />
+						<text x={0} y={20} textAnchor="middle" fontSize={70} fill="#fff" opacity={Math.floor(t * 4) % 2 ? 1 : 0.6}>
+							DEVAM?
+						</text>
+					</g>
+				) : null}
 			</Svg>
 			<div
 				style={{
 					position: 'absolute',
 					left: 0,
 					right: 0,
-					top: 520,
+					top: 548,
 					textAlign: 'center',
 					fontFamily: FONT,
 					fontWeight: 800,
 					fontSize: 74,
 					color: C.green,
-					opacity: ip(t, [2.15, 2.5], [0, 1]),
-					transform: `translateY(${(1 - ip(t, [2.15, 2.6], [0, 1])) * 30}px)`,
 				}}
 			>
-				Devam edecek…
+				{DEVAM_TXT.slice(0, n)}
+				<span style={{opacity: 0}}>{DEVAM_TXT.slice(n)}</span>
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 760, display: 'flex', justifyContent: 'center', opacity: Math.min(1, logo)}}>
 				<Img src={staticFile('logo.png')} style={{width: 600, transform: `scale(${0.8 + 0.2 * logo})`, filter: 'drop-shadow(0 18px 30px rgba(23,54,46,0.25))'}} />

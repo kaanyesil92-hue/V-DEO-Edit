@@ -408,3 +408,46 @@ export const UyariTag: React.FC<{x: number; y: number; s?: number; o?: number}> 
 		</text>
 	</g>
 );
+
+/** YOL HAKKI plate: lit green; at tOff goes dark (gray), then drops and fades */
+export const Plate: React.FC<{x: number; y: number; t?: number; tOff?: number; s?: number; o?: number; noFall?: boolean}> = ({
+	x,
+	y,
+	t = 0,
+	tOff,
+	s = 1,
+	o = 1,
+	noFall,
+}) => {
+	const off = tOff !== undefined && t >= tOff ? ip(t, [tOff, tOff + 0.15], [0, 1]) : 0;
+	const fall = tOff !== undefined && !noFall ? ip(t, [tOff + 0.3, tOff + 0.95], [0, 1], Easing.in(Easing.quad)) : 0;
+	if (fall >= 1) return null;
+	const flick = tOff !== undefined && t >= tOff && t < tOff + 0.2 ? (Math.floor((t - tOff) * 30) % 2 ? 0.4 : 1) : 1;
+	const fill = off > 0.5 ? '#7A8287' : '#23A05A';
+	const ink = off > 0.5 ? '#4A5257' : '#fff';
+	return (
+		<g transform={`translate(${x},${y + fall * 140}) rotate(${fall * 35}) scale(${s})`} opacity={o * (1 - fall) * flick}>
+			{off < 0.5 ? <rect x={-122} y={-38} width={244} height={76} rx={18} fill="#23A05A" opacity={0.25} /> : null}
+			<rect x={-114} y={-31} width={228} height={62} rx={13} fill={fill} stroke="#fff" strokeWidth={5} />
+			<path d="M-87,14 L-87,-4 L-97,-4 L-79,-24 L-61,-4 L-71,-4 L-71,14 Z" fill={ink} />
+			<text x={22} y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={26} fill={ink}>
+				YOL HAKKI
+			</text>
+		</g>
+	);
+};
+
+/** red rubber stamp "VERMEDİ" landing at t0 */
+export const Vermedi: React.FC<{x: number; y: number; t: number; t0: number; s?: number}> = ({x, y, t, t0, s = 1}) => {
+	if (t < t0) return null;
+	const k = ip(t, [t0, t0 + 0.12], [0, 1], Easing.in(Easing.quad));
+	const sc = 1.9 - 0.9 * k;
+	return (
+		<g transform={`translate(${x},${y}) rotate(-12) scale(${sc * s})`} opacity={0.25 + 0.7 * k}>
+			<rect x={-150} y={-46} width={300} height={92} rx={12} fill="#fff" fillOpacity={0.55} stroke="#C3141C" strokeWidth={9} />
+			<text x={0} y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={48} fill="#C3141C" letterSpacing={1}>
+				VERMEDİ
+			</text>
+		</g>
+	);
+};
