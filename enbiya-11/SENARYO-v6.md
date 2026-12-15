@@ -1,4 +1,4 @@
-# Enbiyâ 11 – Trafik canavarı · Senaryo v6 (son taslak, onay bekliyor — çizime geçilmedi)
+# Enbiyâ 11 – Trafik canavarı · Senaryo v6 (sade sürüm, onay bekliyor — çizime geçilmedi)
 
 **Ana fikir:** Zulüm tanım cümlesiyle değil, olayın kendisiyle anlatılıyor.
 - Yol hakkı aslında onlarındı: karşıdan gelenin, sırada bekleyenlerin, ambulansın.
@@ -6,36 +6,44 @@
 - "Zalim" kelimesini ilk kez sürücü kendi ağzıyla söyler: "Evet… zalimmişim."
 - İtiraf ani değil: kazadan sonra onu, yol vermediği ambulans taşır; herkes ona yol verir. Hastane yatağında fark eder ve iç sesiyle söyler.
 
-**Görsel ve ses dili (tutarlı kalmalı):**
-- **YOL HAKKI plakası:** Hakkı olanın üstünde küçük yeşil plaka (ok işaretli, "YOL HAKKI"). Maganda yolu kapınca plaka sahibinden kopar, onun skor kutusuna uçar; skor artar. Yani skor = başkalarından aldığı yol hakları.
-- **Ambulans sireni (üç kez):** 5. sahnede yol verilmeyen ambulans (tedirgin edici) → 7b'de onu taşıyan ambulans → 10. sahnede yeni kasabada herkesin yol verdiği ambulans (yumuşak). Hep aynı ambulans: aynı renk, aynı büyük plaka.
-- Bireyin yolu: sarı UYARI → turuncu CEZA → kırmızı "?" (kendi makbuzlarından duvar).
-- Topluluğun yolu: UYARI → UYARI → UYARI → **HELAK**.
-- Makbuz: kırmızı "CEZA" damgalı; cama yapışır → atılır → tuğla olur.
-- **"DEVAM?" yazısı:** başta çatlar, kazada hiç çıkmaz, en sonda "Devam edecek…"e dönüşür.
+**Mesaj zinciri:** yol onlarındı → vermedi → zulmetti → kendi makbuzları duvar oldu → hastanede anladı → topluluklar da böyle → âyet.
+
+## Sadelik kuralları
+- **Ekranda aynı anda okunacak en fazla bir şey.** Altyazı varken ekran yazısı tek kelime olur (VERMEDİ, ZALİM, HELAK). Ekran yazısı varken altyazı gizlenir.
+- **Efektler seslendirmenin üstüne değil, cümle aralarına** gelir. Araba müziği seslendirme gelince iyice kısılır.
+- **Puan/skor yalnızca atari bölümünde.** Gerçek hayat bölümünde sayı yok.
+
+## Sembol listesi (yalnızca bunlar)
+1. **YOL HAKKI plakası:** Hakkı olanın üstünde küçük yeşil plaka (ok işaretli). Maganda yolu kapınca plaka sönüp sahibinden düşer.
+2. **Makbuz → tuğla → duvar:** Kırmızı "CEZA" damgalı makbuz cama yapışır, atılır, tuğla olur; tuğlalar duvar olur.
+3. **UYARI → CEZA levhaları:** Bireyin yolu. Üçüncü adım duvarın kendisi.
+4. **Ambulans ve siren (iki kez):** 5. sahnede yol verilmeyen ambulans (tedirgin edici siren) → 7b'de onu taşıyan aynı ambulans (siren). Hep aynı ambulans: aynı renk, aynı büyük plaka.
+5. **VERMEDİ damgası ve ZALİM etiketi.**
+6. **"DEVAM?" yazısı:** Başta çatlar, kazada hiç çıkmaz, en sonda "Devam edecek…"e dönüşür.
+7. **HELAK tabelası:** Topluluğun yolu: UYARI → UYARI → UYARI → HELAK.
 
 **Süre:** ~63 sn (ses kaydına göre netleşecek).
 
-| # | Sahne | Süre | Seslendirme | Görsel |
+| # | Sahne | Süre | Seslendirme | Görsel ve ses |
 |---|---|---|---|---|
-| 1 | Atari kanca | 0–4,9 | "Atari oyununda makas atarsın, puan toplarsın. Çarparsan… baştan başlarsın." | İlk karede büyük ekran yazısı: **"Hayat atari olsaydı…"** (yaklaşık 1,5 sn; sessiz izleyen için). Araba makas atıyor, +100 ×4 → çarpar → "GAME OVER · DEVAM? 3-2-1" → araba yeniden doğar. |
+| 1 | Atari kanca | 0–4,9 | "Atari oyununda makas atarsın, puan toplarsın. Çarparsan… baştan başlarsın." | İlk karede büyük ekran yazısı **"Hayat atari olsaydı…"** (~1,5 sn; bu sırada altyazı yok). Araba makas atıyor, +100 ×4 → çarpar → "GAME OVER · DEVAM? 3-2-1" → araba yeniden doğar. |
 | 2 | Hayat oyun değil | 4,9–7,3 | "Ama hayat, atari oyunu gibi değildir." | "DEVAM?" yanarken ekran çatlar, kısa sessizlik, gerçek yol. |
-| 3 | Kural levhaları | 7,3–9,9 | "Önce uyarı gelir… sonra ceza." | Magandanın arabası hızla ilerler; sarı UYARI, turuncu CEZA, kırmızı "?" levhaları yol kenarından sırayla hızla geçer (her biri "vuş" sesiyle). Her levha geçerken bir an parlar, sonra arkada kalır. |
-| 4 | Uyarılar | 9,9–15,5 | "Korna, selektör… O duymaz, müziği açar." | Karşıdan gelen aracın üstünde yeşil **YOL HAKKI** plakası; arka camında **çocuk koltuğu silueti** (kişi çizilmez). Maganda çift çizgide sollar, karşıdan gelen yoldan çıkar; plaka kopup magandanın skor kutusuna uçar (+200). Kavşakta sıradaki araçların üstünde de **YOL HAKKI** plakaları; sırayı kesince plakalar kopup skora uçar (+300). Her olayda sarı "UYARI", ♪ büyür. Her olayda ekranda tek şey öne çıkar. |
-| 5 | Cezalar | 15,5–23 | "Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez." | Radar flaş → makbuz → tuğla 1, 2, 3. Ambulans arkadan gelir, **siren (1. kez, tedirgin edici)**; üstünde en büyük **YOL HAKKI** plakası. Maganda kenara çekilmeyince plaka kopar, skora uçar (+500). Cam kapanır, müzik son ses. |
-| 6 | **Zulüm** | 23–31,5 | Üç cümle, her birine bir görsel: | Görüntü donar, ses kesilir. Donuk kare durgun kalmaz; kartlar ve damgalar ritimle gelir. |
-|   | 6a | 23–25,5 | "Oysa yol, onların hakkıydı." | Önce yarım saniye ekranda soru: **"Bu yol kimindi?"** Ardından donmuş karenin üstüne üç kart ritimle kayar (tık, tık, tık; her kart bir öncekinden biraz büyük). Her kartta yeşil **YOL HAKKI** plakası ve sahibinin adı: "KARŞIDAN GELENİN" (çocuk koltuklu araç), "SIRADAKİLERİN", "AMBULANSIN". |
-|   | 6b | 25,5–29 | "Hakları olan yolu vermeyerek onlara zulmetti." | Her plakanın üstüne kırmızı **"VERMEDİ"** damgası ritimle iner (küt, küt, küt; her damgada kart hafifçe sarsılır). Ardından magandanın arabasına kırmızı **ZALİM** etiketi sertçe asılır (kısa sarsıntı + tek güçlü darbe sesi). Etiket yalnızca yazı; seslendirmede "zalim" kelimesi henüz geçmez. Skor kutusu "SKOR = CEZA PUANI"na döner. |
-|   | 6c | 29–31,5 | "Ama o hâlâ 'Kim soracak?' diyordu." | Kamera ileri kayar: tuğlalar duvar olmuş. Hareket geri gelir, "Kim soracak?" balonu, hız göstergesi kırmızıda, kırmızı "?" levhası yanından geçer. Köşede **duvara mesafe sayacı** azalır: 150 m… 80 m… 20 m. |
+| 3 | Kural levhaları | 7,3–9,9 | "Önce uyarı gelir… sonra ceza." | Araba ilerler; sarı **UYARI**, ardından turuncu **CEZA** levhası yol kenarından geçer (her biri "vuş" sesiyle, cümle aralarında). |
+| 4 | Uyarılar | 9,9–15,5 | "Korna, selektör… O duymaz, müziği açar." | Karşıdan gelen aracın üstünde yeşil YOL HAKKI plakası. Maganda çift çizgide sollar, karşıdan gelen yoldan çıkar; **plaka sönüp düşer.** Kavşakta sıradaki araçların plakaları da sırayı kesince sönüp düşer. Her olayda sarı "UYARI" etiketi, ♪ büyür. Korna ve selektör tek tek, kısa. Araba müziği seslendirmenin altında kısık. |
+| 5 | Cezalar | 15,5–23 | "Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez." | Radar flaş → makbuz → tuğla 1, 2, 3. Ambulans arkadan gelir, **siren (1. kez, tedirgin edici)**; üstünde en büyük YOL HAKKI plakası. Maganda kenara çekilmeyince **plaka sönüp düşer.** Cam kapanır, müzik son ses. |
+| 6 | **Zulüm** | 23–31,5 | Üç cümle: | Görüntü donar, ses kesilir. Altyazı devam eder; ekranda yazı olarak yalnızca VERMEDİ ve ZALİM. |
+|   | 6a | 23–25,5 | "Oysa yol, onların hakkıydı." | Donmuş karenin üstüne üç kart sessizce kayar. **Yazı yok, simge var:** karşıdan gelen araç (arka camında çocuk koltuğu, kartta büyük görünür), sırada bekleyen araçlar, ambulans. Her kartta yeşil YOL HAKKI plakası. |
+|   | 6b | 25,5–29 | "Hakları olan yolu vermeyerek onlara zulmetti." | Cümle bitince plakaların üstüne kırmızı **VERMEDİ** damgası iner (küt, küt, küt). Ardından magandanın arabasına kırmızı **ZALİM** etiketi asılır (tek darbe). Etiket yalnızca yazı; seslendirmede "zalim" kelimesi henüz geçmez. |
+|   | 6c | 29–31,5 | "Ama o hâlâ 'Kim soracak?' diyordu." | Hareket geri gelir. Yolun ilerisinde tuğlalar duvar olmuş, duvar yaklaşıyor. "Kim soracak?" balonu. |
 | 7 | Azap | 31,5–34 | — (0,5 sn sessizlik, tek darbe) | Kendi makbuzlarından örülmüş duvara çarpar. "DEVAM?" belirmeye çalışır, bozulup kaybolur. Ekran kararır. |
-| 7b | Ambulans | 34–37 | — (konuşma yok, sadece görüntü) | Karanlıktan **siren (2. kez)** yükselir. 5. sahnedeki **aynı ambulans** onu taşıyor. Yoldaki bütün araçlar tek tek kenara çekilir; plakaları sahiplerinin üstünde kalır. Kamera ambulansın arkasından, yol açılırken. |
-| 8 | İtiraf, hastanede | 37–40,5 | "Evet… zalimmişim." (iç ses, kısık, hafif yankılı) | Hastane odası, monitör bip sesi. Yataktaki kişi yalnızca siluet ve bandajlı bir el (kan ya da sert görüntü yok). Aklından üç kart en fazla 1 sn'de geçer: KARŞIDAN GELENİN · SIRADAKİLERİN · AMBULANSIN, üstlerinde VERMEDİ damgası. Pencereden yoldaki araçların sırayla beklediği görünür. Arabasına asılan ZALİM etiketini burada kendisi kabul eder. (Sürücünün kendi sözü, meal değil.) |
-| 9 | Topluluk → Helak | 40,5–48,3 | | **Kamera hastane penceresinden dışarı çıkıp yükselir;** kesintisiz geçişle bütün kasaba görünür. |
-|   | 9a | | "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer." | Bütün kasaba aynı şekilde sürüyor; araçların üstünden YOL HAKKI plakaları kopup uçuşuyor. |
+| 7b | Ambulans | 34–37 | — (konuşma yok, sadece görüntü) | Karanlıktan **siren (2. kez)** yükselir. 5. sahnedeki aynı ambulans onu taşıyor. Yoldaki bütün araçlar tek tek kenara çekilir; plakaları sahiplerinin üstünde kalır. Kamera ambulansın arkasından, yol açılırken. |
+| 8 | İtiraf, hastanede | 37–40,5 | "Evet… zalimmişim." (iç ses, kısık, hafif yankılı) | Hastane odası, monitör bip sesi. Yataktaki kişi yalnızca siluet ve bandajlı bir el (kan ya da sert görüntü yok). Pencereden yoldaki araçların sırayla beklediği görünür. (Sürücünün kendi sözü, meal değil.) |
+| 9 | Topluluk → Helak | 40,5–48,3 | | Kamera hastane penceresinden dışarı çıkıp yükselir; kesintisiz geçişle bütün kasaba görünür. |
+|   | 9a | | "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer." | Bütün kasaba aynı şekilde sürüyor; plakalar söner. |
 |   | 9b | | "Hiçbir topluluk uyarılmadan helak olmadı." | Art arda sarı UYARI levhaları. |
 |   | 9c | | "Ama onlar öğüt almadılar, ders çıkarmadılar." | Önceki kasabaların yıkıntıları; yolun sonunda **HELAK** tabelası, görüntü donar. |
-| 10 | Âyet | 48,3–59,2 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | Meal kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. "Kırıp geçirdik"te kasaba yıkılır; "başka başka toplumlar"da yeni kasaba kurulur: araçlar sırada bekler, **siren (3. kez, yumuşak)** ile gelen ambulansa herkes yol verir, **YOL HAKKI plakaları sahiplerinin üstünde kalır.** |
-| 11 | Kapanış | 59,2–62,8 | "Peki azabı hissedince ne yaptılar? Devam edecek…" | Başlangıçtaki atari yazısı **"DEVAM?"** belirir ve harf harf **"Devam edecek…"**e dönüşür; ardından logo. Video başladığı yere bağlanır. |
+| 10 | Âyet | 48,3–59,2 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | **Meal öne çıkar**, kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. Kasaba ekranın alt kısmında, sakin: "kırıp geçirdik"te yıkılır, "başka başka toplumlar"da yeni kasaba kurulur; araçlar sırada bekler, ambulans **sirensiz** geçerken herkes yol verir, plakalar sahiplerinin üstünde kalır. Müzik yumuşak. |
+| 11 | Kapanış | 59,2–62,8 | "Peki azabı hissedince ne yaptılar? Devam edecek…" | Başlangıçtaki atari yazısı **"DEVAM?"** belirir, harf harf **"Devam edecek…"**e dönüşür; ardından logo. |
 
 **Meal (Diyanet, yayın öncesi doğrulanacak):** "Biz zulmetmekte olan nice memleketleri kırıp
 geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik." (Enbiyâ, 11)
@@ -59,4 +67,7 @@ anlamı); meal gibi gösterilmez.
 yeniden kaydetmek yeterli: "Oysa yol, onların hakkıydı. Hakları olan yolu vermeyerek onlara zulmetti."
 Diğer cümleler kanca1'den kullanılabilir. Tek blok halinde yeniden kaydedilirse de olur.
 "Evet… zalimmişim" kanca1'deki kayıttan alınır, iç ses etkisi (kısık + hafif yankı) sonradan eklenir.
-Ekran yazıları ("Hayat atari olsaydı…", "Bu yol kimindi?", mesafe sayacı) seslendirilmez.
+Ekran yazısı "Hayat atari olsaydı…" seslendirilmez.
+
+**Animasyon notu (v5 koduna göre):** Gerçek hayat bölümündeki skor kutusu (HUD) ve +200/+300/+500
+olayları kaldırılacak; "SKOR = CEZA PUANI" dönüşümü yok. Kırmızı "?" levhası kaldırılacak.
