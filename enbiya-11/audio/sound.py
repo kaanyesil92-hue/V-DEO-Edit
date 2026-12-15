@@ -1,0 +1,150 @@
+"""Enbiyâ 11 ses: müzik + efektler, score.json'daki zamanlardan."""
+import json, sys, numpy as np, wave, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+S = json.load(open(os.path.join(HERE, '..', 'src', 'score.json')))
+SR = 48000
+DUR = S['duration']
+N = int(SR * DUR)
+rng = np.random.default_rng(11)
+mus = np.zeros(N); sfx = np.zeros(N)
+
+def T(n): return np.arange(n) / SR
+def at(buf, t, x, g=1.0):
+    i = int(t * SR); j = min(N, i + len(x))
+    if i < N: buf[i:j] += x[:j - i] * g
+def env(n, a=0.005, r=None):
+    t = T(n); e = np.clip(t / a, 0, 1)
+    if r: e *= np.exp(-t / r)
+    return e
+def note(m): return 440 * 2 ** ((m - 69) / 12)
+def sq(f, t, duty=0.5): return np.where((t * f) % 1 < duty, 1.0, -1.0)
+def tri(f, t): return 2 * np.abs(2 * ((t * f) % 1) - 1) - 1
+def lp(x, a):  # one-pole lowpass
+    y = np.empty_like(x); s = 0.0
+    for i in range(len(x)):
+        s += a * (x[i] - s); y[i] = s
+    return y
+def noise(n): return rng.standard_normal(n)
+
+# ---------- SFX ----------
+def stamp():
+    n = int(0.5 * SR); t = T(n)
+    return np.sin(2 * np.pi * (70 - 30 * t) * t) * np.exp(-t / 0.12) * 1.2 + lp(noise(n), 0.2) * np.exp(-t / 0.03) * 0.8
+def rewind():
+    n = int(0.65 * SR); t = T(n)
+    f = 1800 - 1300 * (t / 0.65)
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.3 + noise(n) * 0.15) * np.sin(np.pi * t / 0.65) * (0.6 + 0.4 * sq(14, t))
+def coin():
+    n = int(0.22 * SR); t = T(n)
+    f = np.where(t < 0.07, note(83), note(88))
+    return sq(f, t, 0.25) * np.exp(-t / 0.12) * 0.35
+def glass():
+    n = int(1.0 * SR); t = T(n)
+    x = noise(n); x = x - lp(x, 0.3)
+    x *= np.exp(-t / 0.08)
+    for k in range(14):
+        f = 2000 + rng.random() * 5000; d = rng.random() * 0.25
+        x += np.where(t > d, np.sin(2 * np.pi * f * (t - d)) * np.exp(-(t - d) / 0.12), 0) * 0.25
+    return x * 0.7
+def horn(l=0.35):
+    n = int(l * SR); t = T(n)
+    x = (sq(415, t, 0.4) + sq(523, t, 0.4)) * 0.5
+    return lp(x, 0.25) * env(n, 0.01) * np.clip((l - t) / 0.03, 0, 1) * 0.45
+def lose():
+    n = int(0.45 * SR); t = T(n)
+    f = 620 * (0.35 ** (t / 0.45))
+    return sq(f, t, 0.5) * np.exp(-t / 0.3) * 0.22
+def siren(l):
+    n = int(l * SR); t = T(n)
+    f = 950 + 330 * np.sin(2 * np.pi * t / 1.4)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.28 * np.clip(t / 0.4, 0, 1)
+def freeze():
+    n = int(1.2 * SR); t = T(n)
+    x = lp(noise(n), 0.05) * (t / 1.2) ** 2 * 1.5
+    return x + np.sin(2 * np.pi * 55 * t) * np.exp(-t / 0.8) * 0.6
+def crash():
+    n = int(2.5 * SR); t = T(n)
+    boom = np.sin(2 * np.pi * (55 - 20 * t) * t) * np.exp(-t / 0.35) * 1.4
+    nz = noise(n); body = lp(nz, 0.35) * np.exp(-t / 0.25) * 1.2
+    metal = sum(np.sin(2 * np.pi * f * t) * np.exp(-t / (0.3 + rng.random() * 0.5)) for f in [310, 487, 733, 1190, 1650]) * 0.18
+    deb = np.zeros(n)
+    for k in range(10):
+        d = 0.15 + rng.random() * 1.2; i = int(d * SR); m = int(0.05 * SR)
+        deb[i:i + m] += noise(m) * np.exp(-T(m) / 0.012) * 0.3
+    return boom + body + metal + deb
+def chime():
+    n = int(1.4 * SR); t = T(n)
+    return sum(np.sin(2 * np.pi * f * t) * a for f, a in [(note(84), 1), (note(91), 0.4), (note(96), 0.2)]) * np.exp(-t / 0.5) * 0.18
+def bell():
+    n = int(2.5 * SR); t = T(n)
+    return sum(np.sin(2 * np.pi * f * t) * a for f, a in [(note(76), 1), (note(83), 0.5), (note(88), 0.3), (note(95), 0.15)]) * np.exp(-t / 0.9) * 0.22
+
+lib = {'stamp': stamp, 'rewind': rewind, 'coin': coin, 'glass': glass, 'horn': horn, 'horn2': lambda: horn(0.7), 'lose': lose,
+       'freeze': freeze, 'crash': crash, 'chime': chime, 'bell': bell}
+for e in S['sfx']:
+    k = e['k']
+    if k == 'siren':
+        a, b = S['scenes']['amb']; at(sfx, e['t'], siren(b - e['t']) * np.clip((b - e['t'] - T(int((b - e['t']) * SR))) / 0.3, 0, 1))
+    else:
+        at(sfx, e['t'], lib[k]())
+
+# ---------- MUSIC ----------
+sc = S['scenes']
+def pad(t0, t1, chords, sec=4.0, g=0.08):
+    n = int((t1 - t0) * SR); t = T(n); x = np.zeros(n)
+    for k in range(int((t1 - t0) / sec) + 1):
+        ch = chords[k % len(chords)]; s = k * sec
+        m = (t >= s - 0.6) & (t < s + sec + 1.2); tt = t[m] - s
+        e = np.clip((tt + 0.6) / 1.2, 0, 1) * np.clip((sec + 1.2 - tt) / 1.5, 0, 1)
+        for mm in ch:
+            for det in (-0.1, 0.1):
+                x[m] += e * np.sin(2 * np.pi * note(mm) * (1 + det / 100) * tt) * g / len(ch)
+    fe = np.clip(t / 0.8, 0, 1) * np.clip((t1 - t0 - t) / 1.0, 0, 1)
+    at(mus, t0, x * fe)
+
+# hook: low drone
+pad(0, sc['hook'][1], [[45, 52, 57]], sec=3, g=0.10)
+# arcade chiptune, 150 bpm
+a, b = sc['arcade']; n = int((b - a) * SR); t = T(n); x = np.zeros(n)
+beat = 60 / 150 / 2
+mel = [76, 79, 83, 79, 81, 84, 88, 84, 76, 79, 83, 86, 88, 86, 83, 79]
+bas = [45, 45, 52, 52, 41, 41, 48, 48]
+for i in range(int((b - a) / beat)):
+    s = int(i * beat * SR); m = int(beat * SR * 0.9); tt = T(m)
+    x[s:s + m] += sq(note(mel[i % 16]), tt, 0.25) * np.exp(-tt / 0.15) * 0.10
+    if i % 2 == 0:
+        mm = int(beat * 2 * SR * 0.95); t2 = T(mm)
+        x[s:s + mm] += tri(note(bas[(i // 2) % 8]), t2) * 0.16
+at(mus, a, x * np.clip((b - a - t) / 0.05, 0, 1))
+# car stereo riff 9 -> 29, louder in steps
+a, b = sc['overtake'][0], sc['amb'][1]; n = int((b - a) * SR); t = T(n)
+bpm = 100; st = 60 / bpm / 2; riff = [40, 40, 52, 40, 43, 43, 55, 45]
+x = np.zeros(n)
+for i in range(int((b - a) / st)):
+    s = int(i * st * SR); m = int(st * SR); tt = T(m); f = note(riff[i % 8])
+    saw = 2 * ((tt * f) % 1) - 1 + 0.6 * (2 * ((tt * f * 1.005) % 1) - 1)
+    x[s:s + m] += saw * np.exp(-tt / 0.18)
+x = lp(x, 0.08)
+lvl = np.interp(t + a, [9, 13.5, 14.3, 19.4, 20.2, 27.0, 27.8, 29], [0.08, 0.08, 0.13, 0.13, 0.19, 0.19, 0.30, 0.30])
+at(mus, a, x * lvl * np.clip((b - a - t) / 0.03, 0, 1))
+# freeze: eerie pad, then tension rise
+a, b = sc['freeze']
+pad(a, a + 2.6, [[41, 48, 53, 56]], sec=2.6, g=0.10)
+n = int((b - a - 2.5) * SR); t = T(n)
+rise = np.sin(2 * np.pi * np.cumsum(110 + 220 * (t / t[-1]) ** 2) / SR) * 0.08 * (t / t[-1])
+eng = lp(sq(60 + 90 * t / t[-1], t, 0.3), 0.1) * 0.12
+at(mus, a + 2.5, (rise + eng) * np.clip((t[-1] - t) / 0.02, 0, 1))
+# calm reprise after crash
+pad(sc['ayet'][0] - 0.5, DUR, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], g=0.13)
+
+# silence before crash
+c0 = sc['crash'][0]
+gap = (np.arange(N) / SR >= c0) & (np.arange(N) / SR < c0 + 0.88)
+mus[gap] = 0
+mix = mus + sfx * 0.9
+mix /= np.abs(mix).max() * 1.12
+st = np.stack([mix, np.roll(mix, int(0.008 * SR))], 1)
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mix.wav')
+w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
+print('ok', out)

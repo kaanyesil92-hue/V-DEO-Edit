@@ -66,6 +66,20 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
+### Enbiyâ 11 – Trafik canavarı (assets/video/enbiya-11-trafik-canavari-taslak.mp4, 56 sn) – TASLAK, SES BEKLİYOR
+Kod: enbiya-11/ (Remotion 4, React/SVG). Tüm metin ve zamanlar `enbiya-11/src/score.json` içinde.
+Ses: `python3 enbiya-11/audio/sound.py out.wav` (davulsuz müzik + efektler, numpy ile üretilir).
+Çizim: `cd enbiya-11 && npx remotion render Enbiya11 out.mp4`; mux'ta volume+alimiter ile -14 LUFS.
+Sahneler: 1 Kanca/PERT (0–3) · 2 Arcade "makas" +100 ×3 (3–7) · 3 Çerçeve çatlar (7–9) ·
+4 Çift çizgide sollama +200, ! (9–15) · 5 Kavşak sırası +300, !! (15–21) ·
+6 Ambulans "YOL VERİN!" +500, !!! (21–29) · 7 Donma: SKOR = ZULÜM, ZALİM, "Kim soracak?" (29–34) ·
+8 Büyük kaza, yıldızlar dağılır (34–37) · 9 Âyet meali kelime kelime (37–46) ·
+10 Ders: yıldızlar sahiplerine döner, "başka toplumlar" (46–51) · 11 ÇIKIŞ 12 + Devam edecek… + logo (51–56).
+Meal (Diyanet, yayın öncesi kontrol edilecek): "Biz zulmetmekte olan nice memleketleri kırıp
+geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik." (Enbiyâ, 11)
+Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
+Seslendirme gelince score.json'daki sahne/altyazı zamanları kayda göre ayarlanacak.
+
 ## Eksik (bu repoda henüz yok)
 Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), logo PNG'leri, kaynak videolar
 ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenmeli.
