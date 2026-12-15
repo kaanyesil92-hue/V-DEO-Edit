@@ -3,7 +3,8 @@
 **v5'ten farkı:** Zulüm tanım cümlesiyle değil, olayın kendisiyle anlatılıyor.
 - Yol hakkı aslında onlarındı: karşıdan gelenin, sırada bekleyenlerin, ambulansın.
 - Trafik magandası **yolu onlara vermeyerek zulmetti.** Ekranda arabasına ZALİM etiketi asılır.
-- "Zalim" kelimesini ilk kez sürücü kendi ağzıyla söyler: "Evet… zalimmişim." 
+- "Zalim" kelimesini ilk kez sürücü kendi ağzıyla söyler: "Evet… zalimmişim."
+- İtiraf ani değil: kazadan sonra onu, yol vermediği ambulans taşır; herkes ona yol verir. Hastane yatağında fark eder ve iç sesiyle söyler.
 
 **Görsel dil (tutarlı kalmalı):**
 - **YOL HAKKI plakası (yeni):** Hakkı olanın üstünde küçük yeşil plaka (ok işaretli, "YOL HAKKI"). Maganda yolu kapınca plaka sahibinden kopar, onun skor kutusuna uçar; skor artar. Yani skor = başkalarından aldığı yol hakları.
@@ -12,7 +13,7 @@
 - Makbuz: kırmızı "CEZA" damgalı; cama yapışır → atılır → tuğla olur.
 - "DEVAM?" yazısı: başta çatlar, kazada hiç çıkmaz.
 
-Süre: ~59–60 sn (ses kaydına göre netleşecek; 6. sahne uzadığı için 2., 4., 5. ve 9. sahnelerde konuşmasız boşluklar kısaltıldı).
+Süre: ~64 sn (ses kaydına göre netleşecek; ambulans ve hastane sahneleri yaklaşık 4 sn ekledi).
 
 | # | Sahne | Süre | Seslendirme | Görsel |
 |---|---|---|---|---|
@@ -26,13 +27,14 @@ Süre: ~59–60 sn (ses kaydına göre netleşecek; 6. sahne uzadığı için 2.
 |   | 6b | 25,5–29 | "Hakları olan yolu vermeyerek onlara zulmetti." | Her karttaki plakanın üstüne kırmızı **"VERMEDİ"** damgası iner (üç damga, üç ses). Ardından magandanın arabasına kırmızı **ZALİM** etiketi asılır (yazı olarak; seslendirmede "zalim" kelimesi henüz geçmez). Skor kutusu "SKOR = CEZA PUANI"na döner. |
 |   | 6c | 29–31,5 | "Ama o hâlâ 'Kim soracak?' diyordu." | Kamera ileri kayar: tuğlalar duvar olmuş. Hareket geri gelir, "Kim soracak?" balonu, hız göstergesi kırmızıda, kırmızı "?" levhası yanından geçer. |
 | 7 | Azap | 31,5–34 | — (0,5 sn sessizlik, tek darbe) | Kendi makbuzlarından örülmüş duvara çarpar. "DEVAM?" belirmeye çalışır, bozulup kaybolur. |
-| 8 | İtiraf | 34–36,6 | "Evet… zalimmişim." | Siluet enkazın yanında başını eğer, makbuzlar yağar. (Sürücünün kendi sözü, meal değil.) 6. sahnede arabasına asılan ZALİM etiketini burada kendisi kabul eder. |
-| 9 | Topluluk → Helak | 36,6–45,6 | | Kamera yukarı çıkar. |
+| 7b | Ambulans (yeni) | 34–37 | — (konuşma yok, sadece görüntü) | Karanlıktan siren sesi yükselir. 5. sahnedeki **aynı ambulans** (aynı renk, aynı büyük YOL HAKKI plakası) onu taşıyor. Yoldaki bütün araçlar tek tek kenara çekilir; plakaları sahiplerinin üstünde kalır. Kamera ambulansın arkasından, yol açılırken. |
+| 8 | İtiraf, hastanede | 37–40,5 | "Evet… zalimmişim." (iç ses, kısık, hafif yankılı) | Hastane odası, monitör bip sesi. Yataktaki kişi yalnızca siluet ve bandajlı bir el (kan ya da sert görüntü yok). Aklından üç kart hızla geçer: KARŞIDAN GELENİN · SIRADAKİLERİN · AMBULANSIN, üstlerinde VERMEDİ damgası. Pencereden yoldaki araçların sırayla beklediği görünür. Arabasına asılan ZALİM etiketini burada kendisi kabul eder. (Sürücünün kendi sözü, meal değil.) |
+| 9 | Topluluk → Helak | 40,5–49,5 | | Kamera yukarı çıkar. |
 |   | 9a | | "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer." | Bütün kasaba aynı şekilde sürüyor; araçların üstünden YOL HAKKI plakaları kopup uçuşuyor. |
 |   | 9b | | "Hiçbir topluluk uyarılmadan helak olmadı." | Art arda sarı UYARI levhaları. |
 |   | 9c | | "Ama onlar öğüt almadılar, ders çıkarmadılar." | Önceki kasabaların yıkıntıları; yolun sonunda **HELAK** tabelası, görüntü donar. |
-| 10 | Âyet | 45,6–56,5 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | Meal kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. "Kırıp geçirdik"te kasaba yıkılır; "başka başka toplumlar"da yeni kasaba kurulur: araçlar sırada bekler, ambulansa yol verir, **YOL HAKKI plakaları sahiplerinin üstünde kalır.** |
-| 11 | Kapanış | 56,5–60 | "Peki azabı hissedince ne yaptılar? Devam edecek…" | "Devam edecek…" ve logo. |
+| 10 | Âyet | 49,5–60,4 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | Meal kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. "Kırıp geçirdik"te kasaba yıkılır; "başka başka toplumlar"da yeni kasaba kurulur: araçlar sırada bekler, ambulansa yol verir, **YOL HAKKI plakaları sahiplerinin üstünde kalır.** |
+| 11 | Kapanış | 60,4–64 | "Peki azabı hissedince ne yaptılar? Devam edecek…" | "Devam edecek…" ve logo. |
 
 **Meal (Diyanet, yayın öncesi doğrulanacak):** "Biz zulmetmekte olan nice memleketleri kırıp
 geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik." (Enbiyâ, 11)
@@ -55,3 +57,4 @@ anlamı); meal gibi gösterilmez.
 **Ses notu:** Mevcut kayıttan (kanca1) yalnızca 6. sahnenin ilk iki cümlesi değişti. Sadece bunları
 yeniden kaydetmek yeterli: "Oysa yol, onların hakkıydı. Hakları olan yolu vermeyerek onlara zulmetti."
 Diğer cümleler kanca1'den kullanılabilir. Tek blok halinde yeniden kaydedilirse de olur.
+"Evet… zalimmişim" kanca1'deki kayıttan alınır, iç ses etkisi (kısık + hafif yankı) sonradan eklenir.
