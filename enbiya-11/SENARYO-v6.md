@@ -1,0 +1,57 @@
+# Enbiyâ 11 – Trafik canavarı · Senaryo v6 (taslak, konuşuluyor — çizime geçilmedi)
+
+**v5'ten farkı:** Zulüm ve zalim kavramı netleşti.
+- **Zulüm:** hak edene hakkını vermemek.
+- **Zalim:** zulmeden kişi.
+- Trafik magandası trafikteki insanlara zulmediyordu: **yol kimin hakkıysa, ona yolu vermedi.** Bu yüzden zalim oldu.
+
+**Görsel dil (tutarlı kalmalı):**
+- **YOL HAKKI plakası (yeni):** Hakkı olanın üstünde küçük yeşil plaka (ok işaretli, "YOL HAKKI"). Maganda yolu kapınca plaka sahibinden kopar, onun skor kutusuna uçar; skor artar. Yani skor = başkalarından aldığı yol hakları.
+- Bireyin yolu: sarı UYARI → turuncu CEZA → kırmızı "?" (kendi makbuzlarından duvar).
+- Topluluğun yolu: UYARI → UYARI → UYARI → **HELAK**.
+- Makbuz: kırmızı "CEZA" damgalı; cama yapışır → atılır → tuğla olur.
+- "DEVAM?" yazısı: başta çatlar, kazada hiç çıkmaz.
+
+Süre: ~60 sn (ses kaydına göre netleşecek; 6. sahne uzadığı için 2., 4., 5. ve 9. sahnelerde konuşmasız boşluklar kısaltıldı).
+
+| # | Sahne | Süre | Seslendirme | Görsel |
+|---|---|---|---|---|
+| 1 | Atari kanca | 0–4,9 | "Atari oyununda makas atarsın, puan toplarsın. Çarparsan… baştan başlarsın." | Araba ilk karede makas atıyor, +100 ×4 → çarpar → "GAME OVER · DEVAM? 3-2-1" → araba yeniden doğar. |
+| 2 | Hayat oyun değil | 4,9–7,3 | "Ama hayat, atari oyunu gibi değildir." | "DEVAM?" yanarken ekran çatlar, kısa sessizlik, gerçek yol. |
+| 3 | Kural levhaları | 7,3–9,9 | "Önce uyarı gelir… sonra ceza." | Sarı UYARI, turuncu CEZA, kırmızı "?" levhaları sırayla. |
+| 4 | Uyarılar | 9,9–15,5 | "Korna, selektör… O duymaz, müziği açar." | **Değişti:** Karşıdan gelen aracın üstünde yeşil **YOL HAKKI** plakası. Maganda çift çizgide sollar, karşıdan gelen yoldan çıkar; plaka kopup magandanın skor kutusuna uçar (+200). Kavşakta sıradaki araçların üstünde de **YOL HAKKI** plakaları; sırayı kesince plakalar kopup skora uçar (+300). Her olayda sarı "UYARI", ♪ büyür. |
+| 5 | Cezalar | 15,5–23 | "Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez." | Radar flaş → makbuz → tuğla 1, 2, 3. **Değişti:** Ambulansın üstünde en büyük **YOL HAKKI** plakası (yanında "ZAMAN" etiketi yerine). Maganda kenara çekilmeyince plaka kopar, skora uçar (+500). Cam kapanır, müzik son ses. |
+| 6 | **Zulüm & zalim** | 23–31,5 | Üç cümle, her birine bir görsel: | Görüntü donar, ses kesilir. |
+|   | 6a | 23–25,5 | "Yol kimin hakkıysa, ona vermedi." | Donmuş karenin üstüne üç küçük kart kayar: karşıdan gelen, sıradakiler, ambulans. Her kartta yeşil YOL HAKKI plakası, üstüne kırmızı **"VERİLMEDİ"** damgası. |
+|   | 6b | 25,5–29 | "Hak edene hakkını vermemek zulümdür; zulmeden de zalimdir." | Kartlar küçülür, ortada tanım kartı belirir: **ZULÜM = Hak edene hakkını vermemek.** Altına ikinci satır: **ZALİM = Zulmeden.** Aynı anda magandanın arabasına kırmızı **ZALİM** etiketi asılır. Skor kutusu "SKOR = CEZA PUANI"na döner. |
+|   | 6c | 29–31,5 | "Ama o hâlâ 'Kim soracak?' diyordu." | Kamera ileri kayar: tuğlalar duvar olmuş. Hareket geri gelir, "Kim soracak?" balonu, hız göstergesi kırmızıda, kırmızı "?" levhası yanından geçer. |
+| 7 | Azap | 31,5–34 | — (0,5 sn sessizlik, tek darbe) | Kendi makbuzlarından örülmüş duvara çarpar. "DEVAM?" belirmeye çalışır, bozulup kaybolur. |
+| 8 | İtiraf | 34–36,6 | "Evet… zalimmişim." | Siluet enkazın yanında başını eğer, makbuzlar yağar. (Sürücünün kendi sözü, meal değil.) Artık "zalim" kelimesinin anlamını izleyici 6. sahnede öğrenmiş oluyor. |
+| 9 | Topluluk → Helak | 36,6–45,6 | | Kamera yukarı çıkar. |
+|   | 9a | | "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer." | Bütün kasaba aynı şekilde sürüyor; araçların üstünden YOL HAKKI plakaları kopup uçuşuyor. |
+|   | 9b | | "Hiçbir topluluk uyarılmadan helak olmadı." | Art arda sarı UYARI levhaları. |
+|   | 9c | | "Ama onlar öğüt almadılar, ders çıkarmadılar." | Önceki kasabaların yıkıntıları; yolun sonunda **HELAK** tabelası, görüntü donar. |
+| 10 | Âyet | 45,6–56,5 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | Meal kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. "Kırıp geçirdik"te kasaba yıkılır; "başka başka toplumlar"da yeni kasaba kurulur: araçlar sırada bekler, ambulansa yol verir, **YOL HAKKI plakaları sahiplerinin üstünde kalır.** |
+| 11 | Kapanış | 56,5–60 | "Peki azabı hissedince ne yaptılar? Devam edecek…" | "Devam edecek…" ve logo. |
+
+**Meal (Diyanet, yayın öncesi doğrulanacak):** "Biz zulmetmekte olan nice memleketleri kırıp
+geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik." (Enbiyâ, 11)
+
+**Kaynak notu:** "Hiçbir topluluk uyarılmadan helak olmadı" anlatıcı cümlesidir (Şuarâ 208, İsrâ 15
+anlamı); meal gibi gösterilmez.
+
+## Seslendirme metni (tek blok)
+> Atari oyununda makas atarsın, puan toplarsın. Çarparsan… baştan başlarsın.
+> Ama hayat, atari oyunu gibi değildir.
+> Önce uyarı gelir… sonra ceza.
+> Korna, selektör… O duymaz, müziği açar.
+> Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez.
+> Yol kimin hakkıysa, ona vermedi. Hak edene hakkını vermemek zulümdür; zulmeden de zalimdir. Ama o hâlâ "Kim soracak?" diyordu.
+> Evet… zalimmişim.
+> Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer. Hiçbir topluluk uyarılmadan helak olmadı. Ama onlar öğüt almadılar, ders çıkarmadılar.
+> İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur: Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.
+> Peki azabı hissedince ne yaptılar? Devam edecek…
+
+**Ses notu:** Mevcut kayıttan (kanca1) yalnızca 6. sahnenin cümleleri değişti. Sadece bu iki cümleyi
+yeniden kaydetmek yeterli: "Yol kimin hakkıysa, ona vermedi. Hak edene hakkını vermemek zulümdür;
+zulmeden de zalimdir." Diğer cümleler kanca1'den kullanılabilir. Tek blok halinde yeniden kaydedilirse de olur.
