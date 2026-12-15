@@ -24,7 +24,7 @@ Süre: ~57,5 sn (seslendirme gelince kayda göre yeniden zamanlanacak).
 | 7 | Azap | 30–32,5 | — (0,5 sn sessizlik, tek darbe) | "?" levhasının yerinde kendi makbuzlarından duvar. Çarpar, hava yastığı, makbuzlar saçılır. "DEVAM?" bu sefer çıkmaz. |
 | 8 | İtiraf | 32,5–35,5 | "Evet… zalimmişim." | Yüzsüz siluet enkazın yanında başını eğer, makbuzlar yağar. (Sürücünün kendi sözü, meal değil.) |
 | 9 | Topluluk → Helak | 35,5–44,5 | Üç cümle, her birine bir görsel: | Kamera yukarı çıkar. |
-|   | 9a | 35,5–38,5 | "Böyle insanlar çoğalıp bir topluluk olunca…" | Tek araba değil, bütün bir kasaba aynı şekilde sürüyor: sollama, korna, sıra kesme. |
+|   | 9a | 35,5–38,5 | "Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer." | Tek araba değil, bütün bir kasaba aynı şekilde sürüyor: sollama, korna, sıra kesme. |
 |   | 9b | 38,5–41,5 | "Hiçbir topluluk uyarılmadan helak olmadı." | Topluluk otoyolda; art arda sarı UYARI levhaları geçer. |
 |   | 9c | 41,5–44,5 | "Ama onlar öğüt almadılar, ders çıkarmadılar." | Yol kenarında önceki kasabaların yıkıntıları (4. sahnedeki enkazların yankısı). Yolun sonunda koyu kırmızı **HELAK** tabelası; topluluk yavaşlamadan akar, görüntü donar. |
 | 10 | Âyet | 44,5–53,5 | "İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:" + meal | Donmuş HELAK tabelasının önünde meal kelime kelime; "zulmetmekte olan" ve "kırıp geçirdik" vurgulu. "Kırıp geçirdik"te kasaba toza ve yıkıntıya döner (insan figürü yok, her yaşa uygun). "Başka başka toplumlar"da aynı yolda yeni kasaba kurulur; araçları sırada bekler, ambulansa yol verir. |
@@ -47,6 +47,6 @@ doğrulanmalı.
 > Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez.
 > Bunun adı zulüm: başkasının hakkını yemek. Ama o hâlâ "Kim soracak?" diyordu.
 > Evet… zalimmişim.
-> Böyle insanlar çoğalıp bir topluluk olunca… Hiçbir topluluk uyarılmadan helak olmadı. Ama onlar öğüt almadılar, ders çıkarmadılar.
+> Böyle insanlar çoğalınca, bütün bir topluluk aynı yola girer. Hiçbir topluluk uyarılmadan helak olmadı. Ama onlar öğüt almadılar, ders çıkarmadılar.
 > İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur: Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.
 > Peki azabı hissedince ne yaptılar? Devam edecek…
