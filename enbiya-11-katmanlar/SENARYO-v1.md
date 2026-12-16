@@ -19,6 +19,8 @@ anlatıcı cümlesi) kullanılır. Tarih ve sayılar yayın öncesi kontrol edil
 3. **Küçük UYARI levhası:** Her katmanda bir tane; "hepsi uyarıldı". (Trafik videosuyla aynı dil.)
 4. **Bilet ve fotoğraf flaşı:** Bugünün gezgini (yüzsüz siluetler).
 
+**Yer adları:** Göbekli Tepe, Truva ve Efes adları seslendirmede açıkça geçer (altyazıda da görünür); ayrıca konum etiketi konmaz (ekranda tek yazı kuralı). Efes adı bilet üzerinde de yazar.
+
 **Sadelik kuralları:** Ekranda aynı anda tek okunacak şey; efektler cümle aralarında.
 **Süre:** ~62 sn.
 
@@ -29,8 +31,8 @@ anlatıcı cümlesi) kullanılır. Tarih ve sayılar yayın öncesi kontrol edil
 | 3 | Tek değil | "Ama bu topraklarda o tek değil. Truva'da kazdıkça, bir şehrin altından bir şehir daha çıktı." | Kamera yerin altına iner, toprak kesiti açılır: en üstte bugünün evleri, altında sütunlu bir şehir, onun altında taş evler, en altta T sütunlar. Katmanlar aşağıdan yukarı tek tek parlar. |
 | 4 | Hepsi uyarıldı | "Her katman bir topluluk. Hepsi yaşadı, kurdu, büyüdü… Ve Kur'an'a göre hiçbir topluluk uyarılmadan helak edilmedi." | Her katman sırayla canlanır: pencerelerde ışık, yollarda küçük araba ya da at arabası. Her katmanda küçük sarı UYARI levhası belirir. Sonra o katmanın ışıkları söner, üstüne toprak yağar, bir üst katman kurulur. |
 | 5 | Âyet | "Enbiyâ sûresinde şöyle buyrulur:" + meal | Üstte meal kelime kelime; altta kesit. "Kırıp geçirdik"te bir katman çöker, üstünü toprak örter; "başka başka toplumlar"da üstüne yeni katman kurulur. Müzik yumuşak. |
-| 6 | Gün yüzüne çıkış | "Bugün o katmanlar, birer birer gün yüzüne çıkarılıyor." | Gündüz. Efes'teki sütunlu kütüphane cephesine benzeyen büyük bir antik cephe; kazı alanı, ipler, tabelalar. Kamera yükselir, gölgeler kısalır. |
-| 7 | Gezenler | "Biz de bilet alıp geziyoruz. Fotoğraf çekiyor, çıkıp gidiyoruz." | Turnike ve **GİRİŞ** bileti. Yüzsüz siluetler sütunların arasında yürür; telefonlar havada, art arda fotoğraf flaşları (her flaşta "çık" sesi). Hafif, tebessüm ettiren ton. |
+| 6 | Gün yüzüne çıkış | "Bugün Efes gibi nice şehir, birer birer gün yüzüne çıkarılıyor." | Gündüz. Efes'teki sütunlu kütüphane cephesine benzeyen büyük bir antik cephe; kazı alanı, ipler, tabelalar. Kamera yükselir, gölgeler kısalır. |
+| 7 | Gezenler | "Biz de bilet alıp geziyoruz. Fotoğraf çekiyor, çıkıp gidiyoruz." | Turnike ve **"EFES · GİRİŞ"** bileti. Yüzsüz siluetler sütunların arasında yürür; telefonlar havada, art arda fotoğraf flaşları (her flaşta "çık" sesi). Hafif, tebessüm ettiren ton. |
 | 8 | Soru | "Ama pek azımız soruyor: Onlar neden toprağın altında… ve biz neden üstündeyiz?" | Flaşlar durur, ses kesilir. Kamera gezenlerin ayaklarının altına iner: kesitte bütün katmanlar görünür. En üstte bugünün şehri ışıl ışıl; üstünde boş, bekleyen bir toprak katmanı. |
 | 9 | Kapanış | "Gezmek için değil, ibret için bakmak gerek. Peki azabı hissedince ne yaptılar? Devam edecek…" | Kesit yavaşça kararır, ortada **"Devam edecek…"** ve logo. |
 
@@ -50,7 +52,7 @@ yerleşim katmanları; Efes kazılarının 19. yüzyıldan beri sürmesi.
 > Ama bu topraklarda o tek değil. Truva'da kazdıkça, bir şehrin altından bir şehir daha çıktı.
 > Her katman bir topluluk. Hepsi yaşadı, kurdu, büyüdü… Ve Kur'an'a göre hiçbir topluluk uyarılmadan helak edilmedi.
 > Enbiyâ sûresinde şöyle buyrulur: Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik.
-> Bugün o katmanlar, birer birer gün yüzüne çıkarılıyor.
+> Bugün Efes gibi nice şehir, birer birer gün yüzüne çıkarılıyor.
 > Biz de bilet alıp geziyoruz. Fotoğraf çekiyor, çıkıp gidiyoruz.
 > Ama pek azımız soruyor: Onlar neden toprağın altında… ve biz neden üstündeyiz?
 > Gezmek için değil, ibret için bakmak gerek. Peki azabı hissedince ne yaptılar? Devam edecek…
