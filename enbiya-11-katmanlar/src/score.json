@@ -1,0 +1,348 @@
+{
+ "fps": 30,
+ "duration": 51.8,
+ "scenes": {
+  "hook": [
+   0.0,
+   5.8
+  ],
+  "merak": [
+   5.8,
+   11.2
+  ],
+  "kayip": [
+   11.2,
+   17.4
+  ],
+  "katman": [
+   17.4,
+   24.8
+  ],
+  "gez": [
+   24.8,
+   31.6
+  ],
+  "ayet": [
+   31.6,
+   43.0
+  ],
+  "sessiz": [
+   43.0,
+   44.8
+  ],
+  "end": [
+   44.8,
+   51.8
+  ]
+ },
+ "captions": [
+  {
+   "t0": 0.15,
+   "t1": 3.1,
+   "text": "Göbekli Tepe, Mısır piramitlerinden 7.000 yıl önce yapıldı…",
+   "kind": "hook",
+   "pending": true
+  },
+  {
+   "t0": 3.3,
+   "t1": 5.6,
+   "text": "…ama yapanların adını bile bilmiyoruz.",
+   "pending": true
+  },
+  {
+   "t0": 6.0,
+   "t1": 8.4,
+   "text": "Tonlarca taşı dikip üstlerine hayvanlar kazıdılar.",
+   "pending": true
+  },
+  {
+   "t0": 8.6,
+   "t1": 11.0,
+   "text": "Ama geride tek bir isim bırakmadılar.",
+   "pending": true
+  },
+  {
+   "t0": 11.4,
+   "t1": 13.8,
+   "text": "Sonra Göbekli Tepe toprağın altında kayboldu.",
+   "pending": true
+  },
+  {
+   "t0": 14.2,
+   "t1": 16.6,
+   "text": "başkaları geldi.",
+   "kind": "echo",
+   "lead": "Onlardan sonra…",
+   "leadT": 14.2,
+   "pending": true
+  },
+  {
+   "t0": 17.6,
+   "t1": 19.4,
+   "text": "Bu topraklarda hep böyle oldu.",
+   "pending": true
+  },
+  {
+   "t0": 19.7,
+   "t1": 22.0,
+   "text": "Truva’da kazdıkça şehrin altından şehir çıktı.",
+   "pending": true
+  },
+  {
+   "t0": 22.3,
+   "t1": 24.5,
+   "text": "Efes, toprağın altından yeniden doğdu.",
+   "pending": true
+  },
+  {
+   "t0": 25.0,
+   "t1": 28.0,
+   "text": "Bugün bilet alıp geziyoruz, fotoğraf çekip çıkıyoruz.",
+   "pending": true
+  },
+  {
+   "t0": 28.2,
+   "t1": 29.35,
+   "text": "Ama hiç sormuyoruz:",
+   "pending": true
+  },
+  {
+   "t0": 29.55,
+   "t1": 31.5,
+   "text": "Bu toprakların altındakiler kimdi?",
+   "pending": true
+  },
+  {
+   "t0": 31.8,
+   "t1": 35.15,
+   "text": "Kur’an’da, adları verilmeyen nice memleket için şöyle buyrulur:",
+   "pending": true
+  },
+  {
+   "t0": 45.0,
+   "t1": 47.8,
+   "text": "Peki bu memleketlere azap geldiğinde ne yaptılar?",
+   "pending": true
+  },
+  {
+   "t0": 47.9,
+   "t1": 49.3,
+   "text": "Sonraki âyet anlatıyor…",
+   "pending": true
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "k": "deep"
+  },
+  {
+   "t": 1.45,
+   "k": "shimmer"
+  },
+  {
+   "t": 3.12,
+   "k": "thud"
+  },
+  {
+   "t": 3.15,
+   "k": "deep"
+  },
+  {
+   "t": 6.15,
+   "k": "stone"
+  },
+  {
+   "t": 6.65,
+   "k": "stone"
+  },
+  {
+   "t": 7.15,
+   "k": "stone"
+  },
+  {
+   "t": 7.55,
+   "k": "chisel"
+  },
+  {
+   "t": 7.75,
+   "k": "chisel"
+  },
+  {
+   "t": 7.95,
+   "k": "chisel"
+  },
+  {
+   "t": 8.15,
+   "k": "chisel"
+  },
+  {
+   "t": 11.05,
+   "k": "chime"
+  },
+  {
+   "t": 11.45,
+   "k": "soil",
+   "len": 2.3
+  },
+  {
+   "t": 13.9,
+   "k": "whoosh"
+  },
+  {
+   "t": 14.15,
+   "k": "shimmer"
+  },
+  {
+   "t": 15.3,
+   "k": "knock"
+  },
+  {
+   "t": 15.5,
+   "k": "knock"
+  },
+  {
+   "t": 15.7,
+   "k": "knock"
+  },
+  {
+   "t": 16.2,
+   "k": "soil",
+   "len": 0.9
+  },
+  {
+   "t": 16.95,
+   "k": "ting"
+  },
+  {
+   "t": 17.65,
+   "k": "knock"
+  },
+  {
+   "t": 17.85,
+   "k": "soil",
+   "len": 0.4
+  },
+  {
+   "t": 18.35,
+   "k": "knock"
+  },
+  {
+   "t": 18.55,
+   "k": "soil",
+   "len": 0.4
+  },
+  {
+   "t": 19.05,
+   "k": "knock"
+  },
+  {
+   "t": 19.2,
+   "k": "knock"
+  },
+  {
+   "t": 19.5,
+   "k": "ting"
+  },
+  {
+   "t": 22.12,
+   "k": "ting"
+  },
+  {
+   "t": 25.15,
+   "k": "turn"
+  },
+  {
+   "t": 25.7,
+   "k": "shutter"
+  },
+  {
+   "t": 26.3,
+   "k": "shutter"
+  },
+  {
+   "t": 26.9,
+   "k": "shutter"
+  },
+  {
+   "t": 27.35,
+   "k": "shutter"
+  },
+  {
+   "t": 27.8,
+   "k": "shutter"
+  },
+  {
+   "t": 29.42,
+   "k": "deep"
+  },
+  {
+   "t": 37.77,
+   "k": "rumble"
+  },
+  {
+   "t": 39.9,
+   "k": "chime"
+  },
+  {
+   "t": 40.58,
+   "k": "chime"
+  },
+  {
+   "t": 41.36,
+   "k": "chime"
+  },
+  {
+   "t": 43.9,
+   "k": "shimmer"
+  },
+  {
+   "t": 44.9,
+   "k": "whoosh"
+  },
+  {
+   "t": 50.35,
+   "k": "bell"
+  }
+ ],
+ "vo": [
+  {
+   "name": "J",
+   "a": 39.15,
+   "b": 46.0,
+   "at": 35.35
+  },
+  {
+   "name": "K2",
+   "a": 48.5,
+   "b": 49.55,
+   "at": 49.46
+  }
+ ],
+ "voFile": "../enbiya-11/audio/kanca1.mp3",
+ "mealTimes": [
+  3.9,
+  4.1,
+  4.94,
+  5.08,
+  5.4,
+  6.12,
+  6.42,
+  7.28,
+  7.34,
+  7.8,
+  8.2,
+  8.66,
+  8.98,
+  9.56,
+  9.9
+ ],
+ "mealRefT": 10.59,
+ "mealRef": "(Enbiyâ, 11)",
+ "music": {
+  "mute": [
+   29.42,
+   32.0
+  ]
+ }
+}
