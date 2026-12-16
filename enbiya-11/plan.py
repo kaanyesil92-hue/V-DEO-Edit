@@ -7,7 +7,7 @@ S = json.load(open(os.path.join(H, 'src', 'score.json'), encoding='utf-8'))
 
 # sahne süreleri (sn) ve hız çarpanı
 ORDER = [('arcade', 4.9), ('crack', 2.7), ('rule', 2.55), ('warn', 8 / 1.4), ('fines', 8.0), ('zulum', 6.6),
-         ('kim', 2.6), ('crash', 2.5), ('ride', 2.7), ('hospital', 3.3), ('town', 14.2), ('ayet', 11.2), ('end', 4.0)]
+         ('kim', 3.8), ('crash', 2.5), ('ride', 2.7), ('hospital', 3.3), ('town', 14.2), ('ayet', 11.2), ('end', 4.0)]
 SPEED = {'warn': 1.4}
 sc = {}; t = 0.0
 for k, d in ORDER:
@@ -26,7 +26,6 @@ CH = [
     ('E1', 13.65, 15.20, 13.72, 15.06, A('fines', 0.3)),
     ('E2', 15.30, 17.35, 15.44, 17.18, A('fines', 2.0)),
     ('E3', 17.40, 19.05, 17.54, 18.82, A('fines', 4.2)),
-    ('F2', 21.95, 24.50, 22.08, 24.26, A('kim', 0.3)),
     ('G', 24.60, 26.40, 24.70, 26.22, A('hospital', 0.6), 'inner'),
     ('H2', 30.00, 32.55, 30.12, 32.36, A('town', 8.55)),
     ('H3', 32.60, 35.50, 32.70, 35.36, A('town', 11.1)),
@@ -40,6 +39,7 @@ CH = [
 NEW = [
     ('N1', 1.8, A('zulum', 0.3)),   # Oysa yol, onların hakkıydı.
     ('N2', 3.0, A('zulum', 2.3)),   # Hakları olan yolu vermeyerek onlara zulmetti.
+    ('N5', 3.3, A('kim', 0.3)),     # Ama o ders almadı… Önündeki duvarı görmedi.
     ('N3', 3.9, A('town', 0.25)),   # Önce biri yapar… Sonra arkasındaki "Herkes yapıyor" der.
     ('N4', 3.9, A('town', 4.4)),    # Herkes hakkı alınca, kimsenin hakkı kalmaz. Yol kilitlenir.
 ]
@@ -66,6 +66,7 @@ caps = [
     cap('Sonra cezalar kesilir. Biri, ikisi, üçü… Ambulansa bile yol vermez.', ['E1', 'E2', 'E3']),
     cap('Oysa yol, onların hakkıydı.', ['N1'], pending=True),
     cap('Hakları olan yolu vermeyerek onlara zulmetti.', ['N2'], pending=True),
+    cap('Ama o ders almadı… Önündeki duvarı görmedi.', ['N5'], pending=True),
     cap('Evet… zalimmişim.', ['G'], inner=True),
     cap('Önce biri yapar… Sonra arkasındaki “Herkes yapıyor” der.', ['N3'], pending=True),
     cap('Herkes hakkı alınca, kimsenin hakkı kalmaz. Yol kilitlenir.', ['N4'], pending=True),
@@ -74,7 +75,6 @@ caps = [
     cap('İşte böyle topluluklar için Enbiyâ sûresinde şöyle buyrulur:', ['I']),
     cap('Peki azabı hissedince ne yaptılar?', ['K1']),
 ]
-# "Kim soracak?" altyazısı yok: balon aynı sözü taşıyor (ekranda tek yazı kuralı)
 for i in range(len(caps) - 1):
     caps[i]['t1'] = min(caps[i]['t1'], caps[i + 1]['t0'] - 0.05)
 hook = {'t0': 0.0, 't1': HOOK_END, 'text': 'Hayat atari olsaydı…'}

@@ -195,6 +195,12 @@ n = int((b - a) * SR); t = T(n)
 rise = np.sin(2 * np.pi * np.cumsum(110 + 220 * (t / t[-1]) ** 2) / SR) * 0.08 * (t / t[-1])
 eng = lp(sq(60 + 90 * t / t[-1], t, 0.3), 0.1) * 0.12
 at(mus, a, (rise + eng) * np.clip((t[-1] - t) / 0.02, 0, 1) * np.clip(t / 0.2, 0, 1))
+# kim: he turns the car stereo up again (muffled riff under the rise)
+x = np.zeros(n)
+for i in range(int((b - a) / st)):
+    s0 = int(i * st * SR); m = min(int(st * SR), n - s0); tt_ = T(m); f = note(riff[i % 8])
+    x[s0:s0 + m] += (2 * ((tt_ * f) % 1) - 1) * np.exp(-tt_ / 0.18)
+at(mus, a, lp(x, 0.06) * 0.2 * np.clip(t / 0.4, 0, 1) * np.clip((t[-1] - t) / 0.05, 0, 1))
 # somber minor pad: confession + town
 pad(sc['crash'][0] + 1.4, sc['town'][1] - 0.4, [[50, 57, 62], [46, 53, 58], [48, 55, 60], [45, 52, 57]], sec=3, g=0.11)
 # calm pad: ayet to end

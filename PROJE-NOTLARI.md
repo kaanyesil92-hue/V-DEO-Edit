@@ -66,7 +66,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 11 – Trafik canavarı – SENARYO v6 ÇİZİLDİ (assets/video/enbiya-11-trafik-canavari-v6.mp4, ~71 sn)
+### Enbiyâ 11 – Trafik canavarı – SENARYO v6 ÇİZİLDİ (assets/video/enbiya-11-trafik-canavari-v6.mp4, ~72 sn)
 Senaryo: enbiya-11/SENARYO-v6.md (sade sürüm + 9. sahne C seçeneği). Önceki sesli sürüm (v5, 59,55 sn):
 assets/video/enbiya-11-trafik-canavari-sesli.mp4; sessiz taslak: ...-taslak.mp4.
 v6 özeti: YOL HAKKI plakası (yol vermeyince söner, düşer); gerçek hayatta puan/skor yok; 6. sahne üç kart
@@ -75,9 +75,9 @@ aynı ambulans onu taşır (siren 2. ve son kez), herkes yol verir; hastanede i�
 pencereden kasabaya: önce biri → arkasındaki "Herkes yapıyor" → herkes → kavşak kilitlenir (ambulans sıkışık)
 → UYARI levhaları → HELAK → âyet → "DEVAM?" yazısı "Devam edecek…"e dönüşür + logo.
 Sadelik kuralları: ekranda aynı anda tek okunacak şey; efektler cümle aralarında.
-Seslendirme: enbiya-11/audio/kanca1.mp3 (v5 metni). v6'da 4 yeni cümle henüz kaydedilmedi; plan.py'de
+Seslendirme: enbiya-11/audio/kanca1.mp3 (v5 metni). v6'da 5 yeni cümle henüz kaydedilmedi; plan.py'de
 NEW listesinde tahmini süreyle yer tutucu (altyazı var, ses yok):
-"Oysa yol, onların hakkıydı." / "Hakları olan yolu vermeyerek onlara zulmetti." /
+"Oysa yol, onların hakkıydı." / "Hakları olan yolu vermeyerek onlara zulmetti." / "Ama o ders almadı… Önündeki duvarı görmedi." /
 "Önce biri yapar… Sonra arkasındaki 'Herkes yapıyor' der." / "Herkes hakkı alınca, kimsenin hakkı kalmaz. Yol kilitlenir."
 Kayıt gelince: Whisper ile kelime zamanları → plan.py'de NEW yerine CH'ye ekle → sahne sürelerini ayarla.
 Zamanlama tek yerden: `python3 enbiya-11/plan.py` → src/score.json. Ses: `python3 enbiya-11/audio/sound.py out.wav`.

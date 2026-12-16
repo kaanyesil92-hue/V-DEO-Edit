@@ -678,22 +678,26 @@ export const Zulum: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
-/* 6c KİM SORACAK: motion returns, his own wall approaches */
+/* 6c DERS ALMADI: motion returns, he turns the music up, his own wall approaches unseen */
+const KIM_END: number = score.scenes.kim[1] - score.scenes.kim[0];
+const KIM_NOTES = [0, 1, 2, 3, 4, 5].map((i) => ({a: (i / 6) * Math.PI * 2 + 0.4, d: 0.55 + i * 0.22}));
 export const Kim: React.FC<{t: number}> = ({t}) => {
-	const wallY = kf(t, [[0.15, -420], [2.6, WALL_Y]], Easing.inOut(Easing.quad));
+	const wallY = kf(t, [[0.15, -420], [KIM_END, WALL_Y]], Easing.inOut(Easing.quad));
+	const carX = 600 + Math.sin(t * 9) * 4;
 	return (
 		<>
 			{t < 0.25 ? <Zulum t={6.6} /> : null}
 			<Svg style={{opacity: ip(t, [0, 0.25], [0, 1])}}>
 				<Road x0={270} x1={810} scroll={t * 1100} lanes={[{x: 540, kind: 'dash'}]}>
 					<WallBricks id="wk" x0={270} x1={810} y={wallY} />
-					<Car x={600 + Math.sin(t * 9) * 4} y={1150} color={C.red} />
-					<g transform={`translate(400,1010) scale(${pop(t, 0.45)})`}>
-						<path d="M-190,-70 L190,-70 Q210,-70 210,-50 L210,20 Q210,40 190,40 L150,40 L205,100 L90,40 L-190,40 Q-210,40 -210,20 L-210,-50 Q-210,-70 -190,-70 Z" fill="#fff" stroke="#20262b" strokeWidth={6} />
-						<text x={0} y={-1} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={52} fill="#20262b">
-							Kim soracak?
-						</text>
-					</g>
+					<Car x={carX} y={1150} color={C.red} />
+					{KIM_NOTES.map((n, i) => {
+						if (t < n.d) return null;
+						const k = ip(t, [n.d, n.d + 0.5], [0, 1], Easing.out(Easing.back(2)));
+						const a = n.a + t * 0.9;
+						const r = 175 + 18 * Math.sin(t * 5 + i);
+						return <Note key={i} x={carX + Math.cos(a) * r} y={1150 + Math.sin(a) * r * 1.25} s={k * (1.6 + 0.15 * Math.sin(t * 10 + i))} rot={Math.sin(t * 12 + i) * 14} />;
+					})}
 				</Road>
 			</Svg>
 		</>
