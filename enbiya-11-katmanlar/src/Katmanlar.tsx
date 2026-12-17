@@ -7,7 +7,7 @@ import '@fontsource/montserrat/latin-ext-900.css';
 import React from 'react';
 import {AbsoluteFill, Sequence, continueRender, delayRender, useCurrentFrame, useVideoConfig} from 'remotion';
 import {C, ECHO_Y, FONT, MEAL_FS, MEAL_LH, echoStyle, fade, ip} from './lib';
-import {Ayet, End, Gez, Hook, Katman, Kayip, Merak, Sessiz} from './scenes';
+import {Ayet, Diger, End, Gez, Hook, Kayip, Merak, Sessiz} from './scenes';
 import score from './score.json';
 
 const fontHandle = delayRender('fonts');
@@ -23,7 +23,7 @@ const useT = () => {
 	return f / fps;
 };
 
-const SCENES: Record<string, React.FC<{t: number}>> = {hook: Hook, merak: Merak, kayip: Kayip, katman: Katman, gez: Gez, ayet: Ayet, sessiz: Sessiz, end: End};
+const SCENES: Record<string, React.FC<{t: number}>> = {hook: Hook, merak: Merak, kayip: Kayip, diger: Diger, gez: Gez, ayet: Ayet, sessiz: Sessiz, end: End};
 
 const Scene: React.FC<{C: React.FC<{t: number}>}> = ({C: Comp}) => {
 	const t = useT();

@@ -89,11 +89,12 @@ gönderi açıklamasına kaynak notu ("bk. İsrâ 15, Şuarâ 208") eklenmesi ö
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
 Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
 
-### Enbiyâ 11 – Toprağın altındakiler – SENARYO v2.1 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v1.mp4, 51,8 sn)
+### Enbiyâ 11 – Toprağın altındakiler – SENARYO v2.2 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v2.mp4, 53,2 sn)
+- Kurgu kuralı: yeni medeniyetler eskilerin ÜSTÜNE kurulmaz. Gömülü yerler yan yana tepeler; yeni yerleşimler aralarındaki ovalarda. Truva çıkarıldı (üst üste şehir).
 - Proje: `enbiya-11-katmanlar/` (Remotion; node_modules, enbiya-11'deki kuruluma sembolik bağlantı). Senaryo: `SENARYO-v2.md` (v2.1).
 - Fikir: Göbekli Tepe'nin sırrıyla açılır, âyetle çözülür. "Helak" denmez; izleyici çıkarımı kendisi yapar
   (ad yok, "Onlardan sonra" yankısı, meal sırasında katmanlardan geçen kamera).
-- Ses: meal ve "Devam edecek" trafik videosunun kaydından (enbiya-11/audio/kanca1.mp3). Diğer 7 cümle henüz kaydedilmedi;
+- Ses: meal ve "Devam edecek" trafik videosunun kaydından (enbiya-11/audio/kanca1.mp3). Diğer cümleler henüz kaydedilmedi;
   tahmini süreyle altyazı olarak yer alıyor (score.json'da pending). Kayıt gelince: Whisper kelime zamanları → plan.py'de CH listesine ekle → `python3 plan.py && python3 audio/sound.py`.
 - Doğrulanacak: piramitlerle ~7.000 yıl fark, sütun ağırlığı (~10 ton), kabartmalar, Truva katmanları, Efes kazıları, 12. âyetin konusu, Diyanet meali.
 

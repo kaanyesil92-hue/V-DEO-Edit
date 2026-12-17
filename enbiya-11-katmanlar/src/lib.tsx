@@ -336,3 +336,40 @@ export const WarnMark: React.FC<{kind: number; x: number; y: number; o?: number;
 		</g>
 	);
 };
+
+/** a nameless ancient city: colonnade with broken columns. Origin = middle of base. */
+const RCOLS: [number, number][] = [
+	[-270, 250],
+	[-200, 250],
+	[-130, 130],
+	[-60, 250],
+	[10, 250],
+	[80, 70],
+	[150, 250],
+	[220, 170],
+	[280, 230],
+];
+export const Ruins: React.FC<{b: number}> = ({b}) => {
+	const sy = Easing.out(Easing.back(1.5))(Math.max(0, Math.min(1, b)));
+	if (sy <= 0) return null;
+	const M = '#E6DCC6';
+	const L = '#9B8F78';
+	return (
+		<g transform={`scale(1,${sy})`}>
+			<rect x={-310} y={-12} width={620} height={12} fill={C.marbleD} stroke={L} strokeWidth={2} />
+			<rect x={-295} y={-24} width={590} height={12} fill={C.marbleD} stroke={L} strokeWidth={2} />
+			{RCOLS.map(([x, h]) => (
+				<g key={x}>
+					<rect x={x - 13} y={-24 - h} width={26} height={h} fill={M} stroke={L} strokeWidth={2} />
+					{h >= 230 ? <rect x={x - 19} y={-24 - h - 8} width={38} height={9} fill={C.marbleD} stroke={L} strokeWidth={1.5} /> : <path d={`M${x - 13},${-24 - h} l8,-9 l7,7 l6,-10 l5,12 Z`} fill={M} stroke={L} strokeWidth={1.5} />}
+				</g>
+			))}
+			<rect x={-284} y={-302} width={98} height={22} fill={M} stroke={L} strokeWidth={2} />
+			<rect x={-74} y={-302} width={98} height={22} fill={M} stroke={L} strokeWidth={2} />
+			<g transform="translate(70,-36) rotate(-8)">
+				<rect x={-34} y={-12} width={68} height={24} rx={4} fill={M} stroke={L} strokeWidth={2} />
+			</g>
+			<path d="M170,-24 L215,-62 L250,-24 Z" fill={M} stroke={L} strokeWidth={2} />
+		</g>
+	);
+};

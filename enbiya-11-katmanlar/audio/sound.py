@@ -187,7 +187,7 @@ def motif(t0, notes, step=0.55, g=0.05):
         nn = int(1.4 * SR); tt = T(nn)
         at(mus, t0 + i * step, np.sin(2 * np.pi * note(m) * tt) * np.exp(-tt / 0.5) * g * np.clip(tt / 0.01, 0, 1))
 motif(sc['hook'][0] + 0.4, [74, 77, 81, 79])
-motif(sc['katman'][0] + 0.2, [74, 77, 81, 79, 77, 74], step=0.4)
+motif(sc['diger'][0] + 4.5, [74, 77, 81, 79, 77, 74], step=0.4)
 # âyet → son: sakin majör pad
 pad(sc['ayet'][0] - 0.2, S['duration'], [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], g=0.13)
 tt = np.arange(N) / SR

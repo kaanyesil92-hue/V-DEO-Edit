@@ -8,6 +8,7 @@ import {
 	FONT,
 	Facade,
 	GobekliRing,
+	Ruins,
 	H,
 	Kerpic,
 	MEAL_FS,
@@ -141,79 +142,98 @@ export const Merak: React.FC<{t: number}> = ({t}) => {
 };
 
 /* =========================================================
-   KESİT DÜNYASI — 5 katman, kamera
+   PANORAMA KESİTİ — yan yana tepeler (gömülü yerler) ve aralarındaki ovalar (yeni yerleşimler)
+   Yeni yerleşimler hiçbir zaman tepelerin üstüne kurulmaz.
    ========================================================= */
-const BASE = [3420, 3000, 2580, 2160, 1740];
-const TOP = [3000, 2580, 2160, 1740, 1380];
-const SOIL = ['#7E6145', '#8F7050', '#A0805C', '#B08F68'];
-const MARK_X = [1010, 990, 985, 960, 1000];
-const STRUCT = [GobekliRing, Kerpic, Truva, Facade, City];
-type Cam = {cx: number; cy: number; z: number; sy: number};
-type WS = {cam: Cam; cover: number[]; build: number[]; dim?: number[]; hl?: number[]; flash?: number[]; shake?: number; extra?: React.ReactNode};
-const Z5 = [0, 0, 0, 0, 0];
-
-const World: React.FC<WS> = ({cam, cover, build, dim = Z5, hl = Z5, flash = Z5, shake = 0, extra}) => {
-	const layer = (k: number) => {
-		const S = STRUCT[k];
-		const base = BASE[k];
-		const fillTop = k < 4 ? base - cover[k] * (base - TOP[k]) : base;
-		const markO = k === 0 ? 0.4 : build[k] > 0.6 ? 0.4 : 0;
-		return (
-			<g key={k}>
-				{k < 4 && cover[k] > 0 ? <rect x={-1200} y={fillTop} width={3480} height={base - fillTop + 2} fill={SOIL[k]} /> : null}
-				{build[k] > 0 ? (
-					<g transform={`translate(540,${base})`}>
-						<S b={build[k]} />
-					</g>
-				) : null}
-				{k < 4 && cover[k] > 0 ? <rect x={-1200} y={fillTop} width={3480} height={base - fillTop} fill={SOIL[k]} opacity={0.42} /> : null}
-				{k < 4 && cover[k] >= 0.999 ? <rect x={-1200} y={TOP[k] - 3} width={3480} height={6} fill="#5E4A36" opacity={0.5} /> : null}
-				{k < 4 && cover[k] > 0.02 ? <rect x={-1200} y={fillTop - 8} width={3480} height={10} fill="#7FA35A" opacity={ip(cover[k], [0.02, 0.3], [0, 1])} /> : null}
-				{markO > 0 || flash[k] > 0 ? <WarnMark kind={k} x={MARK_X[k]} y={base - 12} o={markO} flash={flash[k]} s={k === 4 ? 1 : 0.8} /> : null}
-				{dim[k] > 0 ? <rect x={-1200} y={TOP[k]} width={3480} height={base - TOP[k]} fill="#1A1410" opacity={dim[k]} /> : null}
-				{hl[k] > 0 ? (
-					<rect x={-40} y={TOP[k] + 6} width={1160} height={base - TOP[k] - 12} fill={C.gold2} fillOpacity={0.1 * hl[k]} stroke={C.gold2} strokeWidth={10} opacity={hl[k]} rx={20} />
-				) : null}
-			</g>
-		);
-	};
-	return (
-		<Svg>
-			<defs>
-				<linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#F6EEDB" />
-					<stop offset="1" stopColor="#E9D9B4" />
-				</linearGradient>
-			</defs>
-			<rect width={W} height={H} fill="url(#ksky)" />
-			<g transform={`translate(${540 + shake},${cam.sy}) scale(${cam.z}) translate(${-cam.cx},${-cam.cy})`}>
-				<rect x={-1200} y={3418} width={3480} height={1800} fill="#5E4A38" />
-				{[0, 1, 2, 3, 4].map(layer)}
-				{extra}
-			</g>
-		</Svg>
-	);
+const BASE = 2380;
+const MW = 400; // tepe yarı genişliği
+const MH = 480; // tepe yüksekliği (kontrol noktası; tepe zirvesi ≈ 0.75·MH)
+const SITES: {x: number; S: React.FC<{b: number}>; s: number; mark: number}[] = [
+	{x: 600, S: GobekliRing, s: 0.85, mark: 0},
+	{x: 2000, S: Facade, s: 0.95, mark: 3},
+	{x: 3400, S: Ruins, s: 0.92, mark: 2},
+];
+const PLAINS: {x: number; S: React.FC<{b: number}>; s: number}[] = [
+	{x: 2700, S: Kerpic, s: 0.8},
+	{x: 1300, S: Truva, s: 0.78},
+	{x: -100, S: City, s: 0.55},
+];
+const PLATE_W: [number, number] = [615, BASE + 5];
+const moundD = (x: number, c: number, close = true) => {
+	const h = MH * c;
+	return `M${x - MW},${BASE} C${x - MW + 100},${BASE - h} ${x + MW - 100},${BASE - h} ${x + MW},${BASE}${close ? ' Z' : ''}`;
 };
-const camAt = (t: number, keys: [number, number, number, number][], ease = Easing.inOut(Easing.cubic)): Cam => ({
-	cx: 540,
-	cy: kf(t, keys.map((k) => [k[0], k[1]]), ease),
-	z: kf(t, keys.map((k) => [k[0], k[2]]), ease),
-	sy: kf(t, keys.map((k) => [k[0], k[3]]), ease),
+type Cam = {cx: number; cy: number; z: number; sy: number};
+type WS = {cam: Cam; cover: number[]; build: number[]; dim?: number[]; flash?: number[]; pflash?: number[]; shake?: number; extra?: React.ReactNode; dust?: number};
+const Z3 = [0, 0, 0];
+
+const World: React.FC<WS & {t?: number}> = ({cam, cover, build, dim = Z3, flash = Z3, pflash = Z3, shake = 0, extra, dust = 0, t = 0}) => (
+	<Svg>
+		<defs>
+			<linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1">
+				<stop offset="0" stopColor="#F6EEDB" />
+				<stop offset="1" stopColor="#E9D9B4" />
+			</linearGradient>
+		</defs>
+		<rect width={W} height={H} fill="url(#ksky)" />
+		<g transform={`translate(${540 + shake},${cam.sy}) scale(${cam.z}) translate(${-cam.cx},${-cam.cy})`}>
+			<path d="M-3000,2330 Q-1500,2200 0,2300 T3000,2280 T6000,2300 T9000,2290 L9000,2400 L-3000,2400 Z" fill="#DCC9A0" opacity={0.6} />
+			<rect x={-3000} y={BASE} width={12000} height={560} fill="#8F7050" />
+			<rect x={-3000} y={BASE + 520} width={12000} height={2000} fill="#5E4A38" />
+			<rect x={-3000} y={BASE - 4} width={12000} height={10} fill="#7FA35A" />
+			{PLAINS.map((p, i) =>
+				build[3 + i] > 0 ? (
+					<g key={i} transform={`translate(${p.x},${BASE}) scale(${p.s})`}>
+						{pflash[i] > 0 ? <ellipse cx={0} cy={-150} rx={420} ry={260} fill={C.gold2} opacity={pflash[i] * 0.35} /> : null}
+						<p.S b={build[3 + i]} />
+					</g>
+				) : null,
+			)}
+			{SITES.map((s, i) => (
+				<g key={i}>
+					<g transform={`translate(${s.x},${BASE}) scale(${s.s})`}>
+						<s.S b={build[i]} />
+					</g>
+					{cover[i] > 0 ? (
+						<>
+							<path d={moundD(s.x, cover[i])} fill="#A0805C" opacity={0.62} />
+							<path d={moundD(s.x, cover[i])} fill="#A0805C" opacity={0.3 * cover[i]} />
+							<path d={moundD(s.x, cover[i], false)} fill="none" stroke="#7FA35A" strokeWidth={10} opacity={ip(cover[i], [0.05, 0.3], [0, 1])} />
+						</>
+					) : null}
+					<WarnMark kind={s.mark} x={s.x + 215} y={BASE - 8} o={i === 0 || cover[i] > 0.6 ? 0.4 : 0} flash={flash[i]} s={0.6} />
+					{dim[i] > 0 ? <path d={moundD(s.x, Math.max(cover[i], 0.05))} fill="#1A1410" opacity={dim[i]} /> : null}
+				</g>
+			))}
+			{dust > 0
+				? new Array(18).fill(0).map((_, i) => {
+						const k = (t * 1.3 + i / 18) % 1;
+						return <circle key={i} cx={2000 - 260 + ((i * 97) % 520)} cy={BASE - 120 - k * 160} r={6} fill="#CDB48A" opacity={dust * (1 - k) * 0.8} />;
+					})
+				: null}
+			{extra}
+		</g>
+	</Svg>
+);
+const camAt = (t: number, keys: [number, number, number, number, number][], ease = Easing.inOut(Easing.cubic)): Cam => ({
+	cx: kf(t, keys.map((k) => [k[0], k[1]]), ease),
+	cy: kf(t, keys.map((k) => [k[0], k[2]]), ease),
+	z: kf(t, keys.map((k) => [k[0], k[3]]), ease),
+	sy: kf(t, keys.map((k) => [k[0], k[4]]), ease),
 });
+const WIDE: [number, number, number] = [1300, 2250, 0.37];
 
 /* =========================================================
-   3 KAYBOLUŞ — toprak örter, "Onlardan sonra…", kerpiç evler
+   3 KAYBOLUŞ — Göbekli Tepe toprağın altında kalır, bir tepeye döner
    ========================================================= */
 const kayipState = (t: number): WS => ({
 	cam: camAt(t, [
-		[0, 3260, 1.35, 1115],
-		[2.6, 3160, 1.2, 1115],
-		[4.2, 3060, 1.0, 1115],
-		[6.2, 2980, 0.92, 1115],
+		[0, 600, 2230, 1.3, 1115],
+		[4.0, 660, 2220, 1.15, 1115],
 	]),
-	cover: [ip(t, [0.2, 2.5], [0, 1]), ip(t, [5.0, 5.9], [0, 1]), 0, 0],
-	build: [1, ip(t, [3.6, 4.7], [0, 1], (x) => x), 0, 0, 0],
-	flash: [pulse(t, 5.75), pulse(t, 4.75) * 0.6, 0, 0, 0],
+	cover: [ip(t, [0.2, 2.4], [0, 1]), 0, 0],
+	build: [1, 1, 1, 0, 0, 0],
+	flash: [pulse(t, 2.85), 0, 0],
 });
 export const Kayip: React.FC<{t: number}> = ({t}) => (
 	<>
@@ -225,31 +245,41 @@ export const Kayip: React.FC<{t: number}> = ({t}) => (
 );
 
 /* =========================================================
-   4 KATMANLAR — Truva, Efes, bugün
+   4 DİĞERLERİ — Efes ve adsız şehir de gömülür; "Onlardan sonra…" yeni yerleşimler ovalarda
    ========================================================= */
-const katmanState = (t: number): WS => {
-	const h2 = fade(t, 2.3, 4.75, 0.3);
-	const h3 = ip(t, [4.85, 5.15], [0, 1]);
-	const hm = Math.max(h2, h3);
-	return {
-		cam: camAt(t, [
-			[0, 2980, 0.92, 1115],
-			[2.0, 2420, 0.78, 1115],
-			[2.2, 2420, 0.78, 1115],
-			[2.8, 2380, 0.98, 1115],
-			[4.75, 2380, 0.98, 1115],
-			[5.4, 1990, 0.98, 1115],
-			[7.4, 1970, 1.02, 1115],
-		]),
-		cover: [1, 1, ip(t, [0.4, 0.85], [0, 1]), ip(t, [1.1, 1.55], [0, 1])],
-		build: [1, 1, ip(t, [0.15, 0.55], [0, 1]), ip(t, [0.85, 1.25], [0, 1]), ip(t, [1.5, 2.0], [0, 1], (x) => x)],
-		hl: [0, 0, h2, h3, 0],
-		dim: [0.3 * hm, 0.3 * hm, 0.3 * h3, 0.3 * h2, 0.3 * hm],
-		flash: [0, 0, Math.max(pulse(t, 0.55) * 0.6, pulse(t, 2.3)), Math.max(pulse(t, 1.25) * 0.6, pulse(t, 4.85)), pulse(t, 2.0) * 0.6],
-	};
-};
-export const Katman: React.FC<{t: number}> = ({t}) => <World {...katmanState(t)} />;
+const digerState = (t: number): WS => ({
+	cam: camAt(t, [
+		[0, 660, 2220, 1.15, 1115],
+		[1.2, 2000, 2230, 0.9, 1150],
+		[1.8, 2000, 2230, 0.9, 1150],
+		[2.9, 3400, 2230, 0.9, 1150],
+		[3.2, 3400, 2230, 0.9, 1150],
+		[4.4, 2700, 2250, 0.8, 1300],
+		[5.3, 2700, 2250, 0.8, 1300],
+		[6.0, 1300, 2250, 0.8, 1300],
+		[6.7, 1300, 2250, 0.8, 1300],
+		[7.3, -100, 2250, 0.8, 1300],
+		[8.4, -40, 2250, 0.82, 1300],
+	]),
+	cover: [1, ip(t, [1.0, 1.9], [0, 1]), ip(t, [2.3, 3.2], [0, 1])],
+	build: [1, 1, 1, ip(t, [4.6, 5.2], [0, 1], (x) => x), ip(t, [6.0, 6.6], [0, 1]), ip(t, [7.25, 7.95], [0, 1], (x) => x)],
+	flash: [0, pulse(t, 1.9) * 0.7, pulse(t, 3.2) * 0.7],
+});
+export const Diger: React.FC<{t: number}> = ({t}) => <World {...digerState(t)} />;
 
+/* =========================================================
+   5 GEZENLER — önce kazı (Efes tepesi açılır), sonra yüzey: bilet, flaşlar, soru
+   ========================================================= */
+const KAZI = score.gezKazi;
+const kaziState = (t: number): WS => ({
+	cam: camAt(t, [
+		[0, 2000, 2240, 1.1, 1150],
+		[2.6, 2000, 2230, 1.2, 1150],
+	]),
+	cover: [1, ip(t, [0.4, 2.2], [1, 0.04]), 1],
+	build: [1, 1, 1, 1, 1, 1],
+	dust: ip(t, [0.3, 0.6], [0, 1]) * ip(t, [2.0, 2.4], [1, 0]),
+});
 /* =========================================================
    5 GEZENLER — Efes, bilet, flaşlar; soru ile donma, yerin altına iniş
    ========================================================= */
@@ -277,7 +307,7 @@ const Person: React.FC<{x: number; c: string; h: number; t: number; shot: number
 		</g>
 	);
 };
-export const Gez: React.FC<{t: number}> = ({t}) => {
+const GezSurface: React.FC<{t: number}> = ({t}) => {
 	const frozen = t >= FREEZE;
 	const gray = Math.min(ip(t, [FREEZE, FREEZE + 0.25], [0, 1]), ip(t, [5.6, 6.4], [1, 0]));
 	const down = ip(t, [5.35, 6.8], [0, 1000], Easing.in(Easing.cubic));
@@ -348,33 +378,45 @@ export const Gez: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
+export const Gez: React.FC<{t: number}> = ({t}) =>
+	t < KAZI ? (
+		<>
+			<World {...kaziState(t)} t={t} />
+			<Svg>
+				<rect width={W} height={H} fill="#FFFFFF" opacity={ip(t, [KAZI - 0.25, KAZI], [0, 1])} />
+			</Svg>
+		</>
+	) : (
+		<>
+			<GezSurface t={t - KAZI} />
+			<Svg>
+				<rect width={W} height={H} fill="#FFFFFF" opacity={ip(t - KAZI, [0, 0.3], [1, 0])} />
+			</Svg>
+		</>
+	);
+
 /* =========================================================
-   6 ÂYET — meal üstte, kesit altta
+   6 ÂYET — meal üstte, panorama altta
    ========================================================= */
 const AYET_SY = 1370;
 const T_KIRIP = MT[5];
-const RELIGHT = [0, MT[10], MT[11], MT[12], MT[13]];
-const ayetState = (t: number): WS => {
-	const dim = [0, 1, 2, 3, 4].map((k) => {
-		const d = ip(t, [T_KIRIP + (4 - k) * 0.1, T_KIRIP + 0.45 + (4 - k) * 0.1], [0, 0.62]);
-		return k === 0 ? d : d * ip(t, [RELIGHT[k], RELIGHT[k] + 0.3], [1, 0]);
-	});
-	return {
-		cam: camAt(t, [
-			[0, 2420, 0.55, AYET_SY],
-			[5.0, 2420, 0.55, AYET_SY],
-			[6.1, 3230, 0.95, AYET_SY],
-			[8.1, 3230, 0.95, AYET_SY],
-			[9.8, 1640, 0.75, AYET_SY],
-			[11.4, 1620, 0.76, AYET_SY],
-		]),
-		cover: [1, 1, 1, 1],
-		build: [1, 1, 1, 1, 1],
-		dim,
-		flash: [0, 1, 2, 3, 4].map((k) => (k === 0 ? 0 : pulse(t, RELIGHT[k], 0.15, 0.6) * 0.8)),
-		shake: t > T_KIRIP && t < T_KIRIP + 0.6 ? Math.sin(t * 90) * 10 * ip(t, [T_KIRIP, T_KIRIP + 0.6], [1, 0]) : 0,
-	};
-};
+const RISE = [MT[10], MT[11], MT[12]];
+const ayetState = (t: number): WS => ({
+	cam: camAt(t, [
+		[0, 1700, 2250, 0.3, AYET_SY],
+		[3.6, 1700, 2250, 0.3, AYET_SY],
+		[4.9, 3400, 2240, 0.55, AYET_SY],
+		[6.4, 600, 2240, 0.55, AYET_SY],
+		[7.6, 600, 2240, 0.55, AYET_SY],
+		[8.25, WIDE[0], WIDE[1], WIDE[2], AYET_SY],
+		[11.4, WIDE[0], WIDE[1], WIDE[2] + 0.01, AYET_SY],
+	]),
+	cover: [1, 1, 1],
+	build: [1, 1, 1, ...RISE.map((r, i) => ip(t, [r - 0.05, r + 0.5], [0, 1], i === 2 ? (x: number) => x : Easing.inOut(Easing.cubic)))],
+	dim: [0, 1, 2].map((k) => ip(t, [T_KIRIP + (2 - k) * 0.12, T_KIRIP + 0.45 + (2 - k) * 0.12], [0, 0.62])),
+	pflash: RISE.map((r) => pulse(t, r + 0.3, 0.15, 0.6) * 0.8),
+	shake: t > T_KIRIP && t < T_KIRIP + 0.6 ? Math.sin(t * 90) * 10 * ip(t, [T_KIRIP, T_KIRIP + 0.6], [1, 0]) : 0,
+});
 const GRAINS = new Array(60).fill(0).map((_, i) => ({x: random('gx' + i) * W, d: random('gd' + i) * 0.5, v: 700 + random('gv' + i) * 600, s: 4 + random('gs' + i) * 7}));
 const Grains: React.FC<{t: number}> = ({t}) => (
 	<Svg>
@@ -454,19 +496,17 @@ export const Ayet: React.FC<{t: number}> = ({t}) => (
 );
 
 /* =========================================================
-   7 SESSİZLİK — en alttaki T sütun, "?" tabelası
+   7 SESSİZLİK — Göbekli Tepe'nin içindeki T sütun, "?" tabelası
    ========================================================= */
-const PLATE_W: [number, number] = [565, 3428];
 const sessizState = (t: number): WS => {
-	const a = ayetState(len('ayet'));
 	const q = ip(t, [0.9, 1.45], [0, 1]);
 	return {
-		...a,
+		...ayetState(len('ayet')),
 		shake: 0,
-		flash: Z5,
+		pflash: Z3,
 		cam: camAt(t, [
-			[0, 1620, 0.76, AYET_SY],
-			[1.35, 3265, 1.45, 1000],
+			[0, WIDE[0], WIDE[1], WIDE[2] + 0.01, AYET_SY],
+			[1.35, 600, 2265, 1.45, 1000],
 		]),
 		extra: q > 0 ? <NamePlate x={PLATE_W[0]} y={PLATE_W[1]} s={0.6} o={q} glow={q * 0.8} /> : null,
 	};
@@ -483,16 +523,15 @@ export const Sessiz: React.FC<{t: number}> = ({t}) => {
 };
 
 /* =========================================================
-   8 KAPANIŞ — kamera yükselir, sütun ve bugünün şehri aynı karede; Devam edecek… + logo
+   8 KAPANIŞ — geri çekilme: gömülü Göbekli Tepe ve bugünün şehri yan yana; Devam edecek… + logo
    ========================================================= */
 const DEVAM_TXT = 'Devam edecek…';
 export const End: React.FC<{t: number}> = ({t}) => {
-	const base = sessizState(len('sessiz'));
 	const st: WS = {
-		...base,
+		...sessizState(len('sessiz')),
 		cam: camAt(t, [
-			[0.2, 3265, 1.45, 1000],
-			[3.4, 2420, 0.78, 1130],
+			[0.2, 600, 2265, 1.45, 1000],
+			[3.4, 250, 2240, 0.82, 1200],
 		]),
 		extra: <NamePlate x={PLATE_W[0]} y={PLATE_W[1]} s={0.6} glow={0.8} />,
 	};
