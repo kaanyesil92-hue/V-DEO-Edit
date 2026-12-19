@@ -1,11 +1,12 @@
 """Enbiyâ 11 · Toprağın altındakiler (kurgu v3): zamanlama -> src/score.json.
 Akış: Merak (kanca) → Toprak altı → Yeni topluluklar → İbret → Âyet → Devam edecek.
 Kayıtlı ses: meal ve "Devam edecek" (../enbiya-11/audio/kanca1.mp3, Diyanet meali okunuşu).
-Ekrandaki diğer cümleler henüz seslendirilmedi (pending)."""
+Anlatım: audio/vo/vo_all.mp3 (ElevenLabs, "Cem - Deep documentary narrator", eleven_v4); kelime zamanları
+audio/vo/vo_all-words.json. Kayıt cümle cümle kesilip sahnelere yerleştirilir (VO listesi)."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 
-ORDER = [('hook', 4.0), ('gomulu', 9.6), ('yeni', 4.8), ('ibret', 9.6), ('ayet', 13.0), ('end', 4.6)]
+ORDER = [('hook', 4.9), ('gomulu', 9.6), ('yeni', 4.8), ('ibret', 9.6), ('ayet', 13.0), ('end', 4.6)]
 sc = {}; t = 0.0
 for k, d in ORDER:
     sc[k] = [round(t, 3), round(t + d, 3)]; t += d
@@ -19,10 +20,27 @@ CH = [
     ('K2', 48.50, 49.55, 48.64, 49.26, A('end', 1.0)),
 ]
 vo = [{'name': n, 'a': a, 'b': b, 'at': round(say - (w0 - a), 3)} for n, a, b, w0, w1, say in CH]
+# anlatım: ad, kesim [a,b], kayıttaki ilk kelime, videoda ilk kelime anı
+VO = [
+    ('N1', 0.00, 4.75, 0.00, A('hook', 0.12)),     # Piramitlerden … kayboldu.
+    ('N2', 4.85, 7.20, 4.96, A('gomulu', 0.35)),   # Göbekli Tepe toprağın altında kaldı.
+    ('N3', 7.30, 9.70, 7.44, A('gomulu', 2.7)),    # Sonra Efes de …
+    ('N4', 9.80, 10.74, 9.92, A('gomulu', 4.95)),  # Truva…
+    ('N5', 10.74, 11.78, 10.76, A('gomulu', 6.0)), # Çatalhöyük…
+    ('N6', 11.78, 12.66, 11.80, A('gomulu', 7.1)), # Pompei…
+    ('N7', 12.66, 13.60, 12.68, A('gomulu', 8.3)), # ve diğerleri…
+    ('N8', 13.60, 15.25, 13.72, A('yeni', 0.3)),   # Bu topluluklar gitti…
+    ('N9', 15.25, 16.80, 15.32, A('yeni', 2.1)),   # yerlerine yenileri geldi.
+    ('N10', 16.85, 19.58, 16.96, A('ibret', 0.3)), # Buraları geziyoruz, fotoğraf çekiyoruz…
+    ('N11', 19.58, 22.28, 19.64, A('ibret', 3.6)), # ama aslında … ibret almalıydık.
+    ('N12', 22.28, 24.76, 22.32, A('ibret', 6.95)),# Nice medeniyet …
+]
+VO_FILE = 'audio/vo/vo_all.mp3'
+vo += [{'name': n, 'a': a, 'b': b, 'at': round(say - (w0 - a), 3), 'file': VO_FILE} for n, a, b, w0, say in VO]
 
 # ekrandaki cümleler (yerel zamanlar). kind: big (büyük ifade), label (yer adı). Kanca yazısı Hook sahnesinin içinde.
 def cap(k, t0, t1, text, kind='big', **kw):
-    return {'t0': A(k, t0), 't1': A(k, t1), 'text': text, 'kind': kind, 'pending': True, **kw}
+    return {'t0': A(k, t0), 't1': A(k, t1), 'text': text, 'kind': kind, **kw}
 caps = [
     cap('gomulu', 0.25, 2.25, 'Göbekli Tepe *toprağın altında* kaldı.'),
     cap('gomulu', 2.6, 4.65, 'Sonra Efes de *toprağın altında* kaldı.'),
@@ -34,7 +52,7 @@ caps = [
     cap('yeni', 2.05, 4.65, '…yerlerine *yenileri* geldi.'),
     cap('ibret', 0.25, 3.25, 'Buraları geziyoruz, *fotoğraf* çekiyoruz…'),
     cap('ibret', 3.55, 6.65, '…ama aslında buralardan *ibret* almalıydık.'),
-    cap('ibret', 7.55, 9.45, '*Nice medeniyet* toprağın altında kaldı…'),
+    cap('ibret', 6.95, 9.5, '*Nice medeniyet* toprağın altında kaldı…'),
 ]
 hook = {'kicker': 'GÖBEKLİ TEPE', 'l1': ['Piramitlerden', '7.000 yıl önce', 'yapıldı…'], 'l2': 'sonra toprağın altında kayboldu.'}
 
@@ -48,7 +66,7 @@ meal_ref_t = round(MEAL_SAY + (45.84 - 39.30) + 0.3, 3)
 E = lambda k, x, kind, **kw: {'t': A(k, x), 'k': kind, **kw}
 sfx = [
     E('hook', 0.0, 'deep'), E('hook', 0.0, 'whoosh'), E('hook', 0.45, 'shimmer'),
-    E('hook', 1.7, 'thud'), E('hook', 1.85, 'rumble'), E('hook', 1.9, 'soil', len=1.7),
+    E('hook', 2.75, 'thud'), E('hook', 2.9, 'rumble'), E('hook', 2.95, 'soil', len=1.7),
     E('gomulu', 0.5, 'soil', len=1.6), E('gomulu', 2.4, 'whoosh'), E('gomulu', 2.9, 'soil', len=1.6),
     E('gomulu', 4.75, 'whoosh'), E('gomulu', 5.1, 'soil', len=0.7),
     E('gomulu', 5.85, 'whoosh'), E('gomulu', 6.2, 'soil', len=0.7),
@@ -56,7 +74,7 @@ sfx = [
     E('gomulu', 8.1, 'whoosh'), E('gomulu', 8.3, 'ting'),
     E('yeni', 0.05, 'whoosh'), E('yeni', 1.45, 'shimmer'),
     *[E('ibret', x, 'shutter') for x in (1.3, 1.5, 1.75, 2.0, 2.15, 2.55, 2.7, 3.0)],
-    E('ibret', 6.7, 'deep'), E('ibret', 7.5, 'rumble'),
+    E('ibret', 6.7, 'deep'), E('ibret', 7.9, 'rumble'),
     E('end', 1.85, 'bell'),
 ]
 mus = {'tenseEnd': A('yeni', 0.3), 'hush': [A('ibret', 3.4), A('ibret', 4.2)]}

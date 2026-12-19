@@ -59,16 +59,16 @@ export const Kinetic: React.FC<{t: number; text: string; t0: number; step?: numb
 };
 
 /* =========================================================
-   1 MERAK (0–4 sn) — altın saat, Göbekli Tepe'nin merkez dikilitaşı yakın plan;
+   1 MERAK (0–4,9 sn) — altın saat, Göbekli Tepe'nin merkez dikilitaşı yakın plan;
    yazı ilk karede; toprak alttan yükselip örter
    ========================================================= */
-const L2_T = 1.7;
+const L2_T = 2.75; // anlatımda "sonra" (score: N1)
 const GB_SUN = {x: 250, y: 1000};
 export const Hook: React.FC<{t: number}> = ({t}) => {
-	const z = kf(t, [[0, 1.14], [0.7, 1.02], [4, 1.07]], Easing.out(Easing.cubic));
-	const cam: Cam = {x: kf(t, [[0, 26], [4, -14]]), y: kf(t, [[0, 40], [4, -30]]), z, py: 1100};
+	const z = kf(t, [[0, 1.14], [0.7, 1.02], [4.9, 1.08]], Easing.out(Easing.cubic));
+	const cam: Cam = {x: kf(t, [[0, 26], [4.9, -18]]), y: kf(t, [[0, 40], [4.9, -36]]), z, py: 1100};
 	const shake = t > L2_T && t < L2_T + 0.6 ? (random('hs' + Math.floor(t * 30)) - 0.5) * 30 * ip(t, [L2_T, L2_T + 0.6], [1, 0]) : 0;
-	const soilTop = ip(t, [1.9, 3.6], [H + 40, 760], Easing.inOut(Easing.quad));
+	const soilTop = ip(t, [2.95, 4.5], [H + 40, 760], Easing.inOut(Easing.quad));
 	const hk = score.hook;
 	return (
 		<>
@@ -78,8 +78,8 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 				<Layer name="gb_hero" cam={cam} d={1} />
 				<Layer name="gb_front" cam={cam} d={1.5} blur={9} />
 				<Dust t={t} o={0.9} />
-				<SoilRise t={t} top={soilTop} seed={3} active={ip(t, [1.9, 2.2], [0, 1]) * ip(t, [3.5, 3.9], [1, 0.3])} />
-				<FallingGrains t={t} o={ip(t, [1.9, 2.3], [0, 0.8]) * ip(t, [3.3, 3.7], [1, 0])} />
+				<SoilRise t={t} top={soilTop} seed={3} active={ip(t, [2.95, 3.25], [0, 1]) * ip(t, [4.4, 4.8], [1, 0.3])} />
+				<FallingGrains t={t} o={ip(t, [2.95, 3.35], [0, 0.8]) * ip(t, [4.2, 4.6], [1, 0])} />
 				<Grade />
 			</div>
 			<div style={{position: 'absolute', left: 40, right: 40, top: 200, textAlign: 'center', transform: `translate(${shake}px,0)`}}>
@@ -105,7 +105,7 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 					sonra <span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 90, color: '#FFD27A', textShadow: glowGold}}>toprağın altında</span> kayboldu.
 				</div>
 			</div>
-			<Cover color={C.cream} o={ip(t, [3.65, 4.0], [0, 1])} />
+			<Cover color={C.cream} o={ip(t, [4.55, 4.9], [0, 1])} />
 		</>
 	);
 };

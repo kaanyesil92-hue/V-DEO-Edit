@@ -201,11 +201,24 @@ bed = mus + sfx * 0.75
 
 # ---------- VOICE ----------
 import subprocess
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, '..', S['voFile']), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
-                     capture_output=True, check=True).stdout
-src = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+def load(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, '..', path), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+SRC = {}
+def source(path):
+    if path not in SRC:
+        x = load(path)
+        if path != S['voFile']:  # yeni kayıtları eski kaydın ortalama seviyesine eşitle
+            ref = SRC.get(S['voFile'])
+            if ref is None: ref = SRC[S['voFile']] = load(S['voFile'])
+            r = lambda y: np.sqrt(np.mean(y[np.abs(y) > 0.02] ** 2))
+            x = x * (r(ref) / r(x))
+        SRC[path] = x
+    return SRC[path]
 voice = np.zeros(N); duck = np.zeros(N)
 for c in S['vo']:
+    src = source(c.get('file', S['voFile']))
     i0, i1 = int(c['a'] * SR), min(len(src), int(c['b'] * SR))
     seg = src[i0:i1].copy(); L = len(seg); f = int(0.015 * SR)
     seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
@@ -222,7 +235,7 @@ kn = int(0.2 * SR); duck = np.convolve(duck, np.ones(kn) / kn, mode='same')
 act = np.abs(voice) > 1e-4
 vrms = np.sqrt(np.mean(voice[act] ** 2)); voice *= 0.12 / vrms
 brms = np.sqrt(np.mean(bed ** 2)) + 1e-9
-bed *= (0.12 * 10 ** (-13 / 20)) / brms          # bed ~13 dB under voice (çoğu cümle henüz kayıtsız)
+bed *= (0.12 * 10 ** (-13 / 20)) / brms          # bed ~13 dB under voice
 bed *= 1 - 0.45 * duck                             # extra duck while speaking
 mix = voice + bed
 mix /= max(1.0, np.abs(mix).max() / 0.95)
