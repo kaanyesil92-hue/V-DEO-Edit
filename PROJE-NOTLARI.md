@@ -89,7 +89,9 @@ gönderi açıklamasına kaynak notu ("bk. İsrâ 15, Şuarâ 208") eklenmesi ö
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
 Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
 
-### Enbiyâ 11 – Toprağın altındakiler – KURGU v3 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v3.mp4, 45,6 sn)
+### Enbiyâ 11 – Toprağın altındakiler – KURGU v3.1 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v3-1.mp4, 45,6 sn; v3 önceki hâli)
+- v3.1: izleyici puanı (7,3/10) sonrası düzeltmeler: kanca ilk kareden, büyük yapılar, doğan güneş, derin iniş, ortalanmış âyet.
+  Gönderi açıklamasına Efes notu önerildi (SENARYO-v3.md).
 - Akış: Merak (0–4 sn) → Toprak altı (Göbekli Tepe, Efes, Truva, Çatalhöyük, Pompei, "ve diğerleri…") → Yeni topluluklar
   (ayrı karede gökdelenler, antik yerlerle aynı karede değil) → İbret (gezenler, selfie, fotoğraf) → Âyet (sade, yavaş) → Devam edecek + logo.
 - Âyet 21/11 Arapça metni ve Diyanet meali acikkuran.com/21/11 sayfasından birebir alındı. Arapça Amiri yazı tipiyle.
