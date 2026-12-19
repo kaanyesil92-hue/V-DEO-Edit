@@ -99,7 +99,7 @@
    "pending": true
   },
   {
-   "t0": 25.35,
+   "t0": 25.95,
    "t1": 27.85,
    "text": "Nice medeniyet toprağın altında kaldı…",
    "kind": "big",
@@ -195,7 +195,7 @@
    "k": "whoosh"
   },
   {
-   "t": 15.6,
+   "t": 15.05,
    "k": "shimmer"
   },
   {
@@ -227,8 +227,12 @@
    "k": "shutter"
   },
   {
-   "t": 25.25,
+   "t": 25.1,
    "k": "deep"
+  },
+  {
+   "t": 25.9,
+   "k": "rumble"
   },
   {
    "t": 42.85,

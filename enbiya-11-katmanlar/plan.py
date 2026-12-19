@@ -34,7 +34,7 @@ caps = [
     cap('yeni', 2.05, 4.65, '…yerlerine yenileri geldi.'),
     cap('ibret', 0.25, 3.25, 'Buraları geziyoruz, fotoğraf çekiyoruz…'),
     cap('ibret', 3.55, 6.65, '…ama aslında buralardan ibret almalıydık.'),
-    cap('ibret', 6.95, 9.45, 'Nice medeniyet toprağın altında kaldı…'),
+    cap('ibret', 7.55, 9.45, 'Nice medeniyet toprağın altında kaldı…'),
 ]
 hook = {'kicker': 'GÖBEKLİ TEPE', 'l1': ['Piramitlerden', '7.000 yıl önce', 'yapıldı…'], 'l2': 'sonra toprağın altında kayboldu.'}
 
@@ -54,10 +54,10 @@ sfx = [
     E('gomulu', 5.85, 'whoosh'), E('gomulu', 6.2, 'soil', len=0.7),
     E('gomulu', 6.95, 'whoosh'), E('gomulu', 7.3, 'soil', len=0.7),
     E('gomulu', 8.1, 'whoosh'), E('gomulu', 8.3, 'ting'),
-    E('yeni', 0.05, 'whoosh'), E('yeni', 2.0, 'shimmer'),
+    E('yeni', 0.05, 'whoosh'), E('yeni', 1.45, 'shimmer'),
     E('ibret', 0.35, 'turn'), E('ibret', 0.9, 'shutter'), E('ibret', 1.25, 'shutter'), E('ibret', 1.5, 'shutter'),
     E('ibret', 2.1, 'shutter'), E('ibret', 2.55, 'shutter'), E('ibret', 3.0, 'shutter'),
-    E('ibret', 6.85, 'deep'),
+    E('ibret', 6.7, 'deep'), E('ibret', 7.5, 'rumble'),
     E('end', 1.85, 'bell'),
 ]
 mus = {'tenseEnd': A('yeni', 0.3), 'hush': [A('ibret', 3.4), A('ibret', 4.2)]}

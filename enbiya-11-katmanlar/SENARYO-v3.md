@@ -1,4 +1,11 @@
-# Enbiyâ 11 – "Toprağın altındakiler" – KURGU v3
+# Enbiyâ 11 – "Toprağın altındakiler" – KURGU v3.1
+
+v3.1 düzeltmeleri (izleyici puanından sonra):
+- Kanca yazısı ilk kareden görünür; "sonra **toprağın altında** kayboldu." büyük punto, altın vurgulu, sarsıntılı.
+- Toprak altı: zemin yukarı alındı, yapılar ~%25 büyüdü; "ve diğerleri" tepeleri büyüdü.
+- Yeni topluluklar: boş gök yerine doğan güneş ve kuşlar; gökdelenler 1,45 sn'de yükselmeye başlar.
+- İbret: kamera daha derine iner; gömülü T sütunlar büyük ve belirgin; "Nice medeniyet…" yazısı iniş bitince gelir.
+- Âyet: boş açılış kaldırıldı, blok ekranın ortasına indi, Arapça 82 px.
 
 Süre: 45,6 sn · 9:16 · Video: `assets/video/enbiya-11-topragin-altindakiler-v3.mp4`
 
@@ -56,6 +63,12 @@ Krem zemin, yavaş açılış.
   6. Buraları geziyoruz, fotoğraf çekiyoruz… ama aslında buralardan ibret almalıydık.
   7. Nice medeniyet toprağın altında kaldı…
 - Arapça tilavet kaydı yok; gelirse âyet sahnesi kaydın süresine uzatılacak.
+
+## Gönderi açıklaması için not (Efes)
+Video yerleri "helak edildi" diye nitelemiyor; yine de âyetle yan yana gelmeleri böyle okunabilir.
+Efes Ashab-ı Kehf ile anılır ve limanın dolmasıyla terk edilmiştir. Öneri:
+"Videodaki antik kentler, geçmiş toplulukların izine örnek olarak gösterilmiştir; her birinin hangi sebeple
+terk edildiğini ya da yıkıldığını söylemiyoruz. Âyet genel bir ibret çağrısıdır."
 
 ## Doğrulanacak bilgiler
 Göbekli Tepe – piramit farkı (~7.000 yıl), Pompei'nin kül altında kalması (MS 79), Truva ve Çatalhöyük gösterimleri.

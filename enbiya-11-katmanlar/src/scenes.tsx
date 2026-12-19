@@ -32,10 +32,9 @@ const Cover: React.FC<{color: string; o: number}> = ({color, o}) => (o > 0 ? <re
    1 MERAK (0–4 sn) — gece, dev T sütun; büyük cümle; sarsıntı; toprak yükselir
    ========================================================= */
 const STARS = new Array(46).fill(0).map((_, i) => ({x: random('sx' + i) * W, y: 40 + random('sy' + i) * 1100, r: 1.5 + random('sr' + i) * 2.5, p: random('sp' + i) * 6}));
-const L1_T = [0.15, 0.5, 0.85];
 const L2_T = 1.7;
 export const Hook: React.FC<{t: number}> = ({t}) => {
-	const zoom = kf(t, [[0, 1.6], [0.5, 1.0], [4, 1.06]], Easing.out(Easing.cubic));
+	const zoom = kf(t, [[0, 1.2], [0.5, 1.0], [4, 1.06]], Easing.out(Easing.cubic));
 	const shake = t > L2_T && t < L2_T + 0.6 ? (random('hs' + Math.floor(t * 30)) - 0.5) * 34 * ip(t, [L2_T, L2_T + 0.6], [1, 0]) : 0;
 	const soil = ip(t, [1.9, 3.6], [0, 1]);
 	const soilTop = 1920 - soil * 1160;
@@ -75,10 +74,10 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 				</g>
 			</Svg>
 			<div style={{position: 'absolute', left: 50, right: 50, top: 190, textAlign: 'center', fontFamily: FONT, transform: `translate(${shake}px,0)`}}>
-				<div style={{fontWeight: 800, fontSize: 40, letterSpacing: 8, color: C.gold2, opacity: ip(t, [0.05, 0.35], [0, 1]), textShadow: shadow}}>{hk.kicker}</div>
+				<div style={{fontWeight: 800, fontSize: 40, letterSpacing: 8, color: C.gold2, opacity: 1, textShadow: shadow}}>{hk.kicker}</div>
 				<div style={{fontWeight: 900, fontSize: 84, lineHeight: 1.12, color: C.cream, marginTop: 18, textShadow: shadow}}>
 					{hk.l1.map((w, i) => {
-						const p = t > L1_T[i] ? pop(t, L1_T[i], 0.3) : 0;
+						const p = 1;
 						return (
 							<span key={i} style={{display: 'inline-block', margin: '0 12px', opacity: Math.min(1, p), transform: `scale(${0.6 + 0.4 * p})`, color: i === 1 ? C.gold2 : C.cream}}>
 								{w}
@@ -89,16 +88,18 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 				<div
 					style={{
 						fontWeight: 900,
-						fontSize: 66,
-						lineHeight: 1.15,
+						fontSize: 84,
+						lineHeight: 1.12,
 						color: C.cream,
-						marginTop: 26,
-						opacity: ip(t, [L2_T, L2_T + 0.2], [0, 1]),
-						transform: `scale(${t > L2_T ? 0.7 + 0.3 * pop(t, L2_T, 0.35) : 0.7})`,
+						marginTop: 30,
+						opacity: ip(t, [L2_T, L2_T + 0.12], [0, 1]),
+						transform: `scale(${t > L2_T ? 1.5 - 0.5 * Math.min(1, pop(t, L2_T, 0.3)) : 1.5})`,
 						textShadow: shadow,
 					}}
 				>
-					{hk.l2}
+					<span>sonra </span>
+					<span style={{color: C.gold2}}>toprağın altında</span>
+					<span> kayboldu.</span>
 				</div>
 			</div>
 			<Svg>
@@ -111,14 +112,14 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 /* =========================================================
    2 TOPRAK ALTI — her yer kendi karesinde; toprak (Pompeii'de kül) aşağıdan yükselir
    ========================================================= */
-const G = 1500;
+const G = 1430;
 type Shot = {t0: number; t1: number; c: [number, number]; node: React.ReactNode; h: number; soil: string; ash?: boolean; whip?: boolean};
 const SHOTS: Shot[] = [
-	{t0: 0, t1: 2.4, c: [0.55, 2.15], h: 430, soil: '#A98962', node: <g transform={`translate(540,${G}) scale(1.3)`}><GobekliRing b={1} /></g>},
-	{t0: 2.4, t1: 4.75, c: [2.95, 4.5], h: 545, soil: '#A98962', node: <g transform={`translate(540,${G}) scale(1.6)`}><Facade b={1} /></g>},
-	{t0: 4.75, t1: 5.85, c: [5.05, 5.8], h: 440, soil: '#A98962', whip: true, node: <g transform={`translate(540,${G}) scale(1.35)`}><Truva b={1} /></g>},
-	{t0: 5.85, t1: 6.95, c: [6.15, 6.9], h: 300, soil: '#A98962', whip: true, node: <g transform={`translate(540,${G}) scale(1.4)`}><Catal /></g>},
-	{t0: 6.95, t1: 8.05, c: [7.2, 8.0], h: 390, soil: '#8E8A86', ash: true, whip: true, node: <g transform={`translate(540,${G}) scale(1.5)`}><Pompei /></g>},
+	{t0: 0, t1: 2.4, c: [0.55, 2.15], h: 560, soil: '#A98962', node: <g transform={`translate(540,${G}) scale(1.7)`}><GobekliRing b={1} /></g>},
+	{t0: 2.4, t1: 4.75, c: [2.95, 4.5], h: 700, soil: '#A98962', node: <g transform={`translate(540,${G}) scale(2.05)`}><Facade b={1} /></g>},
+	{t0: 4.75, t1: 5.85, c: [5.05, 5.8], h: 510, soil: '#A98962', whip: true, node: <g transform={`translate(540,${G}) scale(1.55)`}><Truva b={1} /></g>},
+	{t0: 5.85, t1: 6.95, c: [6.15, 6.9], h: 380, soil: '#A98962', whip: true, node: <g transform={`translate(540,${G}) scale(1.75)`}><Catal /></g>},
+	{t0: 6.95, t1: 8.05, c: [7.2, 8.0], h: 480, soil: '#8E8A86', ash: true, whip: true, node: <g transform={`translate(540,${G}) scale(1.85)`}><Pompei /></g>},
 ];
 const ASH = new Array(70).fill(0).map((_, i) => ({x: random('ax' + i) * W, d: random('ad' + i), v: 260 + random('av' + i) * 260, s: 3 + random('as' + i) * 5}));
 const Vesuv: React.FC<{lt: number}> = ({lt}) => (
@@ -160,7 +161,7 @@ const ShotView: React.FC<{s: Shot; t: number}> = ({s, t}) => {
 		</g>
 	);
 };
-const MOUNDS = new Array(7).fill(0).map((_, i) => ({x: 90 + i * 150, w: 120 + (i % 3) * 25, h: 70 + ((i * 37) % 50), k: i % 4}));
+const MOUNDS = new Array(6).fill(0).map((_, i) => ({x: 95 + i * 178, w: 165 + (i % 3) * 30, h: 105 + ((i * 37) % 60), k: i % 4}));
 const Mounds: React.FC<{lt: number}> = ({lt}) => {
 	const z = ip(lt, [0, 1.6], [1.15, 1.0]);
 	return (
@@ -171,7 +172,7 @@ const Mounds: React.FC<{lt: number}> = ({lt}) => {
 			{MOUNDS.map((m, i) => (
 				<g key={i}>
 					<g opacity={0.35} transform={`translate(${m.x},${G})`}>
-						{m.k === 0 ? <TPillar x={0} y={0} s={0.22} /> : m.k === 1 ? <rect x={-30} y={-50} width={60} height={50} fill={C.mud} /> : m.k === 2 ? <rect x={-6} y={-60} width={12} height={60} fill={C.marble} /> : <rect x={-40} y={-30} width={80} height={30} fill="#A59372" />}
+						{m.k === 0 ? <TPillar x={0} y={0} s={0.32} /> : m.k === 1 ? <rect x={-30} y={-50} width={60} height={50} fill={C.mud} /> : m.k === 2 ? <rect x={-6} y={-60} width={12} height={60} fill={C.marble} /> : <rect x={-40} y={-30} width={80} height={30} fill="#A59372" />}
 					</g>
 					<path d={`M${m.x - m.w / 2},${G} Q${m.x},${G - m.h * 2} ${m.x + m.w / 2},${G} Z`} fill="#A98962" opacity={0.9} />
 					<path d={`M${m.x - m.w / 2},${G} Q${m.x},${G - m.h * 2} ${m.x + m.w / 2},${G}`} fill="none" stroke="#7FA35A" strokeWidth={6} />
@@ -253,8 +254,17 @@ export const Yeni: React.FC<{t: number}> = ({t}) => {
 			</defs>
 			<rect width={W} height={H} fill="url(#ysky)" />
 			<g transform={`translate(0,${tilt})`}>
+				{/* yeni gün: güneş ufuktan yükselir, kuşlar geçer */}
+				<circle cx={760} cy={ip(t, [0, 3.2], [GY + 40, GY - 820], Easing.out(Easing.cubic))} r={110} fill="#F6D58A" opacity={0.9} />
+				<circle cx={760} cy={ip(t, [0, 3.2], [GY + 40, GY - 820], Easing.out(Easing.cubic))} r={190} fill="#F6D58A" opacity={0.18} />
+				{[0, 1, 2, 3, 4].map((b) => {
+					const bx = -120 + (t * 260 + b * 70) % 1400;
+					const by = 760 + b * 38 + Math.sin(t * 3 + b) * 10;
+					const f = Math.sin(t * 14 + b * 1.7) * 12;
+					return <path key={b} d={`M${bx - 26},${by - f} Q${bx - 12},${by - 14} ${bx},${by} Q${bx + 12},${by - 14} ${bx + 26},${by - f}`} stroke="#4E5E66" strokeWidth={5} fill="none" strokeLinecap="round" />;
+				})}
 				{TOWERS.map((tw, i) => {
-					const g = ip(t, [2.0 + i * 0.13, 2.75 + i * 0.13], [0, 1], Easing.out(Easing.cubic));
+					const g = ip(t, [1.45 + i * 0.1, 2.15 + i * 0.1], [0, 1], Easing.out(Easing.cubic));
 					if (g <= 0) return null;
 					const h = tw.h * g;
 					const rows = Math.floor(h / 46);
@@ -320,7 +330,7 @@ const Person: React.FC<{x: number; c: string; h: number; t: number; shot: number
 const IbretInner: React.FC<{t: number}> = ({t}) => {
 	const frozen = t >= FREEZE;
 	const gray = 0.75 * Math.min(ip(t, [FREEZE, FREEZE + 0.6], [0, 1]), ip(t, [7.6, 8.4], [1, 0]));
-	const down = ip(t, [6.9, 9.0], [0, 1050]);
+	const down = ip(t, [6.7, 8.4], [0, 1800], Easing.inOut(Easing.cubic));
 	const ticket = t > 0.35 ? pop(t, 0.35, 0.4) * ip(t, [1.7, 2.0], [1, 0]) : 0;
 	const turn = ip(t, [0.35, 0.7], [0, 90]);
 	const flashAll = Math.max(...PEOPLE.map((p) => pulse(t, p.shot, 0.04, 0.3))) * (frozen ? 0 : 1);
@@ -349,14 +359,15 @@ const IbretInner: React.FC<{t: number}> = ({t}) => {
 					<g transform="translate(540,1318) scale(1.85)">
 						<Facade b={1} />
 					</g>
-					<rect y={1920} width={W} height={1200} fill="url(#gsoil)" />
+					<rect y={1920} width={W} height={1900} fill="url(#gsoil)" />
 					{[2100, 2320, 2560].map((y) => (
 						<rect key={y} x={0} y={y} width={W} height={6} fill="#5E4A36" opacity={0.4} />
 					))}
-					<g opacity={0.45}>
-						<TPillar x={300} y={2860} s={1.0} />
-						<TPillar x={540} y={2860} s={1.1} />
-						<TPillar x={780} y={2860} s={1.0} />
+					<ellipse cx={540} cy={3000} rx={520} ry={300} fill="#C9A97C" opacity={0.35 * ip(t, [7.6, 8.8], [0, 1])} />
+					<g opacity={ip(t, [7.4, 8.6], [0.45, 0.85])}>
+						<TPillar x={250} y={3200} s={1.55} />
+						<TPillar x={540} y={3200} s={1.8} />
+						<TPillar x={830} y={3200} s={1.55} />
 					</g>
 					<g transform={`translate(150,1640)`}>
 						<rect x={-60} y={-120} width={22} height={170} fill="#7C858C" />
@@ -406,25 +417,25 @@ export const Ibret: React.FC<{t: number}> = ({t}) => (
    ========================================================= */
 const AR_LINES = ['وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً', 'وَأَنشَأْنَا بَعْدَهَا قَوْمًا آخَرِينَ'];
 const AFS = 54;
-const AR_FS = 74;
+const AR_FS = 82;
 const ALH = 78;
-const AY0 = 830;
+const AY0 = 960;
 const AyetBody: React.FC<{t: number}> = ({t}) => {
 	let idx = 0;
 	return (
 		<>
-			<div style={{position: 'absolute', left: 80, right: 80, top: 340, textAlign: 'center', opacity: ip(t, [0.4, 1.5], [0, 1])}}>
+			<div style={{position: 'absolute', left: 80, right: 80, top: 450, textAlign: 'center', opacity: ip(t, [0, 0.9], [0.25, 1])}}>
 				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 34, letterSpacing: 6, color: C.gold}}>ENBİYÂ SÛRESİ · 11. ÂYET</div>
 				<div style={{width: 160, height: 4, background: C.gold, margin: '16px auto 0', borderRadius: 2}} />
 			</div>
-			<div style={{position: 'absolute', left: 60, right: 60, top: 450, textAlign: 'center', direction: 'rtl', fontFamily: 'Amiri, serif', fontSize: AR_FS, lineHeight: '128px', color: C.green}}>
+			<div style={{position: 'absolute', left: 60, right: 60, top: 560, textAlign: 'center', direction: 'rtl', fontFamily: 'Amiri, serif', fontSize: AR_FS, lineHeight: '140px', color: C.green}}>
 				{AR_LINES.map((l, i) => (
-					<div key={i} style={{opacity: ip(t, [1.0 + i * 0.7, 2.2 + i * 0.7], [0, 1])}}>
+					<div key={i} style={{opacity: ip(t, [0.3 + i * 0.8, 1.6 + i * 0.8], [0, 1])}}>
 						{l}
 					</div>
 				))}
 			</div>
-			<div style={{position: 'absolute', left: 340, right: 340, top: 770, height: 2, background: C.gold2, opacity: ip(t, [2.4, 3.2], [0, 0.6])}} />
+			<div style={{position: 'absolute', left: 340, right: 340, top: 900, height: 2, background: C.gold2, opacity: ip(t, [2.2, 3.0], [0, 0.6])}} />
 			{MEAL_LINES.map((ln, li) => (
 				<div key={li} style={{position: 'absolute', left: 50, right: 50, top: AY0 + li * ALH, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: AFS, lineHeight: `${ALH}px`, color: C.green}}>
 					{ln.map((w, wi) => {
