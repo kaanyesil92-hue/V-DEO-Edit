@@ -7,3 +7,4 @@ dist
 out
 audio/mix.wav
 public/layers/
+__pycache__/
