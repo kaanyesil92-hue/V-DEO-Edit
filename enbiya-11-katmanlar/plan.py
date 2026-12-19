@@ -24,17 +24,17 @@ vo = [{'name': n, 'a': a, 'b': b, 'at': round(say - (w0 - a), 3)} for n, a, b, w
 def cap(k, t0, t1, text, kind='big', **kw):
     return {'t0': A(k, t0), 't1': A(k, t1), 'text': text, 'kind': kind, 'pending': True, **kw}
 caps = [
-    cap('gomulu', 0.25, 2.25, 'Göbekli Tepe toprağın altında kaldı.'),
-    cap('gomulu', 2.6, 4.65, 'Sonra Efes de toprağın altında kaldı.'),
+    cap('gomulu', 0.25, 2.25, 'Göbekli Tepe *toprağın altında* kaldı.'),
+    cap('gomulu', 2.6, 4.65, 'Sonra Efes de *toprağın altında* kaldı.'),
     cap('gomulu', 4.85, 5.85, 'TRUVA', 'label'),
     cap('gomulu', 5.95, 6.95, 'ÇATALHÖYÜK', 'label'),
     cap('gomulu', 7.05, 8.05, 'POMPEİ', 'label'),
-    cap('gomulu', 8.25, 9.5, 've diğerleri…'),
-    cap('yeni', 0.25, 1.95, 'Bu topluluklar gitti…'),
-    cap('yeni', 2.05, 4.65, '…yerlerine yenileri geldi.'),
-    cap('ibret', 0.25, 3.25, 'Buraları geziyoruz, fotoğraf çekiyoruz…'),
-    cap('ibret', 3.55, 6.65, '…ama aslında buralardan ibret almalıydık.'),
-    cap('ibret', 7.55, 9.45, 'Nice medeniyet toprağın altında kaldı…'),
+    cap('gomulu', 8.25, 9.5, 've *diğerleri…*'),
+    cap('yeni', 0.25, 1.95, 'Bu topluluklar *gitti…*'),
+    cap('yeni', 2.05, 4.65, '…yerlerine *yenileri* geldi.'),
+    cap('ibret', 0.25, 3.25, 'Buraları geziyoruz, *fotoğraf* çekiyoruz…'),
+    cap('ibret', 3.55, 6.65, '…ama aslında buralardan *ibret* almalıydık.'),
+    cap('ibret', 7.55, 9.45, '*Nice medeniyet* toprağın altında kaldı…'),
 ]
 hook = {'kicker': 'GÖBEKLİ TEPE', 'l1': ['Piramitlerden', '7.000 yıl önce', 'yapıldı…'], 'l2': 'sonra toprağın altında kayboldu.'}
 
@@ -55,8 +55,7 @@ sfx = [
     E('gomulu', 6.95, 'whoosh'), E('gomulu', 7.3, 'soil', len=0.7),
     E('gomulu', 8.1, 'whoosh'), E('gomulu', 8.3, 'ting'),
     E('yeni', 0.05, 'whoosh'), E('yeni', 1.45, 'shimmer'),
-    E('ibret', 0.35, 'turn'), E('ibret', 0.9, 'shutter'), E('ibret', 1.25, 'shutter'), E('ibret', 1.5, 'shutter'),
-    E('ibret', 2.1, 'shutter'), E('ibret', 2.55, 'shutter'), E('ibret', 3.0, 'shutter'),
+    *[E('ibret', x, 'shutter') for x in (1.3, 1.5, 1.75, 2.0, 2.15, 2.55, 2.7, 3.0)],
     E('ibret', 6.7, 'deep'), E('ibret', 7.5, 'rumble'),
     E('end', 1.85, 'bell'),
 ]

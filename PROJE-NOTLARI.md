@@ -21,6 +21,12 @@ Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
 - Her yaşa uygun, sade, yumuşak ve davet edici dil; kitabi terim yok.
 - Ekranda aynı anda tek ana nesne; kalabalık yok. Sert kesme yok, sabit kare yok.
 - İlk 3 saniyede merak kancası. Sonda "devam edecek…" + logo (numara yok, "1/3" gibi).
+- **Sıradan "âyeti okuyup geçen" video yok.** Her video bir hikâye ya da merak ekseniyle ilerler; âyet, hikâyenin cevabı/doruğu olarak gelir.
+- **İlk 3 saniye kanca kuralı her videoda denetlenir.** İzleyici gözüyle puanlamada ilk madde: 0–3 sn kaydırmayı durduruyor mu? (ilk karede yazı var mı, tek büyük merak cümlesi, güçlü görüntü/hareket).
+- Görsel kalite: basit/karikatür çizim yok. Gerçekçi, dokulu, katmanlı (paralaks) sahneler; altın saat ışığı, toz/ışık hüzmesi gibi atmosfer.
+- Referans videolar (kullanıcı arada gönderir): kareleri incelenir, yalnızca teknik/anlatım fikri alınır; tasarım, logo, ad kopyalanmaz.
+  2026-12: (1) gerçek doğa makro görüntüleri + ince zarif yazı, anahtar kelimede altın parıltı; (2) tek renkli kuşbakışı dünya + ekranda ilerleyen parlak ışık çizgisi;
+  (3) karaoke tarzı kelime kelime büyük altyazı, anahtar kelime vurgulu; (4) detaya yakınlaşma + daire içine alma vurgusu; serif + sans karışık başlık.
 - Ses: -14 LUFS; konuşma sırasında müzik kısılır. Seslendirme ElevenLabs (kanca dosyaları).
 - Logo: EnbiyAnaliz-logo-v2.png (yeni logo).
 
@@ -88,6 +94,11 @@ geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik." (Enbiyâ,
 gönderi açıklamasına kaynak notu ("bk. İsrâ 15, Şuarâ 208") eklenmesi önerildi.
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
 Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
+
+### Enbiyâ 11 – Toprağın altındakiler – GÖRSEL v4 (gerçekçi) ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v4.mp4, 45,6 sn)
+- Kurgu v3.1 aynı; görseller baştan: Python ile boyanmış dokulu katmanlar (`enbiya-11-katmanlar/paint/`, çıktı public/layers, git'te yok),
+  paralaks + dron kamerası, altın saat, ışık hüzmesi, toz, toprak/kül tanecikleri, giyimli turistler, kinetik altyazı. Ayrıntı: SENARYO-v3.md.
+- Gerçek fotoğraf (Wikimedia vb.) bu ortamda ağdan kapalı; istenirse izin verilen bir kaynaktan eklenebilir.
 
 ### Enbiyâ 11 – Toprağın altındakiler – KURGU v3.1 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v3-1.mp4, 45,6 sn; v3 önceki hâli)
 - v3.1: izleyici puanı (7,3/10) sonrası düzeltmeler: kanca ilk kareden, büyük yapılar, doğan güneş, derin iniş, ortalanmış âyet.

@@ -5,10 +5,12 @@ import '@fontsource/montserrat/latin-ext-800.css';
 import '@fontsource/montserrat/latin-900.css';
 import '@fontsource/montserrat/latin-ext-900.css';
 import '@fontsource/amiri/arabic-400.css';
+import '@fontsource/playfair-display/latin-ext-700-italic.css';
+import '@fontsource/playfair-display/latin-700-italic.css';
 import React from 'react';
 import {AbsoluteFill, Easing, Sequence, continueRender, delayRender, useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, FONT, fade, ip} from './lib';
-import {Ayet, End, Gomulu, Hook, Ibret, Yeni} from './scenes';
+import {C, ip} from './lib';
+import {Ayet, End, Gomulu, Hook, Ibret, Kinetic, SERIF, Yeni} from './scenes';
 import score from './score.json';
 
 const fontHandle = delayRender('fonts');
@@ -17,6 +19,7 @@ Promise.all([
 	document.fonts.load('900 50px Montserrat', 'İŞĞÜÇÖ'),
 	document.fonts.load('700 50px Montserrat'),
 	document.fonts.load('400 60px Amiri', 'وَكَمْ قَصَمْنَا'),
+	document.fonts.load('italic 700 60px "Playfair Display"', 'İŞĞÜÇÖıâ'),
 ]).then(() => continueRender(fontHandle));
 
 const useT = () => {
@@ -42,19 +45,20 @@ const Captions: React.FC = () => {
 	const t = useT();
 	const cap = (score.captions as Cap[]).find((c) => t >= c.t0 && t <= c.t1);
 	if (!cap) return null;
-	const o = fade(t, cap.t0, cap.t1, 0.25);
-	const glow = '0 0 22px rgba(250,244,228,0.95), 0 0 44px rgba(250,244,228,0.85)';
+	const o = ip(t, [cap.t1 - 0.25, cap.t1], [1, 0]);
 	if (cap.kind === 'label') {
-		const p = ip(t, [cap.t0, cap.t0 + 0.22], [0, 1], Easing.out(Easing.back(2)));
+		const p = ip(t, [cap.t0, cap.t0 + 0.4], [0, 1], Easing.out(Easing.cubic));
 		return (
-			<div style={{position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', opacity: o, transform: `scale(${0.7 + 0.3 * p})`}}>
-				<span style={{fontFamily: FONT, fontWeight: 900, fontSize: 112, letterSpacing: 10, color: C.green, textShadow: glow}}>{cap.text}</span>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', opacity: o * p}}>
+				<div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 118, letterSpacing: 4 + 10 * p, color: '#FFF3DC', textShadow: '0 0 26px rgba(255,190,90,0.6), 0 4px 18px rgba(0,0,0,0.6)', filter: `blur(${(1 - p) * 10}px)`}}>{cap.text}</div>
+				<div style={{width: 260 * p, height: 3, background: '#FFD27A', margin: '10px auto 0', boxShadow: '0 0 12px rgba(255,200,100,0.8)'}} />
 			</div>
 		);
 	}
 	return (
-		<div style={{position: 'absolute', left: 50, right: 50, top: 280, textAlign: 'center', opacity: o, transform: `translateY(${(1 - ip(t, [cap.t0, cap.t0 + 0.35], [0, 1])) * 18}px)`}}>
-			<span style={{display: 'inline-block', fontFamily: FONT, fontWeight: 900, fontSize: 64, lineHeight: 1.2, color: C.green, background: 'rgba(250,244,228,0.86)', padding: '20px 34px', borderRadius: 28, boxShadow: '0 10px 30px rgba(0,0,0,0.12)'}}>{cap.text}</span>
+		<div style={{position: 'absolute', left: 40, right: 40, top: 250, opacity: o}}>
+			<div style={{position: 'absolute', left: -40, right: -40, top: -120, height: 460, background: 'radial-gradient(ellipse at center, rgba(10,6,2,0.42), rgba(10,6,2,0) 68%)'}} />
+			<Kinetic t={t} text={cap.text} t0={cap.t0} size={70} style={{position: 'relative'}} />
 		</div>
 	);
 };

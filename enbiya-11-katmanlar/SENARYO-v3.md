@@ -1,4 +1,19 @@
-# Enbiyâ 11 – "Toprağın altındakiler" – KURGU v3.1
+# Enbiyâ 11 – "Toprağın altındakiler" – KURGU v3.1 · GÖRSEL v4 (gerçekçi)
+
+Görsel v4 (kullanıcının "gerçekçilik" talimatıyla):
+- Tüm sahneler Python ile boyanmış dokulu katmanlardan (paint/), 4–6 katmanlı paralaks ve yavaş dron kamerası.
+- Altın saat ışığı, ışık hüzmeleri, havada toz zerreleri, renk düzeltme + vinyet.
+- Göbekli Tepe: moloz taş duvarlı dairesel yapı, T dikilitaşlar (tilki, yaban domuzu, akbaba, yılan kabartmaları),
+  merkez dikilitaşta kollar, eller, kemer ve tilki postu (yakın plan); kurak Şanlıurfa tepeleri.
+- Efes: Celsus Kütüphanesi (iki kat, sütun çiftleri, Korint başlıkları, diş sıralı saçaklık, üçgen/yay alınlıklar,
+  heykel nişleri, 9 basamak), yamaçta Büyük Tiyatro, mermer döşeli Kuretler Caddesi ve iki yanında kırık sütunlar.
+- Truva (Hisarlık, eğimli sur + kule + rampa), Çatalhöyük (çatıdan girişli kerpiç evler, merdivenler), Pompei (Jüpiter tapınağı, forum, Vezüv dumanı, kül).
+- Toprak örtüsü: düzensiz yüzey, sıçrayan tanecikler, rüzgârla savrulan toz, yukarıdan düşen taneler; Pompei'de kül.
+- "ve diğerleri": höyükler arasında ilerleyen ışık çizgisi.
+- Yeni topluluklar: zaman akışı (gece→şafak→gündüz, hızlı bulutlar, bulut gölgeleri, dönen kule gölgeleri), cam gökdelenler.
+- İbret: orantılı, giyimli turistler (arkadan; şapkalı, başörtülü, çocuk, sırt çantalı), yürüyüp durma, telefon ekranında Celsus, flaş.
+- Yazılar: kelime kelime beliren kinetik altyazı; vurgulu kelimeler serif-italik altın parıltılı (referans videolardan teknik).
+- Gerçek fotoğraf kullanılmadı: Wikimedia gibi kaynaklar bu ortamın ağ izninde kapalı; her şey özgün çizim.
 
 v3.1 düzeltmeleri (izleyici puanından sonra):
 - Kanca yazısı ilk kareden görünür; "sonra **toprağın altında** kayboldu." büyük punto, altın vurgulu, sarsıntılı.

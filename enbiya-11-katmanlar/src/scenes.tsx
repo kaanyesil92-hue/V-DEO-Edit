@@ -1,415 +1,402 @@
 import React from 'react';
 import {Easing, Img, random, staticFile} from 'remotion';
-import {
-	BigPillar,
-	C,
-	Catal,
-	ECHO_IDX,
-	FONT,
-	Facade,
-	GobekliRing,
-	H,
-	MEAL_LINES,
-	Pompei,
-	Pyramid,
-	Svg,
-	TPillar,
-	Truva,
-	W,
-	echoStyle,
-	ip,
-	kf,
-	pop,
-	pulse,
-} from './lib';
+import {C, ECHO_IDX, FONT, H, MEAL_LINES, Svg, W, echoStyle, ip, kf} from './lib';
+import {Cam, Dust, FallingGrains, Grade, GodRays, Layer, OX, OY, Plume, SoilRise, Stack, Tourist, TouristDefs, TouristFig} from './real';
 import score from './score.json';
+import towers from './towers.json';
 
 const MT: number[] = score.mealTimes;
 const len = (k: keyof typeof score.scenes) => score.scenes[k][1] - score.scenes[k][0];
-const Cover: React.FC<{color: string; o: number}> = ({color, o}) => (o > 0 ? <rect width={W} height={H} fill={color} opacity={o} /> : null);
+const Cover: React.FC<{color: string; o: number}> = ({color, o}) => (o > 0 ? <div style={{position: 'absolute', inset: 0, background: color, opacity: o}} /> : null);
+export const SERIF = '"Playfair Display", serif';
+const glowGold = '0 0 18px rgba(255,196,90,0.75), 0 0 42px rgba(255,170,60,0.45), 0 3px 14px rgba(0,0,0,0.6)';
+const shadowTxt = '0 3px 16px rgba(0,0,0,0.65), 0 0 3px rgba(0,0,0,0.6)';
+
+/** kelime kelime beliren yazı: *vurgu* kelimeleri serif-italik altın parıltılı */
+export const Kinetic: React.FC<{t: number; text: string; t0: number; step?: number; size?: number; color?: string; style?: React.CSSProperties}> = ({t, text, t0, step = 0.09, size = 72, color = C.cream, style}) => {
+	const toks: {w: string; em: boolean}[] = [];
+	let em = false;
+	text.split(' ').forEach((raw) => {
+		let w = raw;
+		const st = w.startsWith('*');
+		if (st) {
+			em = true;
+			w = w.slice(1);
+		}
+		const en = w.includes('*');
+		w = w.replace('*', '');
+		toks.push({w, em});
+		if (en) em = false;
+	});
+	return (
+		<div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.18, color, ...style}}>
+			{toks.map((tk, i) => {
+				const a = t0 + i * step;
+				const p = ip(t, [a, a + 0.32], [0, 1], Easing.out(Easing.cubic));
+				return (
+					<span
+						key={i}
+						style={{
+							display: 'inline-block',
+							margin: '0 0.16em',
+							opacity: p,
+							transform: `translateY(${(1 - p) * 22}px) scale(${0.92 + 0.08 * p})`,
+							filter: p < 1 ? `blur(${(1 - p) * 8}px)` : undefined,
+							fontFamily: tk.em ? SERIF : undefined,
+							fontStyle: tk.em ? 'italic' : undefined,
+							fontWeight: tk.em ? 700 : undefined,
+							fontSize: tk.em ? size * 1.12 : undefined,
+							color: tk.em ? '#FFD27A' : undefined,
+							textShadow: tk.em ? glowGold : shadowTxt,
+						}}
+					>
+						{tk.w}
+					</span>
+				);
+			})}
+		</div>
+	);
+};
 
 /* =========================================================
-   1 MERAK (0–4 sn) — gece, dev T sütun; büyük cümle; sarsıntı; toprak yükselir
+   1 MERAK (0–4 sn) — altın saat, Göbekli Tepe'nin merkez dikilitaşı yakın plan;
+   yazı ilk karede; toprak alttan yükselip örter
    ========================================================= */
-const STARS = new Array(46).fill(0).map((_, i) => ({x: random('sx' + i) * W, y: 40 + random('sy' + i) * 1100, r: 1.5 + random('sr' + i) * 2.5, p: random('sp' + i) * 6}));
 const L2_T = 1.7;
+const GB_SUN = {x: 250, y: 1000};
 export const Hook: React.FC<{t: number}> = ({t}) => {
-	const zoom = kf(t, [[0, 1.2], [0.5, 1.0], [4, 1.06]], Easing.out(Easing.cubic));
-	const shake = t > L2_T && t < L2_T + 0.6 ? (random('hs' + Math.floor(t * 30)) - 0.5) * 34 * ip(t, [L2_T, L2_T + 0.6], [1, 0]) : 0;
-	const soil = ip(t, [1.9, 3.6], [0, 1]);
-	const soilTop = 1920 - soil * 1160;
+	const z = kf(t, [[0, 1.14], [0.7, 1.02], [4, 1.07]], Easing.out(Easing.cubic));
+	const cam: Cam = {x: kf(t, [[0, 26], [4, -14]]), y: kf(t, [[0, 40], [4, -30]]), z, py: 1100};
+	const shake = t > L2_T && t < L2_T + 0.6 ? (random('hs' + Math.floor(t * 30)) - 0.5) * 30 * ip(t, [L2_T, L2_T + 0.6], [1, 0]) : 0;
+	const soilTop = ip(t, [1.9, 3.6], [H + 40, 760], Easing.inOut(Easing.quad));
 	const hk = score.hook;
-	const shadow = '0 4px 18px rgba(0,0,0,0.65), 0 0 2px rgba(0,0,0,0.8)';
 	return (
 		<>
-			<Svg>
-				<defs>
-					<linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
-						<stop offset="0" stopColor="#0B1B29" />
-						<stop offset="0.6" stopColor="#1D3546" />
-						<stop offset="1" stopColor="#4A4A44" />
-					</linearGradient>
-				</defs>
-				<g transform={`translate(${shake},${shake * 0.4})`}>
-					<rect x={-40} y={-40} width={W + 80} height={H + 80} fill="url(#hsky)" />
-					{STARS.map((s, i) => (
-						<circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#F4EAD2" opacity={0.35 + 0.35 * Math.sin(t * 2 + s.p)} />
-					))}
-					<g transform={`translate(540,1430) scale(${zoom}) translate(-540,-1430) translate(0,280)`}>
-						<path d="M-40,1420 Q260,1300 540,1350 T1120,1330 L1120,2300 L-40,2300 Z" fill="#1B2E3B" />
-						<Pyramid x={880} y={1390} s={0.85} o={ip(t, [0.45, 0.7], [0, 0.9])} />
-						<BigPillar />
-						<rect x={-200} y={-400} width={W + 400} height={H + 800} fill={C.night} opacity={0.22} />
-						<path d="M-40,1600 Q300,1540 560,1570 T1120,1560 L1120,2300 L-40,2300 Z" fill="#2B271F" />
-					</g>
-					{soil > 0 ? (
-						<g>
-							<rect x={-40} y={soilTop} width={W + 80} height={H} fill="#6E553C" />
-							{[60, 150, 260].map((d) => (
-								<rect key={d} x={-40} y={soilTop + d} width={W + 80} height={6} fill="#4F3D2B" opacity={0.5} />
-							))}
-							<rect x={-40} y={soilTop - 6} width={W + 80} height={10} fill="#5E7A43" opacity={ip(soil, [0.6, 1], [0, 1])} />
-						</g>
-					) : null}
-				</g>
-			</Svg>
-			<div style={{position: 'absolute', left: 50, right: 50, top: 190, textAlign: 'center', fontFamily: FONT, transform: `translate(${shake}px,0)`}}>
-				<div style={{fontWeight: 800, fontSize: 40, letterSpacing: 8, color: C.gold2, opacity: 1, textShadow: shadow}}>{hk.kicker}</div>
-				<div style={{fontWeight: 900, fontSize: 84, lineHeight: 1.12, color: C.cream, marginTop: 18, textShadow: shadow}}>
-					{hk.l1.map((w, i) => {
-						const p = 1;
-						return (
-							<span key={i} style={{display: 'inline-block', margin: '0 12px', opacity: Math.min(1, p), transform: `scale(${0.6 + 0.4 * p})`, color: i === 1 ? C.gold2 : C.cream}}>
-								{w}
-							</span>
-						);
-					})}
+			<div style={{position: 'absolute', inset: 0, transform: `translate(${shake}px,${shake * 0.4}px)`}}>
+				<Stack layers={[['gb_sky', 0.05], ['gb_far', 0.2], ['gb_mid', 0.35], ['gb_site', 0.6, 3.5]]} cam={cam} />
+				<GodRays t={t} sx={GB_SUN.x} sy={GB_SUN.y} o={0.85} />
+				<Layer name="gb_hero" cam={cam} d={1} />
+				<Layer name="gb_front" cam={cam} d={1.5} blur={9} />
+				<Dust t={t} o={0.9} />
+				<SoilRise t={t} top={soilTop} seed={3} active={ip(t, [1.9, 2.2], [0, 1]) * ip(t, [3.5, 3.9], [1, 0.3])} />
+				<FallingGrains t={t} o={ip(t, [1.9, 2.3], [0, 0.8]) * ip(t, [3.3, 3.7], [1, 0])} />
+				<Grade />
+			</div>
+			<div style={{position: 'absolute', left: 40, right: 40, top: 200, textAlign: 'center', transform: `translate(${shake}px,0)`}}>
+				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, letterSpacing: 12, color: '#FFD27A', textShadow: shadowTxt}}>{hk.kicker}</div>
+				<div style={{fontFamily: FONT, fontWeight: 900, fontSize: 84, lineHeight: 1.12, color: C.cream, marginTop: 16, textShadow: shadowTxt}}>
+					<div>{hk.l1[0]}</div>
+					<div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 96, color: '#FFD27A', textShadow: glowGold}}>{hk.l1[1]}</div>
+					<div>{hk.l1[2]}</div>
 				</div>
 				<div
 					style={{
+						marginTop: 24,
+						opacity: ip(t, [L2_T, L2_T + 0.12], [0, 1]),
+						transform: `scale(${t > L2_T ? 1.45 - 0.45 * ip(t, [L2_T, L2_T + 0.3], [0, 1], Easing.out(Easing.back(1.6))) : 1.45})`,
+						fontFamily: FONT,
 						fontWeight: 900,
-						fontSize: 84,
+						fontSize: 78,
 						lineHeight: 1.12,
 						color: C.cream,
-						marginTop: 30,
-						opacity: ip(t, [L2_T, L2_T + 0.12], [0, 1]),
-						transform: `scale(${t > L2_T ? 1.5 - 0.5 * Math.min(1, pop(t, L2_T, 0.3)) : 1.5})`,
-						textShadow: shadow,
+						textShadow: shadowTxt,
 					}}
 				>
-					<span>sonra </span>
-					<span style={{color: C.gold2}}>toprağın altında</span>
-					<span> kayboldu.</span>
+					sonra <span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 90, color: '#FFD27A', textShadow: glowGold}}>toprağın altında</span> kayboldu.
 				</div>
 			</div>
-			<Svg>
-				<Cover color={C.cream} o={ip(t, [3.65, 4.0], [0, 1])} />
-			</Svg>
+			<Cover color={C.cream} o={ip(t, [3.65, 4.0], [0, 1])} />
 		</>
 	);
 };
 
 /* =========================================================
-   2 TOPRAK ALTI — her yer kendi karesinde; toprak (Pompeii'de kül) aşağıdan yükselir
+   2 TOPRAK ALTI — her yer kendi karesinde, dron kamerası; toprak (Pompeii'de kül) yükselir
    ========================================================= */
-const G = 1430;
-type Shot = {t0: number; t1: number; c: [number, number]; node: React.ReactNode; h: number; soil: string; ash?: boolean; whip?: boolean};
+type Shot = {t0: number; t1: number; c: [number, number]; to: number; layers: [string, number, number?][]; sun: {x: number; y: number}; ash?: boolean; whip?: boolean; mound?: number; cam: (lt: number) => Cam};
+const drone = (lt: number, dur: number, z0 = 1.0, z1 = 1.07, x0 = 0, x1 = 0, y0 = 30, y1 = -30, py = 1300): Cam => ({
+	x: ip(lt, [0, dur], [x0, x1], (k) => k),
+	y: ip(lt, [0, dur], [y0, y1], (k) => k),
+	z: ip(lt, [0, dur], [z0, z1], (k) => k),
+	py,
+});
 const SHOTS: Shot[] = [
-	{t0: 0, t1: 2.4, c: [0.55, 2.15], h: 560, soil: '#A98962', node: <g transform={`translate(540,${G}) scale(1.7)`}><GobekliRing b={1} /></g>},
-	{t0: 2.4, t1: 4.75, c: [2.95, 4.5], h: 700, soil: '#A98962', node: <g transform={`translate(540,${G}) scale(2.05)`}><Facade b={1} /></g>},
-	{t0: 4.75, t1: 5.85, c: [5.05, 5.8], h: 510, soil: '#A98962', whip: true, node: <g transform={`translate(540,${G}) scale(1.55)`}><Truva b={1} /></g>},
-	{t0: 5.85, t1: 6.95, c: [6.15, 6.9], h: 380, soil: '#A98962', whip: true, node: <g transform={`translate(540,${G}) scale(1.75)`}><Catal /></g>},
-	{t0: 6.95, t1: 8.05, c: [7.2, 8.0], h: 480, soil: '#8E8A86', ash: true, whip: true, node: <g transform={`translate(540,${G}) scale(1.85)`}><Pompei /></g>},
+	{t0: 0, t1: 2.4, c: [0.55, 2.15], to: 1030, mound: 70, sun: {x: 250, y: 1000}, layers: [['gb_sky', 0.05], ['gb_far', 0.2], ['gb_mid', 0.35], ['gb_site', 1], ['gb_front', 1.5, 7]], cam: (lt) => drone(lt, 2.4, 1.0, 1.1, 0, 0, 40, -40)},
+	{t0: 2.4, t1: 4.75, c: [2.95, 4.5], to: 800, mound: 40, sun: {x: 200, y: 1060}, layers: [['ef_sky', 0.05], ['ef_far', 0.2], ['ef_mid', 0.4], ['ef_main', 1], ['ef_cols', 1.15], ['ef_front', 1.5, 7]], cam: (lt) => drone(lt, 2.35, 1.0, 1.08, 30, -20, 20, -20)},
+	{t0: 4.75, t1: 5.85, c: [5.05, 5.8], to: 1060, sun: {x: 250, y: 1000}, whip: true, layers: [['gb_sky', 0.05], ['gb_far', 0.25], ['tr_main', 1]], cam: (lt) => drone(lt, 1.1, 1.02, 1.08, 20, -20)},
+	{t0: 5.85, t1: 6.95, c: [6.15, 6.9], to: 1150, sun: {x: 250, y: 1000}, whip: true, layers: [['gb_sky', 0.05], ['gb_far', 0.25], ['ca_main', 1]], cam: (lt) => drone(lt, 1.1, 1.02, 1.08, -20, 20)},
+	{t0: 6.95, t1: 8.05, c: [7.2, 8.0], to: 1000, ash: true, sun: {x: 200, y: 1060}, whip: true, layers: [['ef_sky', 0.05], ['po_vesuv', 0.25], ['po_main', 1]], cam: (lt) => drone(lt, 1.1, 1.02, 1.08, 10, -10)},
 ];
-const ASH = new Array(70).fill(0).map((_, i) => ({x: random('ax' + i) * W, d: random('ad' + i), v: 260 + random('av' + i) * 260, s: 3 + random('as' + i) * 5}));
-const Vesuv: React.FC<{lt: number}> = ({lt}) => (
-	<g transform={`translate(0,${G - 1380})`}>
-		<path d="M-60,1380 L260,1000 Q330,940 400,960 L470,940 Q540,960 600,1010 L1140,1380 Z" fill="#7F7468" />
-		{[0, 1, 2, 3].map((i) => (
-			<circle key={i} cx={430 + Math.sin(lt * 2 + i) * 30 + i * 20} cy={900 - i * 90 - lt * 60} r={70 + i * 30} fill="#6B6560" opacity={0.55 - i * 0.1} />
-		))}
-	</g>
-);
 const ShotView: React.FC<{s: Shot; t: number}> = ({s, t}) => {
 	const lt = t - s.t0;
-	const c = ip(t, s.c, [0, 1]);
-	const top = G - c * (s.h + 70);
-	const z = ip(lt, [0, s.t1 - s.t0], [1.06, 1.0], (x) => x);
+	const cam = s.cam(lt);
+	const c = ip(t, s.c, [0, 1], Easing.inOut(Easing.quad));
+	const top = H + 40 - c * (H + 40 - s.to);
+	const act = ip(t, [s.c[0], s.c[0] + 0.2], [0, 1]) * ip(t, [s.c[1] - 0.1, s.c[1] + 0.3], [1, 0.25]);
 	return (
-		<g transform={`translate(540,${G}) scale(${z}) translate(-540,${-G})`}>
-			<rect width={W} height={H} fill="url(#gsky2)" />
-			<path d="M-60,1330 Q240,1250 520,1300 T1140,1290 L1140,1400 L-60,1400 Z" fill="#DCC9A0" transform={`translate(0,${G - 1380})`} />
-			{s.ash ? <Vesuv lt={lt} /> : null}
-			<rect x={-60} y={G} width={W + 120} height={H} fill="#8F7050" />
-			<rect x={-60} y={G - 4} width={W + 120} height={10} fill="#7FA35A" />
-			{s.node}
-			{c > 0 ? (
-				<g>
-					<rect x={-60} y={top} width={W + 120} height={G - top + 4} fill={s.soil} opacity={0.93} />
-					{[0.25, 0.5, 0.75].map((f) => (
-						<rect key={f} x={-60} y={top + (G - top) * f} width={W + 120} height={5} fill="#000" opacity={0.08} />
-					))}
-					{s.ash ? null : <rect x={-60} y={top - 8} width={W + 120} height={10} fill="#7FA35A" opacity={ip(c, [0.7, 1], [0, 1])} />}
-				</g>
-			) : null}
-			{s.ash
-				? ASH.map((a, i) => {
-						const k = (lt * 0.9 + a.d) % 1;
-						return <rect key={i} x={a.x} y={700 + k * a.v * 2.5} width={a.s} height={a.s} fill="#5E5955" opacity={0.7 * (1 - k)} />;
-					})
-				: null}
-		</g>
+		<div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+			<Stack layers={s.layers} cam={cam} />
+			{s.ash ? (
+				<>
+					<Plume t={lt + 2} x={560 - cam.x * 0.25} y={780 - cam.y * 0.25} o={0.95} />
+					<div style={{position: 'absolute', inset: 0, background: '#3A3430', opacity: ip(lt, [0, 1.1], [0.1, 0.42]), mixBlendMode: 'multiply'}} />
+				</>
+			) : (
+				<GodRays t={t} sx={s.sun.x} sy={s.sun.y} o={0.55} />
+			)}
+			<Dust t={t} o={s.ash ? 0 : 0.6} />
+			<SoilRise t={t} top={top} seed={11 + Math.round(s.t0 * 10)} ash={s.ash} mound={(s.mound ?? 0) * c} active={act} grass={s.ash ? 0 : ip(t, [s.c[1] - 0.2, s.c[1] + 0.2], [0, 1])} />
+			<FallingGrains t={t} o={act * 0.8} ash={s.ash} wind={s.ash ? 40 : 140} />
+			<Grade />
+		</div>
 	);
 };
-const MOUNDS = new Array(6).fill(0).map((_, i) => ({x: 95 + i * 178, w: 165 + (i % 3) * 30, h: 105 + ((i * 37) % 60), k: i % 4}));
+/* "ve diğerleri": höyükler + höyükten höyüğe ilerleyen ışık çizgisi */
+const MOUND_PTS = [
+	[180, 1150],
+	[760, 1128],
+	[420, 1232],
+	[1000, 1288],
+	[90, 1408],
+	[700, 1438],
+];
 const Mounds: React.FC<{lt: number}> = ({lt}) => {
-	const z = ip(lt, [0, 1.6], [1.15, 1.0]);
+	const cam: Cam = drone(lt, 1.55, 1.0, 1.1, 0, 0, -10, -60, 1300);
+	const prog = ip(lt, [0.15, 1.4], [0, MOUND_PTS.length - 1], (k) => k);
+	const pts = MOUND_PTS.map(([x, y]) => {
+		const z = cam.z;
+		return [540 + (x - 540) * z - cam.x, 1300 + (y - 1300) * z - cam.y];
+	});
+	let d = `M${pts[0][0]},${pts[0][1]}`;
+	const n = Math.floor(prog);
+	for (let i = 1; i <= n; i++) d += ` L${pts[i][0]},${pts[i][1]}`;
+	let head = pts[0];
+	if (n < pts.length - 1) {
+		const f = prog - n;
+		head = [pts[n][0] + (pts[n + 1][0] - pts[n][0]) * f, pts[n][1] + (pts[n + 1][1] - pts[n][1]) * f];
+		d += ` L${head[0]},${head[1]}`;
+	} else head = pts[pts.length - 1];
 	return (
-		<g transform={`translate(540,${G}) scale(${z}) translate(-540,${-G})`}>
-			<rect width={W} height={H} fill="url(#gsky2)" />
-			<rect x={-60} y={G} width={W + 120} height={H} fill="#8F7050" />
-			<rect x={-60} y={G - 4} width={W + 120} height={10} fill="#7FA35A" />
-			{MOUNDS.map((m, i) => (
-				<g key={i}>
-					<g opacity={0.35} transform={`translate(${m.x},${G})`}>
-						{m.k === 0 ? <TPillar x={0} y={0} s={0.32} /> : m.k === 1 ? <rect x={-30} y={-50} width={60} height={50} fill={C.mud} /> : m.k === 2 ? <rect x={-6} y={-60} width={12} height={60} fill={C.marble} /> : <rect x={-40} y={-30} width={80} height={30} fill="#A59372" />}
-					</g>
-					<path d={`M${m.x - m.w / 2},${G} Q${m.x},${G - m.h * 2} ${m.x + m.w / 2},${G} Z`} fill="#A98962" opacity={0.9} />
-					<path d={`M${m.x - m.w / 2},${G} Q${m.x},${G - m.h * 2} ${m.x + m.w / 2},${G}`} fill="none" stroke="#7FA35A" strokeWidth={6} />
-				</g>
-			))}
-		</g>
+		<div style={{position: 'absolute', inset: 0}}>
+			<Stack layers={[['gb_sky', 0.05], ['gb_far', 0.25], ['mo_main', 1]]} cam={cam} />
+			<GodRays t={lt} sx={250} sy={1000} o={0.5} />
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+				<defs>
+					<filter id="lglow">
+						<feGaussianBlur stdDeviation={6} />
+					</filter>
+				</defs>
+				<path d={d} stroke="#FFE2A8" strokeWidth={10} fill="none" opacity={0.5} filter="url(#lglow)" />
+				<path d={d} stroke="#FFF4DC" strokeWidth={3} fill="none" opacity={0.95} />
+				{pts.slice(0, n + 1).map((p, i) => (
+					<circle key={i} cx={p[0]} cy={p[1]} r={7} fill="#FFF4DC" opacity={0.9} />
+				))}
+				<circle cx={head[0]} cy={head[1]} r={26} fill="#FFE2A8" opacity={0.6} filter="url(#lglow)" />
+				<circle cx={head[0]} cy={head[1]} r={8} fill="#FFFFFF" />
+			</svg>
+			<Dust t={lt} o={0.6} />
+			<Grade />
+		</div>
 	);
 };
 export const Gomulu: React.FC<{t: number}> = ({t}) => {
 	const i = SHOTS.findIndex((s) => t >= s.t0 && t < s.t1);
 	const cur = i >= 0 ? SHOTS[i] : null;
-	const WH = 0.16;
+	const WH = 0.18;
 	const inWhip = cur && cur.whip && t - cur.t0 < WH;
 	const p = inWhip && cur ? Easing.inOut(Easing.cubic)((t - cur.t0) / WH) : 1;
 	const prev = i > 0 ? SHOTS[i - 1] : null;
 	const last = SHOTS[SHOTS.length - 1];
 	return (
-		<Svg>
-			<defs>
-				<linearGradient id="gsky2" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#F7EDD6" />
-					<stop offset="1" stopColor="#EBD3A2" />
-				</linearGradient>
-			</defs>
+		<>
 			{cur ? (
 				<>
 					{inWhip && prev ? (
-						<g transform={`translate(${-p * W},0)`}>
+						<div style={{position: 'absolute', inset: 0, transform: `translateX(${-p * W}px)`, filter: `blur(${Math.sin(p * Math.PI) * 14}px)`}}>
 							<ShotView s={prev} t={prev.t1 - 0.01} />
-						</g>
+						</div>
 					) : null}
-					<g transform={`translate(${(1 - p) * W},0)`}>
+					<div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - p) * W}px)`, filter: inWhip ? `blur(${Math.sin(p * Math.PI) * 14}px)` : undefined}}>
 						<ShotView s={cur} t={t} />
-					</g>
-					{i === 1 && t - cur.t0 < 0.35 && prev ? (
-						<g opacity={1 - (t - cur.t0) / 0.35}>
+					</div>
+					{i === 1 && t - cur.t0 < 0.4 && prev ? (
+						<div style={{position: 'absolute', inset: 0, opacity: 1 - (t - cur.t0) / 0.4}}>
 							<ShotView s={prev} t={prev.t1 - 0.01} />
-						</g>
+						</div>
 					) : null}
 				</>
 			) : (
 				<>
 					<Mounds lt={t - last.t1} />
-					{t - last.t1 < 0.3 ? (
-						<g opacity={1 - (t - last.t1) / 0.3}>
+					{t - last.t1 < 0.35 ? (
+						<div style={{position: 'absolute', inset: 0, opacity: 1 - (t - last.t1) / 0.35}}>
 							<ShotView s={last} t={last.t1 - 0.01} />
-						</g>
+						</div>
 					) : null}
 				</>
 			)}
 			<Cover color={C.cream} o={Math.max(ip(t, [0, 0.35], [1, 0]), ip(t, [9.3, 9.6], [0, 1]))} />
-		</Svg>
+		</>
 	);
 };
 
 /* =========================================================
-   3 YENİ TOPLULUKLAR — ayrı bir şehir: gökdelenler yükselir (antik kentlerle aynı karede değil)
+   3 YENİ TOPLULUKLAR — zaman akışı (gece→şafak→gündüz, hızlı bulutlar, dönen gölgeler);
+   sonra boş ovada gökdelenler yükselir. Antik yer bu karede yok.
    ========================================================= */
-const TOWERS = [
-	{x: 90, w: 120, h: 520, c: '#7F98A8'},
-	{x: 215, w: 110, h: 760, c: '#94AEBD'},
-	{x: 330, w: 130, h: 600, c: '#6E8798'},
-	{x: 460, w: 120, h: 900, c: '#A4BCC8'},
-	{x: 590, w: 140, h: 700, c: '#7A93A4'},
-	{x: 720, w: 110, h: 820, c: '#8EA8B8'},
-	{x: 840, w: 130, h: 560, c: '#6F8899'},
-	{x: 975, w: 140, h: 680, c: '#97B0BF'},
+const mix = (a: number[], b: number[], k: number) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const SKY_KEYS: [number, number[], number[]][] = [
+	[0, [14, 22, 46], [44, 52, 86]],
+	[1.0, [58, 70, 120], [236, 150, 112]],
+	[2.0, [92, 140, 196], [246, 214, 170]],
+	[4.8, [120, 168, 214], [226, 228, 214]],
 ];
-const GY = 1560;
+const skyAt = (t: number) => {
+	let k = 0;
+	while (k < SKY_KEYS.length - 2 && t > SKY_KEYS[k + 1][0]) k++;
+	const [ta, a0, a1] = SKY_KEYS[k];
+	const [tb, b0, b1] = SKY_KEYS[k + 1];
+	const f = Math.min(1, Math.max(0, (t - ta) / (tb - ta)));
+	return [mix(a0, b0, f), mix(a1, b1, f)];
+};
+const CLOUDS = new Array(9).fill(0).map((_, i) => ({y: 180 + random('cy' + i) * 650, x: random('cx' + i) * 1600, w: 220 + random('cw' + i) * 380, v: 0.6 + random('cv' + i)}));
+const STARS = new Array(60).fill(0).map((_, i) => ({x: random('sx' + i) * W, y: random('sy' + i) * 1100, r: 1 + random('sr' + i) * 2.2}));
 export const Yeni: React.FC<{t: number}> = ({t}) => {
-	const tilt = ip(t, [0, 4.8], [0, -60], (x) => x);
+	const [top, bot] = skyAt(t);
+	const sunA = ip(t, [0.4, 4.8], [-0.15, 1.15], (k) => k);
+	const sunX = 140 + sunA * 520;
+	const sunY = 1300 - Math.sin(Math.max(0, Math.min(1, sunA)) * Math.PI * 0.55) * 900;
+	const day = ip(t, [0.3, 2.2], [0, 1]);
+	const cam: Cam = {x: 0, y: ip(t, [0, 4.8], [0, -50], (k) => k), z: ip(t, [0, 4.8], [1.0, 1.05], (k) => k), py: 1500};
+	const shAng = ip(t, [0.4, 4.8], [-60, 40], (k) => k);
 	return (
-		<Svg>
-			<defs>
-				<linearGradient id="ysky" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" stopColor="#E6EEF0" />
-					<stop offset="1" stopColor="#F6EAD0" />
-				</linearGradient>
-			</defs>
-			<rect width={W} height={H} fill="url(#ysky)" />
-			<g transform={`translate(0,${tilt})`}>
-				{/* yeni gün: güneş ufuktan yükselir, kuşlar geçer */}
-				<circle cx={760} cy={ip(t, [0, 3.2], [GY + 40, GY - 820], Easing.out(Easing.cubic))} r={110} fill="#F6D58A" opacity={0.9} />
-				<circle cx={760} cy={ip(t, [0, 3.2], [GY + 40, GY - 820], Easing.out(Easing.cubic))} r={190} fill="#F6D58A" opacity={0.18} />
-				{[0, 1, 2, 3, 4].map((b) => {
-					const bx = -120 + (t * 260 + b * 70) % 1400;
-					const by = 760 + b * 38 + Math.sin(t * 3 + b) * 10;
-					const f = Math.sin(t * 14 + b * 1.7) * 12;
-					return <path key={b} d={`M${bx - 26},${by - f} Q${bx - 12},${by - 14} ${bx},${by} Q${bx + 12},${by - 14} ${bx + 26},${by - f}`} stroke="#4E5E66" strokeWidth={5} fill="none" strokeLinecap="round" />;
-				})}
-				{TOWERS.map((tw, i) => {
+		<>
+			<div style={{position: 'absolute', inset: 0, background: `linear-gradient(rgb(${top}), rgb(${bot}) 68%)`}} />
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+				<defs>
+					<filter id="cl">
+						<feGaussianBlur stdDeviation={22} />
+					</filter>
+					<radialGradient id="sung">
+						<stop offset="0" stopColor="#FFF6DE" />
+						<stop offset="0.25" stopColor="#FFD890" stopOpacity={0.8} />
+						<stop offset="1" stopColor="#FFB060" stopOpacity={0} />
+					</radialGradient>
+				</defs>
+				{STARS.map((s, i) => (
+					<circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#FFF" opacity={(1 - day) * 0.8} />
+				))}
+				<circle cx={sunX} cy={sunY} r={260} fill="url(#sung)" opacity={0.9} />
+				<g filter="url(#cl)">
+					{CLOUDS.map((c, i) => {
+						const x = ((c.x + t * 420 * c.v) % 1900) - 400;
+						const lit = mix([60, 64, 90], [255, 246, 236], day);
+						return (
+							<g key={i} opacity={0.85}>
+								<ellipse cx={x} cy={c.y} rx={c.w / 2} ry={c.w / 7} fill={`rgb(${lit})`} />
+								<ellipse cx={x + c.w * 0.18} cy={c.y - c.w * 0.06} rx={c.w / 3.2} ry={c.w / 8} fill={`rgb(${lit})`} />
+							</g>
+						);
+					})}
+				</g>
+			</svg>
+			<div style={{position: 'absolute', inset: 0, filter: `brightness(${0.45 + 0.6 * day}) saturate(${0.7 + 0.3 * day})`}}>
+				<Layer name="yn_ground" cam={cam} d={1} />
+				{/* bulut gölgeleri ovada süzülür */}
+				<svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'multiply'}}>
+					<defs>
+						<filter id="cs">
+							<feGaussianBlur stdDeviation={40} />
+						</filter>
+					</defs>
+					<g filter="url(#cs)">
+						{CLOUDS.slice(0, 5).map((c, i) => {
+							const x = ((c.x + t * 520 * c.v) % 1900) - 400;
+							return <ellipse key={i} cx={x} cy={1420 + i * 110} rx={c.w * 0.7} ry={c.w * 0.12} fill="#3A4A3A" opacity={0.35 * day} />;
+						})}
+					</g>
+				</svg>
+				{/* kule gölgeleri (güneşle döner) */}
+				<svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'multiply'}}>
+					{(towers as {x0: number; x1: number; y0: number; y1: number}[]).map((tw, i) => {
+						const g = ip(t, [1.45 + i * 0.1, 2.15 + i * 0.1], [0, 1], Easing.out(Easing.cubic));
+						if (g <= 0) return null;
+						const L = (tw.y1 - tw.y0) * g * 0.35;
+						const a = (shAng * Math.PI) / 180;
+						const dx = Math.sin(a) * L;
+						const dy = Math.cos(a) * L * 0.25 + 20;
+						const p = (x: number, y: number) => `${540 + (x - 540) * cam.z - cam.x},${1500 + (y - 1500) * cam.z - cam.y}`;
+						return <polygon key={i} points={`${p(tw.x0, tw.y1)} ${p(tw.x1, tw.y1)} ${p(tw.x1 + dx, tw.y1 + dy)} ${p(tw.x0 + dx, tw.y1 + dy)}`} fill="#283028" opacity={0.35 * day} />;
+					})}
+				</svg>
+				{(towers as {x0: number; x1: number; y0: number; y1: number}[]).map((tw, i) => {
 					const g = ip(t, [1.45 + i * 0.1, 2.15 + i * 0.1], [0, 1], Easing.out(Easing.cubic));
 					if (g <= 0) return null;
-					const h = tw.h * g;
-					const rows = Math.floor(h / 46);
+					const h = tw.y1 - tw.y0;
+					const z = cam.z;
+					const X0 = 540 + (tw.x0 - 540) * z - cam.x;
+					const Y1 = 1500 + (tw.y1 - 1500) * z - cam.y;
 					return (
-						<g key={i}>
-							<rect x={tw.x - tw.w / 2} y={GY - h} width={tw.w} height={h} fill={tw.c} stroke="#55697A" strokeWidth={3} />
-							<rect x={tw.x + tw.w / 2 - 24} y={GY - h} width={24} height={h} fill="#000" opacity={0.08} />
-							{new Array(rows).fill(0).map((_, r) =>
-								[0, 1, 2].map((k) => <rect key={`${r}-${k}`} x={tw.x - tw.w / 2 + 12 + k * ((tw.w - 24) / 3)} y={GY - h + 16 + r * 46} width={(tw.w - 24) / 3 - 10} height={24} fill="#EEF4F6" opacity={0.7} />),
-							)}
-						</g>
+						<div key={i} style={{position: 'absolute', left: X0 - 2, top: Y1 - h * z - 4, width: (tw.x1 - tw.x0) * z + 4, height: h * z + 4, overflow: 'hidden'}}>
+							<div style={{position: 'absolute', left: -(X0 - 2), top: -(Y1 - h * z - 4) + (1 - g) * h * z, width: W, height: H}}>
+								<Layer name="yn_towers" cam={cam} d={1} />
+							</div>
+						</div>
 					);
 				})}
-				<rect x={-60} y={GY} width={W + 120} height={600} fill="#5C6168" />
-				<rect x={-60} y={GY + 120} width={W + 120} height={10} fill="#E8E2D0" opacity={0.6} strokeDasharray="40 30" />
-				<rect x={-60} y={GY + 250} width={W + 120} height={500} fill="#8F8F86" />
-			</g>
+			</div>
+			<Dust t={t} o={0.35 * day} />
+			<Grade warm={0.08} vig={0.35} />
 			<Cover color={C.cream} o={ip(t, [0, 0.4], [1, 0])} />
-		</Svg>
+		</>
 	);
 };
 
 /* =========================================================
-   4 İBRET — Efes'i gezenler: bilet, fotoğraf, selfie; "ama" ile durgunluk, yerin altına iniş
+   4 İBRET — Efes'i gezenler: yürüyüp durur, telefonları kaldırır, fotoğraf/özçekim;
+   "ama" ile kare donar ve solar; kamera yerin altına iner: gömülü dikilitaşlar
    ========================================================= */
-const PEOPLE = [
-	{x: 120, c: '#3F6E66', h: 1.0, shot: 2.1},
-	{x: 330, c: '#8A6A44', h: 1.08, shot: 0.9},
-	{x: 545, c: '#5D6B78', h: 0.96, shot: 1.25, selfie: true},
-	{x: 760, c: '#7A4E4E', h: 1.05, shot: 1.5},
-	{x: 965, c: '#4E5E3E', h: 0.98, shot: 2.55},
-];
 const FREEZE = 3.45;
-const Person: React.FC<{x: number; c: string; h: number; t: number; shot: number; frozen: boolean; selfie?: boolean}> = ({x, c, h, t, shot, frozen, selfie}) => {
-	const tt = frozen ? FREEZE : t;
-	const bob = Math.sin(tt * 2.2 + x) * 6;
-	const fl = frozen ? 0 : pulse(t, shot, 0.04, 0.25);
-	const y = 1560 + bob;
-	if (selfie) {
-		// özçekim: kişi bize dönük (yüz çizilmez), telefon önünde, havada
-		return (
-			<g transform={`translate(${x},${y}) scale(${h})`}>
-				<rect x={-78} y={30} width={156} height={420} rx={70} fill={c} />
-				<circle cx={0} cy={-20} r={58} fill={c} />
-				{fl > 0 ? <circle cx={0} cy={-20} r={90 + 60 * fl} fill="#FFFFFF" opacity={fl * 0.55} /> : null}
-				<path d="M-50,60 L-120,-150" stroke={c} strokeWidth={34} strokeLinecap="round" />
-				<rect x={-160} y={-262} width={70} height={116} rx={10} fill="#22262A" />
-				<circle cx={-140} cy={-242} r={7} fill="#5B6670" />
-			</g>
-		);
-	}
+const TOURISTS: Tourist[] = [
+	{kind: 'hat', x: 150, y: 1880, s: 0.9, shirt: '#5D6E7E', pants: '#3C3A36', walkIn: 0.7, raise: 1.25, flash: [2.15], dir: -1},
+	{kind: 'scarf', x: 355, y: 1860, s: 0.84, shirt: '#7A5A6E', pants: '#4A3A48', walkIn: 0.9, raise: 1.05, flash: [1.5, 2.7], pack: '#C9A27A', dir: -1},
+	{kind: 'child', x: 515, y: 1895, s: 0.92, shirt: '#D08A3A', pants: '#3A4660', walkIn: 1.0, raise: 1.4, flash: [2.0], pack: '#2E6E8E'},
+	{kind: 'cap', x: 700, y: 1870, s: 0.88, shirt: '#3F6E66', pants: '#2E3B4E', walkIn: 0.8, raise: 0.95, flash: [1.3, 3.0], pack: '#8E3A2E'},
+	{kind: 'selfie', x: 925, y: 1890, s: 0.9, shirt: '#8A6A44', pants: '#3E352E', walkIn: 0.6, raise: 1.1, flash: [1.75, 2.55], pack: '#5E4A6E'},
+];
+export const Ibret: React.FC<{t: number}> = ({t}) => {
+	const frozen = t >= FREEZE ? FREEZE : null;
+	const tt = Math.min(t, FREEZE);
+	const cam: Cam = {x: ip(tt, [0, FREEZE], [40, -10], (k) => k), y: 0, z: ip(tt, [0, FREEZE], [1.0, 1.05], (k) => k), py: 1500};
+	const gray = 0.8 * Math.min(ip(t, [FREEZE, FREEZE + 0.6], [0, 1]), ip(t, [7.4, 8.4], [1, 0]));
+	const down = ip(t, [6.7, 8.4], [0, 1930], Easing.inOut(Easing.cubic));
+	const flashAll = frozen !== null ? 0 : Math.max(0, ...TOURISTS.flatMap((p) => p.flash.map((f) => (t >= f && t < f + 0.2 ? 1 - (t - f) / 0.2 : 0))));
 	return (
-		<g transform={`translate(${x},${y}) scale(${h})`}>
-			<rect x={-78} y={30} width={156} height={420} rx={70} fill={c} />
-			<circle cx={0} cy={-20} r={58} fill={c} />
-			<path d="M48,60 L96,-120" stroke={c} strokeWidth={34} strokeLinecap="round" />
-			<rect x={66} y={-250} width={66} height={112} rx={10} fill="#22262A" />
-			<rect x={72} y={-243} width={54} height={96} rx={6} fill={fl > 0 ? '#FFFFFF' : '#CFD8DC'} />
-			{fl > 0 ? <circle cx={99} cy={-195} r={60 + 80 * fl} fill="#FFFFFF" opacity={fl * 0.7} /> : null}
-		</g>
-	);
-};
-const IbretInner: React.FC<{t: number}> = ({t}) => {
-	const frozen = t >= FREEZE;
-	const gray = 0.75 * Math.min(ip(t, [FREEZE, FREEZE + 0.6], [0, 1]), ip(t, [7.6, 8.4], [1, 0]));
-	const down = ip(t, [6.7, 8.4], [0, 1800], Easing.inOut(Easing.cubic));
-	const ticket = t > 0.35 ? pop(t, 0.35, 0.4) * ip(t, [1.7, 2.0], [1, 0]) : 0;
-	const turn = ip(t, [0.35, 0.7], [0, 90]);
-	const flashAll = Math.max(...PEOPLE.map((p) => pulse(t, p.shot, 0.04, 0.3))) * (frozen ? 0 : 1);
-	return (
-		<div style={{position: 'absolute', inset: 0, filter: `grayscale(${gray}) brightness(${1 - gray * 0.12})`}}>
-			<Svg>
-				<defs>
-					<linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
-						<stop offset="0" stopColor="#DCE8EA" />
-						<stop offset="1" stopColor="#F5EBD3" />
-					</linearGradient>
-					<linearGradient id="gsoil" x1="0" y1="0" x2="0" y2="1">
-						<stop offset="0" stopColor="#B08F68" />
-						<stop offset="1" stopColor="#6E553C" />
-					</linearGradient>
-				</defs>
-				<g transform={`translate(0,${-down})`}>
-					<rect width={W} height={1400} fill="url(#gsky)" />
-					<rect y={1300} width={W} height={640} fill="#D8C9A8" />
-					{[0, 1, 2, 3, 4, 5].map((i) => (
-						<line key={i} x1={0} y1={1340 + i * i * 22} x2={W} y2={1340 + i * i * 22} stroke="#BFAE88" strokeWidth={3} />
-					))}
-					{[-3, -2, -1, 0, 1, 2, 3].map((i) => (
-						<line key={i} x1={540 + i * 120} y1={1310} x2={540 + i * 420} y2={1940} stroke="#BFAE88" strokeWidth={3} />
-					))}
-					<g transform="translate(540,1318) scale(1.85)">
-						<Facade b={1} />
-					</g>
-					<rect y={1920} width={W} height={1900} fill="url(#gsoil)" />
-					{[2100, 2320, 2560].map((y) => (
-						<rect key={y} x={0} y={y} width={W} height={6} fill="#5E4A36" opacity={0.4} />
-					))}
-					<ellipse cx={540} cy={3000} rx={520} ry={300} fill="#C9A97C" opacity={0.35 * ip(t, [7.6, 8.8], [0, 1])} />
-					<g opacity={ip(t, [7.4, 8.6], [0.45, 0.85])}>
-						<TPillar x={250} y={3200} s={1.55} />
-						<TPillar x={540} y={3200} s={1.8} />
-						<TPillar x={830} y={3200} s={1.55} />
-					</g>
-					<g transform={`translate(150,1640)`}>
-						<rect x={-60} y={-120} width={22} height={170} fill="#7C858C" />
-						<rect x={38} y={-120} width={22} height={170} fill="#7C858C" />
-						<g transform={`translate(0,-70) rotate(${turn})`}>
-							{[0, 120, 240].map((a) => (
-								<rect key={a} x={-4} y={-4} width={70} height={8} rx={4} fill="#A9B1B6" transform={`rotate(${a})`} />
-							))}
-						</g>
-					</g>
-					{PEOPLE.map((p) => (
-						<Person key={p.x} {...p} t={t} frozen={frozen} />
-					))}
-				</g>
-				<rect width={W} height={H} fill="#FFFFFF" opacity={flashAll * 0.18} />
-				{ticket > 0 ? (
-					<g transform={`translate(720,1150) rotate(-8) scale(${ticket})`}>
-						<rect x={-190} y={-90} width={380} height={180} rx={18} fill={C.cream} stroke={C.gold2} strokeWidth={7} />
-						<line x1={110} y1={-80} x2={110} y2={80} stroke={C.gold} strokeWidth={3} strokeDasharray="8 8" />
-						<text x={-40} y={-12} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={44} fill={C.green}>
-							EFES
-						</text>
-						<text x={-40} y={40} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} letterSpacing={3} fill={C.gold}>
-							GİRİŞ
-						</text>
-						<circle cx={150} cy={0} r={18} fill="none" stroke={C.gold} strokeWidth={4} />
-					</g>
-				) : null}
-			</Svg>
-		</div>
-	);
-};
-
-
-export const Ibret: React.FC<{t: number}> = ({t}) => (
-	<>
-		<IbretInner t={t} />
-		<Svg>
+		<>
+			<div style={{position: 'absolute', inset: 0, filter: `grayscale(${gray}) brightness(${1 - gray * 0.15})`}}>
+				<div style={{position: 'absolute', inset: 0, transform: `translateY(${-down}px)`}}>
+					<Stack layers={[['ef_sky', 0.05], ['ef_far', 0.2], ['ef_mid', 0.4], ['ef_main', 1], ['ef_cols', 1.15]]} cam={cam} />
+					<GodRays t={tt} sx={200} sy={1060} o={0.6 * (1 - gray)} />
+					<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+						<TouristDefs colors={[]} />
+						{TOURISTS.map((p, i) => (
+							<TouristFig key={i} p={p} t={t} frozen={frozen} />
+						))}
+					</svg>
+					<Layer name="ef_front" cam={cam} d={1.5} blur={7} />
+					<div style={{position: 'absolute', left: 0, top: H, width: W, height: H, overflow: 'hidden'}}>
+						<Img src={staticFile('layers/ib_under.png')} style={{position: 'absolute', left: -OX, top: -OY, width: W + 2 * OX, height: H + 2 * OY}} />
+						<div style={{position: 'absolute', left: 140, top: 820, width: 800, height: 900, borderRadius: '50%', background: 'radial-gradient(rgba(255,214,150,0.35), rgba(255,214,150,0) 70%)', mixBlendMode: 'screen', opacity: ip(t, [7.8, 8.8], [0, 1])}} />
+					</div>
+				</div>
+				<Dust t={tt} o={0.6 * (1 - ip(t, [6.7, 7.4], [0, 1]))} />
+				<div style={{position: 'absolute', inset: 0, background: '#FFFFFF', opacity: flashAll * 0.16}} />
+				<Grade />
+			</div>
 			<Cover color={C.cream} o={Math.max(ip(t, [0, 0.4], [1, 0]), ip(t, [9.1, 9.6], [0, 1]))} />
-		</Svg>
-	</>
-);
+		</>
+	);
+};
 
 /* =========================================================
    5 ÂYET — en sade ve ağırbaşlı sahne: krem zemin, Arapça metin, Diyanet meali; yavaş
