@@ -176,25 +176,27 @@ def pad(t0, t1, chords, sec=4.0, g=0.08):
     fe = np.clip(t / 0.8, 0, 1) * np.clip((t1 - t0 - t) / 1.0, 0, 1)
     at(mus, t0, x * fe)
 sc = S['scenes']
-# gizem: düşük drone + seyrek minör akorlar (kanca → gezenler)
-a, b = 0.0, sc['gez'][1]; n = int((b - a) * SR); t = T(n)
-drone = (np.sin(2 * np.pi * note(38) * t) + 0.5 * np.sin(2 * np.pi * note(45) * t)) * 0.05 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 7))
-at(mus, a, drone * np.clip(t / 1.5, 0, 1) * np.clip((b - a - t) / 0.5, 0, 1))
-pad(0.0, sc['gez'][1], [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64], [45, 52, 57, 61]], sec=4.2, g=0.10)
-# ince melodik motif (kanca ve katmanlar)
+M = S['music']
+tt = np.arange(N) / SR
 def motif(t0, notes, step=0.55, g=0.05):
     for i, m in enumerate(notes):
-        nn = int(1.4 * SR); tt = T(nn)
-        at(mus, t0 + i * step, np.sin(2 * np.pi * note(m) * tt) * np.exp(-tt / 0.5) * g * np.clip(tt / 0.01, 0, 1))
-motif(sc['hook'][0] + 0.4, [74, 77, 81, 79])
-motif(sc['diger'][0] + 4.5, [74, 77, 81, 79, 77, 74], step=0.4)
-# âyet → son: sakin majör pad
-pad(sc['ayet'][0] - 0.2, S['duration'], [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], g=0.13)
-tt = np.arange(N) / SR
-m0, m1 = S['music']['mute']
-mus *= 1 - np.clip((tt - m0) / 0.15, 0, 1) * np.clip((m1 - tt) / 0.5, 0, 1)
-s0, s1 = sc['sessiz']  # sessizlik: müzik çok kısık
-mus *= 1 - 0.6 * np.clip((tt - s0) / 0.4, 0, 1) * np.clip((s1 + 0.3 - tt) / 0.5, 0, 1)
+        nn = int(1.4 * SR); tq = T(nn)
+        at(mus, t0 + i * step, np.sin(2 * np.pi * note(m) * tq) * np.exp(-tq / 0.5) * g * np.clip(tq / 0.01, 0, 1))
+# 1–2 merak + toprak altı: gergin, davulsuz drone + minör pad + yükselen gerilim
+a, b = 0.0, M['tenseEnd']; n = int((b - a) * SR); t = T(n)
+drone = (np.sin(2 * np.pi * note(38) * t) + 0.5 * np.sin(2 * np.pi * note(45) * t)) * 0.06 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 5))
+pulse_ = 0.75 + 0.25 * np.sin(2 * np.pi * t * 1.6) ** 2   # hafif nabız (davul değil, genlik dalgası)
+at(mus, a, drone * pulse_ * np.clip(t / 0.3, 0, 1) * np.clip((b - a - t) / 0.6, 0, 1))
+pad(0.0, M['tenseEnd'] + 0.4, [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 63], [45, 52, 57, 61]], sec=3.2, g=0.10)
+motif(0.3, [74, 77, 81, 79], step=0.45)
+# 3 yeni topluluklar: aydınlanan majör pad
+pad(sc['yeni'][0] - 0.3, sc['ibret'][0] + 0.6, [[53, 60, 65, 69], [55, 62, 67, 71]], sec=2.6, g=0.10)
+motif(sc['yeni'][0] + 2.0, [72, 76, 79, 84], step=0.35, g=0.04)
+# 4 ibret: sakin pad; "ama" ile susar, sonra düşündürücü minör
+pad(sc['ibret'][0], M['hush'][0] + 0.2, [[57, 60, 64], [53, 57, 60]], sec=2.8, g=0.10)
+pad(M['hush'][1], sc['ayet'][0] + 0.8, [[45, 52, 57, 60], [41, 48, 53, 57]], sec=3.0, g=0.10)
+# 5 âyet + son: çok yumuşak, yavaş pad
+pad(sc['ayet'][0] + 0.2, S['duration'], [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
 bed = mus + sfx * 0.75
 
 # ---------- VOICE ----------

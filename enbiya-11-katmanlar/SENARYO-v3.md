@@ -1,0 +1,61 @@
+# Enbiyâ 11 – "Toprağın altındakiler" – KURGU v3
+
+Süre: 45,6 sn · 9:16 · Video: `assets/video/enbiya-11-topragin-altindakiler-v3.mp4`
+
+Akış: Merak → Toprak altı → Yeni topluluklar → İbret → Âyet → Kapanış.
+Duygu: meraktan düşündürücü bir tona; geçişler yumuşak (krem geçiş).
+
+## 1. Merak girişi (0,0–4,0 sn)
+Gece göğü, Göbekli Tepe T sütunu yakından uzaklaşır (zoom), arkada küçük piramit.
+- Üst etiket: GÖBEKLİ TEPE
+- Ekran: "Piramitlerden / **7.000 yıl önce** / yapıldı…"
+- Ekran (hafif sarsıntı): "…sonra toprağın altında kayboldu."
+- Topraklar alttan yükselip sütunu örter.
+
+## 2. Toprak altı (4,0–13,6 sn)
+Her yapı, alttan yükselen toprakla örtülür.
+1. "Göbekli Tepe toprağın altında kaldı."
+2. "Sonra Efes de toprağın altında kaldı." (Celsus Kütüphanesi cephesi)
+3. Hızlı geçişler: TRUVA · ÇATALHÖYÜK · POMPEİ (Pompei kül ile, arkada Vezüv)
+4. "ve diğerleri…" (yan yana, içinde silik kalıntılar olan çimenli tepeler)
+
+## 3. Yeni topluluklar (13,6–18,4 sn)
+Ayrı kare, aydınlık gök: gökdelenler sırayla yükselir. Antik yer bu karede yok.
+- "Bu topluluklar gitti…"
+- "…yerlerine yenileri geldi."
+
+## 4. İbret (18,4–28,0 sn)
+Efes girişi, turnike, bilet; yüzsüz figürler telefonla fotoğraf ve selfie çeker.
+- "Buraları geziyoruz, fotoğraf çekiyoruz…"
+- (kare donar, renk solar, müzik susar)
+- "…ama aslında buralardan ibret almalıydık."
+- Kamera aşağı iner, toprağın altındaki sütunlar görünür:
+- "Nice medeniyet toprağın altında kaldı…"
+
+## 5. Âyet (28,0–41,0 sn) – en sade sahne
+Krem zemin, yavaş açılış.
+- Etiket: ENBİYÂ SÛRESİ · 11. ÂYET
+- Arapça (kaynak: acikkuran.com/21/11):
+  وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً وَأَنشَأْنَا بَعْدَهَا قَوْمًا آخَرِينَ
+- Meal (Diyanet İşleri, aynı kaynak, birebir):
+  "Biz zulmetmekte olan nice memleketleri kırıp geçirdik ve onlardan sonra başka başka toplumlar meydana getirdik."
+  ("onlardan sonra" altın renkle yavaşça vurgulanır)
+- (Enbiyâ, 21/11)
+
+## 6. Kapanış (41,0–45,6 sn)
+"Devam edecek…" + EnbiyAnaliz logosu.
+
+## Seslendirme durumu
+- Kayıtlı: meal ve "Devam edecek" (enbiya-11/audio/kanca1.mp3'ten).
+- Kaydedilecek (şimdilik yalnız yazı, tahmini süreyle):
+  1. Piramitlerden yedi bin yıl önce yapıldı… sonra toprağın altında kayboldu.
+  2. Göbekli Tepe toprağın altında kaldı.
+  3. Sonra Efes de toprağın altında kaldı.
+  4. Truva… Çatalhöyük… Pompei… ve diğerleri…
+  5. Bu topluluklar gitti… yerlerine yenileri geldi.
+  6. Buraları geziyoruz, fotoğraf çekiyoruz… ama aslında buralardan ibret almalıydık.
+  7. Nice medeniyet toprağın altında kaldı…
+- Arapça tilavet kaydı yok; gelirse âyet sahnesi kaydın süresine uzatılacak.
+
+## Doğrulanacak bilgiler
+Göbekli Tepe – piramit farkı (~7.000 yıl), Pompei'nin kül altında kalması (MS 79), Truva ve Çatalhöyük gösterimleri.

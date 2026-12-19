@@ -89,6 +89,13 @@ gönderi açıklamasına kaynak notu ("bk. İsrâ 15, Şuarâ 208") eklenmesi ö
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
 Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
 
+### Enbiyâ 11 – Toprağın altındakiler – KURGU v3 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v3.mp4, 45,6 sn)
+- Akış: Merak (0–4 sn) → Toprak altı (Göbekli Tepe, Efes, Truva, Çatalhöyük, Pompei, "ve diğerleri…") → Yeni topluluklar
+  (ayrı karede gökdelenler, antik yerlerle aynı karede değil) → İbret (gezenler, selfie, fotoğraf) → Âyet (sade, yavaş) → Devam edecek + logo.
+- Âyet 21/11 Arapça metni ve Diyanet meali acikkuran.com/21/11 sayfasından birebir alındı. Arapça Amiri yazı tipiyle.
+- Pompei kül altında kaldığı için toprak yerine gri kül ile gösterildi.
+- Senaryo: `enbiya-11-katmanlar/SENARYO-v3.md`. Önceki sürümler: v1 (katmanlar), v2 (v2.2, yan yana tepeler).
+
 ### Enbiyâ 11 – Toprağın altındakiler – SENARYO v2.2 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v2.mp4, 53,2 sn)
 - Kurgu kuralı: yeni medeniyetler eskilerin ÜSTÜNE kurulmaz. Gömülü yerler yan yana tepeler; yeni yerleşimler aralarındaki ovalarda. Truva çıkarıldı (üst üste şehir).
 - Proje: `enbiya-11-katmanlar/` (Remotion; node_modules, enbiya-11'deki kuruluma sembolik bağlantı). Senaryo: `SENARYO-v2.md` (v2.1).

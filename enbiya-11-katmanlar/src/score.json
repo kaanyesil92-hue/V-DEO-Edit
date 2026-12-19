@@ -1,313 +1,237 @@
 {
  "fps": 30,
- "duration": 53.2,
+ "duration": 45.6,
  "scenes": {
   "hook": [
    0.0,
-   5.8
+   4.0
   ],
-  "merak": [
-   5.8,
-   11.2
+  "gomulu": [
+   4.0,
+   13.6
   ],
-  "kayip": [
-   11.2,
-   15.2
+  "yeni": [
+   13.6,
+   18.4
   ],
-  "diger": [
-   15.2,
-   23.6
-  ],
-  "gez": [
-   23.6,
-   33.0
+  "ibret": [
+   18.4,
+   28.0
   ],
   "ayet": [
-   33.0,
-   44.4
-  ],
-  "sessiz": [
-   44.4,
-   46.2
+   28.0,
+   41.0
   ],
   "end": [
-   46.2,
-   53.2
+   41.0,
+   45.6
   ]
  },
  "captions": [
   {
-   "t0": 0.15,
-   "t1": 3.1,
-   "text": "Göbekli Tepe, Mısır piramitlerinden 7.000 yıl önce yapıldı…",
-   "kind": "hook",
+   "t0": 4.25,
+   "t1": 6.25,
+   "text": "Göbekli Tepe toprağın altında kaldı.",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 3.3,
-   "t1": 5.6,
-   "text": "…ama yapanların adını bile bilmiyoruz.",
+   "t0": 6.6,
+   "t1": 8.65,
+   "text": "Sonra Efes de toprağın altında kaldı.",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 6.0,
-   "t1": 8.4,
-   "text": "Tonlarca taşı dikip üstlerine hayvanlar kazıdılar.",
+   "t0": 8.85,
+   "t1": 9.85,
+   "text": "TRUVA",
+   "kind": "label",
    "pending": true
   },
   {
-   "t0": 8.6,
-   "t1": 11.0,
-   "text": "Ama geride tek bir isim bırakmadılar.",
+   "t0": 9.95,
+   "t1": 10.95,
+   "text": "ÇATALHÖYÜK",
+   "kind": "label",
    "pending": true
   },
   {
-   "t0": 11.4,
-   "t1": 13.9,
-   "text": "Sonra Göbekli Tepe toprağın altında kayboldu.",
+   "t0": 11.05,
+   "t1": 12.05,
+   "text": "POMPEİ",
+   "kind": "label",
    "pending": true
   },
   {
-   "t0": 15.4,
-   "t1": 18.2,
-   "text": "Efes de, daha nice antik şehir de toprağın altında kaldı.",
+   "t0": 12.25,
+   "t1": 13.5,
+   "text": "ve diğerleri…",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 18.4,
-   "t1": 19.4,
-   "text": "Onlar gitti…",
+   "t0": 13.85,
+   "t1": 15.55,
+   "text": "Bu topluluklar gitti…",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 19.7,
-   "t1": 23.2,
-   "text": "yeni insanlar, yeni medeniyetler geldi.",
-   "kind": "echo",
+   "t0": 15.65,
+   "t1": 18.25,
+   "text": "…yerlerine yenileri geldi.",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 23.8,
-   "t1": 26.1,
-   "text": "Binlerce yıl sonra toprağın altından yeniden çıkarıldılar.",
+   "t0": 18.65,
+   "t1": 21.65,
+   "text": "Buraları geziyoruz, fotoğraf çekiyoruz…",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 26.4,
-   "t1": 29.4,
-   "text": "Bugün bilet alıp geziyoruz, fotoğraf çekip çıkıyoruz.",
+   "t0": 21.95,
+   "t1": 25.05,
+   "text": "…ama aslında buralardan ibret almalıydık.",
+   "kind": "big",
    "pending": true
   },
   {
-   "t0": 29.6,
-   "t1": 30.75,
-   "text": "Ama hiç sormuyoruz:",
-   "pending": true
-  },
-  {
-   "t0": 30.95,
-   "t1": 32.9,
-   "text": "Bu toprakların altındakiler kimdi?",
-   "pending": true
-  },
-  {
-   "t0": 33.2,
-   "t1": 36.55,
-   "text": "Kur’an’da, adları verilmeyen nice memleket için şöyle buyrulur:",
-   "pending": true
-  },
-  {
-   "t0": 46.4,
-   "t1": 49.2,
-   "text": "Peki bu memleketlere azap geldiğinde ne yaptılar?",
-   "pending": true
-  },
-  {
-   "t0": 49.3,
-   "t1": 50.7,
-   "text": "Sonraki âyet anlatıyor…",
+   "t0": 25.35,
+   "t1": 27.85,
+   "text": "Nice medeniyet toprağın altında kaldı…",
+   "kind": "big",
    "pending": true
   }
  ],
+ "hook": {
+  "kicker": "GÖBEKLİ TEPE",
+  "l1": [
+   "Piramitlerden",
+   "7.000 yıl önce",
+   "yapıldı…"
+  ],
+  "l2": "sonra toprağın altında kayboldu."
+ },
  "sfx": [
   {
    "t": 0.0,
    "k": "deep"
   },
   {
-   "t": 1.45,
+   "t": 0.0,
+   "k": "whoosh"
+  },
+  {
+   "t": 0.45,
    "k": "shimmer"
   },
   {
-   "t": 3.12,
+   "t": 1.7,
    "k": "thud"
   },
   {
-   "t": 3.15,
-   "k": "deep"
-  },
-  {
-   "t": 6.15,
-   "k": "stone"
-  },
-  {
-   "t": 6.65,
-   "k": "stone"
-  },
-  {
-   "t": 7.15,
-   "k": "stone"
-  },
-  {
-   "t": 7.55,
-   "k": "chisel"
-  },
-  {
-   "t": 7.75,
-   "k": "chisel"
-  },
-  {
-   "t": 7.95,
-   "k": "chisel"
-  },
-  {
-   "t": 8.15,
-   "k": "chisel"
-  },
-  {
-   "t": 11.05,
-   "k": "chime"
-  },
-  {
-   "t": 11.45,
-   "k": "soil",
-   "len": 2.1
-  },
-  {
-   "t": 14.05,
-   "k": "ting"
-  },
-  {
-   "t": 15.3,
-   "k": "whoosh"
-  },
-  {
-   "t": 16.2,
-   "k": "soil",
-   "len": 0.9
-  },
-  {
-   "t": 17.1,
-   "k": "ting"
-  },
-  {
-   "t": 17.5,
-   "k": "soil",
-   "len": 0.9
-  },
-  {
-   "t": 18.35,
-   "k": "ting"
-  },
-  {
-   "t": 19.5,
-   "k": "whoosh"
-  },
-  {
-   "t": 19.7,
-   "k": "shimmer"
-  },
-  {
-   "t": 19.85,
-   "k": "knock"
-  },
-  {
-   "t": 20.05,
-   "k": "knock"
-  },
-  {
-   "t": 20.25,
-   "k": "knock"
-  },
-  {
-   "t": 21.3,
-   "k": "stone"
-  },
-  {
-   "t": 22.5,
-   "k": "knock"
-  },
-  {
-   "t": 22.75,
-   "k": "knock"
-  },
-  {
-   "t": 23.0,
-   "k": "knock"
-  },
-  {
-   "t": 24.0,
-   "k": "soil",
-   "len": 1.8
-  },
-  {
-   "t": 26.0,
-   "k": "whoosh"
-  },
-  {
-   "t": 26.55,
-   "k": "turn"
-  },
-  {
-   "t": 27.1,
-   "k": "shutter"
-  },
-  {
-   "t": 27.7,
-   "k": "shutter"
-  },
-  {
-   "t": 28.3,
-   "k": "shutter"
-  },
-  {
-   "t": 28.75,
-   "k": "shutter"
-  },
-  {
-   "t": 29.2,
-   "k": "shutter"
-  },
-  {
-   "t": 30.82,
-   "k": "deep"
-  },
-  {
-   "t": 39.17,
+   "t": 1.85,
    "k": "rumble"
   },
   {
-   "t": 41.3,
-   "k": "chime"
+   "t": 1.9,
+   "k": "soil",
+   "len": 1.7
   },
   {
-   "t": 41.76,
-   "k": "chime"
+   "t": 4.5,
+   "k": "soil",
+   "len": 1.6
   },
   {
-   "t": 42.08,
-   "k": "chime"
-  },
-  {
-   "t": 45.3,
-   "k": "shimmer"
-  },
-  {
-   "t": 46.3,
+   "t": 6.4,
    "k": "whoosh"
   },
   {
-   "t": 51.75,
+   "t": 6.9,
+   "k": "soil",
+   "len": 1.6
+  },
+  {
+   "t": 8.75,
+   "k": "whoosh"
+  },
+  {
+   "t": 9.1,
+   "k": "soil",
+   "len": 0.7
+  },
+  {
+   "t": 9.85,
+   "k": "whoosh"
+  },
+  {
+   "t": 10.2,
+   "k": "soil",
+   "len": 0.7
+  },
+  {
+   "t": 10.95,
+   "k": "whoosh"
+  },
+  {
+   "t": 11.3,
+   "k": "soil",
+   "len": 0.7
+  },
+  {
+   "t": 12.1,
+   "k": "whoosh"
+  },
+  {
+   "t": 12.3,
+   "k": "ting"
+  },
+  {
+   "t": 13.65,
+   "k": "whoosh"
+  },
+  {
+   "t": 15.6,
+   "k": "shimmer"
+  },
+  {
+   "t": 18.75,
+   "k": "turn"
+  },
+  {
+   "t": 19.3,
+   "k": "shutter"
+  },
+  {
+   "t": 19.65,
+   "k": "shutter"
+  },
+  {
+   "t": 19.9,
+   "k": "shutter"
+  },
+  {
+   "t": 20.5,
+   "k": "shutter"
+  },
+  {
+   "t": 20.95,
+   "k": "shutter"
+  },
+  {
+   "t": 21.4,
+   "k": "shutter"
+  },
+  {
+   "t": 25.25,
+   "k": "deep"
+  },
+  {
+   "t": 42.85,
    "k": "bell"
   }
  ],
@@ -316,40 +240,40 @@
    "name": "J",
    "a": 39.15,
    "b": 46.0,
-   "at": 36.75
+   "at": 31.25
   },
   {
    "name": "K2",
    "a": 48.5,
    "b": 49.55,
-   "at": 50.86
+   "at": 41.86
   }
  ],
  "voFile": "../enbiya-11/audio/kanca1.mp3",
  "mealTimes": [
-  3.9,
-  4.1,
-  4.94,
-  5.08,
-  5.4,
-  6.12,
-  6.42,
-  7.28,
-  7.34,
-  7.8,
-  8.2,
-  8.66,
-  8.98,
-  9.56,
-  9.9
+  3.4,
+  3.6,
+  4.44,
+  4.58,
+  4.9,
+  5.62,
+  5.92,
+  6.78,
+  6.84,
+  7.3,
+  7.7,
+  8.16,
+  8.48,
+  9.06,
+  9.4
  ],
- "mealRefT": 10.59,
- "mealRef": "(Enbiyâ, 11)",
+ "mealRefT": 10.24,
+ "mealRef": "(Enbiyâ, 21/11)",
  "music": {
-  "mute": [
-   30.82,
-   33.4
+  "tenseEnd": 13.9,
+  "hush": [
+   21.8,
+   22.6
   ]
- },
- "gezKazi": 2.6
+ }
 }

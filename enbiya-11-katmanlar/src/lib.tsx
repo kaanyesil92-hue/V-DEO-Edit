@@ -373,3 +373,52 @@ export const Ruins: React.FC<{b: number}> = ({b}) => {
 		</g>
 	);
 };
+
+/** Çatalhöyük: bitişik kerpiç evler, kapı yok; damdaki açıklıktan merdivenle girilir. Origin = middle of base. */
+const CATAL: [number, number, number, string][] = [
+	[-300, 122, 112, '#C9A06A'],
+	[-180, 122, 140, '#BF955E'],
+	[-60, 122, 124, '#C79C66'],
+	[60, 122, 152, '#BC915B'],
+	[180, 122, 118, '#C49A63'],
+	[300, 122, 134, '#BF955E'],
+];
+export const Catal: React.FC<{b?: number}> = () => (
+	<g>
+		{CATAL.map(([x, w, h, c]) => (
+			<g key={x} transform={`translate(${x},0)`}>
+				<rect x={-w / 2} y={-h} width={w} height={h} fill={c} stroke={C.mudD} strokeWidth={3} />
+				<rect x={-w / 2 - 2} y={-h - 8} width={w + 4} height={10} fill={C.mudD} />
+				<rect x={-18} y={-h - 8} width={36} height={8} fill="#4E3720" />
+				<line x1={-10} y1={-h - 2} x2={-10} y2={-h - 58} stroke="#6E4E2A" strokeWidth={5} />
+				<line x1={10} y1={-h - 2} x2={10} y2={-h - 58} stroke="#6E4E2A" strokeWidth={5} />
+				{[0, 1, 2].map((r) => (
+					<line key={r} x1={-10} y1={-h - 16 - r * 15} x2={10} y2={-h - 16 - r * 15} stroke="#6E4E2A" strokeWidth={4} />
+				))}
+			</g>
+		))}
+	</g>
+);
+
+/** Pompeii: Roma evleri ve sütunlu revak. Origin = middle of base. */
+export const Pompei: React.FC<{b?: number}> = () => (
+	<g>
+		{[
+			[-230, 200, 190, '#C8664A'],
+			[230, 200, 210, '#D7A15A'],
+		].map(([x, w, h, c]) => (
+			<g key={x as number} transform={`translate(${x},0)`}>
+				<rect x={-(w as number) / 2} y={-(h as number)} width={w as number} height={h as number} fill={c as string} stroke="#7A4A33" strokeWidth={3} />
+				<path d={`M${-(w as number) / 2 - 14},${-(h as number)} L0,${-(h as number) - 46} L${(w as number) / 2 + 14},${-(h as number)} Z`} fill="#A8452F" stroke="#7A3424" strokeWidth={3} />
+				<rect x={-22} y={-74} width={44} height={74} fill="#3E2A20" />
+				<rect x={-70} y={-(h as number) + 40} width={34} height={34} fill="#3E2A20" />
+				<rect x={36} y={-(h as number) + 40} width={34} height={34} fill="#3E2A20" />
+			</g>
+		))}
+		<rect x={-130} y={-200} width={260} height={18} fill={C.marble} stroke={C.marbleLine} strokeWidth={2} />
+		{[-110, -55, 0, 55, 110].map((x) => (
+			<rect key={x} x={x - 10} y={-182} width={20} height={182} fill={C.marble} stroke={C.marbleLine} strokeWidth={2} />
+		))}
+		<path d="M-140,-200 L0,-246 L140,-200 Z" fill={C.marble} stroke={C.marbleLine} strokeWidth={2} />
+	</g>
+);
