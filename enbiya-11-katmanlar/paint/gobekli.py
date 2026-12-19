@@ -231,7 +231,7 @@ def hero(name='gb_hero', x=470, yb=2100, hgt=1300, sw=330, hw=780, hh=210):
     under = mask()
     ytop = yb - hgt
     R.arms(under, x - sw / 2 + 6, x + sw / 2 - 6, ytop + hh + 30, 1680, 2.6)
-    rel = [(R.fox, x + 6, ytop + hh + 250, 270, True, 0.0)]
+    rel = [(R.fox, x + 6, ytop + hh + 250, 270, True, 0.0), (R.boar, x + 170, ytop + hh * 0.5, 230, True, 0.0)]
     t_pillar(cv, x, yb, hgt, sw, hw, hh, 1, seed=91, rel=rel, under=arr(under), sc=3.2, shadow=False, relh=1.3, ncr=2, base=(210, 180, 140))
     save(cv.image(), name)
 

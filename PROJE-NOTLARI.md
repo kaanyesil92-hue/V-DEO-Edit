@@ -95,6 +95,12 @@ gönderi açıklamasına kaynak notu ("bk. İsrâ 15, Şuarâ 208") eklenmesi ö
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
 Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
 
+### Enbiyâ 11 – Toprağın altındakiler – v5 ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v5.mp4, 45,6 sn)
+- v4 izleyici puanı 7,9/10 sonrası düzeltmeler: toprak artık perspektifli bir yüzey ve üstüne düşen kesekler; turistler
+  (açık renk başörtülü uzun pardösülü kadın, kasketli selfie çeken), bekleyen figürlerde hafif salınım; Yeni topluluklar şafakla açılır;
+  âyet zemini bulanık gökyüzü + krem (boş ilk saniye yok); kancadaki sütun başlığında yaban domuzu kabartması.
+- Seslendirme hâlâ eksik: 7 satır. Önceki anlatım sesinin ElevenLabs ses kimliği bilinmiyor (hesapta kayıtlı/klonlanmış ses yok).
+
 ### Enbiyâ 11 – Toprağın altındakiler – GÖRSEL v4 (gerçekçi) ÇİZİLDİ (assets/video/enbiya-11-topragin-altindakiler-v4.mp4, 45,6 sn)
 - Kurgu v3.1 aynı; görseller baştan: Python ile boyanmış dokulu katmanlar (`enbiya-11-katmanlar/paint/`, çıktı public/layers, git'te yok),
   paralaks + dron kamerası, altın saat, ışık hüzmesi, toz, toprak/kül tanecikleri, giyimli turistler, kinetik altyazı. Ayrıntı: SENARYO-v3.md.

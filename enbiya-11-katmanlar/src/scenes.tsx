@@ -246,7 +246,7 @@ export const Gomulu: React.FC<{t: number}> = ({t}) => {
    ========================================================= */
 const mix = (a: number[], b: number[], k: number) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 const SKY_KEYS: [number, number[], number[]][] = [
-	[0, [14, 22, 46], [44, 52, 86]],
+	[0, [40, 50, 92], [150, 108, 118]],
 	[1.0, [58, 70, 120], [236, 150, 112]],
 	[2.0, [92, 140, 196], [246, 214, 170]],
 	[4.8, [120, 168, 214], [226, 228, 214]],
@@ -266,7 +266,7 @@ export const Yeni: React.FC<{t: number}> = ({t}) => {
 	const sunA = ip(t, [0.4, 4.8], [-0.15, 1.15], (k) => k);
 	const sunX = 140 + sunA * 520;
 	const sunY = 1300 - Math.sin(Math.max(0, Math.min(1, sunA)) * Math.PI * 0.55) * 900;
-	const day = ip(t, [0.3, 2.2], [0, 1]);
+	const day = ip(t, [0, 2.2], [0.4, 1]);
 	const cam: Cam = {x: 0, y: ip(t, [0, 4.8], [0, -50], (k) => k), z: ip(t, [0, 4.8], [1.0, 1.05], (k) => k), py: 1500};
 	const shAng = ip(t, [0.4, 4.8], [-60, 40], (k) => k);
 	return (
@@ -359,10 +359,10 @@ export const Yeni: React.FC<{t: number}> = ({t}) => {
 const FREEZE = 3.45;
 const TOURISTS: Tourist[] = [
 	{kind: 'hat', x: 150, y: 1880, s: 0.9, shirt: '#5D6E7E', pants: '#3C3A36', walkIn: 0.7, raise: 1.25, flash: [2.15], dir: -1},
-	{kind: 'scarf', x: 355, y: 1860, s: 0.84, shirt: '#7A5A6E', pants: '#4A3A48', walkIn: 0.9, raise: 1.05, flash: [1.5, 2.7], pack: '#C9A27A', dir: -1},
+	{kind: 'scarf', x: 355, y: 1860, s: 0.84, shirt: '#3A4A62', pants: '#2E3A50', walkIn: 0.9, raise: 1.05, flash: [1.5, 2.7], dir: -1},
 	{kind: 'child', x: 515, y: 1895, s: 0.92, shirt: '#D08A3A', pants: '#3A4660', walkIn: 1.0, raise: 1.4, flash: [2.0], pack: '#2E6E8E'},
 	{kind: 'cap', x: 700, y: 1870, s: 0.88, shirt: '#3F6E66', pants: '#2E3B4E', walkIn: 0.8, raise: 0.95, flash: [1.3, 3.0], pack: '#8E3A2E'},
-	{kind: 'selfie', x: 925, y: 1890, s: 0.9, shirt: '#8A6A44', pants: '#3E352E', walkIn: 0.6, raise: 1.1, flash: [1.75, 2.55], pack: '#5E4A6E'},
+	{kind: 'selfie', x: 920, y: 1890, s: 0.9, shirt: '#B8743A', pants: '#3E352E', walkIn: 0.6, raise: 1.1, flash: [1.75, 2.55], pack: '#2E3A46'},
 ];
 export const Ibret: React.FC<{t: number}> = ({t}) => {
 	const frozen = t >= FREEZE ? FREEZE : null;
@@ -411,13 +411,13 @@ const AyetBody: React.FC<{t: number}> = ({t}) => {
 	let idx = 0;
 	return (
 		<>
-			<div style={{position: 'absolute', left: 80, right: 80, top: 450, textAlign: 'center', opacity: ip(t, [0, 0.9], [0.25, 1])}}>
+			<div style={{position: 'absolute', left: 80, right: 80, top: 450, textAlign: 'center', opacity: ip(t, [0, 0.5], [0.4, 1])}}>
 				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 34, letterSpacing: 6, color: C.gold}}>ENBİYÂ SÛRESİ · 11. ÂYET</div>
 				<div style={{width: 160, height: 4, background: C.gold, margin: '16px auto 0', borderRadius: 2}} />
 			</div>
 			<div style={{position: 'absolute', left: 60, right: 60, top: 560, textAlign: 'center', direction: 'rtl', fontFamily: 'Amiri, serif', fontSize: AR_FS, lineHeight: '140px', color: C.green}}>
 				{AR_LINES.map((l, i) => (
-					<div key={i} style={{opacity: ip(t, [0.3 + i * 0.8, 1.6 + i * 0.8], [0, 1])}}>
+					<div key={i} style={{opacity: ip(t, [0.05 + i * 0.6, 1.0 + i * 0.6], [0, 1])}}>
 						{l}
 					</div>
 				))}
@@ -446,6 +446,8 @@ const AyetBody: React.FC<{t: number}> = ({t}) => {
 	);
 };
 const AyetBg: React.FC<{t: number}> = ({t}) => (
+	<>
+	<Img src={staticFile('layers/gb_sky.png')} style={{position: 'absolute', left: -OX, top: -OY, width: W + 2 * OX, height: H + 2 * OY, filter: 'blur(28px)', transform: `scale(${1.05 + t * 0.003})`}} />
 	<Svg>
 		<defs>
 			<linearGradient id="abg" x1="0" y1="0" x2="0" y2="1">
@@ -453,7 +455,7 @@ const AyetBg: React.FC<{t: number}> = ({t}) => (
 				<stop offset="1" stopColor={C.cream2} />
 			</linearGradient>
 		</defs>
-		<rect width={W} height={H} fill="url(#abg)" />
+		<rect width={W} height={H} fill="url(#abg)" opacity={0.86} />
 		<g opacity={0.22} transform={`translate(0,${ip(t, [0, 13], [0, -12], (x) => x)})`}>
 			{[
 				[160, 300, 120],
@@ -465,6 +467,7 @@ const AyetBg: React.FC<{t: number}> = ({t}) => (
 			<rect y={1756} width={W} height={200} fill="#A98962" />
 		</g>
 	</Svg>
+	</>
 );
 export const Ayet: React.FC<{t: number}> = ({t}) => (
 	<>
