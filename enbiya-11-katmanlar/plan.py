@@ -6,7 +6,7 @@ audio/vo/vo_all-words.json. Kayıt cümle cümle kesilip sahnelere yerleştirili
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 
-ORDER = [('hook', 4.9), ('gomulu', 9.6), ('yeni', 4.8), ('ibret', 9.6), ('ayet', 13.0), ('end', 4.6)]
+ORDER = [('hook', 4.6), ('gomulu', 9.6), ('yeni', 4.8), ('ibret', 9.6), ('ayet', 22.5), ('end', 4.6)]
 sc = {}; t = 0.0
 for k, d in ORDER:
     sc[k] = [round(t, 3), round(t + d, 3)]; t += d
@@ -14,7 +14,12 @@ DUR = round(t, 3)
 A = lambda k, x=0.0: round(sc[k][0] + x, 3)
 
 # kayıtlı parçalar: ad, kesim [a,b], kayıttaki ilk/son kelime, videoda ilk kelime anı
-MEAL_SAY = 3.4
+# âyet sahnesi: önce Arapça tilavet (Mişârî Alafasy, everyayah.com/data/Alafasy_128kbps/021011.mp3; Whisper ile 21/11 doğrulandı),
+# sonra Türkçe meal
+TIL_AT, TIL_FILE = 0.5, 'audio/tilavet/Alafasy_128kbps_021011.mp3'
+TIL_W = json.load(open(os.path.join(H, 'audio', 'tilavet', 'Alafasy_021011-words.json'), encoding='utf-8'))
+TIL_END = 12.9
+MEAL_SAY = round(TIL_AT + TIL_END + 0.5, 3)
 CH = [
     ('J', 39.15, 46.00, 39.30, 45.84, A('ayet', MEAL_SAY)),
     ('K2', 48.50, 49.55, 48.64, 49.26, A('end', 1.0)),
@@ -22,7 +27,7 @@ CH = [
 vo = [{'name': n, 'a': a, 'b': b, 'at': round(say - (w0 - a), 3)} for n, a, b, w0, w1, say in CH]
 # anlatım: ad, kesim [a,b], kayıttaki ilk kelime, videoda ilk kelime anı
 VO = [
-    ('N1', 0.00, 4.75, 0.00, A('hook', 0.12)),     # Piramitlerden … kayboldu.
+    ('N1', 0.00, 4.75, 0.00, A('hook', 0.1), 1.08),  # Piramitlerden … kayboldu. (%8 hızlı: "sonra" 2,58 sn)
     ('N2', 4.85, 7.20, 4.96, A('gomulu', 0.35)),   # Göbekli Tepe toprağın altında kaldı.
     ('N3', 7.30, 9.70, 7.44, A('gomulu', 2.7)),    # Sonra Efes de …
     ('N4', 9.80, 10.74, 9.92, A('gomulu', 4.95)),  # Truva…
@@ -36,7 +41,9 @@ VO = [
     ('N12', 22.28, 24.76, 22.32, A('ibret', 6.95)),# Nice medeniyet …
 ]
 VO_FILE = 'audio/vo/vo_all.mp3'
-vo += [{'name': n, 'a': a, 'b': b, 'at': round(say - (w0 - a), 3), 'file': VO_FILE} for n, a, b, w0, say in VO]
+vo.append({'name': 'TIL', 'a': 0.0, 'b': TIL_END, 'at': A('ayet', TIL_AT), 'file': TIL_FILE, 'kind': 'tilavet'})
+vo += [{'name': v[0], 'a': v[1], 'b': v[2], 'at': round(v[4] - (v[3] - v[1]) / (v[5] if len(v) > 5 else 1.0), 3), 'file': VO_FILE,
+        **({'tempo': v[5]} if len(v) > 5 else {})} for v in VO]
 
 # ekrandaki cümleler (yerel zamanlar). kind: big (büyük ifade), label (yer adı). Kanca yazısı Hook sahnesinin içinde.
 def cap(k, t0, t1, text, kind='big', **kw):
@@ -66,7 +73,8 @@ meal_ref_t = round(MEAL_SAY + (45.84 - 39.30) + 0.3, 3)
 E = lambda k, x, kind, **kw: {'t': A(k, x), 'k': kind, **kw}
 sfx = [
     E('hook', 0.0, 'deep'), E('hook', 0.0, 'whoosh'), E('hook', 0.45, 'shimmer'),
-    E('hook', 2.75, 'thud'), E('hook', 2.9, 'rumble'), E('hook', 2.95, 'soil', len=1.7),
+    E('hook', 1.3, 'crack'), E('hook', 1.35, 'soil', len=0.8),
+    E('hook', 2.55, 'thud'), E('hook', 2.7, 'rumble'), E('hook', 2.7, 'soil', len=1.6),
     E('gomulu', 0.5, 'soil', len=1.6), E('gomulu', 2.4, 'whoosh'), E('gomulu', 2.9, 'soil', len=1.6),
     E('gomulu', 4.75, 'whoosh'), E('gomulu', 5.1, 'soil', len=0.7),
     E('gomulu', 5.85, 'whoosh'), E('gomulu', 6.2, 'soil', len=0.7),
@@ -81,7 +89,8 @@ mus = {'tenseEnd': A('yeni', 0.3), 'hush': [A('ibret', 3.4), A('ibret', 4.2)]}
 
 S = {'fps': 30, 'duration': DUR, 'scenes': sc, 'captions': caps, 'hook': hook, 'sfx': sorted(sfx, key=lambda e: e['t']),
      'vo': vo, 'voFile': '../enbiya-11/audio/kanca1.mp3', 'mealTimes': meal_t, 'mealRefT': meal_ref_t,
-     'mealRef': '(Enbiyâ, 21/11)', 'music': mus}
+     'mealRef': '(Enbiyâ, 21/11)', 'music': mus,
+     'tilavet': {'t0': A('ayet', TIL_AT), 't1': A('ayet', TIL_AT + TIL_END), 'words': [round(TIL_AT + w[1], 3) for w in TIL_W], 'mealSay': MEAL_SAY}}
 json.dump(S, open(os.path.join(H, 'src', 'score.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('duration', DUR)
 for k, v in sc.items(): print(f'  {k:8s} {v[0]:6.2f}–{v[1]:6.2f}')

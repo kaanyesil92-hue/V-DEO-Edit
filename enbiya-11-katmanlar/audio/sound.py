@@ -157,7 +157,14 @@ def shutter():
     n = int(0.16 * SR); t = T(n); x = noise(n) - lp(noise(n), 0.4)
     return (x * np.exp(-t / 0.008) + x * np.exp(-np.maximum(t - 0.07, 0) / 0.01) * (t >= 0.07)) * 0.35
 
-lib = {'deep': lambda: deep() * 0.45, 'thud': thud, 'chime': chime, 'whoosh': whoosh, 'rumble': rumble, 'bell': bell, 'shimmer': shimmer,
+def crack():
+    n = int(0.7 * SR); t = T(n); x = np.zeros(n); r = np.random.default_rng(77)
+    for d in np.sort(r.uniform(0, 0.32, 9)):
+        k = int(d * SR); m = min(n - k, int(0.03 * SR)); tt = T(m); b = noise(m); b = b - lp(b, 0.35)
+        x[k:k + m] += b * np.exp(-tt / 0.004) * r.uniform(0.3, 0.7)
+    return x * 0.6 + stone() * 0.35
+
+lib = {'crack': crack, 'deep': lambda: deep() * 0.45, 'thud': thud, 'chime': chime, 'whoosh': whoosh, 'rumble': rumble, 'bell': bell, 'shimmer': shimmer,
        'stone': lambda: stone() * 0.6, 'chisel': chisel, 'knock': knock, 'ting': ting, 'turn': turn, 'shutter': shutter}
 for e in S['sfx']:
     x = soil(e['len']) if e['k'] == 'soil' else lib[e['k']]()
@@ -197,29 +204,35 @@ pad(sc['ibret'][0], M['hush'][0] + 0.2, [[57, 60, 64], [53, 57, 60]], sec=2.8, g
 pad(M['hush'][1], sc['ayet'][0] + 0.8, [[45, 52, 57, 60], [41, 48, 53, 57]], sec=3.0, g=0.10)
 # 5 âyet + son: çok yumuşak, yavaş pad
 pad(sc['ayet'][0] + 0.2, S['duration'], [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
+# tilavet sırasında müzik tamamen susar (0,6 sn önce kısılır, 0,4 sn sonra yavaşça döner)
+if 'tilavet' in S:
+    tt_ = T(N); a0, a1 = S['tilavet']['t0'], S['tilavet']['t1']
+    gate = np.clip((a0 - 0.1 - tt_) / 0.6, 0, 1) + np.clip((tt_ - (a1 + 0.4)) / 1.2, 0, 1)
+    mus *= np.clip(gate, 0, 1)
 bed = mus + sfx * 0.75
 
 # ---------- VOICE ----------
 import subprocess
-def load(path):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, '..', path), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+def load(path, tempo=1.0):
+    af = ['-af', f'atempo={tempo}'] if tempo != 1.0 else []
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, '..', path), *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
 SRC = {}
-def source(path):
-    if path not in SRC:
-        x = load(path)
+def source(path, tempo=1.0):
+    key = (path, tempo)
+    if key not in SRC:
+        x = load(path, tempo)
         if path != S['voFile']:  # yeni kayıtları eski kaydın ortalama seviyesine eşitle
-            ref = SRC.get(S['voFile'])
-            if ref is None: ref = SRC[S['voFile']] = load(S['voFile'])
+            ref = source(S['voFile'])
             r = lambda y: np.sqrt(np.mean(y[np.abs(y) > 0.02] ** 2))
             x = x * (r(ref) / r(x))
-        SRC[path] = x
-    return SRC[path]
+        SRC[key] = x
+    return SRC[key]
 voice = np.zeros(N); duck = np.zeros(N)
 for c in S['vo']:
-    src = source(c.get('file', S['voFile']))
-    i0, i1 = int(c['a'] * SR), min(len(src), int(c['b'] * SR))
+    tp = c.get('tempo', 1.0); src = source(c.get('file', S['voFile']), tp)
+    i0, i1 = int(c['a'] / tp * SR), min(len(src), int(c['b'] / tp * SR))
     seg = src[i0:i1].copy(); L = len(seg); f = int(0.015 * SR)
     seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
     if c.get('fx') == 'inner':  # iç ses: kısık, yumuşak, hafif yankı

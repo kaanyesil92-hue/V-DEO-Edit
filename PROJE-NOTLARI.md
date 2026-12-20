@@ -95,6 +95,16 @@ gönderi açıklamasına kaynak notu ("bk. İsrâ 15, Şuarâ 208") eklenmesi ö
 Logo: Ramazan Hoca videosunun son karesinden kesildi (enbiya-11/public/logo.png); resmî PNG gelince değiştir.
 Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureedge.net izinli.
 
+### Enbiyâ 11 – Toprağın altındakiler – v7 TİLAVETLİ (assets/video/enbiya-11-topragin-altindakiler-v7.mp4, 55,7 sn)
+- v6 izleyici puanı 8,3/10 sonrası düzeltmeler:
+  - Kanca: 1,3 sn'de dikilitaş çatlar (ses + sarsıntı + dökülen parçalar); 1. anlatım satırı %8 hızlı, "sonra" 2,55 sn; kanca 4,6 sn.
+  - Yeni topluluklar: kuleler yeniden boyandı (basamaklı, sivri, eğik, beton çerçeveli; camda gökyüzü/bulut yansıması, yanan pencereler),
+    ufukta puslu alçak şehir, yol ve hareketli araçlar (şafakta farlar yanık).
+  - "ve diğerleri": höyüklerde kazı ızgarası, kazıklar, toprak yığını, gölgelik; ufukta antik kent silüetleri.
+  - Âyet: önce Arapça tilavet, sonra Türkçe meal. Tilavet: Mişârî Alafasy, everyayah.com/data/Alafasy_128kbps/021011.mp3
+    (Whisper metni: وكم قصمنا من قرية كانت ظالمة وأنشأنا بعدها قوما آخرين → 21/11 doğrulandı). Arapça kelimeler okunuşla vurgulanır;
+    tilavet boyunca müzik susar. Dosya: enbiya-11-katmanlar/audio/tilavet/. Ortama everyayah.com izni eklendi.
+
 ### Enbiyâ 11 – Toprağın altındakiler – v6 SESLENDİRMELİ (assets/video/enbiya-11-topragin-altindakiler-v6.mp4, 46,5 sn)
 - 7 anlatım satırı ElevenLabs'te kaydedildi: ses "Cem - Deep documentary narrator" (voice_id mScWJwY9Ty24PwwvyNcA), model eleven_v4.
   Kayıt: enbiya-11-katmanlar/audio/vo/vo_all.mp3 (+ vo_all-words.json kelime zamanları). Cümleler plan.py'deki VO listesiyle sahnelere oturtuldu.

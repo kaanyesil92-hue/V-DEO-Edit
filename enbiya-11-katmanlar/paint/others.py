@@ -190,6 +190,23 @@ def mounds():
     cv = Canvas()
     hor = 1120
     ground(cv, hor, (168, 140, 96), 990, grass=0.45)
+    # ufukta puslu antik kent silüetleri: sütun öbekleri, kemer, basamaklı höyük, burçlu sur
+    sm = mask(); d = draw(sm); r = np.random.default_rng(1980)
+    def cols(x0, n, hmin, hmax):
+        for k in range(n):
+            hh = r.uniform(hmin, hmax); xx = x0 + k * 16
+            d.rectangle(PP([(xx, hor + 4 - hh), (xx + 7, hor + 6)]), fill=255)
+            if r.random() < 0.6: d.rectangle(PP([(xx - 2, hor + 4 - hh - 4), (xx + 9, hor + 4 - hh)]), fill=255)
+    cols(40, 6, 26, 62); cols(610, 4, 30, 56)
+    d.rectangle(PP([(150, hor - 4 - 10), (240, hor + 6)]), fill=255)  # yıkık duvar
+    for k in range(5): d.rectangle(PP([(150 + k * 19, hor - 24), (160 + k * 19, hor - 10)]), fill=255)
+    for k, (w_, h_) in enumerate([(150, 14), (116, 14), (84, 14), (52, 12)]):  # basamaklı höyük
+        d.rectangle(PP([(420 - w_ / 2, hor + 4 - 14 * (k + 1)), (420 + w_ / 2, hor + 6 - 14 * k)]), fill=255)
+    d.polygon(PP([(820, hor + 6), (820, hor - 40), (836, hor - 56), (860, hor - 62), (884, hor - 56), (900, hor - 40), (900, hor + 6),
+                  (884, hor + 6), (884, hor - 34), (860, hor - 44), (836, hor - 34), (836, hor + 6)]), fill=255)  # kemer
+    cols(940, 5, 20, 48)
+    smm = gblur(arr(sm), 1.1)
+    cv.put(smm * 0.8, col((142, 98, 90))[None, None] * (1 + (N('vstreak')[..., None] - 0.5) * 0.1))
     spec = [(180, 1210, 520, 55), (760, 1200, 600, 70), (420, 1330, 700, 95), (1000, 1370, 560, 80), (90, 1520, 620, 110), (700, 1580, 820, 140)]
     spec.sort(key=lambda t: t[1])
     for i, (x, y, w, h) in enumerate(spec):
@@ -212,44 +229,149 @@ def mounds():
             alb = alb * (1 - cut[..., None]) + calb * cut[..., None]
         cv.shadow(m, 60, 4, 24, 0.3)
         cv.put(m, shade(hm, alb, k=4))
+        if i in (2, 5):  # açmanın ızgara ipleri, kazıklar, elek yığını
+            gm = mask(); d = draw(gm)
+            x0c, x1c, y0c, y1c = x - w * 0.12, x + w * 0.11, y - h * 0.52, y - h * 0.08
+            for k in range(5):
+                xx = x0c + (x1c - x0c) * k / 4
+                d.line(PP([(xx, y0c), (xx + 4, y1c)]), fill=255, width=max(1, int(1.2 * SS)))
+            for k in range(4):
+                yy = y0c + (y1c - y0c) * k / 3
+                d.line(PP([(x0c, yy), (x1c + 3, yy)]), fill=255, width=max(1, int(1.2 * SS)))
+            cv.put(arr(gm) * 0.75, np.broadcast_to(col((236, 228, 206)), (CH, CW, 3)) * 1.0)
+            pm = mask(); d = draw(pm)
+            for (px, pyy) in [(x0c, y0c), (x1c, y0c), (x0c, y1c), (x1c, y1c)]:
+                d.rectangle(PP([(px - 2, pyy - 12), (px + 2, pyy + 2)]), fill=255)
+            cv.put(arr(pm), np.broadcast_to(col((120, 86, 52)), (CH, CW, 3)) * 1.0)
+            hpm = ellipse(x + w * 0.24, y - h * 0.25, w * 0.07, h * 0.12) * (YY < y - h * 0.22)
+            cv.shadow(hpm, 18, 3, 8, 0.3)
+            cv.put(gblur(hpm, 1.0), shade(np.clip(1 - np.abs((XX - (x + w * 0.24)) / (w * 0.07)), 0, 1) * 0.8 + (N('fine') - 0.5) * 0.2, col((150, 116, 80))[None, None] * np.ones((CH, CW, 1), np.float32), k=4))
+        if i == 3:  # gölgelik çadır (kazı alanı)
+            tx, ty = x - w * 0.05, y - h * 0.62
+            pole = np.maximum(rect(tx - 70, ty, tx - 66, ty + 46), rect(tx + 66, ty, tx + 70, ty + 46))
+            cv.put(pole, np.broadcast_to(col((96, 80, 64)), (CH, CW, 3)) * 1.0)
+            roof = poly([(tx - 84, ty + 4), (tx + 84, ty + 4), (tx + 60, ty - 12), (tx, ty - 26), (tx - 60, ty - 12)])
+            cv.shadow(roof, 30, 26, 10, 0.35)
+            cv.put(roof, col((226, 222, 208))[None, None] * (1 - smooth(YY, ty - 26, ty + 4)[..., None] * 0.22) * np.ones((CH, CW, 1), np.float32))
     save(cv.image(), 'mo_main')
 
 
 # ---------------- yeni şehir ----------------
+def _hash(ix, iy, k):
+    return np.mod(np.sin(ix * 12.9898 + iy * 78.233 + k * 37.719) * 43758.5453, 1.0)
+
+
+ROAD = (1588, 1668)  # yol bandı (dünya y); Remotion'daki araçlar bu banda göre
+
+
 def city():
     cv = Canvas()
     hor = 1300
     ground(cv, hor, (128, 140, 90), 1000, grass=0.6)
+    # ufukta puslu alçak şehir (derinlik)
+    rng = np.random.default_rng(1050)
+    fm = mask(); d = draw(fm); x = -60
+    while x < W + 60:
+        w_ = rng.uniform(18, 60); h_ = rng.uniform(14, 70) * (1.6 if rng.random() < 0.12 else 1)
+        d.rectangle(PP([(x, hor + 6 - h_), (x + w_, hor + 12)]), fill=255); x += w_ + rng.uniform(0, 8)
+    fmm = gblur(arr(fm), 0.8)
+    far = col((150, 150, 168))[None, None] * (1 + (N('vstreak')[..., None] - 0.5) * 0.12)
+    cv.put(fmm, far)
+    # yol, kaldırım, ağaç sırası
+    r0, r1 = ROAD
+    side = rect(-OX, r0 - 16, W + OX, r0); cv.put(side, col((176, 170, 158))[None, None] * (1 + (N('fine')[..., None] - 0.5) * 0.2))
+    road = rect(-OX, r0, W + OX, r1)
+    asph = col((70, 72, 76))[None, None] * (1 + (N('fine')[..., None] - 0.5) * 0.35) * (1 + (N('med')[..., None] - 0.5) * 0.2)
+    mid = (r0 + r1) / 2
+    dash = (np.abs(YY - mid) < 2.2) * (np.mod(XX, 90) < 48)
+    edge = (np.abs(YY - (r0 + 5)) < 1.6) + (np.abs(YY - (r1 - 5)) < 1.6)
+    asph = asph * (1 - np.clip(dash + edge, 0, 1)[..., None] * 0.9) + col((222, 214, 190)) * np.clip(dash + edge, 0, 1)[..., None] * 0.9
+    cv.put(road, asph)
+    cv.put(rect(-OX, r1, W + OX, r1 + 14), col((170, 164, 152))[None, None] * (1 + (N('fine')[..., None] - 0.5) * 0.2))
     save(cv.image(), 'yn_ground')
-    towers = []
-    rng = np.random.default_rng(1001)
-    spec = [(70, 130, 520), (205, 110, 760), (330, 140, 600), (470, 130, 900), (610, 150, 700), (745, 115, 820), (870, 135, 560), (1000, 140, 660)]
+
+    # --- kuleler ---
+    # x, genişlik, yükseklik, tür, yan yüz oranı
+    spec = [(70, 130, 520, 'frame'), (205, 112, 770, 'spire'), (332, 138, 600, 'glass'), (472, 134, 910, 'setback'),
+            (612, 150, 700, 'glass'), (748, 116, 830, 'slant'), (872, 136, 560, 'frame'), (1002, 140, 670, 'setback')]
     cv2 = Canvas()
     G_ = 1560
-    for i, (x, w, h) in enumerate(spec):
+    towers = []
+    clouds = fbm(1060, 70, 4, sx=5, sy=1)
+    sky_hi, sky_mid, sky_lo = col((98, 128, 172)), col((196, 176, 172)), col((232, 204, 176))
+    for i, (x, w, h, kind) in enumerate(spec):
         x0, x1, y0 = x - w / 2, x + w / 2, G_ - h
-        m = rect(x0, y0, x1, G_)
-        sky_ref = smooth(YY, y0, G_)[..., None]
-        glass = col((128, 158, 186)) * (1 - sky_ref) + col((214, 176, 150)) * sky_ref
-        stripes = np.mod((XX - x0) / (w / 6), 1.0)
-        mull = smooth(np.abs(stripes - 0.5), 0.42, 0.5)
-        floors = np.mod((YY - y0) / 38.0, 1.0)
-        fl = smooth(np.abs(floors - 0.5), 0.40, 0.5)
-        refl = (fbm(1002 + i, 80, 2, sx=1, sy=2) - 0.5) * 0.18
-        diag = smooth(np.sin((XX + YY * 0.6) / 140 + i), 0.75, 0.98) * 0.15
-        a = glass[None, None] * np.ones((CH, CW, 1), np.float32) if glass.ndim == 1 else glass * np.ones((1, CW, 1), np.float32)
-        a = a * (1 + refl[..., None] + diag[..., None])
-        a = a * (1 - np.maximum(mull, fl)[..., None] * 0.45)
-        sidem = rect(x1 - w * 0.22, y0, x1, G_)
-        a = a * (1 - sidem[..., None] * 0.42)
-        win = smooth(fbm(1010 + i, 6, 2), 0.82, 0.86)[..., None] * (1 - np.maximum(mull, fl))[..., None]
-        a = a * (1 - win * 0.2) + col((255, 220, 160)) * win * 0.35
+        sw = w * 0.24                      # gölgede kalan yan yüz
+        xf = x1 - sw
+        top_extra = 0
+        if kind == 'setback':
+            m = np.maximum(rect(x0, y0 + h * 0.18, x1, G_), rect(x0 + w * 0.16, y0, x1 - w * 0.16, G_))
+            m = np.maximum(m, rect(x0 + w * 0.32, y0 - 40, x1 - w * 0.32, y0 + 4))
+            top_extra = 40
+        elif kind == 'spire':
+            m = rect(x0, y0, x1, G_)
+            m = np.maximum(m, poly([(x0 + w * 0.2, y0 + 2), (x1 - w * 0.2, y0 + 2), (x + 2, y0 - 120)]))
+            top_extra = 120
+        elif kind == 'slant':
+            m = poly([(x0, y0 + 70), (x1, y0 - 30), (x1, G_), (x0, G_)])
+            top_extra = 30
+        else:
+            m = rect(x0, y0, x1, G_)
+        yt = y0 - top_extra
+        rel = np.clip((YY - yt) / (G_ - yt), 0, 1)[..., None]
+        if kind == 'frame':
+            # beton çerçeve + delik pencereler
+            cw_, ch_ = 16.0, 22.0
+            u = np.mod((XX - x0) / cw_, 1.0); v = np.mod((YY - y0) / ch_, 1.0)
+            winm = ((u > 0.22) & (u < 0.86) & (v > 0.28) & (v < 0.86)).astype(np.float32)
+            conc = col((198, 190, 178))[None, None] * (1 + (N('med')[..., None] - 0.5) * 0.12) * (1 + (N('vstreak')[..., None] - 0.5) * 0.1)
+            glassc = (sky_mid * 0.5 + sky_hi * 0.5) * 0.55
+            a = conc * (1 - winm[..., None]) + glassc * winm[..., None]
+            ix = np.floor((XX - x0) / cw_); iy = np.floor((YY - y0) / ch_)
+        else:
+            cw_, ch_ = 18.0, 24.0
+            # gökyüzü yansıması: her panel hafif farklı açı -> örnek y kayması
+            ix = np.floor((XX - x0) / cw_); iy = np.floor((YY - y0) / ch_)
+            jit = (_hash(ix, iy, i) - 0.5) * 0.10 + (_hash(ix, 0, i + 9) - 0.5) * 0.08
+            r_ = np.clip(rel[..., 0] * 0.9 + jit, 0, 1)[..., None]
+            refl = sky_hi * (1 - smooth(r_, 0.0, 0.6)) + sky_mid * smooth(r_, 0.0, 0.6)
+            refl = refl * (1 - smooth(r_, 0.55, 1.0)) + sky_lo * smooth(r_, 0.55, 1.0)
+            cl = smooth(np.roll(clouds, int(i * 90), axis=1), 0.5, 0.78)[..., None] * (1 - rel * 0.6) * 0.55
+            refl = refl * (1 - cl) + col((250, 236, 226)) * cl
+            a = refl * (0.82 + 0.1 * (_hash(ix, iy, i + 3)[..., None]))
+            u = np.mod((XX - x0) / cw_, 1.0); v = np.mod((YY - y0) / ch_, 1.0)
+            mull = (u < 0.07).astype(np.float32); span = (v < 0.2).astype(np.float32)
+            a = a * (1 - mull[..., None] * 0.35) * (1 - span[..., None] * 0.32)
+            # güneş parıltısı (sol üst yüzde)
+            glint = np.exp(-(((XX - (x0 + w * 0.3)) / (w * 0.5)) ** 2 + ((YY - (yt + h * 0.25)) / (h * 0.25)) ** 2))[..., None]
+            a = a + col((255, 230, 190)) * glint * 0.28
+        # yanan pencereler (şafak)
+        lit = ((_hash(ix, iy, i + 21) > 0.955) & (np.mod((XX - x0) / cw_, 1.0) > 0.12) & (np.mod((YY - y0) / ch_, 1.0) > 0.28)).astype(np.float32)
+        lit = lit * (0.6 + 0.4 * _hash(ix, iy, i + 22))
+        a = a * (1 - lit[..., None] * 0.7) + col((255, 206, 140)) * lit[..., None] * 0.7
+        # yan yüz gölgede
+        sidem = smooth(XX, xf - 0.5, xf + 0.5)[..., None]
+        a = a * (1 - sidem * 0.48) * (1 - sidem * col((0.0, 0.03, -0.06)))
+        # sol köşe ışık çizgisi, alt kat gölgesi, hafif pus
+        edgel = (np.abs(XX - (x0 + 1.5)) < 1.6).astype(np.float32)[..., None]
+        a = a * (1 - edgel * 0.4) + col((255, 236, 210)) * edgel * 0.4
+        a = a * (1 - (smooth(YY, G_ - 60, G_)[..., None]) * 0.35)
+        a = a * 0.9 + col((226, 196, 176)) * 0.1
+        # tepe: teknik kat / anten
         cv2.put(m, a)
-        crown = rect(x0 + 6, y0 - 14, x1 - 6, y0)
-        cv2.put(crown, np.broadcast_to(col((92, 104, 116)), (CH, CW, 3)) * 1.0)
-        towers.append({'x0': x0, 'x1': x1, 'y0': y0 - 14, 'y1': G_})
+        crown_y = yt
+        if kind in ('glass', 'frame'):
+            cr = rect(x0 + 6, y0 - 14, x1 - 6, y0)
+            cv2.put(cr, np.broadcast_to(col((96, 104, 114)), (CH, CW, 3)) * 1.0)
+            crown_y = y0 - 14
+        if kind in ('spire', 'setback'):
+            ant = rect(x - 1.5, crown_y - 60, x + 1.5, crown_y + 2)
+            cv2.put(ant, np.broadcast_to(col((120, 124, 130)), (CH, CW, 3)) * 1.0)
+            crown_y -= 60
+        towers.append({'x0': x0, 'x1': x1, 'y0': crown_y, 'y1': G_})
     save(cv2.image(), 'yn_towers')
     json.dump(towers, open(os.path.join(os.path.dirname(OUT), '..', 'src', 'towers.json'), 'w'))
+    json.dump({'road': ROAD}, open(os.path.join(os.path.dirname(OUT), '..', 'src', 'city.json'), 'w'))
 
 
 # ---------------- toprak/kül örtüsü dokusu ----------------

@@ -4,6 +4,7 @@ import {C, ECHO_IDX, FONT, H, MEAL_LINES, Svg, W, echoStyle, ip, kf} from './lib
 import {Cam, Dust, FallingGrains, Grade, GodRays, Layer, OX, OY, Plume, SoilRise, Stack, Tourist, TouristDefs, TouristFig} from './real';
 import score from './score.json';
 import towers from './towers.json';
+import city from './city.json';
 
 const MT: number[] = score.mealTimes;
 const len = (k: keyof typeof score.scenes) => score.scenes[k][1] - score.scenes[k][0];
@@ -59,16 +60,58 @@ export const Kinetic: React.FC<{t: number; text: string; t0: number; step?: numb
 };
 
 /* =========================================================
-   1 MERAK (0–4,9 sn) — altın saat, Göbekli Tepe'nin merkez dikilitaşı yakın plan;
+   1 MERAK (0–4,6 sn) — altın saat, Göbekli Tepe'nin merkez dikilitaşı yakın plan;
    yazı ilk karede; toprak alttan yükselip örter
    ========================================================= */
-const L2_T = 2.75; // anlatımda "sonra" (score: N1)
+const L2_T = 2.55; // anlatımda "sonra" (score: N1, %8 hızlı)
+const CRACK_T = 1.3; // ilk 3 sn olayı: dikilitaş çatlar, taneler dökülür
 const GB_SUN = {x: 250, y: 1000};
+/* dikilitaşın başlığından gövdeye inen çatlak + dökülen parçalar (dünya koordinatı, gb_hero ile aynı kamera) */
+const CRACK_PTS = (() => {
+	const pts: [number, number][] = [[585, 1000]];
+	let x = 585;
+	for (let i = 1; i <= 12; i++) {
+		x += (random('ck' + i) - 0.45) * 34;
+		pts.push([x, 1000 + i * 36]);
+	}
+	return pts;
+})();
+const CRACK_BR: [number, number][] = [[CRACK_PTS[5][0], CRACK_PTS[5][1]], [CRACK_PTS[5][0] + 30, CRACK_PTS[5][1] + 26], [CRACK_PTS[5][0] + 44, CRACK_PTS[5][1] + 70]];
+const CHIPS = Array.from({length: 9}, (_, i) => ({dx: (random('cx' + i) - 0.5) * 60, vx: (random('cvx' + i) - 0.5) * 120, r: 3 + random('cr' + i) * 6, d: random('cd' + i) * 0.25}));
+const Crack: React.FC<{t: number; cam: Cam}> = ({t, cam}) => {
+	if (t < 0) return null;
+	const py = cam.py ?? 1300;
+	const sp = (x: number, y: number) => `${(x - 540) * cam.z + 540 - cam.x},${(y - py) * cam.z + py - cam.y}`;
+	const grow = ip(t, [0, 0.3], [0, 1], Easing.out(Easing.cubic));
+	const path = (pts: [number, number][]) => pts.map((p) => sp(p[0], p[1])).join(' ');
+	const len = 1400;
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+			<polyline points={path(CRACK_PTS)} fill="none" stroke="#EAD8B2" strokeOpacity={0.45} strokeWidth={4} strokeDasharray={len} strokeDashoffset={len * (1 - grow)} transform="translate(2,1)" />
+			<polyline points={path(CRACK_PTS)} fill="none" stroke="#24180F" strokeWidth={4.5} strokeLinejoin="round" strokeDasharray={len} strokeDashoffset={len * (1 - grow)} />
+			<polyline points={path(CRACK_BR)} fill="none" stroke="#24180F" strokeWidth={3} strokeDasharray={300} strokeDashoffset={300 * (1 - ip(t, [0.12, 0.35], [0, 1]))} />
+			{CHIPS.map((c, i) => {
+				const tt = t - c.d;
+				if (tt < 0 || tt > 1.4) return null;
+				const x = 585 + c.dx + c.vx * tt;
+				const y = 1010 + 40 * tt + 0.5 * 2600 * tt * tt;
+				const [X, Y] = sp(x, y).split(',').map(Number);
+				return <circle key={i} cx={X} cy={Y} r={c.r * cam.z} fill="#B49A72" opacity={ip(tt, [1.0, 1.4], [1, 0])} />;
+			})}
+			<circle cx={Number(sp(585, 1010).split(',')[0])} cy={Number(sp(585, 1010).split(',')[1])} r={40 + t * 120} fill="#D8C29A" opacity={kf(t, [[0, 0], [0.1, 0.35], [0.8, 0]])} style={{filter: 'blur(18px)'}} />
+		</svg>
+	);
+};
 export const Hook: React.FC<{t: number}> = ({t}) => {
-	const z = kf(t, [[0, 1.14], [0.7, 1.02], [4.9, 1.08]], Easing.out(Easing.cubic));
-	const cam: Cam = {x: kf(t, [[0, 26], [4.9, -18]]), y: kf(t, [[0, 40], [4.9, -36]]), z, py: 1100};
-	const shake = t > L2_T && t < L2_T + 0.6 ? (random('hs' + Math.floor(t * 30)) - 0.5) * 30 * ip(t, [L2_T, L2_T + 0.6], [1, 0]) : 0;
-	const soilTop = ip(t, [2.95, 4.5], [H + 40, 760], Easing.inOut(Easing.quad));
+	const z = kf(t, [[0, 1.14], [0.7, 1.02], [4.6, 1.08]], Easing.out(Easing.cubic));
+	const cam: Cam = {x: kf(t, [[0, 26], [4.6, -18]]), y: kf(t, [[0, 40], [4.6, -36]]), z, py: 1100};
+	const shake =
+		t > L2_T && t < L2_T + 0.6
+			? (random('hs' + Math.floor(t * 30)) - 0.5) * 30 * ip(t, [L2_T, L2_T + 0.6], [1, 0])
+			: t > CRACK_T && t < CRACK_T + 0.35
+				? (random('hc' + Math.floor(t * 30)) - 0.5) * 14 * ip(t, [CRACK_T, CRACK_T + 0.35], [1, 0])
+				: 0;
+	const soilTop = ip(t, [2.7, 4.25], [H + 40, 760], Easing.inOut(Easing.quad));
 	const hk = score.hook;
 	return (
 		<>
@@ -76,10 +119,11 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 				<Stack layers={[['gb_sky', 0.05], ['gb_far', 0.2], ['gb_mid', 0.35], ['gb_site', 0.6, 3.5]]} cam={cam} />
 				<GodRays t={t} sx={GB_SUN.x} sy={GB_SUN.y} o={0.85} />
 				<Layer name="gb_hero" cam={cam} d={1} />
+				<Crack t={t - CRACK_T} cam={cam} />
 				<Layer name="gb_front" cam={cam} d={1.5} blur={9} />
 				<Dust t={t} o={0.9} />
-				<SoilRise t={t} top={soilTop} seed={3} active={ip(t, [2.95, 3.25], [0, 1]) * ip(t, [4.4, 4.8], [1, 0.3])} />
-				<FallingGrains t={t} o={ip(t, [2.95, 3.35], [0, 0.8]) * ip(t, [4.2, 4.6], [1, 0])} />
+				<SoilRise t={t} top={soilTop} seed={3} active={ip(t, [2.7, 3.0], [0, 1]) * ip(t, [4.1, 4.5], [1, 0.3])} />
+				<FallingGrains t={t} o={Math.max(ip(t, [CRACK_T, CRACK_T + 0.2], [0, 0.35]) * ip(t, [2.2, 2.6], [1, 0.6]), ip(t, [2.7, 3.1], [0, 0.8])) * ip(t, [3.95, 4.35], [1, 0])} />
 				<Grade />
 			</div>
 			<div style={{position: 'absolute', left: 40, right: 40, top: 200, textAlign: 'center', transform: `translate(${shake}px,0)`}}>
@@ -105,7 +149,7 @@ export const Hook: React.FC<{t: number}> = ({t}) => {
 					sonra <span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 90, color: '#FFD27A', textShadow: glowGold}}>toprağın altında</span> kayboldu.
 				</div>
 			</div>
-			<Cover color={C.cream} o={ip(t, [4.55, 4.9], [0, 1])} />
+			<Cover color={C.cream} o={ip(t, [4.3, 4.6], [0, 1])} />
 		</>
 	);
 };
@@ -344,11 +388,62 @@ export const Yeni: React.FC<{t: number}> = ({t}) => {
 						</div>
 					);
 				})}
+				<Traffic t={t} cam={cam} o={ip(t, [0.2, 0.9], [0, 1])} night={1 - day} />
 			</div>
 			<Dust t={t} o={0.35 * day} />
 			<Grade warm={0.08} vig={0.35} />
 			<Cover color={C.cream} o={ip(t, [0, 0.4], [1, 0])} />
 		</>
+	);
+};
+
+
+/* yoldaki araçlar: iki şerit, şafakta farlar yanık */
+const CARS = Array.from({length: 14}, (_, i) => ({
+	lane: i % 2,
+	off: random('co' + i) * 1500,
+	v: 150 + random('cv' + i) * 90,
+	len: 44 + random('cl' + i) * 22,
+	col: ['#C9CDD2', '#2E3440', '#8E2E2A', '#E8E6E0', '#3E5A78', '#5E6266', '#B89A5A'][i % 7],
+}));
+const Traffic: React.FC<{t: number; cam: Cam; o: number; night: number}> = ({t, cam, o, night}) => {
+	const [r0, r1] = city.road as [number, number];
+	const sp = (x: number, y: number) => [540 + (x - 540) * cam.z - cam.x, 1500 + (y - 1500) * cam.z - cam.y];
+	return (
+		<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: o}}>
+			<defs>
+				<radialGradient id="hl">
+					<stop offset="0" stopColor="#FFF4D8" />
+					<stop offset="1" stopColor="#FFE0A0" stopOpacity={0} />
+				</radialGradient>
+				<radialGradient id="tl">
+					<stop offset="0" stopColor="#FF5A40" />
+					<stop offset="1" stopColor="#FF3020" stopOpacity={0} />
+				</radialGradient>
+			</defs>
+			{CARS.map((c, i) => {
+				const dir = c.lane === 0 ? 1 : -1;
+				const yy = c.lane === 0 ? r0 + (r1 - r0) * 0.3 : r0 + (r1 - r0) * 0.72;
+				const span = W + 400;
+				const xx = dir > 0 ? (((c.off + t * c.v) % span) + span) % span - 200 : span - 200 - ((((c.off + t * c.v) % span) + span) % span);
+				const [X, Y] = sp(xx, yy);
+				const L = c.len * cam.z;
+				const hh = 15 * cam.z;
+				const front = dir > 0 ? X + L / 2 : X - L / 2;
+				const back = dir > 0 ? X - L / 2 : X + L / 2;
+				return (
+					<g key={i}>
+						<ellipse cx={X} cy={Y + 2} rx={L * 0.55} ry={4} fill="#000" opacity={0.28} />
+						<rect x={X - L / 2} y={Y - hh} width={L} height={hh} rx={5} fill={c.col} />
+						<rect x={X - L * 0.3} y={Y - hh - 9 * cam.z} width={L * 0.55} height={10 * cam.z} rx={4} fill={c.col} />
+						<rect x={X - L * 0.26} y={Y - hh - 7 * cam.z} width={L * 0.47} height={6 * cam.z} rx={2} fill="#33414E" opacity={0.85} />
+						<rect x={X - L / 2} y={Y - hh * 0.45} width={L} height={2} fill="#000" opacity={0.18} />
+						<circle cx={front} cy={Y - hh * 0.55} r={18 * night + 2} fill="url(#hl)" opacity={0.4 + 0.6 * night} />
+						<circle cx={back} cy={Y - hh * 0.55} r={10 * night + 2} fill="url(#tl)" opacity={0.4 + 0.6 * night} />
+					</g>
+				);
+			})}
+		</svg>
 	);
 };
 
@@ -405,6 +500,13 @@ export const Ibret: React.FC<{t: number}> = ({t}) => {
 const AR_LINES = ['وَكَمْ قَصَمْنَا مِن قَرْيَةٍ كَانَتْ ظَالِمَةً', 'وَأَنشَأْنَا بَعْدَهَا قَوْمًا آخَرِينَ'];
 const AFS = 54;
 const AR_FS = 82;
+const TIL = score.tilavet as {t0: number; t1: number; words: number[]; mealSay: number};
+const TIL0 = score.scenes.ayet[0];
+const mixHex = (a: string, b: string, k: number) => {
+	const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+	const [x, y] = [p(a), p(b)];
+	return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',')})`;
+};
 const ALH = 78;
 const AY0 = 960;
 const AyetBody: React.FC<{t: number}> = ({t}) => {
@@ -417,12 +519,23 @@ const AyetBody: React.FC<{t: number}> = ({t}) => {
 			</div>
 			<div style={{position: 'absolute', left: 60, right: 60, top: 560, textAlign: 'center', direction: 'rtl', fontFamily: 'Amiri, serif', fontSize: AR_FS, lineHeight: '140px', color: C.green}}>
 				{AR_LINES.map((l, i) => (
-					<div key={i} style={{opacity: ip(t, [0.05 + i * 0.6, 1.0 + i * 0.6], [0, 1])}}>
-						{l}
+					<div key={i}>
+						{l.split(' ').map((w, wi) => {
+							const k = i === 0 ? wi : AR_LINES[0].split(' ').length + wi;
+							const w0 = TIL.words[k];
+							const w1 = TIL.words[k + 1] ?? TIL.t1 - TIL0;
+							const op = ip(t, [w0 - 0.25, w0 + 0.15], [0.12, 1]);
+							const hot = ip(t, [w0 - 0.1, w0 + 0.1], [0, 1]) * ip(t, [w1 - 0.1, w1 + 0.3], [1, 0]);
+							return (
+								<span key={wi} style={{opacity: op, color: hot > 0.01 ? mixHex(C.green, '#B07A12', hot) : C.green, textShadow: hot > 0.01 ? `0 0 ${24 * hot}px rgba(255,200,90,${0.55 * hot})` : undefined}}>
+									{w}{' '}
+								</span>
+							);
+						})}
 					</div>
 				))}
 			</div>
-			<div style={{position: 'absolute', left: 340, right: 340, top: 900, height: 2, background: C.gold2, opacity: ip(t, [2.2, 3.0], [0, 0.6])}} />
+			<div style={{position: 'absolute', left: 340, right: 340, top: 900, height: 2, background: C.gold2, opacity: ip(t, [TIL.mealSay - 1.0, TIL.mealSay - 0.3], [0, 0.6])}} />
 			{MEAL_LINES.map((ln, li) => (
 				<div key={li} style={{position: 'absolute', left: 50, right: 50, top: AY0 + li * ALH, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: AFS, lineHeight: `${ALH}px`, color: C.green}}>
 					{ln.map((w, wi) => {
