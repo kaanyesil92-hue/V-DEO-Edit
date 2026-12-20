@@ -72,6 +72,18 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
+### Enbiyâ 2-3 – Öğüt (labirent) – v1 ÇİZİLDİ, ANLATIM BEKLİYOR (assets/video/enbiya-02-ogut-labirent-v1.mp4, 70 sn)
+- Proje: `enbiya-02-ogut/` (Remotion). Senaryo: `SENARYO-v3.md` (v1 balıkçılar, v2 labirent, v3 puan 8,0 sonrası).
+- Akış: Kanca (tek kez söylenen kesin yol) → öğüt "Sağ elini duvara koy… ve hiç kaldırma" → 10 kişi girer, gülenler
+  (yalnız yazılı baloncuklar) → biri bir an balona bakıp elini kaldırır, kaybolur → "Üçü çıktı" → sınav (2 sn sessizlik) →
+  köprü "Sonu bilen, yolu baştan söyler." → âyet 21/2 + 21/3'ün ilk iki kelimesi (Alafasy, everyayah.com, Whisper ile doğrulandı)
+  → Diyanet 2-3 mealinin ilk cümlesi → vurgu "Dinlemiyorlar demiyor…" → fısıltı (sonraki video: 3. âyetin devamı) → Devam edecek + logo.
+- Labirent: `plan_maze.py` (tohum 53, sağ el yolu 45 adım) → `src/maze.json`; boyama `paint/maze.py` (public/layers, git'te yok:
+  `cd paint && python3 maze.py`). Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py` → `audio/mix.wav`.
+- Anlatım (Cem) henüz yok: ElevenLabs hesabında kredi bitti. Cümleler şimdilik kinetik yazı (score.json'da pending).
+  Kayıt gelince: kelime zamanları → plan.py captions/vo → `BED_DB=-13 python3 audio/sound.py` → render.
+- Süre 70 sn (60 sn hedefinin üstünde); anlatım gelince kısaltılabilir.
+
 ### Enbiyâ 11 – Trafik canavarı – SENARYO v6 ÇİZİLDİ (assets/video/enbiya-11-trafik-canavari-v6.mp4, ~72 sn)
 Senaryo: enbiya-11/SENARYO-v6.md (sade sürüm + 9. sahne C seçeneği). Önceki sesli sürüm (v5, 59,55 sn):
 assets/video/enbiya-11-trafik-canavari-sesli.mp4; sessiz taslak: ...-taslak.mp4.
