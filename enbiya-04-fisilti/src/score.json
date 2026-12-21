@@ -1,0 +1,324 @@
+{
+ "fps": 30,
+ "duration": 58.4,
+ "scenes": {
+  "kanca": [
+   0.0,
+   3.0
+  ],
+  "gece": [
+   3.0,
+   9.0
+  ],
+  "yolculuk": [
+   9.0,
+   20.0
+  ],
+  "soru": [
+   20.0,
+   23.0
+  ],
+  "ayet": [
+   23.0,
+   42.0
+  ],
+  "kanit": [
+   42.0,
+   47.0
+  ],
+  "kisisel": [
+   47.0,
+   50.0
+  ],
+  "yorum": [
+   50.0,
+   52.6
+  ],
+  "kopru": [
+   52.6,
+   54.8
+  ],
+  "end": [
+   54.8,
+   58.4
+  ]
+ },
+ "captions": [
+  {
+   "t0": 0.0,
+   "t1": 1.45,
+   "text": "Bu cümle *gizlice* söylendi.",
+   "top": 250,
+   "step": 0.08,
+   "pending": true
+  },
+  {
+   "t0": 1.5,
+   "t1": 2.95,
+   "text": "Şu an *sen* okuyorsun.",
+   "top": 250,
+   "step": 0.08,
+   "pending": true
+  },
+  {
+   "t0": 3.3,
+   "t1": 6.6,
+   "text": "Gece… kimse *duymasın* diye fısıldadılar.",
+   "top": 250,
+   "step": 0.1,
+   "pending": true
+  },
+  {
+   "t0": 6.9,
+   "t1": 8.9,
+   "text": "Ama o fısıltı… *yolculuğa* çıktı.",
+   "top": 250,
+   "step": 0.1,
+   "pending": true
+  },
+  {
+   "t0": 9.9,
+   "t1": 12.4,
+   "text": "Fısıltıları *âyet* oldu.",
+   "top": 150,
+   "step": 0.1,
+   "pending": true
+  },
+  {
+   "t0": 14.7,
+   "t1": 16.9,
+   "text": "Kimse duymasın diye söylediler…",
+   "top": 150,
+   "step": 0.09,
+   "pending": true
+  },
+  {
+   "t0": 17.0,
+   "t1": 19.8,
+   "text": "…*1400 yıldır* okunuyor.",
+   "top": 150,
+   "step": 0.1,
+   "pending": true
+  },
+  {
+   "t0": 20.3,
+   "t1": 22.8,
+   "text": "Peki onlara verilen *cevap* neydi?",
+   "top": 820,
+   "step": 0.1,
+   "pending": true
+  },
+  {
+   "t0": 52.7,
+   "t1": 54.75,
+   "text": "Ama sözleri bir türlü *bir yerde* durmadı…",
+   "top": 250,
+   "step": 0.09,
+   "pending": true
+  }
+ ],
+ "ayet": {
+  "arLines": [
+   "قَالَ رَبّ۪ي يَعْلَمُ الْقَوْلَ فِي السَّمَٓاءِ",
+   "وَالْاَرْضِۘ وَهُوَ السَّم۪يعُ الْعَل۪يمُ"
+  ],
+  "arT": [
+   0.6,
+   1.02,
+   1.84,
+   2.8,
+   3.5,
+   3.82,
+   6.32,
+   7.34,
+   8.3,
+   9.26
+  ],
+  "tilEnd": 11.57,
+  "meal": [
+   [
+    "Peygamber,",
+    "onlara",
+    "dedi",
+    "ki:"
+   ],
+   [
+    "\"Rabbim",
+    "yerdeki",
+    "ve",
+    "gökteki"
+   ],
+   [
+    "*her",
+    "sözü*",
+    "bilir."
+   ],
+   [
+    "O,",
+    "hakkıyla",
+    "*işitendir,*"
+   ],
+   [
+    "hakkıyla",
+    "*bilendir.\"*"
+   ]
+  ],
+  "mealT": [
+   12.12,
+   12.44,
+   12.76,
+   13.08,
+   13.4,
+   13.72,
+   14.04,
+   14.36,
+   14.68,
+   15.0,
+   15.32,
+   15.64,
+   15.96,
+   16.28,
+   16.6,
+   16.92
+  ],
+  "refT": 17.52,
+  "ref": "(Enbiyâ, 4)"
+ },
+ "vo": [
+  {
+   "file": "audio/tilavet/Alafasy_128kbps_021004.mp3",
+   "a": 0.0,
+   "b": 10.97,
+   "at": 23.6,
+   "kind": "tilavet"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "k": "whisper",
+   "len": 2.8
+  },
+  {
+   "t": 1.45,
+   "k": "shimmer"
+  },
+  {
+   "t": 3.0,
+   "k": "whoosh"
+  },
+  {
+   "t": 3.4,
+   "k": "whisper",
+   "len": 3.4
+  },
+  {
+   "t": 7.0,
+   "k": "shimmer"
+  },
+  {
+   "t": 8.5,
+   "k": "whoosh"
+  },
+  {
+   "t": 9.2,
+   "k": "scratch",
+   "len": 2.4
+  },
+  {
+   "t": 10.6,
+   "k": "ting"
+  },
+  {
+   "t": 12.5,
+   "k": "page"
+  },
+  {
+   "t": 13.0,
+   "k": "page"
+  },
+  {
+   "t": 13.45,
+   "k": "page"
+  },
+  {
+   "t": 13.85,
+   "k": "page"
+  },
+  {
+   "t": 14.25,
+   "k": "page"
+  },
+  {
+   "t": 15.4,
+   "k": "ting"
+  },
+  {
+   "t": 17.4,
+   "k": "whoosh"
+  },
+  {
+   "t": 19.3,
+   "k": "blip"
+  },
+  {
+   "t": 19.6,
+   "k": "whoosh"
+  },
+  {
+   "t": 23.05,
+   "k": "shimmer"
+  },
+  {
+   "t": 42.1,
+   "k": "shimmer"
+  },
+  {
+   "t": 44.35,
+   "k": "ting"
+  },
+  {
+   "t": 47.2,
+   "k": "pop"
+  },
+  {
+   "t": 50.9,
+   "k": "pop"
+  },
+  {
+   "t": 51.15,
+   "k": "pop"
+  },
+  {
+   "t": 52.6,
+   "k": "whoosh"
+  },
+  {
+   "t": 52.800000000000004,
+   "k": "whisper",
+   "len": 1.9
+  },
+  {
+   "t": 56.65,
+   "k": "bell"
+  }
+ ],
+ "music": {
+  "dark": [
+   0.0,
+   9.2
+  ],
+  "travel": [
+   9.0,
+   20.0
+  ],
+  "silence": [
+   20.0,
+   23.0
+  ],
+  "tilavet": [
+   23.45,
+   34.77
+  ]
+ }
+}
