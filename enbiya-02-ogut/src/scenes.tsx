@@ -31,8 +31,8 @@ export const Sinav: React.FC<{t: number}> = ({t}) => {
 				</div>
 				{/* boşluklu öğüt kartı */}
 				<div style={{position: 'absolute', left: 90, right: 90, top: 640, padding: '46px 30px', borderRadius: 40, background: 'rgba(250,244,228,0.08)', border: '3px solid rgba(255,210,122,0.55)', textAlign: 'center', opacity: card, transform: `scale(${0.9 + 0.1 * card})`}}>
-					<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 66, lineHeight: 1.3, color: C.cream}}>
-						Elini duvara koy…
+					<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 58, lineHeight: 1.3, color: C.cream}}>
+						Girişteki duvara elini koy…
 						<br />
 						ve <span style={{display: 'inline-block', width: 420, height: 8, borderRadius: 4, background: C.glow, verticalAlign: 'middle', boxShadow: '0 0 16px rgba(255,200,100,0.7)', opacity: 0.6 + 0.4 * Math.abs(Math.sin(t * 3))}} />
 					</div>

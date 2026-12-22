@@ -86,11 +86,11 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
 ### Enbiyâ 2-3 – Öğüt (labirent) – v3, ANLATIM BEKLİYOR (assets/video/enbiya-02-ogut-labirent-v3.mp4, 54,5 sn)
-- v3: sağ/sol el ayrımı tamamen çıkarıldı (bir anlam yüklenmiş gibi duruyordu): öğüt "Elini duvara koy… ve hiç kaldırma.";
+- v3: sağ/sol el ayrımı tamamen çıkarıldı (bir anlam yüklenmiş gibi duruyordu): öğüt "Girişteki duvara elini koy… ve hiç kaldırma." (hangi duvar sorusu için "girişteki");
   sınav "Hatırla…" + boşluklu öğüt kartı + "Öğüdün asıl kısmı neydi?".
 - v2: Arapça yazı ve tilavet çıkarıldı (kullanıcı kuralı); âyet sahnesi yalnızca Diyanet meali + vurgu (14,5 sn). v1 (tilavetli, 70 sn) eski hâli.
 - Proje: `enbiya-02-ogut/` (Remotion). Senaryo: `SENARYO-v3.md` (v1 balıkçılar, v2 labirent, v3 puan 8,0 sonrası).
-- Akış: Kanca (tek kez söylenen kesin yol) → öğüt "Elini duvara koy… ve hiç kaldırma" → 10 kişi girer, gülenler
+- Akış: Kanca (tek kez söylenen kesin yol) → öğüt "Girişteki duvara elini koy… ve hiç kaldırma" → 10 kişi girer, gülenler
   (yalnız yazılı baloncuklar) → biri bir an balona bakıp elini kaldırır, kaybolur → "Üçü çıktı" → sınav (2 sn sessizlik) →
   köprü "Sonu bilen, yolu baştan söyler." → Diyanet 2-3 mealinin ilk cümlesi → vurgu "Dinlemiyorlar demiyor…" → fısıltı (sonraki video: 3. âyetin devamı) → Devam edecek + logo.
 - Labirent: `plan_maze.py` (tohum 53, sağ el yolu 45 adım) → `src/maze.json`; boyama `paint/maze.py` (public/layers, git'te yok:
