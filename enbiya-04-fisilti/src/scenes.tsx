@@ -93,14 +93,14 @@ export const Hook: React.FC<{T: number}> = ({T}) => {
 			<At y={700 + Math.sin(T * 1.1) * 6} s={0.97 + 0.03 * ip(T, [0.5, 1.1], [0, 1])}>
 				<Bubble blur={blur} glow={b} />
 			</At>
-			<div style={{position: 'absolute', left: 36, right: 36, top: 215, opacity: o}}>
+			<div style={{position: 'absolute', left: 36, right: 36, top: 215}}>
 				<Shade />
-				<Kinetic t={T} text={h.text} t0={h.t0} step={0.11} size={73} style={{position: 'relative'}} />
+				<Kinetic t={T} text={h.text} t0={h.t0} step={0.11} size={73} style={{position: 'relative', opacity: o}} />
 			</div>
 		</>
 	);
 };
-export const Shade: React.FC = () => <div style={{position: 'absolute', left: -60, right: -60, top: -150, height: 520, background: 'radial-gradient(ellipse at center, rgba(4,6,12,0.62), rgba(4,6,12,0) 68%)'}} />;
+export const Shade: React.FC<{o?: number}> = ({o = 1}) => <div style={{position: 'absolute', opacity: o, left: -60, right: -60, top: -150, height: 520, background: 'radial-gradient(ellipse at center, rgba(4,6,12,0.62), rgba(4,6,12,0) 68%)'}} />;
 
 /* ---------- MASA (4–16.6): Blender kareleri + ekrana/sayfaya oturan yazılar ---------- */
 const NF = track.n;

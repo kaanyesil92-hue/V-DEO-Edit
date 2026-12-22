@@ -34,7 +34,7 @@ const Captions: React.FC<{T: number}> = ({T}) => {
 	const dark = cap.tone === 'dark';
 	return (
 		<div style={{position: 'absolute', left: 36, right: 36, top: cap.top, opacity: ip(T, [cap.t1 - 0.25, cap.t1], [1, 0])}}>
-			{dark ? null : <Shade />}
+			{dark ? null : <Shade o={ip(T, [cap.t0, cap.t0 + 0.5], [0, 1])} />}
 			<Kinetic t={T} text={cap.text} t0={cap.t0} step={cap.step} size={cap.size} light={dark} color={dark ? C.green : C.cream} emColor={dark ? C.gold : C.glow} style={{position: 'relative'}} />
 		</div>
 	);
