@@ -13,7 +13,9 @@ Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
 ## Kurallar (tüm videolar)
 - Format: Instagram Reels, 9:16, 1080p MP4, ~60 sn civarı.
 - Mealler: Açık Kuran'daki Diyanet İşleri meali, kelimesi kelimesine. "Anlamından" özet yok.
-- **Âyetin Arapçası yok** (kullanıcı kuralı): ne ekranda Arapça yazı ne Arapça tilavet. Yalnızca Diyanet meali.
+- **Âyetin Arapçası yok** (kullanıcı kuralı): ne ekranda Arapça yazı ne Arapça tilavet; Latin harfli Arapça isimler
+  (es-Semî' gibi) de yok. Yalnızca Diyanet meali.
+- **Okuma süresi:** her yazı tamamlandıktan sonra en az 1,5 sn, anahtar cümle ve mealde en az 2 sn ekranda kalır.
   (Eski videolarda tilavet varsa ve kullanılırsa: Arapça okunurken müzik tamamen susar.)
 - Sadece Enbiyâ Sûresi'nden âyet; hadis kaynağı sadece Buhârî.
 - Peygamber / sahâbe figürü yok; sadece nesne ve yazı.
@@ -72,6 +74,9 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Geçişlerdeki boş kareler kısaltıldı (63,0 → 61,5 sn).
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
+
+### Enbiyâ 4 – "Kim duydu?" – SENARYO v4 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v4.md`)
+- v2 video hızlı bulundu; yeni kurgu izi geriye sürer. Kullanıcı onaylamadan çizilmez.
 
 ### Enbiyâ 4 – "Şu an sen okuyorsun" – v2 ARAPÇASIZ, ANLATIM BEKLİYOR (assets/video/enbiya-04-su-an-sen-okuyorsun-v2.mp4, 49,4 sn)
 - v2: kullanıcı kuralı gereği Arapça tamamen çıktı (âyet yazısı, parşömen/basılı sayfadaki Arapça ve Alafasy tilaveti).
