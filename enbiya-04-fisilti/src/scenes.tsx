@@ -327,6 +327,7 @@ const Sabah: React.FC<{T: number}> = ({T}) => {
 /** ses dalgası: L=1 tam ses, 0 düz çizgi; sonda mesaj imlecine dönüşür */
 const Ses: React.FC<{T: number; L: number}> = ({T, L}) => {
 	const [a, b] = score.kisik;
+	const vis = React.useContext(NoText);
 	const inn = ip(T, [24.2, 25.0], [0, 1]);
 	const talk = 0.55 + 0.45 * Math.abs(Math.sin(T * 5.2) * Math.sin(T * 2.3 + 1));
 	const path = (k: number) => {
@@ -359,11 +360,11 @@ const Ses: React.FC<{T: number; L: number}> = ({T, L}) => {
 				</svg>
 			) : null}
 			{T < 27.35 ? (
-				<div style={{position: 'absolute', left: 50, right: 50, top: 560, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.42 + 0.58 * L})`, opacity: (0.25 + 0.75 * L) * ip(T, [26.9, 27.2], [1, 0])}}>
+				<div style={{position: 'absolute', left: 50, right: 50, top: 560, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.42 + 0.58 * L})`, opacity: vis * (0.25 + 0.75 * L) * ip(T, [26.9, 27.2], [1, 0])}}>
 					<Kinetic t={T} text={a.text} t0={a.t0} step={0.11} size={94} color="#FFF6E2" emColor={C.glow} style={{textShadow: '0 4px 22px rgba(20,10,20,0.85)'}} />
 				</div>
 			) : (
-				<div style={{position: 'absolute', left: 40, right: 40, top: 560, opacity: ip(T, [b.t1! - 0.3, b.t1!], [1, 0])}}>
+				<div style={{position: 'absolute', left: 40, right: 40, top: 560, opacity: vis * ip(T, [b.t1! - 0.3, b.t1!], [1, 0])}}>
 					<Kinetic t={T} text={b.text} t0={b.t0} step={0.12} size={98} style={{transform: `scale(${1 + 0.03 * P(28)})`}} />
 				</div>
 			)}
