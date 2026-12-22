@@ -62,7 +62,7 @@ def building(cx, y, w, d, z0, fl, wm, near=False, hero=False):
             h = hero and abs(x - WIN.x) < .1 and abs(z + wh / 2 - WIN.z) < .3
             if not h: box(GLASS, x - ww / 2, y + r - .04, z, x + ww / 2, y + r + .01, z + wh)
             t = .06
-            for q in ((x - ww / 2, z, x - ww / 2 + t, z + wh), (x + ww / 2 - t, z, x + ww / 2, z + wh), (x - ww / 2, z, x + ww / 2, z + t), (x - ww / 2, z + wh - t, x + ww / 2, z + wh), (x - t / 2, z, x + t / 2, z + wh))[:4 if h else 5]:
+            for q in ((x - ww / 2, z, x - ww / 2 + t, z + wh), (x + ww / 2 - t, z, x + ww / 2, z + wh), (x - ww / 2 + t, z, x + ww / 2 - t, z + t), (x - ww / 2 + t, z + wh - t, x + ww / 2 - t, z + wh), (x - t / 2, z, x + t / 2, z + wh))[:4 if h else 5]:
                 box(FRAME, q[0], y + r - .10, q[1], q[2], y + r - .03, q[3])
             box(SLAB, x - ww / 2 - .10, y - .10, z - .09, x + ww / 2 + .10, y + r - .05, z)
             if not near and random.random() < .22 or near and (i + k) % 3 == 0 and not h:   # balkon

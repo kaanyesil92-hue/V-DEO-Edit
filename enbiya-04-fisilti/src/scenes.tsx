@@ -206,12 +206,12 @@ const Gece: React.FC<{T: number}> = ({T}) => {
 /* ---------- GÜN DOĞUMU + ÂYET + ÇÖZÜM (24–38.4) ---------- */
 const NS = 6;
 const Sabah: React.FC<{T: number}> = ({T}) => {
-	const u = ip(T, [24.0, 27.2], [0, NS], Easing.inOut(Easing.quad));   // 0: gece, 1..6: w_sun0..5
+	const u = ip(T, [23.95, 26.5], [0, NS], Easing.inOut(Easing.quad));   // 0: gece, 1..6: w_sun0..5
 	const z = kf(T, [[24, 1.07], [33.5, 1.0], [38.4, 1.05]], Easing.inOut(Easing.quad));
 	const A = score.ayet;
 	let i = 0;
 	const out = ip(T, [33.3, 33.8], [1, 0]);
-	const wash = ip(T, [25.0, 26.8], [0, 1]) * ip(T, [36.8, 37.6], [1, 0]);
+	const wash = ip(T, [24.6, 26.0], [0, 1]) * ip(T, [36.8, 37.6], [1, 0]);
 	const bub = ip(T, [33.75, 34.35], [0, 1], Easing.out(Easing.back(1.25)));
 	const m = ip(T, [36.95, 38.15], [0, 1], Easing.inOut(Easing.cubic));   // baloncuk → uzaktaki tek pencere
 	const shG = ip(T, [24.1, 26.0], [1, 0]);
@@ -238,20 +238,20 @@ const Sabah: React.FC<{T: number}> = ({T}) => {
 			<Dust t={T} color="#FFF0C8" o={ip(T, [25, 27], [0, 0.9]) * ip(T, [36.8, 37.6], [1, 0])} />
 			{T > 24.6 && out > 0 ? (
 				<div style={{position: 'absolute', inset: 0, opacity: out}}>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: C.gold, opacity: ip(T, [24.7, 25.2], [0, 1])}}>
+					<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: C.gold, opacity: ip(T, [25.15, 25.6], [0, 1])}}>
 						ENBİYÂ SÛRESİ · 4. ÂYET
-						<div style={{width: 160 * ip(T, [24.8, 25.6], [0, 1]), height: 4, background: C.gold, margin: '18px auto 0', borderRadius: 2}} />
+						<div style={{width: 160 * ip(T, [25.2, 26.0], [0, 1]), height: 4, background: C.gold, margin: '18px auto 0', borderRadius: 2}} />
 					</div>
 					<div style={{position: 'absolute', left: 30, right: 30, top: 655, textAlign: 'center'}}>
 						{A.meal.map((ln, li) => (
-							<div key={li} style={{fontFamily: FONT, fontWeight: 800, fontSize: 68, lineHeight: '112px', color: C.green, whiteSpace: 'nowrap'}}>
+							<div key={li} style={{fontFamily: FONT, fontWeight: 800, fontSize: 63, lineHeight: '110px', color: C.green, whiteSpace: 'nowrap'}}>
 								{ln.map((tk, k) => {
 									const t0 = A.mealT[i++];
 									const p = ip(T, [t0, t0 + 0.55], [0, 1]);
 									const hot = ip(T, [t0 + 0.2, t0 + 1.4], [1, 0]);
 									const em = tk.includes('*') || (ln[k - 1]?.startsWith('*') && !ln[k - 1].endsWith('*'));
 									return (
-										<span key={k} style={{display: 'inline-block', margin: '0 0.14em', opacity: p, transform: `translateY(${(1 - p) * 14}px)`, filter: p < 1 ? `blur(${(1 - p) * 9}px)` : undefined, fontFamily: em ? SERIF : undefined, fontStyle: em ? 'italic' : undefined, fontWeight: em ? 700 : undefined, fontSize: em ? 80 : undefined, color: em ? C.gold : undefined, textShadow: `0 0 ${30 * hot}px rgba(255,196,80,${hot}), 0 0 12px rgba(255,250,235,0.9)`}}>
+										<span key={k} style={{display: 'inline-block', margin: '0 0.14em', opacity: p, transform: `translateY(${(1 - p) * 14}px)`, filter: p < 1 ? `blur(${(1 - p) * 9}px)` : undefined, fontFamily: em ? SERIF : undefined, fontStyle: em ? 'italic' : undefined, fontWeight: em ? 700 : undefined, fontSize: em ? 75 : undefined, color: em ? C.gold : undefined, textShadow: `0 0 ${30 * hot}px rgba(255,196,80,${hot}), 0 0 12px rgba(255,250,235,0.9)`}}>
 											{tk.replace(/\*/g, '')}
 										</span>
 									);
@@ -264,7 +264,7 @@ const Sabah: React.FC<{T: number}> = ({T}) => {
 			) : null}
 			<City T={T} />
 			{T > 33.7 && T < 38.6 ? (
-				<At y={860 + 100 * m + Math.sin(T * 1.1) * 5 * (1 - m)} s={(0.75 + 0.25 * bub) * Math.exp(Math.log(0.06) * m)} o={Math.min(1, bub) * ip(T, [38.05, 38.5], [1, 0])}>
+				<At y={860 + 100 * m + Math.sin(T * 1.1) * 5 * (1 - m)} s={(0.75 + 0.25 * bub) * Math.exp(Math.log(0.06) * m)} o={Math.min(1, bub) * ip(T, [37.8, 38.1], [1, 0])}>
 					<Bubble glow={0.9 + 2 * m} night={m} txt={ip(T, [36.95, 37.4], [1, 0])} />
 				</At>
 			) : null}
@@ -278,7 +278,7 @@ const R = Math.pow(38.269, 1 / (NZ - 1));
 const City: React.FC<{T: number}> = ({T}) => {
 	const o = ip(T, [37.25, 38.1], [0, 1]) * ip(T, [47.4, 48.1], [1, 0]);
 	if (o <= 0) return null;
-	const u = (NZ - 1) * ip(T, [38.4, 43.1], [0, 1], Easing.bezier(0.55, 0.02, 0.35, 1)) + 0.02 * ip(T, [37.2, 38.4], [0, 1]);
+	const u = (NZ - 1) * ip(T, [38.4, 43.5], [0, 1], Easing.bezier(0.55, 0.02, 0.35, 1)) + 0.02 * ip(T, [37.2, 38.4], [0, 1]);
 	const k = Math.min(NZ - 2, Math.floor(u));
 	const s = Math.pow(R, u - k);
 	const slow = 1 + 0.05 * ip(T, [43, 48], [0, 1], linear);
@@ -287,7 +287,8 @@ const City: React.FC<{T: number}> = ({T}) => {
 	const cf = cu - Math.floor(cu);
 	const feather = 'radial-gradient(ellipse closest-side, #000 82%, transparent 100%)';
 	const inner = ip(u - k, [0.05, 0.55], [0, 1], linear);
-	const P = ip(T, [42.4, 43.2], [0, 1]);
+	const P = ip(T, [43.0, 43.6], [0, 1]);
+	const W1 = ip(u, [3.6, 6.4], [0, 1]);   // perdeye yaklaştıkça lamba sıcaklığı
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o, overflow: 'hidden', background: '#0A0F1C'}}>
 			<div style={{position: 'absolute', inset: 0, transform: `scale(${s * slow})`}}>
@@ -303,11 +304,13 @@ const City: React.FC<{T: number}> = ({T}) => {
 				</div>
 			) : null}
 			<Stars T={T} u={u} />
-			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, rgba(3,6,14,0.55) 100%)', opacity: 1 - 0.55 * P}} />
+			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, rgba(3,6,14,0.55) 100%)', opacity: 1 - 0.8 * W1}} />
+			<div style={{position: 'absolute', inset: 0, mixBlendMode: 'soft-light', opacity: W1, background: `radial-gradient(ellipse at 50% 46%, rgba(255,232,180,${0.95 + 0.05 * Math.sin(T * 1.7)}) 0%, rgba(255,196,110,0.55) 55%, rgba(200,110,40,0.55) 100%)`}} />
+			<Dust t={T} color="#FFF3D6" n={26} o={0.8 * P} />
 			{T > 42.6 ? (
 				<div style={{position: 'absolute', left: 40, right: 40, top: 690, opacity: ip(T, [47.1, 47.5], [1, 0])}}>
 					{['Kimseye', 'söyleyemediğin', '*dua* da', '*biliniyor.*'].map((l, i) => (
-						<Kinetic key={i} t={T} text={l} t0={42.9 + i * 0.32} step={0.16} size={i < 2 ? 88 : 116} color="#3A2010" emColor="#8A3E06" light style={{marginBottom: i === 1 ? 26 : 4, textShadow: '0 0 26px rgba(255,240,210,0.95)'}} />
+						<Kinetic key={i} t={T} text={l} t0={43.05 + i * 0.3} step={0.16} size={i < 2 ? 88 : 116} color="#3A2010" emColor="#8A3E06" light style={{marginBottom: i === 1 ? 26 : 4, textShadow: '0 0 26px rgba(255,240,210,0.95)'}} />
 					))}
 				</div>
 			) : null}

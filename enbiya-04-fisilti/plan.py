@@ -16,7 +16,7 @@ caps = [  # kancanın iki satırı 'video' içinde çizilir (telefonda da görü
     (18.6, 20.95, "*Gizlice* konuştular.", 250, .12, 84, 'light'),
     (21.35, 23.95, "Peki bu fısıltıyı *kim_duydu?*", 250, .12, 84, 'light'),
     (34.1, 37.3, "Sır, hiç *gizli_olmamıştı.*", 330, .13, 84, 'dark'),
-    (38.5, 41.9, "“Kimse duymaz” dediğimiz *her_söz* gibi…", 210, .11, 74, 'light'),
+    (38.35, 41.55, "“Kimse duymaz” dediğimiz *her_söz* gibi…", 210, .11, 74, 'light'),
     (47.95, 49.35, "Cevabı *duydular.*", 250, .10, 84, 'light'),
     (49.4, 51.05, "Ama *susmadılar…*", 250, .10, 84, 'light'),
 ]
@@ -27,7 +27,7 @@ M3 = [["O", "zulmedenler"], ["*gizlice*", "şöyle"], ["konuştular:"], ["\"Bu",
 MEAL = [["Peygamber,", "onlara", "dedi", "ki:"], ["\"Rabbim", "yerdeki", "ve", "gökteki"], ["*her", "sözü*", "bilir."],
         ["O,", "hakkıyla", "*işitendir,*"], ["hakkıyla", "*bilendir.\"*"]]
 n = sum(map(len, MEAL)); n3 = sum(map(len, M3))
-mealT = [round(25.0 + i * .38, 2) for i in range(n)]
+mealT = [round(25.35 + i * .36, 2) for i in range(n)]
 m3T = [round(12.75 + i * .10, 2) for i in range(n3)]
 ayet = {'meal': MEAL, 'mealT': mealT, 'refT': round(mealT[-1] + .5, 2), 'ref': '(Enbiyâ, 4)'}
 eski = {'meal': M3, 'mealT': m3T, 'refT': round(m3T[-1] + .3, 2), 'ref': '(Enbiyâ, 3)'}
