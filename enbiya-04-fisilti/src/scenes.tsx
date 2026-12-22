@@ -95,7 +95,7 @@ export const Hook: React.FC<{T: number}> = ({T}) => {
 			</At>
 			<div style={{position: 'absolute', left: 36, right: 36, top: 215, opacity: o}}>
 				<Shade />
-				<Kinetic t={T} text={h.text} t0={h.t0} step={0.11} size={80} style={{position: 'relative'}} />
+				<Kinetic t={T} text={h.text} t0={h.t0} step={0.11} size={73} style={{position: 'relative'}} />
 			</div>
 		</>
 	);
@@ -281,7 +281,7 @@ const City: React.FC<{T: number}> = ({T}) => {
 	const u = (NZ - 1) * ip(T, [38.4, 43.5], [0, 1], Easing.bezier(0.55, 0.02, 0.35, 1)) + 0.02 * ip(T, [37.2, 38.4], [0, 1]);
 	const k = Math.min(NZ - 2, Math.floor(u));
 	const s = Math.pow(R, u - k);
-	const slow = 1 + 0.05 * ip(T, [43, 48], [0, 1], linear);
+	const slow = kf(T, [[43, 1], [44.6, 1.05], [48, 1.08]], linear);
 	const cu = T * 0.55;   // perde salınımı: 4 faz arasında döngü
 	const c0 = Math.floor(cu) % 4;
 	const cf = cu - Math.floor(cu);
