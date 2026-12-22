@@ -83,7 +83,7 @@ const NightWall: React.FC<{t: number; id: string; z?: number; light?: number; sh
 /* ---------- KANCA (0–4) — telefondaki 'video' da budur ---------- */
 export const Hook: React.FC<{T: number}> = ({T}) => {
 	const blur = ip(T, [0.55, 1.15], [15, 0], Easing.out(Easing.cubic));
-	const h = score.hook.find((x) => T >= x.t0 && T <= x.t1)!;
+	const h = score.hook[T < 2.25 ? 0 : 1];
 	const o = ip(T, [h.t1 - 0.18, h.t1], [1, 0]);
 	const b = 0.5 + ip(T, [0.5, 1.2], [0, 0.7]) - ip(T, [1.2, 2.2], [0, 0.35]);
 	return (

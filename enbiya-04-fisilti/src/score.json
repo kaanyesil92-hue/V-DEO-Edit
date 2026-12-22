@@ -53,11 +53,11 @@
  },
  "captions": [
   {
-   "t0": 4.9,
-   "t1": 7.75,
+   "t0": 5.45,
+   "t1": 7.85,
    "text": "Peki sana *nasıl* ulaştı?",
    "top": 190,
-   "step": 0.1,
+   "step": 0.09,
    "size": 76,
    "tone": "light"
   },

@@ -10,7 +10,7 @@ for k, d in ORDER:
 DUR = round(t, 3)
 # Anlatım (Cem) kayıtlı değil → kinetik yazı. (başlangıç, bitiş, metin, üst, kelime adımı, punto, renk)
 caps = [  # kancanın iki satırı 'video' içinde çizilir (telefonda da görünür): HOOK
-    (4.9, 7.75, "Peki sana *nasıl* ulaştı?", 190, .10, 76, 'light'),
+    (5.45, 7.85, "Peki sana *nasıl* ulaştı?", 190, .09, 76, 'light'),
     (8.7, 11.7, "İzini *geriye* sürelim.", 150, .12, 76, 'light'),
     (16.5, 18.45, "Yaklaşık *1400 yıl* önce…", 250, .10, 76, 'light'),
     (18.6, 20.95, "*Gizlice* konuştular.", 250, .12, 84, 'light'),

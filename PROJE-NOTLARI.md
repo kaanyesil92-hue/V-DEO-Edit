@@ -75,8 +75,14 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 4 – "Kim duydu?" – SENARYO v5 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v5.md`)
-- v2 video hızlı bulundu; yeni kurgu izi geriye sürer. v4 puanı 8,25; 6 düzeltme v5e işlendi. Kullanıcı onaylamadan çizilmez.
+### Enbiyâ 4 – "Kim duydu?" – v3 VİDEO, ANLATIM BEKLİYOR (assets/video/enbiya-04-kim-duydu-v3.mp4, 55 sn)
+- Senaryo: `enbiya-04-fisilti/SENARYO-v5.md` (kullanıcı onayladı). İz geriye sürülür: telefon → basılı sayfa → eski sayfa → o gece;
+  "kim duydu?" sorusunu 4. âyet cevaplar; dönüş: ışığı yanan tek pencere, "Kimseye söyleyemediğin dua da biliniyor."
+- Görseller Blender (Cycles) ile: `blender/` → `pages.mjs` (sayfa dokuları), `tex.py`, `wall.py` (duvar, 8 ışık), `city.py` (iç içe zum),
+  `desk.py` (telefon+kitap, 258 kare) ve `warp.py`. Kurulum: `uv venv --python 3.13 bl && uv pip install bpy==5.2.6 pillow scipy`.
+  Çıktılar `public/kd/` (gitignore). Masa karesi ~14-20 sn; duvar ~40 sn; şehir ~80 sn. Telefon ekranı ve sayfa yazıları `src/track.json` köşeleriyle oturur.
+- Gölgeler (`src/shadows.tsx`) ay ışığı katmanının maskesidir; yüzsüz silüet. Film tek zaman çizgisi (`Film`), sahne arası kesme yok.
+- Kıvrımlı çatlak / leke çizme: yazıya benzeyebiliyor (Arapça yok kuralı).
 
 ### Enbiyâ 4 – "Şu an sen okuyorsun" – v2 ARAPÇASIZ, ANLATIM BEKLİYOR (assets/video/enbiya-04-su-an-sen-okuyorsun-v2.mp4, 49,4 sn)
 - v2: kullanıcı kuralı gereği Arapça tamamen çıktı (âyet yazısı, parşömen/basılı sayfadaki Arapça ve Alafasy tilaveti).

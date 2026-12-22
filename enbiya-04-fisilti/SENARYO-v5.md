@@ -1,4 +1,4 @@
-# Enbiyâ 4 – "Kim duydu?" – SENARYO v5 (ONAY BEKLİYOR, çizilmedi)
+# Enbiyâ 4 – "Kim duydu?" – SENARYO v5 (ONAYLANDI, çizildi: assets/video/enbiya-04-kim-duydu-v3.mp4)
 
 v4 izleyici puanı 8,25. Altı düzeltme işlendi: kanca sırası, kısa iz bölümü + yaklaşan fısıltı, "1400 yıl" yazısının yeri,
 "Gizlice konuştular", pencere sahnesi, tek başına duran paylaşım cümlesi.
