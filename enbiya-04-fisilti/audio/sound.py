@@ -247,8 +247,9 @@ pad(sc['kopru'][0], sc['end'][0] + 0.5, [[45, 48, 52], [44, 48, 51]], sec=1.1, g
 pad(sc['end'][0], S['duration'], [[57, 60, 64, 69], [53, 57, 60, 65]], sec=1.8, g=0.09)
 tq = T(N)
 gate = np.ones(N)
-a0, a1 = M['tilavet']   # tilavet sırasında müzik tamamen susar
-gate *= np.clip((a0 - 0.1 - tq) / 0.6, 0, 1) + np.clip((tq - (a1 + 0.4)) / 1.2, 0, 1)
+if 'tilavet' in M:   # tilavet sırasında müzik tamamen susar
+    a0, a1 = M['tilavet']
+    gate *= np.clip((a0 - 0.1 - tq) / 0.6, 0, 1) + np.clip((tq - (a1 + 0.4)) / 1.2, 0, 1)
 mus *= np.clip(gate, 0, 1)
 bed = mus + sfx * 0.8
 
@@ -267,7 +268,8 @@ for c in S['vo']:
     voice[j:k] += seg[:k - j]; duck[max(0, j - int(0.15 * SR)):min(N, k + int(0.25 * SR))] = 1
 kn = int(0.2 * SR); duck = np.convolve(duck, np.ones(kn) / kn, mode='same')
 act = np.abs(voice) > 1e-4
-vrms = np.sqrt(np.mean(voice[act] ** 2)); voice *= 0.12 / vrms
+if act.any():
+    vrms = np.sqrt(np.mean(voice[act] ** 2)); voice *= 0.12 / vrms
 nz = np.abs(bed) > 1e-5
 brms = np.sqrt(np.mean(bed[nz] ** 2)) + 1e-9
 BED_DB = float(os.environ.get('BED_DB', '-8'))   # anlatım yokken müzik daha önde; anlatım gelince -13

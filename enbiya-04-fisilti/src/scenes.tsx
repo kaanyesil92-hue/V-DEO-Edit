@@ -139,62 +139,36 @@ export const Gece: React.FC<{t: number}> = ({t}) => <Night T={t + 3} />;
 /* =========================================================
    YOLCULUK (9–20): parşömen → sayfalar/yıllar → basılı sayfa → telefon → bu video
    ========================================================= */
-const AR3 = [
-	['لَاهِيَةً', 'قُلُوبُهُمْۜ', 'وَاَسَرُّوا', 'النَّجْوٰىۗ'],
-	['اَلَّذ۪ينَ', 'ظَلَمُواۗ', 'هَلْ', 'هٰذَٓا', 'اِلَّا', 'بَشَرٌ', 'مِثْلُكُمْۚ'],
-	['اَفَتَأْتُونَ', 'السِّحْرَ', 'وَاَنْتُمْ', 'تُبْصِرُونَ'],
-];
-const AR2 = 'مَا يَأْت۪يهِمْ مِنْ ذِكْرٍ مِنْ رَبِّهِمْ مُحْدَثٍ اِلَّا اسْتَمَعُوهُ وَهُمْ يَلْعَبُونَۙ';
-const AR4 = 'قَالَ رَبّ۪ي يَعْلَمُ الْقَوْلَ فِي السَّمَٓاءِ وَالْاَرْضِۘ وَهُوَ السَّم۪يعُ الْعَل۪يمُ';
-const isKey = (li: number, wi: number) => li === 0 && (wi === 2 || wi === 3);
-
-/** el yazması: satırlar sağdan sola mürekkeple yazılır */
+/* Arapça yok (kullanıcı kuralı): sayfalarda 3. âyetin Diyanet meali */
+const MS = ['O zulmedenler', '*gizlice şöyle konuştular:*', '"Bu da ancak sizin gibi bir insan.', 'Şimdi siz göz göre göre', 'sihre mi kapılacaksınız?"'];
+/** el yazması: satırlar soldan sağa mürekkeple yazılır */
 const Manuscript: React.FC<{t: number}> = ({t}) => {
-	const g = ip(t, [1.55, 2.3], [0, 1]);
+	const g = ip(t, [1.9, 2.6], [0, 1]);
 	return (
-		<div style={{position: 'absolute', left: 150, right: 150, top: 560, direction: 'rtl', textAlign: 'center', fontFamily: 'Amiri, serif', fontSize: 64, lineHeight: '150px', color: '#3A2412'}}>
-			{AR3.map((ws, li) => {
-				const p = ip(t, [0.15 + li * 0.45, 0.6 + li * 0.45], [0, 1], (x) => x);
+		<div style={{position: 'absolute', left: 170, right: 170, top: 560, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 54, lineHeight: '100px', color: '#3A2412'}}>
+			{MS.map((raw, li) => {
+				const key = raw.startsWith('*');
+				const txt = raw.replace(/\*/g, '');
+				const p = ip(t, [0.1 + li * 0.38, 0.5 + li * 0.38], [0, 1], (x) => x);
 				return (
-					<div key={li} style={{clipPath: `inset(0 0 0 ${(1 - p) * 100}%)`, opacity: 0.92}}>
-						{ws.map((w, wi) => (
-							<span
-								key={wi}
-								style={
-									isKey(li, wi)
-										? {color: mixHex('#3A2412', '#B07A12', g), textShadow: g > 0 ? `0 0 ${22 * g}px rgba(255,190,80,${0.8 * g})` : undefined}
-										: {opacity: 1 - 0.4 * g}
-								}
-							>
-								{w}{' '}
-							</span>
-						))}
+					<div key={li} style={{clipPath: `inset(0 ${(1 - p) * 100}% 0 0)`, opacity: 0.92}}>
+						<span style={key ? {color: mixHex('#3A2412', '#B07A12', g), textShadow: g > 0 ? `0 0 ${22 * g}px rgba(255,190,80,${0.8 * g})` : undefined} : {opacity: 1 - 0.4 * g}}>{txt}</span>
 					</div>
 				);
 			})}
-			<div style={{direction: 'ltr', fontFamily: FONT, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: '#7A5A2A', marginTop: 30, opacity: g}}>"gizlice konuştular"</div>
+			<div style={{fontFamily: FONT, fontStyle: 'normal', fontWeight: 700, fontSize: 30, letterSpacing: 4, color: '#7A5A2A', marginTop: 24, opacity: ip(t, [2.2, 2.6], [0, 1])}}>(Enbiyâ, 3)</div>
 		</div>
 	);
 };
 const Printed: React.FC<{hl: number}> = ({hl}) => (
-	<div style={{position: 'absolute', left: 170, right: 170, top: 430, direction: 'rtl', textAlign: 'justify', textAlignLast: 'center', fontFamily: 'Amiri, serif', fontSize: 50, lineHeight: '112px', color: '#1B1A16'}}>
-		<div style={{direction: 'ltr', textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 26, letterSpacing: 6, color: '#8A6420', marginBottom: 26}}>ENBİYÂ SÛRESİ</div>
-		<span style={{opacity: 0.55}}>{AR2} </span>
-		<Marker n="٢" />{' '}
-		{AR3.map((ws, li) =>
-			ws.map((w, wi) => (
-				<span key={`${li}-${wi}`} style={isKey(li, wi) ? {color: mixHex('#1B1A16', '#B07A12', hl), background: `rgba(255,214,120,${0.35 * hl})`, borderRadius: 10} : {opacity: 1 - 0.3 * hl}}>
-					{w}{' '}
-				</span>
-			)),
-		)}
-		<Marker n="٣" />{' '}
-		<span style={{opacity: 0.55}}>{AR4} </span>
-		<Marker n="٤" />
+	<div style={{position: 'absolute', left: 170, right: 170, top: 440, textAlign: 'left', fontFamily: FONT, fontWeight: 700, fontSize: 38, lineHeight: '66px', color: '#1B1A16'}}>
+		<div style={{textAlign: 'center', fontWeight: 800, fontSize: 26, letterSpacing: 6, color: '#8A6420', marginBottom: 30}}>ENBİYÂ SÛRESİ</div>
+		<span style={{opacity: 1 - 0.45 * hl}}>(2-3) Rab'lerinden kendilerine yeni bir öğüt (bir uyarı) gelmez ki, onlar mutlaka onu alaya alarak, kalpleri de gaflette olarak dinlemesinler. O zulmedenler </span>
+		<span style={{color: mixHex('#1B1A16', '#8A5A00', hl), background: `rgba(255,214,120,${0.5 * hl})`, borderRadius: 10, padding: '0 4px'}}>gizlice şöyle konuştular:</span>
+		<span style={{opacity: 1 - 0.3 * hl}}> "Bu da ancak sizin gibi bir insan. Şimdi siz göz göre göre sihre mi kapılacaksınız?"</span>
+		<div style={{height: 26}} />
+		<span style={{opacity: 1 - 0.45 * hl}}>(4) Peygamber, onlara dedi ki: "Rabbim yerdeki ve gökteki her sözü bilir. O, hakkıyla işitendir, hakkıyla bilendir."</span>
 	</div>
-);
-const Marker: React.FC<{n: string}> = ({n}) => (
-	<span style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 58, height: 58, borderRadius: 29, border: '3px solid #A07830', fontSize: 30, lineHeight: 1, color: '#7A5A20', verticalAlign: 'middle', margin: '0 6px'}}>{n}</span>
 );
 /** telefon ekranındaki Türkçe meal (3. âyet, Diyanet) */
 const MealScreen: React.FC<{hl: number}> = ({hl}) => (
@@ -337,37 +311,16 @@ export const AyetBg: React.FC<{t: number}> = ({t}) => (
 	</>
 );
 export const Ayet: React.FC<{t: number}> = ({t}) => {
-	let k = 0;
 	let idx = 0;
-	const nAr = A.arT.length;
 	return (
 		<>
 			<AyetBg t={t} />
-			<div style={{position: 'absolute', left: 80, right: 80, top: 430, textAlign: 'center', opacity: ip(t, [0, 0.5], [0.4, 1])}}>
-				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 34, letterSpacing: 6, color: C.gold}}>ENBİYÂ SÛRESİ · 4. ÂYET</div>
+			<div style={{position: 'absolute', left: 80, right: 80, top: 500, textAlign: 'center', opacity: ip(t, [0, 0.5], [0.4, 1])}}>
+				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, letterSpacing: 6, color: C.gold}}>ENBİYÂ SÛRESİ · 4. ÂYET</div>
 				<div style={{width: 160, height: 4, background: C.gold, margin: '16px auto 0', borderRadius: 2}} />
 			</div>
-			<div style={{position: 'absolute', left: 50, right: 50, top: 550, textAlign: 'center', direction: 'rtl', fontFamily: 'Amiri, serif', fontSize: 66, lineHeight: '150px', color: C.green}}>
-				{A.arLines.map((l, li) => (
-					<div key={li}>
-						{l.split(' ').map((w, wi) => {
-							const i = k++;
-							const w0 = A.arT[i];
-							const w1 = i + 1 < nAr ? A.arT[i + 1] : A.tilEnd - 0.4;
-							const op = ip(t, [w0 - 0.3, w0 + 0.1], [0.13, 1]);
-							const hot = ip(t, [w0 - 0.1, w0 + 0.1], [0, 1]) * ip(t, [w1 - 0.1, w1 + 0.3], [1, 0]);
-							return (
-								<span key={wi} style={{opacity: op, color: hot > 0.01 ? mixHex(C.green, '#B07A12', hot) : C.green, textShadow: hot > 0.01 ? `0 0 ${24 * hot}px rgba(255,200,90,${0.55 * hot})` : undefined}}>
-									{w}{' '}
-								</span>
-							);
-						})}
-					</div>
-				))}
-			</div>
-			<div style={{position: 'absolute', left: 340, right: 340, top: 880, height: 2, background: C.gold2, opacity: ip(t, [A.mealT[0] - 1.0, A.mealT[0] - 0.3], [0, 0.6])}} />
 			{MEAL.map((ln, li) => (
-				<div key={li} style={{position: 'absolute', left: 40, right: 40, top: 930 + li * 80, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 52, lineHeight: '80px', color: C.green}}>
+				<div key={li} style={{position: 'absolute', left: 40, right: 40, top: 650 + li * 96, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 62, lineHeight: '96px', color: C.green}}>
 					{ln.map((tk, wi) => {
 						const i = idx++;
 						const t0 = A.mealT[i] - 0.12;
@@ -379,14 +332,14 @@ export const Ayet: React.FC<{t: number}> = ({t}) => {
 								key={wi}
 								style={{
 									display: 'inline-block',
-									margin: '0 10px',
+									margin: '0 12px',
 									opacity: op,
 									transform: `translateY(${(1 - op) * 10}px)`,
 									color: em ? mixHex(C.green, C.gold, u) : C.green,
 									fontFamily: em ? SERIF : undefined,
 									fontStyle: em ? 'italic' : undefined,
 									fontWeight: em ? 700 : undefined,
-									fontSize: em ? 58 : undefined,
+									fontSize: em ? 70 : undefined,
 								}}
 							>
 								{tk.w}
@@ -395,8 +348,9 @@ export const Ayet: React.FC<{t: number}> = ({t}) => {
 					})}
 				</div>
 			))}
-			<div style={{position: 'absolute', left: 0, right: 0, top: 930 + MEAL.length * 80 + 18, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 36, color: C.sub, opacity: ip(t, [A.refT, A.refT + 0.8], [0, 1])}}>{A.ref}</div>
-			<Cover color={C.cream} o={ip(t, [18.6, 19], [0, 1])} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 650 + MEAL.length * 96 + 24, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 40, color: C.sub, opacity: ip(t, [A.refT, A.refT + 0.8], [0, 1])}}>{A.ref}</div>
+			<Cover color={C.cream} o={ip(t, [0, 0.35], [1, 0])} />
+			<Cover color={C.cream} o={ip(t, [9.6, 10], [0, 1])} />
 		</>
 	);
 };
@@ -414,7 +368,7 @@ export const Kanit: React.FC<{t: number}> = ({t}) => {
 	const b = ip(t, [0, 0.5], [0, 1], Easing.out(Easing.back(1.6)));
 	return (
 		<>
-			<AyetBg t={19 + t} />
+			<AyetBg t={10 + t} />
 			<div style={{position: 'absolute', left: 0, right: 0, top: 360, display: 'flex', justifyContent: 'center', transform: `scale(${0.8 * b})`, opacity: Math.min(1, b)}}>
 				<Bubble glow={0.5} />
 			</div>
@@ -435,7 +389,7 @@ export const Kanit: React.FC<{t: number}> = ({t}) => {
 
 export const Kisisel: React.FC<{t: number}> = ({t}) => (
 	<>
-		<AyetBg t={24 + t} />
+		<AyetBg t={15 + t} />
 		<div style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', justifyContent: 'center', opacity: ip(t, [0.1, 0.5], [0, 0.9]), transform: `scale(${ip(t, [0.1, 0.5], [0.3, 0.42], Easing.out(Easing.back(2)))})`}}>
 			<Bubble dots w={300} size={80} glow={0.3} />
 		</div>
@@ -454,7 +408,7 @@ export const Yorum: React.FC<{t: number}> = ({t}) => {
 	);
 	return (
 		<>
-			<AyetBg t={27 + t} />
+			<AyetBg t={18 + t} />
 			<div style={{position: 'absolute', left: 50, right: 50, top: 560}}>
 				<Kinetic t={t} text="Senin için hangisi daha *etkileyici?*" t0={0.1} size={68} color={C.green} emColor={C.gold} light />
 			</div>
@@ -499,7 +453,7 @@ export const End: React.FC<{t: number}> = ({t}) => {
 	const loop = ip(t, [3.1, 3.6], [0, 1]);
 	return (
 		<>
-			<AyetBg t={30 + t} />
+			<AyetBg t={21 + t} />
 			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 74, color: C.green}}>
 				{DEVAM_TXT.slice(0, n)}
 				<span style={{opacity: 0}}>{DEVAM_TXT.slice(n)}</span>

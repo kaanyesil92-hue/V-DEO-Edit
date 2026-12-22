@@ -13,7 +13,8 @@ Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
 ## Kurallar (tüm videolar)
 - Format: Instagram Reels, 9:16, 1080p MP4, ~60 sn civarı.
 - Mealler: Açık Kuran'daki Diyanet İşleri meali, kelimesi kelimesine. "Anlamından" özet yok.
-- Arapça okunurken müzik tamamen susar.
+- **Âyetin Arapçası yok** (kullanıcı kuralı): ne ekranda Arapça yazı ne Arapça tilavet. Yalnızca Diyanet meali.
+  (Eski videolarda tilavet varsa ve kullanılırsa: Arapça okunurken müzik tamamen susar.)
 - Sadece Enbiyâ Sûresi'nden âyet; hadis kaynağı sadece Buhârî.
 - Peygamber / sahâbe figürü yok; sadece nesne ve yazı.
 - Davut yıldızını çağrıştıran şekil yok; madalyonlar yuvarlak, içinde yıldız yok.
@@ -72,11 +73,14 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 4 – "Şu an sen okuyorsun" – v1 ÇİZİLDİ, ANLATIM BEKLİYOR (assets/video/enbiya-04-su-an-sen-okuyorsun-v1.mp4, 58,4 sn)
-- Proje: `enbiya-04-fisilti/` (Remotion). Senaryo: `SENARYO-v3.md` (v1 uzay yükselişi, v2 puan 8,0 sonrası, v3 zaman yolculuğu).
+### Enbiyâ 4 – "Şu an sen okuyorsun" – v2 ARAPÇASIZ, ANLATIM BEKLİYOR (assets/video/enbiya-04-su-an-sen-okuyorsun-v2.mp4, 49,4 sn)
+- v2: kullanıcı kuralı gereği Arapça tamamen çıktı (âyet yazısı, parşömen/basılı sayfadaki Arapça ve Alafasy tilaveti).
+  Parşömende 3. âyetin Diyanet meali el yazısıyla; basılı sayfada 2-3 ve 4. âyetin meali; âyet sahnesi yalnızca meal (10 sn).
+  v1 (tilavetli, 58,4 sn) eski hâli.
+- Proje: `enbiya-04-fisilti/` (Remotion). Senaryo: `SENARYO-v3.md`.
 - Omurga: 3. âyetteki gizli fısıltı ("Bu da ancak sizin gibi bir insan…", Diyanet) parşömen → sayfalar/≈1400 yıl → basılı sayfa →
   telefon → bu videonun kendisi; cevap 4. âyet; "Az önce okudun." + es-Semî' / el-Alîm; kişisel cümle, yorum sorusu, 5. âyete köprü, döngü.
-- Âyet 21/4: Alafasy (everyayah.com), Whisper ile doğrulandı; meal acikkuran.com Diyanet birebir.
+- Mealler acikkuran.com Diyanet birebir.
 - Katmanlar `paint/layers.py` (PAINT_SS=1.5; taş zemin, masa, parşömen, basılı sayfa; public/layers git'te yok).
   Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py`.
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).

@@ -3,7 +3,7 @@ import json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
-ORDER = [('kanca', 3.0), ('gece', 6.0), ('yolculuk', 11.0), ('soru', 3.0), ('ayet', 19.0),
+ORDER = [('kanca', 3.0), ('gece', 6.0), ('yolculuk', 11.0), ('soru', 3.0), ('ayet', 10.0),
          ('kanit', 5.0), ('kisisel', 3.0), ('yorum', 2.6), ('kopru', 2.2), ('end', 3.6)]
 sc = {}; t = 0.0
 for k, d in ORDER:
@@ -24,25 +24,19 @@ caps = [
 ]
 captions = [{'t0': a, 't1': b, 'text': x, 'top': y, 'step': s, 'pending': True} for a, b, x, y, s in caps]
 
-# Âyet 21/4: Alafasy, kelime zamanları (Whisper)
-words = json.load(open(os.path.join(HERE, 'audio', 'tilavet', 'Alafasy_021004-words.json')))
-TIL_AT = 0.6
-arT = [round(TIL_AT + w[1], 2) for w in words]
-tilEnd = round(TIL_AT + 10.97, 2)
+# Âyet 21/4: yalnızca Diyanet meali (kullanıcı kuralı: Arapça yok, ne yazı ne tilavet)
 MEAL = [["Peygamber,", "onlara", "dedi", "ki:"], ["\"Rabbim", "yerdeki", "ve", "gökteki"], ["*her", "sözü*", "bilir."],
         ["O,", "hakkıyla", "*işitendir,*"], ["hakkıyla", "*bilendir.\"*"]]
 n = sum(len(l) for l in MEAL)
-m0 = tilEnd + 0.55
-mealT = [round(m0 + i * 0.32, 2) for i in range(n)]
+m0 = 0.9
+mealT = [round(m0 + i * 0.34, 2) for i in range(n)]
 ayet = {
-    'arLines': ['قَالَ رَبّ۪ي يَعْلَمُ الْقَوْلَ فِي السَّمَٓاءِ', 'وَالْاَرْضِۘ وَهُوَ السَّم۪يعُ الْعَل۪يمُ'],
-    'arT': arT, 'tilEnd': tilEnd, 'meal': MEAL, 'mealT': mealT,
+    'meal': MEAL, 'mealT': mealT,
     'refT': round(mealT[-1] + 0.6, 2), 'ref': '(Enbiyâ, 4)',
 }
-assert len(arT) == sum(len(l.split(' ')) for l in ayet['arLines'])
 
 A = sc['ayet'][0]
-vo = [{'file': 'audio/tilavet/Alafasy_128kbps_021004.mp3', 'a': 0.0, 'b': 10.97, 'at': round(A + TIL_AT, 2), 'kind': 'tilavet'}]
+vo = []
 
 K = sc['kanit'][0]; Y = sc['yorum'][0]; E = sc['end'][0]; KO = sc['kopru'][0]
 sfx = [
@@ -59,7 +53,7 @@ sfx = [
     {'t': KO, 'k': 'whoosh'}, {'t': KO + 0.2, 'k': 'whisper', 'len': 1.9},
     {'t': E + 1.85, 'k': 'bell'},
 ]
-music = {'dark': [0.0, 9.2], 'travel': [9.0, 20.0], 'silence': [20.0, 23.0], 'tilavet': [round(A + TIL_AT - 0.15, 2), round(A + tilEnd + 0.2, 2)]}
+music = {'dark': [0.0, 9.2], 'travel': [9.0, 20.0], 'silence': [20.0, 23.0]}
 
 score = {'fps': FPS, 'duration': DUR, 'scenes': sc, 'captions': captions, 'ayet': ayet, 'vo': vo, 'sfx': sfx, 'music': music}
 json.dump(score, open(os.path.join(HERE, 'src', 'score.json'), 'w'), ensure_ascii=False, indent=1)

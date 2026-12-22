@@ -1,4 +1,5 @@
 # Enbiyâ 4 – "Şu an sen okuyorsun" – SENARYO v3
+> **Güncelleme (v2 video):** Arapça yok. Âyet sahnesi yalnızca Diyanet meali; parşömen ve basılı sayfada Türkçe meal; tilavet yok.
 v2'nin uzay yakınlaşması tanıdık bir kalıptı (zekâ 6,5/10). v3'te fısıltı **uzayda değil zamanda** yol alır
 ve izleyicinin ekranına ulaşır. v2'deki kişisel bağ, yorum sorusu, köprü ve döngü korunur.
 
