@@ -75,8 +75,8 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 4 – "Kim duydu?" – SENARYO v4 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v4.md`)
-- v2 video hızlı bulundu; yeni kurgu izi geriye sürer. Kullanıcı onaylamadan çizilmez.
+### Enbiyâ 4 – "Kim duydu?" – SENARYO v5 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v5.md`)
+- v2 video hızlı bulundu; yeni kurgu izi geriye sürer. v4 puanı 8,25; 6 düzeltme v5e işlendi. Kullanıcı onaylamadan çizilmez.
 
 ### Enbiyâ 4 – "Şu an sen okuyorsun" – v2 ARAPÇASIZ, ANLATIM BEKLİYOR (assets/video/enbiya-04-su-an-sen-okuyorsun-v2.mp4, 49,4 sn)
 - v2: kullanıcı kuralı gereği Arapça tamamen çıktı (âyet yazısı, parşömen/basılı sayfadaki Arapça ve Alafasy tilaveti).
