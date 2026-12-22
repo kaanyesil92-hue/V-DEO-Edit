@@ -1,7 +1,9 @@
 import React from 'react';
 import {Easing, Img, random, staticFile} from 'remotion';
-import {C, Cover, FONT, H, Kinetic, SERIF, W, ip, kf} from './lib';
-import {ShadowDefs, WallShadows} from './shadows';
+import {C, FONT, H, Kinetic, SERIF, W, ip, kf, lin} from './lib';
+import {Branch, Figure, ShadowDefs, WallShadows} from './shadows';
+import gece from './gece.json';
+import oda from './oda.json';
 import score from './score.json';
 import track from './track.json';
 
@@ -38,28 +40,40 @@ export const Dust: React.FC<{t: number; color?: string; n?: number; o?: number}>
 		</svg>
 	);
 
-/* ---------- fısıltı baloncuğu ---------- */
-export const WHISPER = '"Bu da ancak sizin gibi bir insan…"';
-export const Bubble: React.FC<{blur?: number; glow?: number; dots?: boolean; txt?: number; night?: number}> = ({blur = 0, glow = 0.6, dots = false, txt = 1, night = 1}) => (
-	<div style={{width: dots ? 230 : 800, position: 'relative', filter: `drop-shadow(0 22px 26px rgba(0,0,0,${0.25 + 0.3 * night}))`}}>
-		<div style={{background: 'linear-gradient(175deg,#FFFDF6 0%,#F6EBD2 100%)', border: `4px solid ${C.gold2}`, borderRadius: dots ? 54 : 66, padding: dots ? '12px 10px 22px' : '46px 48px 50px', boxShadow: `0 0 ${90 * glow}px rgba(255,205,115,${0.6 * glow}), inset 0 -10px 24px rgba(180,130,50,0.16)`, textAlign: 'center'}}>
-			{dots ? (
-				<div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, lineHeight: '50px', letterSpacing: 10, color: C.green, paddingLeft: 10}}>•••</div>
-			) : (
-				<div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 68, lineHeight: 1.2, color: C.green, filter: blur > 0.2 ? `blur(${blur}px)` : undefined, opacity: txt}}>{WHISPER}</div>
-			)}
-		</div>
-		<svg width={90} height={56} style={{position: 'absolute', left: '50%', marginLeft: -70, bottom: -50}}>
-			<path d="M8,0 C 22,26 14,42 2,54 C 34,48 62,30 74,0 Z" fill="#F6EBD2" stroke={C.gold2} strokeWidth={4} />
-			<rect x={4} y={-6} width={76} height={9} fill="#F6EBD2" />
-		</svg>
-	</div>
-);
-const At: React.FC<{y: number; x?: number; s?: number; o?: number; children: React.ReactNode}> = ({y, x = 540, s = 1, o = 1, children}) =>
-	o <= 0 ? null : <div style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${s})`, opacity: o}}>{children}</div>;
+/* ---------- taşa vuran ışıktan söz (SVG içinde) ---------- */
+export const WHISPER = ['"Bu da ancak sizin', 'gibi bir insan…"'];
+const LightText: React.FC<{id: string; k: number; sweep?: number; lines?: string[]; y?: number; size?: number}> = ({id, k, sweep = -1, lines = WHISPER, y = 650, size = 96}) => {
+	const tx = (fill: string, extra?: object) =>
+		lines.map((l, i) => (
+			<text key={i} x={540} y={y + i * size * 1.2} textAnchor="middle" fontFamily="Playfair Display" fontStyle="italic" fontWeight={700} fontSize={size} fill={fill} {...extra}>{l}</text>
+		));
+	return (
+		<g>
+			<defs>
+				<filter id={`${id}g`} x={-200} y={y - 400} width={1480} height={1000} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={34} /></filter>
+				<filter id={`${id}g2`} x={-200} y={y - 400} width={1480} height={1000} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={9} /></filter>
+				<filter id={`${id}s`} x={-200} y={y - 400} width={1480} height={1000} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={1.1} /></filter>
+				<mask id={`${id}t`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><g filter={`url(#${id}s)`}>{tx('#fff')}</g></mask>
+				<linearGradient id={`${id}w`} gradientUnits="userSpaceOnUse" x1={sweep * 1500 - 260} y1={0} x2={sweep * 1500 + 260} y2={120}>
+					<stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.5" stopColor="#fff" stopOpacity={0.95} /><stop offset="1" stopColor="#fff" stopOpacity={0} />
+				</linearGradient>
+			</defs>
+			<g style={{mixBlendMode: 'screen'}}>
+				<g filter={`url(#${id}g)`} opacity={0.6 * k}>{tx('#FF9A2E', {stroke: '#FF9A2E', strokeWidth: 26})}</g>
+				<g filter={`url(#${id}g2)`} opacity={0.75 * k}>{tx('#FFA63C')}</g>
+			</g>
+			<g mask={`url(#${id}t)`} opacity={0.55 + 0.45 * Math.min(1, k)}>
+				<rect width={W} height={H} fill="#FFD98C" />
+				<image href={file('w_sun4.jpg')} width={W} height={H} preserveAspectRatio="xMidYMid slice" style={{filter: 'brightness(1.55) contrast(1.25)', mixBlendMode: 'multiply'}} />
+				<rect width={W} height={H} fill="#FFF0C4" opacity={0.42} />
+				{sweep > -0.3 && sweep < 1.3 ? <rect width={W} height={H} fill={`url(#${id}w)`} /> : null}
+			</g>
+		</g>
+	);
+};
 
 /* ---------- taş duvar: ay ışığı, gölgeler maske ile ---------- */
-const NightWall: React.FC<{t: number; id: string; z?: number; light?: number; sh?: number; soft?: number; blur?: number; rise?: number}> = ({t, id, z = 1, light = 1, sh = 1, soft = 1, blur = 1, rise = 0}) => (
+const NightWall: React.FC<{t: number; id: string; z?: number; light?: number; sh?: number; soft?: number; blur?: number; rise?: number; fig?: number; amb?: number; children?: React.ReactNode}> = ({t, id, z = 1, light = 1, sh = 1, soft = 1, blur = 1, rise = 0, fig = 1, amb = 0.72, children}) => (
 	<div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#070B14'}}>
 		<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '50% 46%'}}>
 			<ShadowDefs blur={blur} />
@@ -71,28 +85,27 @@ const NightWall: React.FC<{t: number; id: string; z?: number; light?: number; sh
 				</radialGradient>
 				<mask id={`${id}m`} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
 					<rect width={W} height={H} fill={`url(#${id}p)`} />
-					{sh > 0 ? <WallShadows t={t} o={sh} soft={soft} rise={rise} /> : null}
+					{sh > 0 ? <WallShadows t={t} o={sh} soft={soft} rise={rise} fig={fig} /> : null}
 				</mask>
 			</defs>
-			<image href={file('w_amb.jpg')} width={W} height={H} preserveAspectRatio="xMidYMid slice" opacity={0.72} />
+			<image href={file('w_amb.jpg')} width={W} height={H} preserveAspectRatio="xMidYMid slice" opacity={amb} />
 			<image href={file('w_moon.jpg')} width={W} height={H} preserveAspectRatio="xMidYMid slice" mask={`url(#${id}m)`} opacity={light} style={{filter: 'brightness(1.28)'}} />
+			{children}
 		</svg>
 	</div>
 );
 
 /* ---------- KANCA (0–4) — telefondaki 'video' da budur ---------- */
 export const Hook: React.FC<{T: number}> = ({T}) => {
-	const blur = ip(T, [0.55, 1.15], [15, 0], Easing.out(Easing.cubic));
-	const h = score.hook[T < 2.25 ? 0 : 1];
+	const h = score.hook[T < 2.15 ? 0 : 1];
 	const o = ip(T, [h.t1 - 0.18, h.t1], [1, 0]);
-	const b = 0.5 + ip(T, [0.5, 1.2], [0, 0.7]) - ip(T, [1.2, 2.2], [0, 0.35]);
+	const k = 0.72 + ip(T, [0.4, 1.2], [0, 0.6]) - ip(T, [1.4, 2.4], [0, 0.25]) + 0.05 * Math.sin(T * 2.3);
 	return (
 		<>
-			<NightWall t={T} id="hk" z={kf(T, [[0, 1.16], [4, 1.03]], Easing.out(Easing.quad))} />
+			<NightWall t={T} id="hk" z={kf(T, [[0, 1.12], [4, 1.02]], Easing.out(Easing.quad))}>
+				<LightText id="hkL" k={k} sweep={ip(T, [0.35, 1.7], [-0.3, 1.3], linear)} />
+			</NightWall>
 			<Dust t={T} color="#BBD0FF" n={22} o={0.8} />
-			<At y={700 + Math.sin(T * 1.1) * 6} s={0.97 + 0.03 * ip(T, [0.5, 1.1], [0, 1])}>
-				<Bubble blur={blur} glow={b} />
-			</At>
 			<div style={{position: 'absolute', left: 36, right: 36, top: 215}}>
 				<Shade />
 				<Kinetic t={T} text={h.text} t0={h.t0} step={0.11} size={73} style={{position: 'relative', opacity: o}} />
@@ -102,59 +115,49 @@ export const Hook: React.FC<{T: number}> = ({T}) => {
 };
 export const Shade: React.FC<{o?: number}> = ({o = 1}) => <div style={{position: 'absolute', opacity: o, left: -60, right: -60, top: -150, height: 520, background: 'radial-gradient(ellipse at center, rgba(4,6,12,0.62), rgba(4,6,12,0) 68%)'}} />;
 
-/* ---------- MASA (4–16.6): Blender kareleri + ekrana/sayfaya oturan yazılar ---------- */
+/* ---------- MASA (4–9.4): Blender kareleri + ekrana/sayfaya oturan yazılar ---------- */
 const NF = track.n;
 const MARK: number[][] = track.mark;
 const Desk: React.FC<{T: number}> = ({T}) => {
-	const f = Math.max(0, Math.min(NF, Math.round((T - 4) * 30)));
+	const f = Math.max(0, Math.min(NF, Math.round(lin(T, score.desk) * 30)));
 	const tr = track.f[f] as {v: P2[]; p: P2[]};
-	const ui = ip(T, [4.05, 4.7], [0, 1]);
-	const push = T < 12.54 ? 1 : 1 + 0.07 * ip(T, [12.54, 15.6], [0, 1], linear) + 0.9 * ip(T, [15.2, 16.7], [0, 1], Easing.in(Easing.cubic));
-	const hl = ip(T, [9.4, 10.0], [0, 1]) * ip(T, [10.35, 10.6], [1, 0]);
-	const E = score.eski;
-	let i = 0;
-	const eo = ip(T, [15.5, 16.1], [1, 0]);
+	const ui = ip(T, [4.05, 4.6], [0, 1]);
+	const push = 1 + 1.1 * ip(T, [8.55, 9.45], [0, 1], Easing.in(Easing.cubic));
+	const hl = ip(T, [7.35, 7.6], [0, 1]) * ip(T, [8.0, 8.2], [1, 0]);
 	return (
 		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#120B06', transform: `scale(${push})`, transformOrigin: '50% 56%'}}>
 			<Full src={`d/d_${String(f).padStart(4, '0')}.jpg`} />
-			{/* sayfadaki cümle altınla işaretlenir */}
+			{/* cümlenin üstünden geçen ışık hüzmesi */}
 			{hl > 0 ? (
-				<div style={{position: 'absolute', left: 0, top: 0, width: 1500, height: 2100, transformOrigin: '0 0', transform: quad(1500, 2100, tr.p), mixBlendMode: 'multiply', opacity: hl}}>
+				<div style={{position: 'absolute', left: 0, top: 0, width: 1500, height: 2100, transformOrigin: '0 0', transform: quad(1500, 2100, tr.p), mixBlendMode: 'overlay', opacity: 0.62 * hl}}>
 					{MARK.map((r, k) => {
-						const q = ip(T, [9.4 + k * 0.2, 9.65 + k * 0.2], [0, 1], linear);
-						return <div key={k} style={{position: 'absolute', left: r[0] * 1500 - 8, top: r[1] * 2100 + 6, width: (r[2] * 1500 + 16) * q, height: r[3] * 2100 - 8, borderRadius: 14, background: 'linear-gradient(90deg,#FFC95A,#FFB637)', filter: 'blur(3px)'}} />;
+						const q = ip(T, [7.38 + k * 0.13, 7.62 + k * 0.13], [0, 1], linear);
+						const w = r[2] * 1500 + 90;
+						return (
+							<React.Fragment key={k}>
+								<div style={{position: 'absolute', left: r[0] * 1500 - 45, top: r[1] * 2100 - 16, width: w * q, height: r[3] * 2100 + 34, borderRadius: 60, background: 'rgba(255,206,110,0.9)', filter: 'blur(26px)'}} />
+								<div style={{position: 'absolute', left: r[0] * 1500 - 45, top: r[1] * 2100 - 8, width: w * q, height: r[3] * 2100 + 18, borderRadius: 60, background: 'rgba(255,236,190,0.6)', filter: 'blur(18px)'}} />
+							</React.Fragment>
+						);
 					})}
 				</div>
 			) : null}
-			{/* telefon ekranı */}
-			{T < 8.8 ? (
+			{/* telefon ekranı: görüntü + durum çubuğu + yorum satırı ekranı tam doldurur */}
+			{T < 7.7 ? (
 				<div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0', transform: quad(W, H, tr.v)}}>
-					<div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#000'}}>
-						<Hook T={T} />
-						<PhoneUI o={ui} />
-						<div style={{position: 'absolute', inset: 0, opacity: 0.5 * ui, background: 'linear-gradient(118deg, rgba(255,226,180,0.20) 0%, rgba(255,226,180,0.05) 26%, rgba(255,255,255,0) 27%)'}} />
-					</div>
-				</div>
-			) : null}
-			{/* eski sayfada ışıkla beliren 21/3 */}
-			{T > 12.6 && eo > 0 ? (
-				<div style={{position: 'absolute', left: 60, right: 60, top: 560, textAlign: 'center', opacity: eo}}>
-					{E.meal.map((ln, li) => (
-						<div key={li} style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 92, lineHeight: '132px'}}>
-							{ln.map((w, k) => {
-								const t0 = E.mealT[i++];
-								const p = ip(T, [t0, t0 + 0.5], [0, 1]);
-								const hot = ip(T, [t0 + 0.25, t0 + 1.3], [1, 0]);
-								const em = w.startsWith('*');
-								return (
-									<span key={k} style={{display: 'inline-block', margin: '0 0.13em', opacity: p, filter: p < 1 ? `blur(${(1 - p) * 9}px)` : undefined, color: em ? '#7A3E06' : '#35200C', textShadow: `0 0 ${10 + 26 * hot}px rgba(255,214,120,${0.55 + 0.45 * hot}), 0 0 ${60 * hot}px rgba(255,190,80,${0.9 * hot}), 0 2px 0 rgba(255,236,190,0.45)`}}>
-										{w.replace(/\*/g, '')}
-									</span>
-								);
-							})}
+					<div style={{position: 'absolute', left: 0, right: 0, top: -103, height: 2306, borderRadius: 124, overflow: 'hidden', background: '#0B0D12'}}>
+						<div style={{position: 'absolute', left: 0, top: 103, width: W, height: H, overflow: 'hidden', background: '#000'}}>
+							<Hook T={T} />
+							<PhoneUI o={ui} />
 						</div>
-					))}
-					<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 40, marginTop: 34, color: '#5C3408', textShadow: '0 0 14px rgba(255,226,160,0.7)', opacity: ip(T, [E.refT, E.refT + 0.4], [0, 1])}}>{E.ref}</div>
+						<div style={{position: 'absolute', left: 96, right: 96, top: 34, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 40, color: '#fff'}}>
+							<span>23:41</span>
+							<svg width={78} height={36}><rect x={2} y={3} width={62} height={30} rx={9} fill="none" stroke="#fff" strokeWidth={4} /><rect x={9} y={10} width={36} height={16} rx={3} fill="#fff" /><rect x={68} y={12} width={6} height={12} rx={3} fill="#fff" /></svg>
+						</div>
+						<div style={{position: 'absolute', left: 44, right: 44, top: 2058, height: 112, borderRadius: 56, border: '3px solid #ffffff3a', color: '#ffffffa0', fontFamily: FONT, fontWeight: 700, fontSize: 42, lineHeight: '106px', paddingLeft: 46, boxSizing: 'border-box'}}>Yorum ekle…</div>
+						<div style={{position: 'absolute', left: 390, top: 2240, width: 300, height: 10, borderRadius: 5, background: '#ffffffb0'}} />
+						<div style={{position: 'absolute', inset: 0, opacity: 0.55 * ui, background: `linear-gradient(118deg, rgba(255,226,180,0) ${18 + 10 * ip(T, [4, 7], [0, 1], linear)}%, rgba(255,226,180,0.22) ${19 + 10 * ip(T, [4, 7], [0, 1], linear)}%, rgba(255,226,180,0.06) ${38 + 10 * ip(T, [4, 7], [0, 1], linear)}%, rgba(255,255,255,0) ${39 + 10 * ip(T, [4, 7], [0, 1], linear)}%)`}} />
+					</div>
 				</div>
 			) : null}
 			<Dust t={T} o={ip(T, [4.6, 6], [0, 0.85])} />
@@ -184,136 +187,318 @@ const PhoneUI: React.FC<{o: number}> = ({o}) => (
 	</svg>
 );
 
-/* ---------- GECE + SORU (15.5–24.x) ---------- */
-const Gece: React.FC<{T: number}> = ({T}) => {
-	const q = Math.min(T, 21);                                  // 21'de her şey donar
-	const fz = ip(T, [20.95, 21.35], [0, 1]);
-	const z = kf(T, [[15.4, 1.55], [18.2, 1.06], [21, 1.0], [24.2, 1.07]]);
-	const bIn = ip(T, [18.1, 18.7], [0, 1], Easing.out(Easing.back(1.3)));
-	const pul = T < 21 ? Math.sin(T * 5) * 0.012 : 0;
-	return (
-		<>
-			<NightWall t={q} id="gc" z={z} light={ip(T, [16, 17.4], [0.45, 1]) * (1 - 0.35 * fz)} sh={ip(T, [16.2, 17.8], [0, 1])} soft={ip(T, [16.2, 18.2], [1.12, 1], Easing.out(Easing.cubic))} blur={ip(T, [16.2, 18], [3, 1])} rise={ip(T, [16.2, 18.2], [70, 0], Easing.out(Easing.cubic))} />
-			<Dust t={q} color="#BBD0FF" n={24} o={0.8} />
-			<At y={700 + Math.sin(q * 1.1) * 6} s={(0.86 + 0.02 * fz) * (0.7 + 0.3 * bIn) * (1 + pul)} o={Math.min(1, bIn) * ip(T, [23.9, 24.5], [1, 0])}>
-				<Bubble blur={13} glow={0.55 - 0.3 * fz} />
-			</At>
-			{fz > 0 ? <div style={{position: 'absolute', inset: 0, opacity: fz * ip(T, [24, 24.8], [1, 0]), background: 'radial-gradient(ellipse at 50% 40%, rgba(2,4,10,0.15) 20%, rgba(2,4,10,0.72) 100%)'}} /> : null}
-		</>
-	);
+/* ---------- O GECE + SORU (8.6–17) : geniş, yandan açı; duvar düzlemine oturan gölgeler ---------- */
+const GW = 2087, GH = 1000;
+const wind = (t: number, i: number) => {
+	const r = (k: string) => random(`lf${k}${i}`);
+	const sp = 260 + r('s') * 260;
+	const x = ((r('x') * 1700 + t * sp) % 1700) - 300;
+	const y = 820 + r('y') * 760 - 150 * Math.abs(Math.sin(t * (1.1 + r('b')) + r('c') * 6)) - (x * 0.12);
+	return {x, y, a: t * (200 + r('r') * 260) + r('d') * 360, k: 0.35 + 0.65 * Math.abs(Math.cos(t * (3 + r('f') * 3) + i)), z: 0.5 + r('z') * 1.3};
 };
-
-/* ---------- GÜN DOĞUMU + ÂYET + ÇÖZÜM (24–38.4) ---------- */
-const NS = 6;
-const Sabah: React.FC<{T: number}> = ({T}) => {
-	const u = ip(T, [23.95, 26.5], [0, NS], Easing.inOut(Easing.quad));   // 0: gece, 1..6: w_sun0..5
-	const z = kf(T, [[24, 1.07], [33.5, 1.0], [38.4, 1.05]], Easing.inOut(Easing.quad));
-	const A = score.ayet;
-	let i = 0;
-	const out = ip(T, [33.3, 33.8], [1, 0]);
-	const wash = ip(T, [24.6, 26.0], [0, 1]) * ip(T, [36.8, 37.6], [1, 0]);
-	const bub = ip(T, [33.75, 34.35], [0, 1], Easing.out(Easing.back(1.25)));
-	const m = ip(T, [36.95, 38.15], [0, 1], Easing.inOut(Easing.cubic));   // baloncuk → uzaktaki tek pencere
-	const shG = ip(T, [24.1, 26.0], [1, 0]);
+const Gece: React.FC<{T: number}> = ({T}) => {
+	const q = Math.min(T, 13.5);                               // 13,5'te her şey donar
+	const fz = ip(T, [13.45, 13.8], [0, 1]);
+	const f = Math.max(0, Math.min(134, Math.round((T - 9.03) * 30)));
+	const push = kf(T, [[8.6, 1.0], [13.5, 1.0], [16.9, 1.07]], Easing.inOut(Easing.quad));
+	// gölgeler sırayla yürüyüp gelir
+	const come = (a: number, b: number, from: number, to: number) => {
+		const p = ip(q, [a, b], [0, 1], Easing.out(Easing.quad));
+		return {x: from + (to - from) * p, bob: Math.sin(p * Math.PI * 5) * 11 * (1 - p), o: ip(q, [a, a + 0.3], [0, 1])};
+	};
+	const A = come(8.7, 10.1, 720, 925), B = come(9.5, 11.0, 1830, 1455), D = come(10.5, 11.9, 1750, 1235);
+	const lean = ip(q, [11.7, 12.7], [0, 1]);
 	return (
-		<>
-			<div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '50% 46%'}}>
-				{Array.from({length: NS}).map((_, k) => {
-					const o = Math.max(0, Math.min(1, u - k));
-					return o > 0 && u < k + 2 ? <Full key={k} src={`w_sun${k}.jpg`} style={{opacity: o}} /> : null;
-				})}
-				{/* gölgeler ışıkta uzayıp dağılır */}
-				{shG > 0 ? (
-					<svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'multiply', opacity: 0.7 * shG * Math.min(1, u)}}>
-						<ShadowDefs blur={1 + 5 * (1 - shG)} />
-						<g fill="#1B2136" transform={`translate(${-260 * (1 - shG)},0) skewX(${10 * (1 - shG)})`}>
-							<WallShadows t={21} soft={1 + 0.25 * (1 - shG)} />
+		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#050A16'}}>
+			<div style={{position: 'absolute', inset: 0, transform: `scale(${push})`, transformOrigin: '52% 52%'}}>
+				<Full src={`g/g_${String(f).padStart(4, '0')}.jpg`} style={{filter: 'brightness(1.32) contrast(1.06)'}} />
+				<div style={{position: 'absolute', left: 0, top: 0, width: GW, height: GH, transformOrigin: '0 0', transform: quad(GW, GH, gece[f]), mixBlendMode: 'multiply', overflow: 'hidden'}}>
+					<svg width={GW} height={GH} viewBox={`0 0 ${GW} ${GH}`} style={{WebkitMaskImage: 'linear-gradient(90deg,transparent 16%,#000 24%,#000 90%,transparent 95%)', maskImage: 'linear-gradient(90deg,transparent 16%,#000 24%,#000 90%,transparent 95%)'}}>
+						<defs>
+							<filter id="ga" x={-300} y={-300} width={GW + 600} height={GH + 600} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={6} /></filter>
+							<filter id="gb" x={-300} y={-300} width={GW + 600} height={GH + 600} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={13} /></filter>
+						</defs>
+						<g opacity={0.42} filter="url(#gb)" transform="translate(620,-60) scale(0.95)"><Branch t={q * 1.5} /></g>
+						<g fill="#0A1122" filter="url(#gb)" opacity={0.6 * D.o} transform={`translate(${D.x},${392 + D.bob}) scale(0.50)`}>
+							<g transform={`scale(-1,1) rotate(${-2 + 3 * lean} 0 900)`}><Figure t={q} ph={2.2} /></g>
+						</g>
+						<g fill="#070D1C" filter="url(#ga)" opacity={0.9}>
+							<g opacity={A.o} transform={`translate(${A.x},${372 + A.bob}) scale(0.54) rotate(${1 + 6 * lean} 0 900)`}><Figure t={q} ph={0} talk={lean} hand={T > 11.2} /></g>
+							<g opacity={B.o} transform={`translate(${B.x},${356 + B.bob}) scale(-0.55,0.55) rotate(${1 + 7 * lean} 0 900)`}><Figure t={q} ph={1.3} /></g>
 						</g>
 					</svg>
-				) : null}
+				</div>
 			</div>
-			{/* güneş hüzmesi */}
-			<div style={{position: 'absolute', inset: 0, mixBlendMode: 'soft-light', opacity: ip(T, [24.4, 26.5], [0, 0.9]) * ip(T, [36.8, 37.8], [1, 0]), background: 'linear-gradient(232deg, rgba(255,226,160,0.95) 0%, rgba(255,214,140,0.35) 38%, rgba(255,214,140,0) 62%)'}} />
-			<div style={{position: 'absolute', inset: 0, opacity: 0.66 * wash, background: 'radial-gradient(ellipse 78% 52% at 50% 47%, #FFF8E8 0%, rgba(255,247,228,0.82) 55%, rgba(255,247,228,0) 100%)'}} />
-			<Dust t={T} color="#FFF0C8" o={ip(T, [25, 27], [0, 0.9]) * ip(T, [36.8, 37.6], [1, 0])} />
-			{T > 24.6 && out > 0 ? (
-				<div style={{position: 'absolute', inset: 0, opacity: out}}>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: C.gold, opacity: ip(T, [25.15, 25.6], [0, 1])}}>
-						ENBİYÂ SÛRESİ · 4. ÂYET
-						<div style={{width: 160 * ip(T, [25.2, 26.0], [0, 1]), height: 4, background: C.gold, margin: '18px auto 0', borderRadius: 2}} />
+			{/* rüzgârda uçuşan kuru yapraklar: soruda havada asılı kalır */}
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+				{Array.from({length: 13}).map((_, i) => {
+					const p = wind(q, i);
+					return <path key={i} d="M-15,0 Q-3,-10 15,0 Q-3,9 -15,0 Z" fill={i % 3 ? '#8291A8' : '#A59A86'} opacity={0.75} transform={`translate(${p.x},${p.y}) rotate(${p.a}) scale(${p.z},${p.z * p.k})`} />;
+				})}
+			</svg>
+			<Dust t={q * 2.4} color="#BBD0FF" n={30} o={0.9} />
+			<div style={{position: 'absolute', inset: 0, background: `radial-gradient(ellipse 70% 46% at 52% 54%, rgba(2,4,10,0) 30%, rgba(2,4,10,${0.45 + 0.35 * fz}) 100%)`}} />
+		</div>
+	);
+};
+
+/* ---------- meal düzeni ---------- */
+type Meal = {meal: string[][]; mealT: number[]; refT: number; ref: string};
+/** geri sarmada meal yazıları gizlenir (üst üste yazı olmasın) */
+export const NoText = React.createContext(1);
+const MealText: React.FC<{T: number; A: Meal; label: string; t0: number; top: number; size: number; color: string; em: string; sub: string; lh?: number}> = ({T, A, label, t0, top, size, color, em: emC, sub, lh = 1.75}) => {
+	const vis = React.useContext(NoText);
+	let i = 0;
+	let em = false;
+	return (
+		<div style={{position: 'absolute', inset: 0, opacity: vis}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: top - 155, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: emC, opacity: ip(T, [t0, t0 + 0.4], [0, 1])}}>
+				{label}
+				<div style={{width: 160 * ip(T, [t0, t0 + 0.8], [0, 1]), height: 4, background: emC, margin: '18px auto 0', borderRadius: 2}} />
+			</div>
+			<div style={{position: 'absolute', left: 30, right: 30, top, textAlign: 'center'}}>
+				{A.meal.map((ln, li) => (
+					<div key={li} style={{fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: `${size * lh}px`, color, whiteSpace: 'nowrap'}}>
+						{ln.map((tk, k) => {
+							const a = A.mealT[i++];
+							const p = ip(T, [a, a + 0.55], [0, 1]);
+							const hot = ip(T, [a + 0.15, a + 1.4], [1, 0]);
+							const m = tk.split('*').length - 1;
+							const on = em || m > 0;
+							if (m === 1) em = !em;
+							return (
+								<span key={k} style={{display: 'inline-block', margin: '0 0.14em', opacity: p, transform: `translateY(${(1 - p) * 14}px)`, filter: p < 1 ? `blur(${(1 - p) * 9}px) brightness(${1 + 1.5 * (1 - p)})` : undefined, fontFamily: on ? SERIF : undefined, fontStyle: on ? 'italic' : undefined, fontWeight: on ? 700 : undefined, fontSize: on ? size * 1.2 : undefined, color: on ? emC : undefined, textShadow: `0 0 ${34 * hot}px rgba(255,196,80,${hot}), 0 0 12px rgba(255,250,235,0.9)`}}>
+									{tk.replace(/\*/g, '')}
+								</span>
+							);
+						})}
 					</div>
-					<div style={{position: 'absolute', left: 30, right: 30, top: 655, textAlign: 'center'}}>
-						{A.meal.map((ln, li) => (
-							<div key={li} style={{fontFamily: FONT, fontWeight: 800, fontSize: 63, lineHeight: '110px', color: C.green, whiteSpace: 'nowrap'}}>
-								{ln.map((tk, k) => {
-									const t0 = A.mealT[i++];
-									const p = ip(T, [t0, t0 + 0.55], [0, 1]);
-									const hot = ip(T, [t0 + 0.2, t0 + 1.4], [1, 0]);
-									const em = tk.includes('*') || (ln[k - 1]?.startsWith('*') && !ln[k - 1].endsWith('*'));
-									return (
-										<span key={k} style={{display: 'inline-block', margin: '0 0.14em', opacity: p, transform: `translateY(${(1 - p) * 14}px)`, filter: p < 1 ? `blur(${(1 - p) * 9}px)` : undefined, fontFamily: em ? SERIF : undefined, fontStyle: em ? 'italic' : undefined, fontWeight: em ? 700 : undefined, fontSize: em ? 75 : undefined, color: em ? C.gold : undefined, textShadow: `0 0 ${30 * hot}px rgba(255,196,80,${hot}), 0 0 12px rgba(255,250,235,0.9)`}}>
-											{tk.replace(/\*/g, '')}
-										</span>
-									);
-								})}
-							</div>
-						))}
-					</div>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 1250, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 42, color: C.sub, opacity: ip(T, [A.refT, A.refT + 0.4], [0, 1])}}>{A.ref}</div>
+				))}
+			</div>
+			<div style={{position: 'absolute', left: 0, right: 0, top: top + A.meal.length * size * lh + 36, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 42, color: sub, opacity: ip(T, [A.refT, A.refT + 0.4], [0, 1])}}>{A.ref}</div>
+		</div>
+	);
+};
+
+/* ---------- GÜN DOĞUMU + ÂYET 4 → AKŞAM + KISILAN SES (16–30.8) ---------- */
+const NS = 6;
+const LINE_Y = 1010;
+const Sabah: React.FC<{T: number}> = ({T}) => {
+	// 0: gece, 1..6: w_sun0..5 — güneş âyet boyunca ilerler, sonra akşam olur
+	const u = T < 23.7 ? kf(T, [[15.95, 0], [17.1, 3.2], [23.4, 6]], Easing.out(Easing.quad)) : kf(T, [[23.7, 6], [26.3, 0]], Easing.inOut(Easing.quad));
+	const day = ip(T, [16.1, 17.2], [0, 1]) * ip(T, [23.9, 25.6], [1, 0]);
+	const eve = ip(T, [23.9, 25.0], [0, 1]) * ip(T, [25.6, 26.8], [1, 0]);
+	const z = kf(T, [[16, 1.1], [23.7, 1.0], [30.6, 1.09]], Easing.inOut(Easing.quad));
+	const sx = ip(T, [16, 25.5], [-150, 170], linear);          // dal gölgesi güneşle kayar
+	const calm = ip(T, [25.7, 27.1], [1, 0], linear);
+	const late = T > 23.7;
+	return (
+		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', opacity: ip(T, [15.95, 16.7], [0, 1])}}>
+			{late ? <NightWall t={T} id="ks" z={z} light={0.62 * ip(T, [25, 26.8], [0, 1]) * (1 - 0.45 * ip(T, [26.6, 27.6], [0, 1]))} fig={0} /> : <div style={{position: 'absolute', inset: 0, background: '#38445E'}} />}
+			<div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '50% 46%'}}>
+				{Array.from({length: NS}).map((_, k) => {
+					const o = Math.max(late ? 0 : k ? 0 : 1, Math.min(1, u - k));
+					return o > 0 && u < k + 2 ? <Full key={k} src={`w_sun${k}.jpg`} style={{opacity: o}} /> : null;
+				})}
+				<svg width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'multiply', opacity: 0.4 * day}}>
+					<ShadowDefs blur={1.1} />
+					<g fill="#4A3A2A" filter="url(#sh3)" transform={`translate(${sx},${-sx * 0.35 - 20})`}><Branch t={T * 1.1} /></g>
+				</svg>
+			</div>
+			<div style={{position: 'absolute', inset: 0, mixBlendMode: 'soft-light', opacity: 0.9 * day, background: `linear-gradient(${238 - 22 * ip(T, [16, 24], [0, 1], linear)}deg, rgba(255,226,160,0.95) 0%, rgba(255,214,140,0.35) 38%, rgba(255,214,140,0) 62%)`}} />
+			<div style={{position: 'absolute', inset: 0, mixBlendMode: 'multiply', opacity: 0.75 * eve, background: 'linear-gradient(200deg, #FF9D5C 0%, #C7606A 48%, #4B4478 100%)'}} />
+			<div style={{position: 'absolute', inset: 0, opacity: 0.6 * day, background: 'radial-gradient(ellipse 78% 46% at 50% 47%, #FFF8E8 0%, rgba(255,247,228,0.8) 52%, rgba(255,247,228,0) 100%)'}} />
+			<Dust t={T} color="#FFF0C8" o={0.9 * day} />
+			{T > 16.4 && T < 24.2 ? (
+				<div style={{position: 'absolute', inset: 0, opacity: ip(T, [23.7, 24.1], [1, 0])}}>
+					<MealText T={T} A={score.ayet} label="ENBİYÂ SÛRESİ · 4. ÂYET" t0={16.6} top={655} size={63} color={C.green} em={C.gold} sub={C.sub} />
 				</div>
 			) : null}
-			<City T={T} />
-			{T > 33.7 && T < 38.6 ? (
-				<At y={860 + 100 * m + Math.sin(T * 1.1) * 5 * (1 - m)} s={(0.75 + 0.25 * bub) * Math.exp(Math.log(0.06) * m)} o={Math.min(1, bub) * ip(T, [37.8, 38.1], [1, 0])}>
-					<Bubble glow={0.9 + 2 * m} night={m} txt={ip(T, [36.95, 37.4], [1, 0])} />
-				</At>
+			{late ? (
+				<>
+					<div style={{position: 'absolute', inset: 0, opacity: ip(T, [25, 27.2], [0, 1]), background: 'radial-gradient(ellipse 75% 40% at 50% 46%, rgba(4,7,16,0.35) 0%, rgba(4,7,16,0.72) 100%)'}} />
+					<Ses T={T} L={calm} />
+				</>
 			) : null}
+		</div>
+	);
+};
+
+/** ses dalgası: L=1 tam ses, 0 düz çizgi; sonda mesaj imlecine dönüşür */
+const Ses: React.FC<{T: number; L: number}> = ({T, L}) => {
+	const [a, b] = score.kisik;
+	const inn = ip(T, [24.2, 25.0], [0, 1]);
+	const talk = 0.55 + 0.45 * Math.abs(Math.sin(T * 5.2) * Math.sin(T * 2.3 + 1));
+	const path = (k: number) => {
+		let d = '';
+		for (let x = -20; x <= W + 20; x += 9) {
+			const e = Math.exp(-(((x - 540) / 330) ** 2));
+			const y = LINE_Y + 270 * L * inn * talk * e * (1 - 0.22 * k) * Math.sin(x * (0.021 + 0.004 * k) + T * (7 - k * 1.5) + k * 1.3) * Math.cos(x * 0.0061 * (k + 1) - T * 2.1);
+			d += `${d ? 'L' : 'M'}${x},${y.toFixed(1)}`;
+		}
+		return d;
+	};
+	const w = ip(T, [24.1, 24.9], [0, 1]);
+	const go = ip(T, [30.0, 30.75], [0, 1]);
+	const col = ip(T, [24.7, 25.15], [0, 1]);
+	const ink = `rgb(${Math.round(90 + 165 * col)},${Math.round(50 + 160 * col)},${Math.round(20 + 125 * col)})`;
+	const P = (n: number) => ip(T, [n, n + 0.35], [0, 1]);
+	return (
+		<>
+			{go <= 0 ? (
+				<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+					<defs>
+						<linearGradient id="sl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.2" stopColor="#fff" /><stop offset="0.8" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
+						<mask id="sm" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect x={540 - 540 * w} width={1080 * w} height={H} fill="url(#sl)" /></mask>
+						<filter id="sg" x={-50} y={600} width={1180} height={820} filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation={12} /></filter>
+					</defs>
+					<g mask="url(#sm)" fill="none" strokeLinecap="round">
+						<path d={path(0)} stroke="#FFB24A" strokeWidth={14} opacity={0.55} filter="url(#sg)" />
+						{[2, 1, 0].map((k) => <path key={k} d={path(k)} stroke={ink} strokeWidth={k ? 3 : 6} opacity={k ? 0.45 * L : 0.95} />)}
+					</g>
+				</svg>
+			) : null}
+			{T < 27.35 ? (
+				<div style={{position: 'absolute', left: 50, right: 50, top: 560, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.42 + 0.58 * L})`, opacity: (0.25 + 0.75 * L) * ip(T, [26.9, 27.2], [1, 0])}}>
+					<Kinetic t={T} text={a.text} t0={a.t0} step={0.11} size={94} color="#FFF6E2" emColor={C.glow} style={{textShadow: '0 4px 22px rgba(20,10,20,0.85)'}} />
+				</div>
+			) : (
+				<div style={{position: 'absolute', left: 40, right: 40, top: 560, opacity: ip(T, [b.t1! - 0.3, b.t1!], [1, 0])}}>
+					<Kinetic t={T} text={b.text} t0={b.t0} step={0.12} size={98} style={{transform: `scale(${1 + 0.03 * P(28)})`}} />
+				</div>
+			)}
 		</>
 	);
 };
 
-/* ---------- ŞEHİR → PENCERE → PERDE (37.2–48) : iç içe zum ---------- */
+/* ---------- SİLİNEN MESAJ (30–37) ---------- */
+const PH = 2310;
+const KEYS = [['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'Ğ', 'Ü'], ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Ş', 'İ'], ['⇧', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'Ö', 'Ç', '⌫'], ['123', ' ', '.', '↵']];
+const proj = (q: P2[], x: number, y: number, w: number, h: number) => {
+	const m = quad(w, h, q).slice(9, -1).split(',').map(Number);
+	const d = m[3] * x + m[7] * y + 1;
+	return [(m[0] * x + m[4] * y + m[12]) / d, (m[1] * x + m[5] * y + m[13]) / d];
+};
+const INY = 1215;   // yazı kutusunun ortası (ekran birimi)
+const Silinen: React.FC<{T: number}> = ({T}) => {
+	const Y = score.yaz;
+	const L = Y.text.length;
+	const n0 = Math.floor(ip(T, [Y.type[0], Y.type[1]], [0, L], linear));
+	const n1 = Math.floor(ip(T, [Y.erase[0], Y.erase[1]], [L, 0], linear));
+	const n = Math.min(n0, n1);
+	const typing = T > Y.type[0] && n0 < L, erasing = T > Y.erase[0] && n1 > 0;
+	const ch = typing ? Y.text[n0].toLocaleUpperCase('tr') : erasing ? '⌫' : '';
+	const on = typing || erasing || Math.floor((T - 30) * 1.9) % 2 === 0;
+	const z = kf(T, [[30, 1.0], [37, 1.09]], linear);
+	const go = ip(T, [30.0, 30.75], [0, 1], Easing.inOut(Easing.cubic));
+	const lit = 1 + 0.03 * Math.sin(T * 3);
+	return (
+		<div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#03060E', opacity: ip(T, [30.0, 30.6], [0, 1])}}>
+			<div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '46% 60%'}}>
+				<Full src="oda.jpg" />
+				<div style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', opacity: 0.55 * lit, background: 'radial-gradient(ellipse 72% 58% at 48% 62%, rgba(70,110,200,0.75) 30%, rgba(40,70,150,0.28) 66%, rgba(0,0,0,0) 100%)'}} />
+				<div style={{position: 'absolute', left: 0, top: 0, width: W, height: PH, transformOrigin: '0 0', transform: quad(W, PH, oda)}}>
+					<div style={{position: 'absolute', inset: 0, borderRadius: 127, overflow: 'hidden', background: 'linear-gradient(180deg,#111827,#0B1120)', fontFamily: FONT, color: '#E8EEFA'}}>
+						<div style={{position: 'absolute', left: 100, right: 100, top: 44, display: 'flex', justifyContent: 'space-between', fontWeight: 700, fontSize: 40}}><span>01:17</span><svg width={78} height={36}><rect x={2} y={3} width={62} height={30} rx={9} fill="none" stroke="#fff" strokeWidth={4} /><rect x={9} y={10} width={20} height={16} rx={3} fill="#fff" /><rect x={68} y={12} width={6} height={12} rx={3} fill="#fff" /></svg></div>
+						<div style={{position: 'absolute', left: 0, right: 0, top: 128, height: 170, borderBottom: '3px solid #ffffff18'}}>
+							<svg width={120} height={120} viewBox="0 0 120 120" style={{position: 'absolute', left: 70, top: 22}}><circle cx={60} cy={60} r={58} fill="#33507E" /><circle cx={60} cy={47} r={20} fill="#C9D8F2" /><path d="M22,100 C26,74 94,74 98,100 A58,58 0 0 1 22,100 Z" fill="#C9D8F2" /></svg>
+							<div style={{position: 'absolute', left: 224, top: 48, fontWeight: 800, fontSize: 58}}>Bir dost</div>
+						</div>
+						<div style={{position: 'absolute', left: 60, top: 760, background: '#26334D', borderRadius: '56px 56px 56px 14px', padding: '34px 56px', fontWeight: 700, fontSize: 76, opacity: ip(T, [30.2, 30.6], [0, 1])}}>Nasılsın?</div>
+						<div style={{position: 'absolute', left: 64, top: 930, fontWeight: 700, fontSize: 36, color: '#8FA0C0'}}>01:16</div>
+						<div style={{position: 'absolute', left: 44, right: 44, top: INY - 82, height: 164, borderRadius: 82, background: '#1E2A42', border: '4px solid #4B6AA6', boxSizing: 'border-box', fontWeight: 700, fontSize: 76, lineHeight: '154px', whiteSpace: 'nowrap'}}>
+							<span style={{position: 'absolute', left: 70}}>
+								{Y.text.slice(0, n)}
+								<span style={{display: 'inline-block', width: 8, height: 88, marginLeft: 5, verticalAlign: '-14px', borderRadius: 4, background: C.glow, boxShadow: '0 0 26px #FFC25A', opacity: go < 1 ? 0 : on ? 1 : 0}} />
+							</span>
+							<svg width={112} height={112} viewBox="-56 -56 112 112" style={{position: 'absolute', right: 20, top: 22}}><circle r={54} fill={n > 0 ? '#5B8BE8' : '#33425F'} /><path d="M-22,-24 L30,0 L-22,24 L-14,0 Z" fill="#fff" opacity={n > 0 ? 1 : 0.4} /></svg>
+						</div>
+						<div style={{position: 'absolute', left: 0, right: 0, top: 1370, bottom: 0, background: '#0A0F1B', padding: '26px 14px'}}>
+							{KEYS.map((r, i) => (
+								<div key={i} style={{display: 'flex', justifyContent: 'center', gap: 10, marginBottom: 22}}>
+									{r.map((k) => {
+										const hit = ch === k || (ch === ' ' && k === ' ') || (k === 'İ' && ch === 'İ');
+										const wd = k === ' ' ? 560 : k === '123' || k === '↵' ? 170 : k === '⇧' || k === '⌫' ? 104 : 78;
+										return <div key={k} style={{width: wd, height: 146, borderRadius: 18, background: hit ? '#F2C66B' : k.length > 1 || '⇧⌫↵'.includes(k) ? '#18223A' : '#263250', color: hit ? '#1A1206' : '#DCE6FA', fontWeight: 700, fontSize: k === '123' ? 44 : 52, lineHeight: '146px', textAlign: 'center'}}>{k}</div>;
+									})}
+								</div>
+							))}
+						</div>
+						<div style={{position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(200,220,255,0.07) 31%, rgba(200,220,255,0.02) 52%, rgba(255,255,255,0) 53%)'}} />
+					</div>
+				</div>
+			</div>
+			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 48% 60%, rgba(0,0,0,0) 48%, rgba(1,3,9,0.7) 100%)'}} />
+			<Dust t={T} color="#A9C4FF" n={16} o={0.5} />
+		</div>
+	);
+};
+/** düz ses çizgisi → yazı imleci */
+const Morph: React.FC<{T: number}> = ({T}) => {
+	const go = ip(T, [30.0, 30.75], [0, 1], Easing.inOut(Easing.cubic));
+	if (T < 30 || T >= 30.75) return null;
+	const [x, y] = proj(oda, 122, INY, W, PH);
+	const k = 0.6, z = 1 + 0.01 * go;
+	const X = 540 + (x * z - 540) * go, Y = LINE_Y + (y * z - LINE_Y) * go;
+	const len = 760 * Math.pow(1 - go, 1.6) + 54 * go;
+	return <div style={{position: 'absolute', left: X - len / 2, top: Y - 3, width: len, height: 6, borderRadius: 3, background: '#FFD28A', boxShadow: `0 0 ${20 * k + 10}px #FFB24A`, transform: `rotate(${95 * ip(go, [0.35, 1], [0, 1])}deg)`}} />;
+};
+
+/* ---------- ŞEHİR → PENCERE → PERDE + ÂYET 110 (36.2–43.2) : iç içe zum ---------- */
 const NZ = 8;
 const R = Math.pow(38.269, 1 / (NZ - 1));
+const LAMPS = [[240, 1064, 40, 52, 36.5], [943, 859, 40, 54, 36.72], [437, 855, 48, 62, 36.95], [573, 640, 20, 26, 36.6], [833, 1165, 40, 54, 36.85]];
 const City: React.FC<{T: number}> = ({T}) => {
-	const o = ip(T, [37.25, 38.1], [0, 1]) * ip(T, [47.4, 48.1], [1, 0]);
-	if (o <= 0) return null;
-	const u = (NZ - 1) * ip(T, [38.4, 43.5], [0, 1], Easing.bezier(0.55, 0.02, 0.35, 1)) + 0.02 * ip(T, [37.2, 38.4], [0, 1]);
+	const o = ip(T, [36.2, 36.8], [0, 1]);
+	const u = (NZ - 1) * ip(T, [36.85, 38.95], [0, 1], Easing.bezier(0.5, 0.02, 0.4, 1)) + 0.02 * ip(T, [36.2, 36.85], [0, 1]);
 	const k = Math.min(NZ - 2, Math.floor(u));
 	const s = Math.pow(R, u - k);
-	const slow = kf(T, [[43, 1], [44.6, 1.05], [48, 1.08]], linear);
-	const cu = T * 0.55;   // perde salınımı: 4 faz arasında döngü
-	const c0 = Math.floor(cu) % 4;
-	const cf = cu - Math.floor(cu);
+	const slow = kf(T, [[38.5, 1], [43.2, 1.06]], linear);
+	const cu = (((T - 38) * 7.2) % 28 + 28) % 28;   // esinti döngüsü: 28 kare
+	const c0 = Math.floor(cu), cf = cu - c0;
+	const pr = (n: number) => `pr/p_${String(n % 28).padStart(2, '0')}.jpg`;
 	const feather = 'radial-gradient(ellipse closest-side, #000 82%, transparent 100%)';
 	const inner = ip(u - k, [0.05, 0.55], [0, 1], linear);
-	const P = ip(T, [43.0, 43.6], [0, 1]);
-	const W1 = ip(u, [3.6, 6.4], [0, 1]);   // perdeye yaklaştıkça lamba sıcaklığı
+	const P = ip(T, [38.45, 38.9], [0, 1]);
+	const W1 = ip(u, [3.6, 6.4], [0, 1]);
+	const far = ip(u, [0, 1.3], [1, 0], linear);
 	return (
 		<div style={{position: 'absolute', inset: 0, opacity: o, overflow: 'hidden', background: '#0A0F1C'}}>
-			<div style={{position: 'absolute', inset: 0, transform: `scale(${s * slow})`}}>
+			<div style={{position: 'absolute', inset: 0, transform: `scale(${s})`}}>
 				<Full src={`z${k}.jpg`} />
+				{k === 0 ? (
+					<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+						<defs><filter id="lp" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={16} /></filter></defs>
+						{LAMPS.map(([x, y, w, h, t], i) => {
+							const on = ip(T, [t, t + 0.09], [1, 0], linear);
+							return on > 0 ? (
+								<g key={i} opacity={on}>
+									<rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill="#FFB45E" filter="url(#lp)" opacity={0.55} />
+									<rect x={x - w / 2} y={y - h / 2} width={w} height={h} fill="#E9B26E" />
+									<rect x={x - 1.5} y={y - h / 2} width={3} height={h} fill="#6A4A2A" />
+								</g>
+							) : null;
+						})}
+					</svg>
+				) : null}
 				<div style={{position: 'absolute', inset: 0, transform: `scale(${1 / R})`, opacity: inner, WebkitMaskImage: u > NZ - 1.02 ? undefined : feather, maskImage: u > NZ - 1.02 ? undefined : feather}}>
 					<Full src={`z${k + 1}.jpg`} />
 				</div>
 			</div>
+			{/* bulut gölgesi */}
+			{far > 0 ? <div style={{position: 'absolute', inset: 0, opacity: 0.6 * far, mixBlendMode: 'multiply', background: `radial-gradient(ellipse 60% 22% at ${-20 + (T - 36) * 60}% 48%, rgba(4,8,20,0.9), rgba(4,8,20,0) 100%)`}} /> : null}
 			{P > 0 ? (
 				<div style={{position: 'absolute', inset: 0, opacity: P, transform: `scale(${slow})`}}>
-					<Full src={`c${c0}.jpg`} />
-					<Full src={`c${(c0 + 1) % 4}.jpg`} style={{opacity: cf * cf * (3 - 2 * cf)}} />
+					<Full src={pr(c0)} style={{filter: 'contrast(1.22) saturate(1.15)'}} />
+					<Full src={pr(c0 + 1)} style={{opacity: cf, filter: 'contrast(1.22) saturate(1.15)'}} />
 				</div>
 			) : null}
 			<Stars T={T} u={u} />
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, rgba(3,6,14,0.55) 100%)', opacity: 1 - 0.8 * W1}} />
 			<div style={{position: 'absolute', inset: 0, mixBlendMode: 'soft-light', opacity: W1, background: `radial-gradient(ellipse at 50% 46%, rgba(255,232,180,${0.95 + 0.05 * Math.sin(T * 1.7)}) 0%, rgba(255,196,110,0.55) 55%, rgba(200,110,40,0.55) 100%)`}} />
+			<div style={{position: 'absolute', inset: 0, opacity: 0.5 * ip(T, [38.7, 39.6], [0, 1]), background: 'radial-gradient(ellipse 76% 40% at 50% 47%, rgba(255,246,222,0.95) 0%, rgba(255,246,222,0.6) 55%, rgba(255,246,222,0) 100%)'}} />
 			<Dust t={T} color="#FFF3D6" n={26} o={0.8 * P} />
-			{T > 42.6 ? (
-				<div style={{position: 'absolute', left: 40, right: 40, top: 690, opacity: ip(T, [47.1, 47.5], [1, 0])}}>
-					{['Kimseye', 'söyleyemediğin', '*dua* da', '*biliniyor.*'].map((l, i) => (
-						<Kinetic key={i} t={T} text={l} t0={43.05 + i * 0.3} step={0.16} size={i < 2 ? 88 : 116} color="#3A2010" emColor="#8A3E06" light style={{marginBottom: i === 1 ? 26 : 4, textShadow: '0 0 26px rgba(255,240,210,0.95)'}} />
-					))}
-				</div>
-			) : null}
+			{T > 38.4 ? <MealText T={T} A={score.ayet110} label="ENBİYÂ SÛRESİ · 110. ÂYET" t0={38.65} top={640} size={70} lh={1.6} color="#3A2010" em="#8A3E06" sub="#6A4524" /> : null}
 		</div>
 	);
 };
@@ -328,68 +513,93 @@ const Stars: React.FC<{T: number; u: number}> = ({T, u}) => {
 	);
 };
 
-/* ---------- KÖPRÜ (47.4–51.2) ---------- */
-const SPOTS = [[235, 730, 1], [800, 690, 1.05], [520, 600, 0.9], [330, 520, 0.72], [900, 520, 0.7], [660, 830, 0.8]];
-const Kopru: React.FC<{T: number}> = ({T}) => (
-	<>
-		<NightWall t={T} id="kp" z={kf(T, [[47.4, 1.12], [51.4, 1.0]], linear)} light={0.95} sh={ip(T, [47.6, 48.6], [0, 1])} blur={ip(T, [47.6, 48.8], [3, 1])} />
-		<div style={{position: 'absolute', inset: 0, opacity: ip(T, [47.5, 48.6], [0.5, 0]), background: 'radial-gradient(circle at 50% 45%, #FFC277, rgba(255,170,90,0) 60%)', mixBlendMode: 'screen'}} />
-		<Dust t={T} color="#BBD0FF" n={22} o={0.8} />
-		{SPOTS.map(([x, y, s], i) => {
-			const t0 = 49.45 + i * 0.22;
-			const p = ip(T, [t0, t0 + 0.3], [0, 1], Easing.out(Easing.back(2)));
-			return (
-				<At key={i} x={x} y={y + 60 - 10 * Math.sin(T * 3 + i)} s={s * p} o={Math.min(1, p * 1.5)}>
-					<Bubble dots glow={0.5} />
-				</At>
-			);
-		})}
-	</>
-);
+/* ---------- GİZLİ IŞIK: her sahnede aynı nokta ---------- */
+export const LX = 200, LY = 1395;
+export const Spark: React.FC<{T: number; x?: number; y?: number; k?: number; o?: number}> = ({T, x = LX, y = LY, k = 1, o = 1}) => {
+	const p = 1 + 0.1 * Math.sin(T * 2.4);
+	const c = (r: number, bg: string, extra?: React.CSSProperties) => <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: bg, ...extra}} />;
+	return o <= 0 ? null : (
+		<div style={{position: 'absolute', inset: 0, opacity: o}}>
+			{c(24 * Math.sqrt(k), 'radial-gradient(circle, rgba(214,112,0,0.62) 0%, rgba(224,130,20,0.34) 52%, rgba(230,140,30,0) 100%)', {mixBlendMode: 'multiply'})}
+			{c(46 * k * p, 'radial-gradient(circle, rgba(255,176,60,0.62) 0%, rgba(255,160,50,0.22) 42%, rgba(255,150,40,0) 70%)')}
+			{c(46 * k * p, 'radial-gradient(circle, rgba(255,214,130,0.55) 0%, rgba(255,190,90,0.15) 45%, rgba(255,170,60,0) 70%)', {mixBlendMode: 'screen'})}
+			{c(8.5 * Math.sqrt(k), 'radial-gradient(circle, #FFFDF2 0%, #FFE6A0 42%, #F0A52C 78%, rgba(226,140,20,0) 100%)')}
+		</div>
+	);
+};
 
-/* ---------- SON (51–55) + DÖNGÜ ---------- */
-const DEVAM = 'Devam edecek…';
-const End: React.FC<{T: number}> = ({T}) => {
-	const t = T - 51;
-	const n = Math.round(ip(t, [0.5, 1.2], [0, DEVAM.length], linear));
-	const logo = ip(t, [1.1, 1.7], [0, 1], Easing.out(Easing.back(1.3)));
+/* ---------- SONUÇ (48.6–54.9): yalnız ışık; yavaşça büyüyüp kareyi ısıtır ---------- */
+const Sonuc: React.FC<{T: number}> = ({T}) => {
+	const r = kf(T, [[48.7, 170], [51.7, 620], [54.1, 980], [55.0, 2700]], Easing.inOut(Easing.quad));
+	const m = `radial-gradient(circle ${r}px at ${LX}px ${LY}px, #000 0%, rgba(0,0,0,0.72) 30%, rgba(0,0,0,0.25) 66%, transparent 100%)`;
+	const [a, b] = score.sonuc;
 	return (
-		<div style={{position: 'absolute', inset: 0, opacity: ip(t, [0, 0.5], [0, 1])}}>
-			<Full src="w_sun5.jpg" style={{transform: `scale(${1.08 - 0.02 * t})`}} />
+		<div style={{position: 'absolute', inset: 0, background: '#04060C', opacity: ip(T, [48.6, 49.0], [0, 1])}}>
+			<Full src="w_amb.jpg" style={{opacity: 0.28}} />
+			<div style={{position: 'absolute', inset: 0, WebkitMaskImage: m, maskImage: m}}>
+				<Full src="w_sun3.jpg" style={{transform: `scale(${1.02 + 0.01 * (T - 48)})`, filter: 'sepia(0.35) saturate(1.5) brightness(1.02)'}} />
+			</div>
+			<div style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', background: `radial-gradient(circle ${r * 0.8}px at ${LX}px ${LY}px, rgba(255,186,90,0.42) 0%, rgba(255,150,60,0.12) 50%, rgba(0,0,0,0) 100%)`}} />
+			<Dust t={T} o={0.9} n={40} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 420, height: 560, background: 'radial-gradient(ellipse at center, rgba(4,5,10,0.6), rgba(4,5,10,0) 70%)', opacity: ip(T, [54.2, 54.6], [1, 0])}} />
+			{T < 51.8 ? (
+				<Kinetic t={T} text={a.text} t0={a.t0} step={0.1} size={92} style={{position: 'absolute', left: 50, right: 50, top: 540, opacity: ip(T, [a.t1 - 0.25, a.t1], [1, 0])}} />
+			) : (
+				<Kinetic t={T} text={b.text} t0={b.t0} step={0.12} size={106} style={{position: 'absolute', left: 50, right: 50, top: 540, opacity: ip(T, [b.t1 - 0.25, b.t1], [1, 0])}} />
+			)}
+		</div>
+	);
+};
+
+/* ---------- SON (54.4–57.5): ışık logonun altın halkasını çizer, yerine döner ---------- */
+const DEVAM = 'Devam edecek…';
+const LG = {x: 540, y: 1035, s: 612};
+const RING = {x: LG.x, y: LG.y - 0.1275 * LG.s, r: 0.318 * LG.s};
+const End: React.FC<{T: number}> = ({T}) => {
+	const n = Math.round(ip(T, [54.75, 55.2], [0, DEVAM.length], linear));
+	const logo = ip(T, [55.45, 56.0], [0, 1]);
+	const d = ip(T, [54.95, 55.6], [0, 1], Easing.inOut(Easing.quad));
+	const L = 2 * Math.PI * RING.r;
+	return (
+		<div style={{position: 'absolute', inset: 0, opacity: ip(T, [54.4, 54.9], [0, 1])}}>
+			<Full src="w_sun5.jpg" style={{transform: `scale(${1.08 - 0.02 * (T - 54.4)})`}} />
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 48%, rgba(252,246,230,0.95) 30%, rgba(246,235,208,0.62) 100%)'}} />
-			<div style={{position: 'absolute', left: 0, right: 0, top: 520, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 78, color: C.green}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 520, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 78, color: C.green, opacity: ip(T, [56.8, 57.05], [1, 0])}}>
 				{DEVAM.slice(0, n)}
 				<span style={{opacity: 0}}>{DEVAM.slice(n)}</span>
 			</div>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 730, display: 'flex', justifyContent: 'center', opacity: Math.min(1, logo)}}>
-				<div style={{width: 612, height: 612, borderRadius: 74, overflow: 'hidden', transform: `scale(${0.85 + 0.15 * logo})`, boxShadow: '0 18px 40px rgba(23,54,46,0.28)'}}>
-					<Img src={staticFile('logo.png')} style={{width: 628, margin: -8}} />
-				</div>
+			<div style={{position: 'absolute', left: LG.x - LG.s / 2, top: LG.y - LG.s / 2, width: LG.s, height: LG.s, borderRadius: 74, overflow: 'hidden', opacity: logo * ip(T, [56.85, 57.15], [1, 0]), transform: `scale(${1 + 0.012 * Math.max(0, T - 55.5)})`, boxShadow: '0 18px 40px rgba(23,54,46,0.28)'}}>
+				<Img src={staticFile('logo.png')} style={{width: 628, margin: -8}} />
 			</div>
+			<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: ip(T, [55.7, 56.1], [1, 0])}}>
+				<circle cx={RING.x} cy={RING.y} r={RING.r} fill="none" stroke="#E0A526" strokeWidth={9} strokeLinecap="round" strokeDasharray={`${L * d} ${L}`} transform={`rotate(-90 ${RING.x} ${RING.y})`} style={{filter: 'drop-shadow(0 0 12px rgba(255,180,60,0.9))'}} />
+			</svg>
 			<Dust t={T} color="#FFE9B0" o={0.6} />
 		</div>
 	);
+};
+/** ışığın yeri: hep aynı nokta; yalnız sonda halkayı çizip geri döner */
+export const sparkPos = (T: number) => {
+	const top = [RING.x, RING.y - RING.r];
+	if (T < 54.5 || T > 57.0) return [LX, LY];
+	if (T < 54.95) { const p = ip(T, [54.5, 54.95], [0, 1]); return [LX + (top[0] - LX) * p - 130 * Math.sin(Math.PI * p), LY + (top[1] - LY) * p]; }
+	if (T < 55.6) { const a = -Math.PI / 2 + 2 * Math.PI * ip(T, [54.95, 55.6], [0, 1], Easing.inOut(Easing.quad)); return [RING.x + RING.r * Math.cos(a), RING.y + RING.r * Math.sin(a)]; }
+	const p = ip(T, [56.2, 57.0], [0, 1]);
+	return [top[0] + (LX - top[0]) * p - 170 * Math.sin(Math.PI * p), top[1] + (LY - top[1]) * p];
 };
 
 /* ---------- tüm film, tek zaman çizgisi ---------- */
 export const Film: React.FC<{T: number}> = ({T}) => (
 	<>
 		{T < 4 ? <Hook T={T} /> : null}
-		{T >= 15.4 && T < 25.2 ? <Gece T={T} /> : null}
-		{T >= 4 && T < 16.75 ? (
-			<div style={{position: 'absolute', inset: 0, opacity: ip(T, [15.75, 16.7], [1, 0])}}>
-				<Desk T={T} />
-			</div>
-		) : null}
-		{T >= 47.4 && T < 51.6 ? <Kopru T={T} /> : null}
-		{T >= 24 && T < 38.7 ? <Sabah T={T} /> : null}
-		{T >= 38.7 && T < 48.1 ? <City T={T} /> : null}
-		{T >= 51 ? <End T={T} /> : null}
-		{T > 54.35 ? (
-			<div style={{position: 'absolute', inset: 0, opacity: ip(T, [54.4, 54.95], [0, 1])}}>
-				<Hook T={0} />
-			</div>
-		) : null}
-		<Cover color="#000" o={0} />
+		{T >= 8.6 && T < 16.75 ? <Gece T={T} /> : null}
+		{T >= 4 && T < 9.45 ? <div style={{position: 'absolute', inset: 0, opacity: ip(T, [8.7, 9.4], [1, 0])}}><Desk T={T} /></div> : null}
+		{T >= 15.95 && T < 30.7 ? <Sabah T={T} /> : null}
+		{T >= 30 && T < 36.85 ? <Silinen T={T} /> : null}
+		<Morph T={T} />
+		{T >= 36.2 && T < 43.5 ? <City T={T} /> : null}
+		{T >= 48.6 && T < 55 ? <Sonuc T={T} /> : null}
+		{T >= 54.4 ? <End T={T} /> : null}
+		{T > 56.9 ? <div style={{position: 'absolute', inset: 0, opacity: ip(T, [56.95, 57.45], [0, 1])}}><Hook T={0} /></div> : null}
 	</>
 );

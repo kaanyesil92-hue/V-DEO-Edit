@@ -6,7 +6,7 @@ import math, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-W, H = 1080, 1920
+W, H = int(os.environ.get("PAINT_W", 1080)), int(os.environ.get("PAINT_H", 1920))
 OX, OY = 110, 90
 SS = float(os.environ.get("PAINT_SS", "2.0"))
 CW, CH = int((W + 2 * OX) * SS), int((H + 2 * OY) * SS)

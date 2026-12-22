@@ -153,5 +153,21 @@ def shot(name, k, ph=0):
     me.update(); s.render.filepath = f'{O}/{name}.jpg'; bpy.ops.render.render(write_still=True)
 SHY = 0
 print('ratio', tan0 / tan1)
+if only and only[0].startswith('perde'):   # v7: esintide dalgalanan perde döngüsü (28 kare), saksısız
+    for n_ in ('leaf',): bpy.data.objects[n_].hide_render = True
+    for ob in bpy.data.objects:
+        if ob.name.startswith('Cone'): ob.hide_render = True
+    def curtain(ph):
+        v = []
+        for j in range(NVC + 1):
+            q = j / NVC
+            for i in range(NUC + 1):
+                u = i / NUC; x = (u - .5) * WW; g_ = .35 + .65 * q
+                a = x * 34 + .5 * math.sin(x * 9 + 1) + 1.15 * g_ * math.sin(ph - x * 5 - q * 1.6) + .35 * math.sin(2 * ph + x * 7)
+                v.append((x, r - .055 + (.022 + .009 * g_ * math.sin(ph - x * 4 - q * 2)) * math.sin(a) + .006 * math.sin(a * .47 + 2) + .018 * g_ * math.sin(ph - x * 3.4 - q * 2.2), WIN.z + WHH / 2 - q * WHH))
+        return v
+    F = [int(q) for q in only[1:]] or range(28); only = []
+    for n in F: shot(f'pr/p_{n:02d}', NZ - 1, n * 2 * math.pi / 28)
+    sys.exit()
 for k in range(NZ): shot(f'z{k}', k)
 for n in range(4): shot(f'c{n}', NZ - 1, n * math.pi / 2)

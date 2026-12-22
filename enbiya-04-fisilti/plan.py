@@ -1,53 +1,60 @@
-"""Enbiyâ 4 · "Kim duydu?" (senaryo v5) zaman planı → src/score.json"""
+"""Enbiyâ 4 · "Fark ettin mi?" (senaryo v7) zaman planı → src/score.json"""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
-ORDER = [('kanca', 4), ('ekran', 4), ('basili', 4), ('eski', 4), ('gece', 5), ('soru', 3), ('ayet', 9.5),
-         ('cozum', 4.5), ('donus', 4), ('paylasim', 5.5), ('kopru', 3.5), ('end', 4)]
+ORDER = [('kanca', 4), ('ekran', 5), ('gece', 4.5), ('soru', 2.5), ('ayet', 8), ('kisik', 6), ('silinen', 6.5),
+         ('ayet110', 6.5), ('geri', 5.9), ('sonuc', 5.5), ('end', 3.1)]
 sc = {}; t = 0.0
 for k, d in ORDER:
     sc[k] = [round(t, 3), round(t + d, 3)]; t += d
 DUR = round(t, 3)
 # Anlatım (Cem) kayıtlı değil → kinetik yazı. (başlangıç, bitiş, metin, üst, kelime adımı, punto, renk)
-caps = [  # kancanın iki satırı 'video' içinde çizilir (telefonda da görünür): HOOK
-    (5.45, 7.85, "Peki sana *nasıl* ulaştı?", 190, .09, 76, 'light'),
-    (8.7, 11.7, "İzini *geriye* sürelim.", 150, .12, 76, 'light'),
-    (16.5, 18.45, "Yaklaşık *1400 yıl* önce…", 250, .10, 76, 'light'),
-    (18.6, 20.95, "*Gizlice* konuştular.", 250, .12, 84, 'light'),
-    (21.35, 23.95, "Peki bu fısıltıyı *kim_duydu?*", 250, .12, 84, 'light'),
-    (34.1, 37.3, "Sır, hiç *gizli_olmamıştı.*", 330, .13, 84, 'dark'),
-    (38.35, 41.55, "“Kimse duymaz” dediğimiz *her_söz* gibi…", 210, .11, 74, 'light'),
-    (47.95, 49.35, "Cevabı *duydular.*", 250, .10, 84, 'light'),
-    (49.4, 51.05, "Ama *susmadılar…*", 250, .10, 84, 'light'),
+caps = [  # kanca satırları 'video' içinde çizilir (telefonda da görünür): HOOK
+    (5.3, 7.65, "Peki sana *nasıl* ulaştı?", 190, .09, 76, 'light'),
+    (9.45, 13.25, "Yaklaşık *1400_yıl* önce, *gizlice* konuştular.", 170, .16, 76, 'light'),
+    (13.8, 16.3, "Peki bu fısıltıyı *kim_duydu?*", 190, .12, 86, 'light'),
+    (31.9, 34.95, "Yazdın. *Sildin.*", 235, 1.2, 96, 'light'),
+    (35.0, 37.15, "Ya hiç *yazmadıkların?*", 130, .13, 88, 'light'),
 ]
 captions = [dict(t0=a, t1=b, text=x, top=y, step=s, size=z, tone=c) for a, b, x, y, s, z, c in caps]
-hook = [dict(t0=-1.0, t1=2.2, text="Bu cümleyi *kimse_duymasın* istediler."), dict(t0=2.3, t1=99, text="Ama şu an *sen* okuyorsun.")]
-# 21/3'ün ilgili bölümü ve 21/4: Diyanet meali birebir (Arapça yok)
-M3 = [["O", "zulmedenler"], ["*gizlice*", "şöyle"], ["konuştular:"], ["\"Bu", "da", "ancak"], ["sizin", "gibi"], ["bir", "insan…\""]]
-MEAL = [["Peygamber,", "onlara", "dedi", "ki:"], ["\"Rabbim", "yerdeki", "ve", "gökteki"], ["*her", "sözü*", "bilir."],
-        ["O,", "hakkıyla", "*işitendir,*"], ["hakkıyla", "*bilendir.\"*"]]
-n = sum(map(len, MEAL)); n3 = sum(map(len, M3))
-mealT = [round(25.35 + i * .36, 2) for i in range(n)]
-m3T = [round(12.75 + i * .10, 2) for i in range(n3)]
-ayet = {'meal': MEAL, 'mealT': mealT, 'refT': round(mealT[-1] + .5, 2), 'ref': '(Enbiyâ, 4)'}
-eski = {'meal': M3, 'mealT': m3T, 'refT': round(m3T[-1] + .3, 2), 'ref': '(Enbiyâ, 3)'}
-flips = [round(4 + 6.35 + k * .245 + .28, 2) for k in range(7)]
+hook = [dict(t0=-1.0, t1=2.1, text="Bu cümleyi *kimse_duymasın* istediler."), dict(t0=2.2, t1=99, text="Ama şu an *sen* okuyorsun.")]
+kisik = [dict(t0=24.35, text="Biri duyar diye sesini *kısarsın.*"), dict(t0=27.3, t1=30.25, text="Asıl düşünmen gereken, seni *zaten_duyan.*")]
+yaz = {'text': "Aslında iyi değilim", 'type': [30.85, 31.85], 'erase': [32.9, 33.7]}
+geri = {'map': [[42.95, 42.95], [43.15, 42.85], [43.75, 37.06], [44.85, 37.0], [45.35, 18.7], [46.0, 18.5], [46.55, 3.3], [48.9, 2.9]],
+        'text': [dict(t0=43.85, t1=46.25, text="Baştan beri *buradaydı.*"), dict(t0=46.7, t1=48.75, text="*Fark ettin mi?*")]}
+sonuc = [dict(t0=48.92, t1=51.77, text="Fark etmesen de her an *biliniyorsun.*"), dict(t0=51.85, t1=54.5, text="Söyleyemediğin *dua* da.")]
+# Diyanet mealleri birebir (Arapça yok)
+M4 = [["Peygamber,", "onlara", "dedi", "ki:"], ["\"Rabbim", "yerdeki", "ve", "gökteki"], ["*her", "sözü*", "bilir."],
+      ["O,", "hakkıyla", "*işitendir,*"], ["hakkıyla", "*bilendir.\"*"]]
+M110 = [["\"Şüphesiz,", "Allah"], ["sözün", "*açığa", "vurulanını*"], ["da", "bilir,"], ["*gizlediğinizi*"], ["de", "bilir.\""]]
+def meal(M, t0, st, ref):
+    n = sum(map(len, M)); T = [round(t0 + i * st, 2) for i in range(n)]
+    return {'meal': M, 'mealT': T, 'refT': round(T[-1] + .35, 2), 'ref': ref}
+ayet = meal(M4, 17.0, .29, '(Enbiyâ, 4)'); ayet110 = meal(M110, 38.9, .18, '(Enbiyâ, 110)')
+# masa planı: film sn → masa sn (Blender kareleri)
+desk = [[4, 0], [6.2, 2.6], [6.75, 3.9], [7.55, 4.78], [8.0, 6.3], [9.45, 8.25]]
+inv = lambda d: next(a[0] + (d - a[1]) / (b[1] - a[1]) * (b[0] - a[0]) for a, b in zip(desk, desk[1:]) if d <= b[1])
+flips = [round(inv(6.35 + k * .245 + .28), 2) for k in range(6)]
+W = lambda t, l, g, far=0: {'t': t, 'k': 'whisper', 'len': l, 'g': g, 'far': far}
+keys = lambda a, b, n, g: [{'t': round(a + (b - a) * i / n, 3), 'k': 'key', 'g': g} for i in range(n)]
 sfx = [
-    {'t': 0.0, 'k': 'whisper', 'len': 2.2, 'g': .8}, {'t': 1.0, 'k': 'shimmer'}, {'t': 2.3, 'k': 'ting'},
-    {'t': 4.0, 'k': 'whoosh'}, {'t': 7.9, 'k': 'slide'},
-    {'t': 8.7, 'k': 'whisper', 'len': 2.6, 'g': .30, 'far': 1}, {'t': 9.45, 'k': 'shimmer', 'g': .7},
-    *[{'t': f, 'k': 'page'} for f in flips],
-    {'t': 11.4, 'k': 'whisper', 'len': 2.4, 'g': .55, 'far': .5}, {'t': 13.6, 'k': 'whisper', 'len': 2.4, 'g': .8, 'far': .25},
-    {'t': 12.75, 'k': 'shimmer'}, {'t': 15.5, 'k': 'whoosh', 'g': .8},
-    {'t': 16.1, 'k': 'whisper', 'len': 2.5, 'g': 1.25}, {'t': 18.5, 'k': 'whisper', 'len': 2.45, 'g': 1.7},
-    {'t': 24.05, 'k': 'shimmer'}, {'t': ayet['refT'], 'k': 'ting', 'g': .6},
-    {'t': 33.75, 'k': 'shimmer'}, {'t': 37.0, 'k': 'whoosh', 'g': .6}, {'t': 38.05, 'k': 'ting'},
-    {'t': 43.0, 'k': 'shimmer', 'g': .8},
-    {'t': 47.5, 'k': 'whisper', 'len': 1.8, 'g': .9}, {'t': 49.3, 'k': 'whisper', 'len': 1.8, 'g': 1.4},
-    *[{'t': 49.45 + i * .22, 'k': 'pop', 'g': .5} for i in range(6)],
-    {'t': 52.2, 'k': 'bell'},
+    W(0, 2.2, .8), {'t': .5, 'k': 'shimmer'}, {'t': 2.2, 'k': 'ting'}, {'t': 4.0, 'k': 'whoosh'}, {'t': 6.8, 'k': 'slide'}, {'t': 7.55, 'k': 'shimmer', 'g': .7},
+    *[{'t': f, 'k': 'page'} for f in flips], W(7.6, 1.8, .5, .6),
+    {'t': 8.7, 'k': 'wind', 'len': 4.8, 'g': 1}, W(10.0, 2.2, .9, .2), W(11.7, 1.75, 1.6),
+    {'t': 16.05, 'k': 'shimmer'}, {'t': ayet['refT'], 'k': 'ting', 'g': .6},
+    W(24.3, 1.3, .9), W(25.5, 1.5, .35),
+    *keys(*yaz['type'], len(yaz['text']), .55), *keys(*yaz['erase'], len(yaz['text']), .35),
+    {'t': 36.5, 'k': 'tick', 'g': .25}, {'t': 36.72, 'k': 'tick', 'g': .25}, {'t': 36.95, 'k': 'tick', 'g': .25}, {'t': 37.1, 'k': 'whoosh', 'g': .5}, {'t': 38.8, 'k': 'shimmer', 'g': .8}, {'t': ayet110['refT'], 'k': 'ting', 'g': .6},
+    {'t': 43.1, 'k': 'rev'}, {'t': 43.8, 'k': 'ting'}, {'t': 44.8, 'k': 'rev'}, {'t': 45.4, 'k': 'ting'}, {'t': 45.95, 'k': 'rev'}, {'t': 46.6, 'k': 'ting', 'g': 1.3}, {'t': 46.8, 'k': 'shimmer'},
+    {'t': 51.85, 'k': 'shimmer', 'g': .7}, {'t': 54.75, 'k': 'shimmer', 'g': .8}, {'t': 55.5, 'k': 'bell'},
 ]
-music = {'silence': [20.95, 24.0]}
-json.dump({'fps': FPS, 'duration': DUR, 'scenes': sc, 'captions': captions, 'hook': hook, 'ayet': ayet, 'eski': eski, 'vo': [], 'sfx': sfx, 'music': music},
-          open(os.path.join(HERE, 'src', 'score.json'), 'w'), ensure_ascii=False, indent=1)
-print('süre', DUR, 'meal biter', mealT[-1], 'eski', m3T[-1])
+music = {'silence': [[13.45, 16.0], [27.0, 28.45]], 'vol': [[24.9, 1], [27.0, 0], [28.45, 0], [29.2, .8], [32, 1]]}
+json.dump({'fps': FPS, 'duration': DUR, 'scenes': sc, 'captions': captions, 'hook': hook, 'kisik': kisik, 'yaz': yaz, 'geri': geri, 'sonuc': sonuc, 'ayet': ayet,
+           'ayet110': ayet110, 'desk': desk, 'vo': [], 'sfx': sfx, 'music': music}, open(os.path.join(HERE, 'src', 'score.json'), 'w'), ensure_ascii=False, indent=1)
+# okuma süresi denetimi: tamamlanma → kaybolma
+def rd(n, t0, t1, step, need):
+    e = t0 + (n - 1) * step + .32; print(f"{'OK ' if t1 - e >= need - .001 else 'KISA'} {t1 - e:.2f} sn", n, t0)
+for a, b, x, y, s, z, c in caps: rd(len(x.split()), a, b, s, 1.5)
+rd(6, 27.3, 30.25, .12, 2); rd(3, 43.85, 46.25, .12, 1.5); rd(3, 46.7, 48.75, .1, 1.5); rd(6, 48.92, 51.77, .1, 2); rd(3, 51.85, 54.5, .12, 2)
+rd(1, ayet['mealT'][-1], 23.75, 0, 2); rd(1, ayet110['mealT'][-1], 42.95, 0, 2)
+print('süre', DUR, sc)

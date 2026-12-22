@@ -25,8 +25,8 @@ def wall():
     alb = limestone(sm, base=(206, 188, 156), stain=.18) * (.84 + .2 * tone[..., None])
     alb = alb * sm[..., None] + tint(col((150, 134, 108)), N('med'), .4) * (1 - sm[..., None])
     alb *= (1 - .3 * cr[..., None])
-    Image.fromarray((hm * 65535).astype(np.uint16)).save(f'{T}/wall_h.png')
-    rgba(alb, np.ones_like(sm)).convert('RGB').save(f'{T}/wall_c.png')
+    Image.fromarray((hm * 65535).astype(np.uint16)).save(f'{T}/{os.environ.get('WALL','wall')}_h.png')
+    rgba(alb, np.ones_like(sm)).convert('RGB').save(f'{T}/{os.environ.get('WALL','wall')}_c.png')
 
 
 def pages():

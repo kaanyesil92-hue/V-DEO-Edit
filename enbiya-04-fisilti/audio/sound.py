@@ -1,4 +1,4 @@
-"""Enbiyâ 4 · Kim duydu? ses: müzik + efektler, score.json'daki zamanlardan."""
+"""Enbiyâ 4 · Fark ettin mi? ses: müzik + efektler, score.json'daki zamanlardan."""
 import json, sys, numpy as np, wave, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(HERE, '..', 'src', 'score.json')))
@@ -206,10 +206,19 @@ def blip():
     n = int(0.18 * SR); t = T(n)
     return np.sin(2 * np.pi * note(84) * t) * np.exp(-t / 0.06) * 0.2
 
-lib = {'whoosh': whoosh, 'shimmer': shimmer, 'pop': pop, 'ting': ting, 'bell': bell, 'page': page, 'blip': blip, 'slide': slide}
+def key():   # telefon klavyesi: çok yumuşak dokunuş
+    n = int(0.06 * SR); t = T(n)
+    return (np.sin(2 * np.pi * (rng.uniform(900, 1250)) * t) * .5 + lp(noise(n), .3) * .8) * np.exp(-t / 0.009) * 0.4
+def wind(l):
+    n = int(l * SR); t = T(n); x = lp(noise(n), .035)
+    return x * (.55 + .45 * np.sin(2 * np.pi * t / 2.7 + 1)) * np.clip(t / .8, 0, 1) * np.clip((l - t) / .06, 0, 1) * .55
+def rev():   # geri sarma: yükselen, yumuşak ters nefes
+    n = int(0.62 * SR); t = T(n); e = (t / .62) ** 2.2 * np.clip((.62 - t) / .03, 0, 1)
+    return (lp(noise(n), .16) * .9 + .10 * np.sin(2 * np.pi * np.cumsum(260 + 520 * t / .62) / SR)) * e * .8
+lib = {'key': key, 'rev': rev, 'tick': tick, 'whoosh': whoosh, 'shimmer': shimmer, 'pop': pop, 'ting': ting, 'bell': bell, 'page': page, 'blip': blip, 'slide': slide}
 for e in S['sfx']:
     k = e['k']
-    x = scratch(e['len']) if k == 'scratch' else whisper(e['len']) if k == 'whisper' else lib[k]()
+    x = scratch(e['len']) if k == 'scratch' else whisper(e['len']) if k == 'whisper' else wind(e['len']) if k == 'wind' else lib[k]()
     if e.get('far'):   # uzaktan: tizleri kıs, yankı ekle
         x = lp(x, 1 - .8 * e['far']); y = np.zeros(len(x) + int(.6 * SR)); y[:len(x)] += x
         for q in range(1, 5): i = int(q * .11 * SR); y[i:i + len(x)] += x * .5 ** q
@@ -241,26 +250,30 @@ def arp(a, b, seq, step, g):
     while t0 < b:
         pluck(t0, seq[k % len(seq)], g * min(1, (b - t0) / 1.5 + .2), .7); k += 1; t0 += step
 # kanca + ekran: koyu ama meraklı
-drone(0, 8.6); pad(0, 8.4, [[50, 53, 57, 62], [46, 50, 53, 58]], sec=4.0, g=.09)
-pluck(1.0, 86, .06, .9); pluck(1.3, 81, .04, .8); arp(4.4, 8.0, [62, 65, 69, 74], .5, .03)
-# iz: geriye giden alçalan arpej
-pad(8.0, 16.4, [[53, 57, 62, 65], [50, 53, 58, 62], [48, 53, 57, 60], [45, 50, 53, 57]], sec=2.1, g=.09)
-arp(8.4, 15.4, [81, 77, 74, 72, 69, 65, 62, 60], .3, .032)
-# gece: çok alçak
-drone(15.6, 20.95, 38, .09); pad(16.0, 20.95, [[50, 53, 57], [49, 52, 57]], sec=2.5, g=.07)
-# soru: tam sessizlik (21–24). âyet: gün doğumu, açılan sıcak akorlar
-pad(24.0, 38.3, [[53, 60, 65, 69], [48, 55, 60, 64], [50, 57, 62, 65], [46, 53, 58, 62]], sec=3.6, g=.13)
-arp(33.7, 37.6, [77, 81, 84, 81], .6, .028)
-# şehir + dua: tek tek, ince notalar
-pad(38.0, 47.9, [[57, 60, 65], [55, 60, 64], [53, 57, 60], [55, 58, 62]], sec=2.5, g=.075)
-for t0, m in ((38.6, 77), (39.6, 81), (40.8, 84), (42.0, 81), (43.1, 84), (44.0, 89), (45.2, 86), (46.4, 84)): pluck(t0, m, .05, 1.1)
-drone(47.6, 51.4, 38, .08); pad(47.6, 51.4, [[50, 53, 57], [46, 50, 53]], sec=1.8, g=.08)
-pad(51.0, S['duration'], [[53, 57, 60, 65], [50, 53, 57, 62]], sec=2.0, g=.09)
+drone(0, 9.2); pad(0, 9.2, [[50, 53, 57, 62], [46, 50, 53, 58], [48, 53, 57, 60]], sec=3.2, g=.09)
+pluck(.5, 86, .06, .9); pluck(.8, 81, .04, .8); arp(4.4, 7.4, [62, 65, 69, 74], .5, .03); arp(7.8, 9.2, [77, 74, 69, 65, 62], .28, .032)
+# o gece: çok alçak
+drone(8.8, 13.45, 38, .09); pad(9.0, 13.45, [[50, 53, 57], [49, 52, 57]], sec=2.4, g=.07)
+# soru: tam sessizlik. âyet: gün doğumu, açılan sıcak akorlar
+pad(16.0, 27.2, [[53, 60, 65, 69], [48, 55, 60, 64], [50, 57, 62, 65], [46, 53, 58, 62]], sec=2.9, g=.13)
+# kısılan ses → sessizlik → tek tek, yalın notalar
+for t0, m in ((28.5, 69), (29.2, 74), (30.2, 77), (31.9, 74), (33.1, 72), (35.0, 69), (35.6, 74)): pluck(t0, m, .055, 1.2)
+pad(28.6, 36.9, [[50, 57, 62], [46, 53, 58], [53, 57, 60]], sec=2.8, g=.07)
+# şehir + âyet 110
+pad(36.4, 43.4, [[53, 60, 65, 69], [48, 55, 60, 64], [46, 53, 58, 62]], sec=2.4, g=.12)
+for t0, m in ((37.0, 77), (38.8, 84), (40.4, 81), (41.8, 89)): pluck(t0, m, .05, 1.1)
+# geri sarma: merak
+drone(43.2, 46.8, 38, .07); arp(43.3, 46.4, [62, 65, 69, 74, 77, 81], .26, .03); pad(43.2, 48.9, [[50, 57, 62], [46, 53, 58, 62]], sec=2.8, g=.075)
+# sonuç: ısınan, açılan
+pad(48.6, 55.0, [[53, 60, 65, 69], [48, 55, 60, 64], [46, 53, 58, 65]], sec=2.2, g=.125)
+for t0, m in ((49.0, 77), (50.3, 81), (51.9, 84), (52.6, 89), (53.7, 86)): pluck(t0, m, .05, 1.2)
+pad(54.4, S['duration'], [[53, 57, 60, 65], [50, 53, 57, 62]], sec=1.8, g=.10)
 tq = T(N)
-gate = np.ones(N)
-q0, q1 = M['silence']   # soru: müzik ve bütün sesler kesilir
-hush = np.clip((q0 - tq) / .12, 0, 1) + np.clip((tq - (q1 - .02)) / .05, 0, 1)
-gate *= np.clip(hush, 0, 1); sfx *= np.clip(hush, 0, 1)
+gate = np.interp(tq, *zip(*M['vol']))   # "sesini kısarsın": müzik gerçekten kısılır
+gate[(tq > 24.3) & (tq < 27.1)] **= 1.6
+hs = np.ones(N)
+for q0, q1 in M['silence']: hs *= np.clip(np.clip((q0 - tq) / .12, 0, 1) + np.clip((tq - (q1 - .02)) / .05, 0, 1), 0, 1)
+gate *= hs; sfx *= hs
 if 'tilavet' in M:   # tilavet sırasında müzik tamamen susar
     a0, a1 = M['tilavet']
     gate *= np.clip((a0 - 0.1 - tq) / 0.6, 0, 1) + np.clip((tq - (a1 + 0.4)) / 1.2, 0, 1)
