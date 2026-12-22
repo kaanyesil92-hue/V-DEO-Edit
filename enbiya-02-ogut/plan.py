@@ -22,7 +22,7 @@ def cap(k, t0, t1, text, **kw):
 
 caps = [
     cap('maze', 0.0, 2.95, 'Bu labirentten çıkmanın *kesin* bir yolu var. *Sadece bir kez* söyleyeceğim.', step=0.07),
-    cap('maze', 3.25, 5.95, 'Sağ elini duvara koy… ve *hiç kaldırma.*'),
+    cap('maze', 3.25, 5.95, 'Elini duvara koy… ve *hiç kaldırma.*'),
     cap('maze', 8.6, 10.8, 'Herkes *duydu…*'),
     cap('maze', 15.0, 17.7, 'Biri… yalnızca *bir an.*'),
     cap('maze', 20.4, 22.85, '*Üçü* çıktı.'),

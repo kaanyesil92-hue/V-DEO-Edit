@@ -1,4 +1,5 @@
 # Enbiyâ 2–3 · "Duydun ama dinledin mi?" — SENARYO v3 (taslak, çizim yok)
+> **Not:** Sağ/sol el ayrımı tamamen çıkarıldı (kullanıcı isteği): öğüt "Elini duvara koy… ve hiç kaldırma.", sınavda boşluklu kart.
 
 Kaynak: acikkuran.com (Diyanet meali birebir). v2 puanı 8,0 → bu sürümde 6 düzeltme işlendi.
 
@@ -15,11 +16,11 @@ Kaynak: acikkuran.com (Diyanet meali birebir). v2 puanı 8,0 → bu sürümde 6 
 | sn | Sahne | Ses / yazı |
 |---|---|---|
 | 0–3 KANCA | Dron, altın saat, çit labirent. İlk karede bir gezgin koşarak yanlış sapağa girer. | "Bu labirentten çıkmanın kesin bir yolu var. *Sadece bir kez* söyleyeceğim." |
-| 3–6 ÖĞÜT | Duvarda el izi parlar. | "Sağ elini duvara koy… ve *hiç kaldırma*." |
+| 3–6 ÖĞÜT | Duvarda el izi parlar. | "Elini duvara koy… ve *hiç kaldırma*." |
 | 6–14 OYUN | 10 gezgin girer. Yazılı baloncuklar: "Bu kadar mı?", "Kestirme varken mi?", "Ben yolu bilirim." 6'sı güler, kestirmeye sapar, çıkmaz sokaklarda döner. 4'ü öğüde uyar. | ~9 sn: "Herkes duydu…" |
 | 14–20 DALGINLIK | Uyan dört kişiden biri parlak bir balona bakar; yavaş çekimde eli duvardan bir an ayrılır, yanlış koridora kayar. | "Biri… yalnızca bir an." |
 | 20–23 SONUÇ | 3 kişi çıkışta; 7'si içeride kaybolmuş (kimse üzülmez/zarar görmez). | "Üçü çıktı." |
-| 23–28 SINAV | Boş labirent, iki el. | "Sağ mı, sol mu? Aslında fark etmez. Öğüdün *asıl* kısmı neydi?" → 2 sn sessizlik → "Hiç kaldırma." |
+| 23–28 SINAV | Boş labirent, boşluklu öğüt kartı. | "Hatırla… Elini duvara koy… ve ____. Öğüdün *asıl* kısmı neydi?" → 2 sn sessizlik → "Hiç kaldırma." |
 | 28–31 KÖPRÜ | Baloncuklar söner, labirent yukarıdan çözülmüş görünür. | "Sonu bilen, yolu *baştan* söyler." |
 | 31–47 ÂYET | Tilavet; Arapça kelimeler okundukça altın vurgu. Müzik susar. | — |
 | 47–54 MEAL | Diyanet meali kelime kelime birikir; "alaya alarak", "kalpleri de gaflette", "dinlemesinler" vurgulu. | Meal seslendirmesi |
@@ -36,11 +37,11 @@ Kaynak: acikkuran.com (Diyanet meali birebir). v2 puanı 8,0 → bu sürümde 6 
 
 ## Seslendirme (Cem - Deep documentary narrator)
 1. Bu labirentten çıkmanın kesin bir yolu var. Sadece bir kez söyleyeceğim.
-2. Sağ elini duvara koy… ve hiç kaldırma.
+2. Elini duvara koy… ve hiç kaldırma.
 3. Herkes duydu…
 4. Biri… yalnızca bir an.
 5. Üçü çıktı.
-6. Sağ mı, sol mu? Aslında fark etmez. Öğüdün asıl kısmı neydi?
+6. Hatırla… Öğüdün asıl kısmı neydi?
 7. Hiç kaldırma.
 8. Sonu bilen, yolu baştan söyler.
 9. (Meal) Rab'lerinden kendilerine yeni bir öğüt, bir uyarı gelmez ki, onlar mutlaka onu alaya alarak, kalpleri de gaflette olarak dinlemesinler.

@@ -11,12 +11,11 @@ const mixHex = (a: string, b: string, k: number) => {
 };
 
 /* =========================================================
-   2 SINAV — "Sağ mı, sol mu?"
+   2 SINAV — "Hatırla… Öğüdün asıl kısmı neydi?"
    ========================================================= */
 export const Sinav: React.FC<{t: number}> = ({t}) => {
 	const ans = 5.25;
-	const handsIn = ip(t, [0.2, 0.7], [0, 1], Easing.out(Easing.back(1.5)));
-	const handsOut = ip(t, [1.4, 2.2], [1, 0.25]);
+	const card = ip(t, [0.8, 1.3], [0, 1], Easing.out(Easing.cubic));
 	const ringP = ip(t, [3.2, 5.2], [0, 1], (x) => x);
 	const ringO = Math.min(ip(t, [3.0, 3.3], [0, 1]), ip(t, [5.1, 5.3], [1, 0]));
 	const textO = ip(t, [5.0, 5.25], [1, 0]);
@@ -28,24 +27,18 @@ export const Sinav: React.FC<{t: number}> = ({t}) => {
 			<Cover color="#0B1410" o={0.62} />
 			<div style={{opacity: textO}}>
 				<div style={{position: 'absolute', left: 40, right: 40, top: 330}}>
-					<Kinetic t={t} text="Sağ mı, *sol mu?*" t0={0.2} size={86} />
+					<Kinetic t={t} text="*Hatırla…*" t0={0.2} size={90} />
 				</div>
-				{/* iki el */}
-				<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: handsIn * handsOut}}>
-					<g transform={`translate(330,760) scale(${150 * handsIn}) scale(-1,1)`}>
-						<Hand fill="#F4E9D2" />
-					</g>
-					<g transform={`translate(750,760) scale(${150 * handsIn})`}>
-						<Hand fill="#F4E9D2" />
-					</g>
-				</svg>
-				<div style={{position: 'absolute', left: 230, width: 200, top: 880, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 44, letterSpacing: 6, color: C.cream, opacity: handsIn * handsOut}}>SOL</div>
-				<div style={{position: 'absolute', left: 650, width: 200, top: 880, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 44, letterSpacing: 6, color: C.cream, opacity: handsIn * handsOut}}>SAĞ</div>
-				<div style={{position: 'absolute', left: 40, right: 40, top: 1010}}>
-					<Kinetic t={t} text="Aslında *fark etmez.*" t0={1.4} size={70} />
+				{/* boşluklu öğüt kartı */}
+				<div style={{position: 'absolute', left: 90, right: 90, top: 640, padding: '46px 30px', borderRadius: 40, background: 'rgba(250,244,228,0.08)', border: '3px solid rgba(255,210,122,0.55)', textAlign: 'center', opacity: card, transform: `scale(${0.9 + 0.1 * card})`}}>
+					<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 66, lineHeight: 1.3, color: C.cream}}>
+						Elini duvara koy…
+						<br />
+						ve <span style={{display: 'inline-block', width: 420, height: 8, borderRadius: 4, background: C.glow, verticalAlign: 'middle', boxShadow: '0 0 16px rgba(255,200,100,0.7)', opacity: 0.6 + 0.4 * Math.abs(Math.sin(t * 3))}} />
+					</div>
 				</div>
-				<div style={{position: 'absolute', left: 40, right: 40, top: 1180}}>
-					<Kinetic t={t} text="Öğüdün *asıl kısmı* neydi?" t0={2.6} size={70} />
+				<div style={{position: 'absolute', left: 40, right: 40, top: 1080}}>
+					<Kinetic t={t} text="Öğüdün *asıl kısmı* neydi?" t0={2.0} size={70} />
 				</div>
 			</div>
 			{/* sessizlik: geri sayım halkası */}
