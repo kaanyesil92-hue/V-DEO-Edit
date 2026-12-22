@@ -4,7 +4,6 @@ import '@fontsource/montserrat/latin-800.css';
 import '@fontsource/montserrat/latin-ext-800.css';
 import '@fontsource/montserrat/latin-900.css';
 import '@fontsource/montserrat/latin-ext-900.css';
-import '@fontsource/amiri/arabic-400.css';
 import '@fontsource/playfair-display/latin-ext-700-italic.css';
 import '@fontsource/playfair-display/latin-700-italic.css';
 import React from 'react';
@@ -19,7 +18,6 @@ Promise.all([
 	document.fonts.load('800 50px Montserrat', 'İŞĞÜÇÖâÂ'),
 	document.fonts.load('900 50px Montserrat', 'İŞĞÜÇÖ'),
 	document.fonts.load('700 50px Montserrat'),
-	document.fonts.load('400 60px Amiri', 'مَا يَأْت۪يهِمْ يَلْعَبُونَۙ قُلُوبُهُمْۜ'),
 	document.fonts.load('italic 700 60px "Playfair Display"', 'İŞĞÜÇÖıâ'),
 ]).then(() => continueRender(fontHandle));
 

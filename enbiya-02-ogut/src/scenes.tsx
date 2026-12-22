@@ -89,9 +89,8 @@ export const Sinav: React.FC<{t: number}> = ({t}) => {
    4 ÂYET — Enbiyâ 2 (+3'ün ilk iki kelimesi)
    ========================================================= */
 const A = score.ayet;
-const AR_FS = 64;
-const ALH = 76;
-const AY0 = 1030;
+const ALH = 90;
+const AY0 = 620;
 const EMPH = new Set<number>();
 let _i = 0;
 const MEAL: {w: string; em: boolean}[][] = A.meal.map((ln) => {
@@ -133,39 +132,17 @@ export const AyetBg: React.FC<{t: number}> = ({t}) => (
 const AyetBody: React.FC<{t: number}> = ({t}) => {
 	const V = A.vurguT;
 	const dim = ip(t, [V, V + 0.7], [1, 0.0]);
-	let k = 0;
 	let idx = 0;
-	const words = A.arLines.map((l) => l.split(' '));
-	const nAr = A.arT.length;
 	return (
 		<>
 			<div style={{opacity: dim}}>
-				<div style={{position: 'absolute', left: 80, right: 80, top: 400, textAlign: 'center', opacity: ip(t, [0, 0.5], [0.4, 1])}}>
-					<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 34, letterSpacing: 6, color: C.gold}}>ENBİYÂ SÛRESİ · 2-3. ÂYET</div>
+				<div style={{position: 'absolute', left: 80, right: 80, top: 470, textAlign: 'center', opacity: ip(t, [0, 0.5], [0.4, 1])}}>
+					<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, letterSpacing: 6, color: C.gold}}>ENBİYÂ SÛRESİ · 2-3. ÂYET</div>
 					<div style={{width: 160, height: 4, background: C.gold, margin: '16px auto 0', borderRadius: 2}} />
 				</div>
-				<div style={{position: 'absolute', left: 50, right: 50, top: 510, textAlign: 'center', direction: 'rtl', fontFamily: 'Amiri, serif', fontSize: AR_FS, lineHeight: '140px', color: C.green}}>
-					{words.map((ws, li) => (
-						<div key={li}>
-							{ws.map((w, wi) => {
-								const i = k++;
-								const w0 = A.arT[i];
-								const w1 = i + 1 < nAr ? A.arT[i + 1] : A.tilEnd - 0.6;
-								const op = ip(t, [w0 - 0.3, w0 + 0.1], [0.13, 1]);
-								const hot = ip(t, [w0 - 0.1, w0 + 0.1], [0, 1]) * ip(t, [w1 - 0.1, w1 + 0.3], [1, 0]);
-								return (
-									<span key={wi} style={{opacity: op, color: hot > 0.01 ? mixHex(C.green, '#B07A12', hot) : C.green, textShadow: hot > 0.01 ? `0 0 ${24 * hot}px rgba(255,200,90,${0.55 * hot})` : undefined}}>
-										{w}{' '}
-									</span>
-								);
-							})}
-						</div>
-					))}
-				</div>
-				<div style={{position: 'absolute', left: 340, right: 340, top: 975, height: 2, background: C.gold2, opacity: ip(t, [A.mealT[0] - 1.0, A.mealT[0] - 0.3], [0, 0.6])}} />
 			</div>
 			{MEAL.map((ln, li) => (
-				<div key={li} style={{position: 'absolute', left: 40, right: 40, top: AY0 + li * ALH, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 50, lineHeight: `${ALH}px`, color: C.green}}>
+				<div key={li} style={{position: 'absolute', left: 40, right: 40, top: AY0 + li * ALH, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 58, lineHeight: `${ALH}px`, color: C.green}}>
 					{ln.map((tk, wi) => {
 						const i = idx++;
 						const t0 = A.mealT[i] - 0.12;
@@ -186,7 +163,7 @@ const AyetBody: React.FC<{t: number}> = ({t}) => {
 									fontFamily: em ? SERIF : undefined,
 									fontStyle: em ? 'italic' : undefined,
 									fontWeight: em ? 700 : undefined,
-									fontSize: em ? 56 : undefined,
+									fontSize: em ? 64 : undefined,
 								}}
 							>
 								{tk.w}
@@ -233,7 +210,7 @@ export const Ayet: React.FC<{t: number}> = ({t}) => {
 			</div>
 			<Vurgu t={t} />
 			<Cover color={C.cream} o={ip(t, [0, 0.35], [1, 0])} />
-			<Cover color={C.cream} o={ip(t, [29.6, 30], [0, 1])} />
+			<Cover color={C.cream} o={ip(t, [14.1, 14.5], [0, 1])} />
 		</>
 	);
 };
@@ -247,7 +224,7 @@ export const End: React.FC<{t: number}> = ({t}) => {
 	const logo = ip(t, [1.75, 2.4], [0, 1], Easing.out(Easing.back(1.4)));
 	return (
 		<>
-			<AyetBg t={30 + t} />
+			<AyetBg t={14.5 + t} />
 			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 74, color: C.green}}>
 				{DEVAM_TXT.slice(0, n)}
 				<span style={{opacity: 0}}>{DEVAM_TXT.slice(n)}</span>
