@@ -1,4 +1,4 @@
-"""Enbiyâ 4 · Şu an sen okuyorsun ses: müzik + efektler, score.json'daki zamanlardan."""
+"""Enbiyâ 4 · Kim duydu? ses: müzik + efektler, score.json'daki zamanlardan."""
 import json, sys, numpy as np, wave, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(HERE, '..', 'src', 'score.json')))
@@ -199,15 +199,22 @@ def scratch(l):
 def page():
     n = int(0.45 * SR); t = T(n); x = noise(n); x = x - lp(x, 0.2)
     return x * np.sin(np.pi * t / 0.45) ** 3 * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 14 * t))) * 0.35
+def slide():
+    n = int(0.75 * SR); t = T(n)
+    return lp(noise(n), 0.12) * np.sin(np.pi * np.clip(t / 0.75, 0, 1)) ** 1.5 * 0.5
 def blip():
     n = int(0.18 * SR); t = T(n)
     return np.sin(2 * np.pi * note(84) * t) * np.exp(-t / 0.06) * 0.2
 
-lib = {'whoosh': whoosh, 'shimmer': shimmer, 'pop': pop, 'ting': ting, 'bell': bell, 'page': page, 'blip': blip}
+lib = {'whoosh': whoosh, 'shimmer': shimmer, 'pop': pop, 'ting': ting, 'bell': bell, 'page': page, 'blip': blip, 'slide': slide}
 for e in S['sfx']:
     k = e['k']
     x = scratch(e['len']) if k == 'scratch' else whisper(e['len']) if k == 'whisper' else lib[k]()
-    at(sfx, e['t'], x)
+    if e.get('far'):   # uzaktan: tizleri kıs, yankı ekle
+        x = lp(x, 1 - .8 * e['far']); y = np.zeros(len(x) + int(.6 * SR)); y[:len(x)] += x
+        for q in range(1, 5): i = int(q * .11 * SR); y[i:i + len(x)] += x * .5 ** q
+        x = y
+    at(sfx, e['t'], x, e.get('g', 1.0))
 
 # ---------- MUSIC (davulsuz, yumuşak) ----------
 def pad(t0, t1, chords, sec=4.0, g=0.08):
@@ -226,27 +233,34 @@ def pluck(t0, m, g=0.06, d=0.35):
     x = (np.sin(2 * np.pi * note(m) * tq) + 0.3 * np.sin(4 * np.pi * note(m) * tq) * np.exp(-tq / 0.1)) * np.exp(-tq / d) * np.clip(tq / 0.004, 0, 1)
     at(mus, t0, x * g)
 sc = S['scenes']; M = S['music']
-# gece: koyu, alçak minör drone + pad; 1,45'te tek yüksek nota (fısıltı netleşir)
-a, b = M['dark']; n = int((b - a) * SR); t = T(n)
-drone = (np.sin(2 * np.pi * note(38) * t) + 0.4 * np.sin(2 * np.pi * note(45) * t)) * 0.07 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 4))
-at(mus, a, drone * np.clip(t / 0.2, 0, 1) * np.clip((b - a - t) / 0.8, 0, 1))
-pad(0.0, b, [[50, 53, 57, 62], [46, 50, 53, 58]], sec=3.0, g=0.09)
-pluck(1.45, 86, 0.06, 0.9); pluck(1.75, 81, 0.04, 0.8)
-# yolculuk: zamanın akışı, yükselen sıcak pad + yavaş arpej
-a, b = M['travel']
-pad(a, b + 0.3, [[50, 57, 62, 65], [53, 60, 65, 69], [55, 62, 67, 70], [57, 64, 69, 72]], sec=2.75, g=0.10)
-arp = [62, 65, 69, 72, 74, 72, 69, 65]; k = 0; t0 = a + 0.4
-while t0 < b - 0.6:
-    pluck(t0, arp[k % len(arp)] + (2 if t0 > a + 5.5 else 0), 0.035 * min(1, (b - t0) / 1.2)); k += 1; t0 += 0.375
-# soru: sessiz (yalnız çok hafif uğultu)
-a, b = M['silence']; n = int((b - a) * SR); t = T(n)
-at(mus, a, np.sin(2 * np.pi * note(43) * t) * 0.025 * np.sin(np.pi * t / (b - a)))
-# âyet ve sonrası: çok yumuşak, yavaş pad
-pad(sc['ayet'][0] + 0.2, sc['kopru'][0] + 0.4, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
-pad(sc['kopru'][0], sc['end'][0] + 0.5, [[45, 48, 52], [44, 48, 51]], sec=1.1, g=0.09)
-pad(sc['end'][0], S['duration'], [[57, 60, 64, 69], [53, 57, 60, 65]], sec=1.8, g=0.09)
+def drone(a, b, m=38, g=.07):
+    n = int((b - a) * SR); t = T(n)
+    at(mus, a, (np.sin(2 * np.pi * note(m) * t) + .4 * np.sin(2 * np.pi * note(m + 7) * t)) * g * (.85 + .15 * np.sin(2 * np.pi * t / 4)) * np.clip(t / .25, 0, 1) * np.clip((b - a - t) / .8, 0, 1))
+def arp(a, b, seq, step, g):
+    k = 0; t0 = a
+    while t0 < b:
+        pluck(t0, seq[k % len(seq)], g * min(1, (b - t0) / 1.5 + .2), .7); k += 1; t0 += step
+# kanca + ekran: koyu ama meraklı
+drone(0, 8.6); pad(0, 8.4, [[50, 53, 57, 62], [46, 50, 53, 58]], sec=4.0, g=.09)
+pluck(1.0, 86, .06, .9); pluck(1.3, 81, .04, .8); arp(4.4, 8.0, [62, 65, 69, 74], .5, .03)
+# iz: geriye giden alçalan arpej
+pad(8.0, 16.4, [[53, 57, 62, 65], [50, 53, 58, 62], [48, 53, 57, 60], [45, 50, 53, 57]], sec=2.1, g=.09)
+arp(8.4, 15.4, [81, 77, 74, 72, 69, 65, 62, 60], .3, .032)
+# gece: çok alçak
+drone(15.6, 20.95, 38, .09); pad(16.0, 20.95, [[50, 53, 57], [49, 52, 57]], sec=2.5, g=.07)
+# soru: tam sessizlik (21–24). âyet: gün doğumu, açılan sıcak akorlar
+pad(24.0, 38.3, [[53, 60, 65, 69], [48, 55, 60, 64], [50, 57, 62, 65], [46, 53, 58, 62]], sec=3.6, g=.13)
+arp(33.7, 37.6, [77, 81, 84, 81], .6, .028)
+# şehir + dua: tek tek, ince notalar
+pad(38.0, 47.9, [[57, 60, 65], [55, 60, 64], [53, 57, 60], [55, 58, 62]], sec=2.5, g=.075)
+for t0, m in ((38.6, 77), (39.6, 81), (40.8, 84), (42.0, 81), (43.1, 84), (44.0, 89), (45.2, 86), (46.4, 84)): pluck(t0, m, .05, 1.1)
+drone(47.6, 51.4, 38, .08); pad(47.6, 51.4, [[50, 53, 57], [46, 50, 53]], sec=1.8, g=.08)
+pad(51.0, S['duration'], [[53, 57, 60, 65], [50, 53, 57, 62]], sec=2.0, g=.09)
 tq = T(N)
 gate = np.ones(N)
+q0, q1 = M['silence']   # soru: müzik ve bütün sesler kesilir
+hush = np.clip((q0 - tq) / .12, 0, 1) + np.clip((tq - (q1 - .02)) / .05, 0, 1)
+gate *= np.clip(hush, 0, 1); sfx *= np.clip(hush, 0, 1)
 if 'tilavet' in M:   # tilavet sırasında müzik tamamen susar
     a0, a1 = M['tilavet']
     gate *= np.clip((a0 - 0.1 - tq) / 0.6, 0, 1) + np.clip((tq - (a1 + 0.4)) / 1.2, 0, 1)

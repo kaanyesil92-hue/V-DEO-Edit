@@ -1,120 +1,149 @@
 {
  "fps": 30,
- "duration": 49.4,
+ "duration": 55.0,
  "scenes": {
   "kanca": [
    0.0,
-   3.0
+   4.0
+  ],
+  "ekran": [
+   4.0,
+   8.0
+  ],
+  "basili": [
+   8.0,
+   12.0
+  ],
+  "eski": [
+   12.0,
+   16.0
   ],
   "gece": [
-   3.0,
-   9.0
-  ],
-  "yolculuk": [
-   9.0,
-   20.0
+   16.0,
+   21.0
   ],
   "soru": [
-   20.0,
-   23.0
+   21.0,
+   24.0
   ],
   "ayet": [
-   23.0,
-   33.0
+   24.0,
+   33.5
   ],
-  "kanit": [
-   33.0,
+  "cozum": [
+   33.5,
    38.0
   ],
-  "kisisel": [
+  "donus": [
    38.0,
-   41.0
+   42.0
   ],
-  "yorum": [
-   41.0,
-   43.6
+  "paylasim": [
+   42.0,
+   47.5
   ],
   "kopru": [
-   43.6,
-   45.8
+   47.5,
+   51.0
   ],
   "end": [
-   45.8,
-   49.4
+   51.0,
+   55.0
   ]
  },
  "captions": [
   {
-   "t0": 0.0,
-   "t1": 1.45,
-   "text": "Bu cümle *gizlice* söylendi.",
-   "top": 250,
-   "step": 0.08,
-   "pending": true
-  },
-  {
-   "t0": 1.5,
-   "t1": 2.95,
-   "text": "Şu an *sen* okuyorsun.",
-   "top": 250,
-   "step": 0.08,
-   "pending": true
-  },
-  {
-   "t0": 3.3,
-   "t1": 6.6,
-   "text": "Gece… kimse *duymasın* diye fısıldadılar.",
-   "top": 250,
+   "t0": 4.9,
+   "t1": 7.75,
+   "text": "Peki sana *nasıl* ulaştı?",
+   "top": 190,
    "step": 0.1,
-   "pending": true
+   "size": 76,
+   "tone": "light"
   },
   {
-   "t0": 6.9,
-   "t1": 8.9,
-   "text": "Ama o fısıltı… *yolculuğa* çıktı.",
-   "top": 250,
-   "step": 0.1,
-   "pending": true
-  },
-  {
-   "t0": 9.9,
-   "t1": 12.4,
-   "text": "Fısıltıları *âyet* oldu.",
+   "t0": 8.7,
+   "t1": 11.7,
+   "text": "İzini *geriye* sürelim.",
    "top": 150,
-   "step": 0.1,
-   "pending": true
+   "step": 0.12,
+   "size": 76,
+   "tone": "light"
   },
   {
-   "t0": 14.7,
-   "t1": 16.9,
-   "text": "Kimse duymasın diye söylediler…",
-   "top": 150,
-   "step": 0.09,
-   "pending": true
-  },
-  {
-   "t0": 17.0,
-   "t1": 19.8,
-   "text": "…*1400 yıldır* okunuyor.",
-   "top": 150,
-   "step": 0.1,
-   "pending": true
-  },
-  {
-   "t0": 20.3,
-   "t1": 22.8,
-   "text": "Peki onlara verilen *cevap* neydi?",
-   "top": 820,
-   "step": 0.1,
-   "pending": true
-  },
-  {
-   "t0": 43.7,
-   "t1": 45.75,
-   "text": "Ama sözleri bir türlü *bir yerde* durmadı…",
+   "t0": 16.5,
+   "t1": 18.45,
+   "text": "Yaklaşık *1400 yıl* önce…",
    "top": 250,
-   "step": 0.09,
-   "pending": true
+   "step": 0.1,
+   "size": 76,
+   "tone": "light"
+  },
+  {
+   "t0": 18.6,
+   "t1": 20.95,
+   "text": "*Gizlice* konuştular.",
+   "top": 250,
+   "step": 0.12,
+   "size": 84,
+   "tone": "light"
+  },
+  {
+   "t0": 21.35,
+   "t1": 23.95,
+   "text": "Peki bu fısıltıyı *kim_duydu?*",
+   "top": 250,
+   "step": 0.12,
+   "size": 84,
+   "tone": "light"
+  },
+  {
+   "t0": 34.1,
+   "t1": 37.3,
+   "text": "Sır, hiç *gizli_olmamıştı.*",
+   "top": 330,
+   "step": 0.13,
+   "size": 84,
+   "tone": "dark"
+  },
+  {
+   "t0": 38.5,
+   "t1": 41.9,
+   "text": "“Kimse duymaz” dediğimiz *her_söz* gibi…",
+   "top": 210,
+   "step": 0.11,
+   "size": 74,
+   "tone": "light"
+  },
+  {
+   "t0": 47.95,
+   "t1": 49.35,
+   "text": "Cevabı *duydular.*",
+   "top": 250,
+   "step": 0.1,
+   "size": 84,
+   "tone": "light"
+  },
+  {
+   "t0": 49.4,
+   "t1": 51.05,
+   "text": "Ama *susmadılar…*",
+   "top": 250,
+   "step": 0.1,
+   "size": 84,
+   "tone": "light"
+  }
+ ],
+ "hook": [
+  {
+   "t0": -1.0,
+   "t1": 2.2,
+   "text": "Bu cümleyi *kimse_duymasın* istediler."
+  },
+  {
+   "t0": 2.3,
+   "t1": 99,
+   "text": "Ama şu an *sen* okuyorsun."
   }
  ],
  "ayet": {
@@ -147,149 +176,247 @@
    ]
   ],
   "mealT": [
-   0.9,
-   1.24,
-   1.58,
-   1.92,
-   2.26,
-   2.6,
-   2.94,
-   3.28,
-   3.62,
-   3.96,
-   4.3,
-   4.64,
-   4.98,
-   5.32,
-   5.66,
-   6.0
+   25.0,
+   25.38,
+   25.76,
+   26.14,
+   26.52,
+   26.9,
+   27.28,
+   27.66,
+   28.04,
+   28.42,
+   28.8,
+   29.18,
+   29.56,
+   29.94,
+   30.32,
+   30.7
   ],
-  "refT": 6.6,
+  "refT": 31.2,
   "ref": "(Enbiyâ, 4)"
+ },
+ "eski": {
+  "meal": [
+   [
+    "O",
+    "zulmedenler"
+   ],
+   [
+    "*gizlice*",
+    "şöyle"
+   ],
+   [
+    "konuştular:"
+   ],
+   [
+    "\"Bu",
+    "da",
+    "ancak"
+   ],
+   [
+    "sizin",
+    "gibi"
+   ],
+   [
+    "bir",
+    "insan…\""
+   ]
+  ],
+  "mealT": [
+   12.75,
+   12.85,
+   12.95,
+   13.05,
+   13.15,
+   13.25,
+   13.35,
+   13.45,
+   13.55,
+   13.65,
+   13.75,
+   13.85
+  ],
+  "refT": 14.15,
+  "ref": "(Enbiyâ, 3)"
  },
  "vo": [],
  "sfx": [
   {
    "t": 0.0,
    "k": "whisper",
-   "len": 2.8
+   "len": 2.2,
+   "g": 0.8
   },
   {
-   "t": 1.45,
+   "t": 1.0,
    "k": "shimmer"
   },
   {
-   "t": 3.0,
+   "t": 2.3,
+   "k": "ting"
+  },
+  {
+   "t": 4.0,
    "k": "whoosh"
   },
   {
-   "t": 3.4,
+   "t": 7.9,
+   "k": "slide"
+  },
+  {
+   "t": 8.7,
    "k": "whisper",
-   "len": 3.4
+   "len": 2.6,
+   "g": 0.3,
+   "far": 1
   },
   {
-   "t": 7.0,
-   "k": "shimmer"
+   "t": 9.45,
+   "k": "shimmer",
+   "g": 0.7
   },
   {
-   "t": 8.5,
-   "k": "whoosh"
-  },
-  {
-   "t": 9.2,
-   "k": "scratch",
-   "len": 2.4
-  },
-  {
-   "t": 10.6,
-   "k": "ting"
-  },
-  {
-   "t": 12.5,
+   "t": 10.63,
    "k": "page"
   },
   {
-   "t": 13.0,
+   "t": 10.87,
    "k": "page"
   },
   {
-   "t": 13.45,
+   "t": 11.12,
    "k": "page"
   },
   {
-   "t": 13.85,
+   "t": 11.36,
    "k": "page"
   },
   {
-   "t": 14.25,
+   "t": 11.61,
    "k": "page"
   },
   {
-   "t": 15.4,
-   "k": "ting"
+   "t": 11.85,
+   "k": "page"
   },
   {
-   "t": 17.4,
-   "k": "whoosh"
+   "t": 12.1,
+   "k": "page"
   },
   {
-   "t": 19.3,
-   "k": "blip"
-  },
-  {
-   "t": 19.6,
-   "k": "whoosh"
-  },
-  {
-   "t": 23.05,
-   "k": "shimmer"
-  },
-  {
-   "t": 33.1,
-   "k": "shimmer"
-  },
-  {
-   "t": 35.35,
-   "k": "ting"
-  },
-  {
-   "t": 38.2,
-   "k": "pop"
-  },
-  {
-   "t": 41.9,
-   "k": "pop"
-  },
-  {
-   "t": 42.15,
-   "k": "pop"
-  },
-  {
-   "t": 43.6,
-   "k": "whoosh"
-  },
-  {
-   "t": 43.800000000000004,
+   "t": 11.4,
    "k": "whisper",
-   "len": 1.9
+   "len": 2.4,
+   "g": 0.55,
+   "far": 0.5
   },
   {
-   "t": 47.65,
+   "t": 13.6,
+   "k": "whisper",
+   "len": 2.4,
+   "g": 0.8,
+   "far": 0.25
+  },
+  {
+   "t": 12.75,
+   "k": "shimmer"
+  },
+  {
+   "t": 15.5,
+   "k": "whoosh",
+   "g": 0.8
+  },
+  {
+   "t": 16.1,
+   "k": "whisper",
+   "len": 2.5,
+   "g": 1.25
+  },
+  {
+   "t": 18.5,
+   "k": "whisper",
+   "len": 2.45,
+   "g": 1.7
+  },
+  {
+   "t": 24.05,
+   "k": "shimmer"
+  },
+  {
+   "t": 31.2,
+   "k": "ting",
+   "g": 0.6
+  },
+  {
+   "t": 33.75,
+   "k": "shimmer"
+  },
+  {
+   "t": 37.0,
+   "k": "whoosh",
+   "g": 0.6
+  },
+  {
+   "t": 38.05,
+   "k": "ting"
+  },
+  {
+   "t": 43.0,
+   "k": "shimmer",
+   "g": 0.8
+  },
+  {
+   "t": 47.5,
+   "k": "whisper",
+   "len": 1.8,
+   "g": 0.9
+  },
+  {
+   "t": 49.3,
+   "k": "whisper",
+   "len": 1.8,
+   "g": 1.4
+  },
+  {
+   "t": 49.45,
+   "k": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 49.67,
+   "k": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 49.89,
+   "k": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 50.11,
+   "k": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 50.330000000000005,
+   "k": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 50.550000000000004,
+   "k": "pop",
+   "g": 0.5
+  },
+  {
+   "t": 52.2,
    "k": "bell"
   }
  ],
  "music": {
-  "dark": [
-   0.0,
-   9.2
-  ],
-  "travel": [
-   9.0,
-   20.0
-  ],
   "silence": [
-   20.0,
-   23.0
+   20.95,
+   24.0
   ]
  }
 }

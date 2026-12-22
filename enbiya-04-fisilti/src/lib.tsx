@@ -92,7 +92,7 @@ export const Kinetic: React.FC<{
 							textShadow: light ? undefined : tk.em ? glowGold : shadowTxt,
 						}}
 					>
-						{tk.w}
+						{tk.w.replace(/_/g, '\u00a0')}
 					</span>
 				);
 			})}

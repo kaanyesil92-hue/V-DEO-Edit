@@ -1,60 +1,53 @@
-"""Enbiyâ 4 · "Şu an sen okuyorsun" zaman planı → src/score.json"""
+"""Enbiyâ 4 · "Kim duydu?" (senaryo v5) zaman planı → src/score.json"""
 import json, os
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
-ORDER = [('kanca', 3.0), ('gece', 6.0), ('yolculuk', 11.0), ('soru', 3.0), ('ayet', 10.0),
-         ('kanit', 5.0), ('kisisel', 3.0), ('yorum', 2.6), ('kopru', 2.2), ('end', 3.6)]
+ORDER = [('kanca', 4), ('ekran', 4), ('basili', 4), ('eski', 4), ('gece', 5), ('soru', 3), ('ayet', 9.5),
+         ('cozum', 4.5), ('donus', 4), ('paylasim', 5.5), ('kopru', 3.5), ('end', 4)]
 sc = {}; t = 0.0
 for k, d in ORDER:
     sc[k] = [round(t, 3), round(t + d, 3)]; t += d
 DUR = round(t, 3)
-
-# Anlatım (Cem) henüz kayıtlı değil → kinetik yazı (pending)
-caps = [
-    (0.0, 1.45, "Bu cümle *gizlice* söylendi.", 250, 0.08),
-    (1.5, 2.95, "Şu an *sen* okuyorsun.", 250, 0.08),
-    (3.3, 6.6, "Gece… kimse *duymasın* diye fısıldadılar.", 250, 0.1),
-    (6.9, 8.9, "Ama o fısıltı… *yolculuğa* çıktı.", 250, 0.1),
-    (9.9, 12.4, "Fısıltıları *âyet* oldu.", 150, 0.1),
-    (14.7, 16.9, "Kimse duymasın diye söylediler…", 150, 0.09),
-    (17.0, 19.8, "…*1400 yıldır* okunuyor.", 150, 0.1),
-    (20.3, 22.8, "Peki onlara verilen *cevap* neydi?", 820, 0.1),
-    (sc['kopru'][0] + 0.1, sc['kopru'][1] - 0.05, "Ama sözleri bir türlü *bir yerde* durmadı…", 250, 0.09),
+# Anlatım (Cem) kayıtlı değil → kinetik yazı. (başlangıç, bitiş, metin, üst, kelime adımı, punto, renk)
+caps = [  # kancanın iki satırı 'video' içinde çizilir (telefonda da görünür): HOOK
+    (4.9, 7.75, "Peki sana *nasıl* ulaştı?", 190, .10, 76, 'light'),
+    (8.7, 11.7, "İzini *geriye* sürelim.", 150, .12, 76, 'light'),
+    (16.5, 18.45, "Yaklaşık *1400 yıl* önce…", 250, .10, 76, 'light'),
+    (18.6, 20.95, "*Gizlice* konuştular.", 250, .12, 84, 'light'),
+    (21.35, 23.95, "Peki bu fısıltıyı *kim_duydu?*", 250, .12, 84, 'light'),
+    (34.1, 37.3, "Sır, hiç *gizli_olmamıştı.*", 330, .13, 84, 'dark'),
+    (38.5, 41.9, "“Kimse duymaz” dediğimiz *her_söz* gibi…", 210, .11, 74, 'light'),
+    (47.95, 49.35, "Cevabı *duydular.*", 250, .10, 84, 'light'),
+    (49.4, 51.05, "Ama *susmadılar…*", 250, .10, 84, 'light'),
 ]
-captions = [{'t0': a, 't1': b, 'text': x, 'top': y, 'step': s, 'pending': True} for a, b, x, y, s in caps]
-
-# Âyet 21/4: yalnızca Diyanet meali (kullanıcı kuralı: Arapça yok, ne yazı ne tilavet)
+captions = [dict(t0=a, t1=b, text=x, top=y, step=s, size=z, tone=c) for a, b, x, y, s, z, c in caps]
+hook = [dict(t0=-1.0, t1=2.2, text="Bu cümleyi *kimse_duymasın* istediler."), dict(t0=2.3, t1=99, text="Ama şu an *sen* okuyorsun.")]
+# 21/3'ün ilgili bölümü ve 21/4: Diyanet meali birebir (Arapça yok)
+M3 = [["O", "zulmedenler"], ["*gizlice*", "şöyle"], ["konuştular:"], ["\"Bu", "da", "ancak"], ["sizin", "gibi"], ["bir", "insan…\""]]
 MEAL = [["Peygamber,", "onlara", "dedi", "ki:"], ["\"Rabbim", "yerdeki", "ve", "gökteki"], ["*her", "sözü*", "bilir."],
         ["O,", "hakkıyla", "*işitendir,*"], ["hakkıyla", "*bilendir.\"*"]]
-n = sum(len(l) for l in MEAL)
-m0 = 0.9
-mealT = [round(m0 + i * 0.34, 2) for i in range(n)]
-ayet = {
-    'meal': MEAL, 'mealT': mealT,
-    'refT': round(mealT[-1] + 0.6, 2), 'ref': '(Enbiyâ, 4)',
-}
-
-A = sc['ayet'][0]
-vo = []
-
-K = sc['kanit'][0]; Y = sc['yorum'][0]; E = sc['end'][0]; KO = sc['kopru'][0]
+n = sum(map(len, MEAL)); n3 = sum(map(len, M3))
+mealT = [round(25.0 + i * .38, 2) for i in range(n)]
+m3T = [round(12.75 + i * .10, 2) for i in range(n3)]
+ayet = {'meal': MEAL, 'mealT': mealT, 'refT': round(mealT[-1] + .5, 2), 'ref': '(Enbiyâ, 4)'}
+eski = {'meal': M3, 'mealT': m3T, 'refT': round(m3T[-1] + .3, 2), 'ref': '(Enbiyâ, 3)'}
+flips = [round(4 + 6.35 + k * .245 + .28, 2) for k in range(7)]
 sfx = [
-    {'t': 0.0, 'k': 'whisper', 'len': 2.8}, {'t': 1.45, 'k': 'shimmer'},
-    {'t': 3.0, 'k': 'whoosh'}, {'t': 3.4, 'k': 'whisper', 'len': 3.4},
-    {'t': 7.0, 'k': 'shimmer'}, {'t': 8.5, 'k': 'whoosh'},
-    {'t': 9.2, 'k': 'scratch', 'len': 2.4}, {'t': 10.6, 'k': 'ting'},
-    {'t': 12.5, 'k': 'page'}, {'t': 13.0, 'k': 'page'}, {'t': 13.45, 'k': 'page'}, {'t': 13.85, 'k': 'page'}, {'t': 14.25, 'k': 'page'},
-    {'t': 15.4, 'k': 'ting'}, {'t': 17.4, 'k': 'whoosh'}, {'t': 19.3, 'k': 'blip'}, {'t': 19.6, 'k': 'whoosh'},
-    {'t': A + 0.05, 'k': 'shimmer'},
-    {'t': K + 0.1, 'k': 'shimmer'}, {'t': K + 2.35, 'k': 'ting'},
-    {'t': sc['kisisel'][0] + 0.2, 'k': 'pop'},
-    {'t': Y + 0.9, 'k': 'pop'}, {'t': Y + 1.15, 'k': 'pop'},
-    {'t': KO, 'k': 'whoosh'}, {'t': KO + 0.2, 'k': 'whisper', 'len': 1.9},
-    {'t': E + 1.85, 'k': 'bell'},
+    {'t': 0.0, 'k': 'whisper', 'len': 2.2, 'g': .8}, {'t': 1.0, 'k': 'shimmer'}, {'t': 2.3, 'k': 'ting'},
+    {'t': 4.0, 'k': 'whoosh'}, {'t': 7.9, 'k': 'slide'},
+    {'t': 8.7, 'k': 'whisper', 'len': 2.6, 'g': .30, 'far': 1}, {'t': 9.45, 'k': 'shimmer', 'g': .7},
+    *[{'t': f, 'k': 'page'} for f in flips],
+    {'t': 11.4, 'k': 'whisper', 'len': 2.4, 'g': .55, 'far': .5}, {'t': 13.6, 'k': 'whisper', 'len': 2.4, 'g': .8, 'far': .25},
+    {'t': 12.75, 'k': 'shimmer'}, {'t': 15.5, 'k': 'whoosh', 'g': .8},
+    {'t': 16.1, 'k': 'whisper', 'len': 2.5, 'g': 1.25}, {'t': 18.5, 'k': 'whisper', 'len': 2.45, 'g': 1.7},
+    {'t': 24.05, 'k': 'shimmer'}, {'t': ayet['refT'], 'k': 'ting', 'g': .6},
+    {'t': 33.75, 'k': 'shimmer'}, {'t': 37.0, 'k': 'whoosh', 'g': .6}, {'t': 38.05, 'k': 'ting'},
+    {'t': 43.0, 'k': 'shimmer', 'g': .8},
+    {'t': 47.5, 'k': 'whisper', 'len': 1.8, 'g': .9}, {'t': 49.3, 'k': 'whisper', 'len': 1.8, 'g': 1.4},
+    *[{'t': 49.45 + i * .22, 'k': 'pop', 'g': .5} for i in range(6)],
+    {'t': 52.2, 'k': 'bell'},
 ]
-music = {'dark': [0.0, 9.2], 'travel': [9.0, 20.0], 'silence': [20.0, 23.0]}
-
-score = {'fps': FPS, 'duration': DUR, 'scenes': sc, 'captions': captions, 'ayet': ayet, 'vo': vo, 'sfx': sfx, 'music': music}
-json.dump(score, open(os.path.join(HERE, 'src', 'score.json'), 'w'), ensure_ascii=False, indent=1)
-print('süre', DUR, sc)
+music = {'silence': [20.95, 24.0]}
+json.dump({'fps': FPS, 'duration': DUR, 'scenes': sc, 'captions': captions, 'hook': hook, 'ayet': ayet, 'eski': eski, 'vo': [], 'sfx': sfx, 'music': music},
+          open(os.path.join(HERE, 'src', 'score.json'), 'w'), ensure_ascii=False, indent=1)
+print('süre', DUR, 'meal biter', mealT[-1], 'eski', m3T[-1])

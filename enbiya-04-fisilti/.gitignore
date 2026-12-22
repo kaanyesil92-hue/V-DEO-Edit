@@ -4,3 +4,4 @@ out
 audio/mix.wav
 public/layers/
 __pycache__/
+public/kd/
