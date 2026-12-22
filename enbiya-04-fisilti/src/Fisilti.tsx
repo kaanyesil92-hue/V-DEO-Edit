@@ -51,7 +51,7 @@ const Geri: React.FC<{T: number}> = ({T}) => {
 	const g = score.geri;
 	const at = (t: number) => lin(t, g.map);
 	const sp = Math.min(1, Math.abs(at(T + 1 / 60) - at(T - 1 / 60)) * 30 / 8);      // 0..1 hız
-	const stops = [43.8, 45.4, 46.6];
+	const stops = [43.8, 45.5, 46.62];
 	const flash = Math.max(...stops.map((s) => (T >= s - 0.05 ? Math.exp(-Math.max(0, T - s) * 2.2) : 0)));
 	const dim = ip(T, [43.0, 43.7], [0, 1]) * (1 - 0.35 * sp) * ip(T, [44.8, 45.4], [0.72, 1]);
 	const f = Math.round(T * 30);

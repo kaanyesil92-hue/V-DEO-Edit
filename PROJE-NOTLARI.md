@@ -75,8 +75,14 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 4 – "Fark ettin mi?" – SENARYO v7 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v7.md`)
-- Her sahnede gizli altın ışık + sonda geri sarma; Enbiyâ 110 eklendi; "kısılan ses" sahnesi var; v3 videonun sahne analizi SENARYO-v6'da. Onaysız çizilmez.
+### Enbiyâ 4 – "Fark ettin mi?" – v1 VİDEO, ANLATIM BEKLİYOR (assets/video/enbiya-04-fark-ettin-mi-v1.mp4, 57,5 sn)
+- Senaryo: `enbiya-04-fisilti/SENARYO-v7.md` (kullanıcı onayladı). Gizli altın ışık her sahnede aynı noktada (200,1395); sonda film kendi
+  karelerini geri sarar (`Geri`, `score.geri.map`). Meal: Enbiyâ 4 ve 110. Kullanıcının cümlesi: "Biri duyar diye sesini kısarsın. Asıl düşünmen gereken, seni zaten duyan."
+- Işık Allah'ı temsil etmez; "zaten duyan" cümlesinde parlamaz. "Takip ediliyorsun" denmez, "biliniyorsun" denir.
+- Yeni Blender betikleri: `gece.py` (avlu duvarı, kaydırma, 135 kare + `garak.py` ara kare), `kumas.py` + `oda.py` (kumaş üstünde telefon), `city.py perde` (28 karelik perde döngüsü).
+  Geniş duvar dokusu: `PAINT_SS=.62 PAINT_W=9800 PAINT_H=1650 WALL=wide python3 blender/tex.py TEX wall`. Çıktılar `public/kd/` altında, git'te yok.
+- `plan.py` her yazının okuma süresini denetler (KISA yazarsa düzelt). "Kim duydu?" sürümünün kodu git geçmişinde.
+- Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
 ### Enbiyâ 4 – "Kim duydu?" – v3 VİDEO, ANLATIM BEKLİYOR (assets/video/enbiya-04-kim-duydu-v3.mp4, 55 sn)
 - Senaryo: `enbiya-04-fisilti/SENARYO-v5.md` (kullanıcı onayladı). İz geriye sürülür: telefon → basılı sayfa → eski sayfa → o gece;

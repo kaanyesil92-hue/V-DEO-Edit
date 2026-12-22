@@ -20,7 +20,7 @@ captions = [dict(t0=a, t1=b, text=x, top=y, step=s, size=z, tone=c) for a, b, x,
 hook = [dict(t0=-1.0, t1=2.1, text="Bu cümleyi *kimse_duymasın* istediler."), dict(t0=2.2, t1=99, text="Ama şu an *sen* okuyorsun.")]
 kisik = [dict(t0=24.35, text="Biri duyar diye sesini *kısarsın.*"), dict(t0=27.3, t1=30.25, text="Asıl düşünmen gereken, seni *zaten_duyan.*")]
 yaz = {'text': "Aslında iyi değilim", 'type': [30.85, 31.85], 'erase': [32.9, 33.7]}
-geri = {'map': [[42.95, 42.95], [43.15, 42.85], [43.75, 37.06], [44.85, 37.0], [45.35, 18.7], [46.0, 18.5], [46.55, 3.3], [48.9, 2.9]],
+geri = {'map': [[42.95, 42.95], [43.15, 42.8], [43.32, 39.3], [43.75, 37.06], [44.8, 37.0], [45.0, 27.2], [45.42, 22.4], [45.52, 18.7], [45.95, 18.5], [46.25, 15.5], [46.6, 3.3], [48.9, 2.9]],
         'text': [dict(t0=43.85, t1=46.25, text="Baştan beri *buradaydı.*"), dict(t0=46.7, t1=48.75, text="*Fark ettin mi?*")]}
 sonuc = [dict(t0=48.92, t1=51.77, text="Fark etmesen de her an *biliniyorsun.*"), dict(t0=51.85, t1=54.5, text="Söyleyemediğin *dua* da.")]
 # Diyanet mealleri birebir (Arapça yok)
@@ -45,7 +45,7 @@ sfx = [
     W(24.3, 1.3, .9), W(25.5, 1.5, .35),
     *keys(*yaz['type'], len(yaz['text']), .55), *keys(*yaz['erase'], len(yaz['text']), .35),
     {'t': 36.5, 'k': 'tick', 'g': .25}, {'t': 36.72, 'k': 'tick', 'g': .25}, {'t': 36.95, 'k': 'tick', 'g': .25}, {'t': 37.1, 'k': 'whoosh', 'g': .5}, {'t': 38.8, 'k': 'shimmer', 'g': .8}, {'t': ayet110['refT'], 'k': 'ting', 'g': .6},
-    {'t': 43.1, 'k': 'rev'}, {'t': 43.8, 'k': 'ting'}, {'t': 44.8, 'k': 'rev'}, {'t': 45.4, 'k': 'ting'}, {'t': 45.95, 'k': 'rev'}, {'t': 46.6, 'k': 'ting', 'g': 1.3}, {'t': 46.8, 'k': 'shimmer'},
+    {'t': 43.1, 'k': 'rev'}, {'t': 43.8, 'k': 'ting'}, {'t': 44.8, 'k': 'rev'}, {'t': 45.5, 'k': 'ting'}, {'t': 45.95, 'k': 'rev'}, {'t': 46.6, 'k': 'ting', 'g': 1.3}, {'t': 46.8, 'k': 'shimmer'},
     {'t': 51.85, 'k': 'shimmer', 'g': .7}, {'t': 54.75, 'k': 'shimmer', 'g': .8}, {'t': 55.5, 'k': 'bell'},
 ]
 music = {'silence': [[13.45, 16.0], [27.0, 28.45]], 'vol': [[24.9, 1], [27.0, 0], [28.45, 0], [29.2, .8], [32, 1]]}

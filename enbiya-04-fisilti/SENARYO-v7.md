@@ -1,4 +1,4 @@
-# Enbiyâ 4 – "Fark ettin mi?" – SENARYO v7 (ONAY BEKLİYOR, çizilmedi)
+# Enbiyâ 4 – "Fark ettin mi?" – SENARYO v7 (ONAYLANDI, çizildi: assets/video/enbiya-04-fark-ettin-mi-v1.mp4)
 
 v6'nın yerine geçer: puanlamadaki 5 düzeltme işlendi, kullanıcının istediği "kısılan ses" sahnesi eklendi.
 
