@@ -1,4 +1,4 @@
-# Enbiyâ 4 – "Fark ettin mi?" – SENARYO v6 (ONAY BEKLİYOR, çizilmedi)
+# Enbiyâ 4 – "Fark ettin mi?" – SENARYO v6 (yerini SENARYO-v7 aldı, çizilmedi)
 
 ## Fikir
 Kullanıcı isteği: Allah kalptekini de fısıltıyı da bilir; insan her an bilindiğinin farkında değildir.
@@ -12,7 +12,7 @@ Bunu söylemek yerine izleyiciye **yaşatıyoruz**:
 - 21/3'ten: "Bu da ancak sizin gibi bir insan…"
 - 21/4: "Peygamber, onlara dedi ki: "Rabbim yerdeki ve gökteki her sözü bilir. O, hakkıyla işitendir, hakkıyla bilendir.""
 - 21/110: "Şüphesiz, Allah sözün açığa vurulanını da bilir, gizlediğinizi de bilir."
-  (Kalptekini doğrudan aynı sûreye dayandırır; "yalnız Enbiyâ" kuralı korunur.)
+  (Mealde "kalp" kelimesi geçmez; kalp vurgusu bizim cümlemizdir.)
 
 ## Akış (60 sn)
 | Sn | Sahne | Görüntü | Yazı / anlatım (Cem) |

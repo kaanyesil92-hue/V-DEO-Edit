@@ -75,8 +75,8 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
-### Enbiyâ 4 – "Fark ettin mi?" – SENARYO v6 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v6.md`)
-- Her sahnede gizli altın ışık + sonda geri sarma; Enbiyâ 110 eklendi; v3 videonun sahne analizi dosyada. Onaysız çizilmez.
+### Enbiyâ 4 – "Fark ettin mi?" – SENARYO v7 ONAY BEKLİYOR (`enbiya-04-fisilti/SENARYO-v7.md`)
+- Her sahnede gizli altın ışık + sonda geri sarma; Enbiyâ 110 eklendi; "kısılan ses" sahnesi var; v3 videonun sahne analizi SENARYO-v6'da. Onaysız çizilmez.
 
 ### Enbiyâ 4 – "Kim duydu?" – v3 VİDEO, ANLATIM BEKLİYOR (assets/video/enbiya-04-kim-duydu-v3.mp4, 55 sn)
 - Senaryo: `enbiya-04-fisilti/SENARYO-v5.md` (kullanıcı onayladı). İz geriye sürülür: telefon → basılı sayfa → eski sayfa → o gece;
