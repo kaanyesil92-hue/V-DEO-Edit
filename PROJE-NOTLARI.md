@@ -78,7 +78,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 ### KURAL (kullanıcı): HİÇBİR ÇİZİMDE TEK GÖZ OLMASIN
 - Göz yakın planı, tek göz simgesi ve göze benzeyen şekil (badem damarlı budak, koyu merkezli halka) çizilmez; karelerde ayrıca kontrol et.
 
-### Enbiyâ 4 – "Halka" (alâmet) – SENARYO v1 ONAY BEKLİYOR, çizilmedi
+### Enbiyâ 4 – "Halka" (alâmet) – ÇİZİLDİ: assets/video/enbiya-04-halka-v1.mp4 (60 sn, −13,7 LUFS, anlatım sesi yok). Daire içinde daire, ortada parlak daire ve merkezden açılan geçiş kullanma: göze benziyor
 - Kullanıcının 76 sn'lik "alâmet" videosunun görsel/animasyon revizesi (kaynakta konuşma yok, yalnız müzik). Senaryo: `enbiya-04-alamet/SENARYO-v1.md`.
 - Omurga: ağaç halkası → su halkası → meşe/çam tabak → dinleme aleti → logo halkası; merkez hep (540,760). Örnek kareler: `enbiya-04-alamet/ornek/`.
 - `blender/doku.py CIKTI` dokuları, `blender/sahne.py kutuk|gece|su|tepsi|kalp TEX PNG` sahneleri üretir (PCT, SPP). %67/48 örnek ~25-40 sn/kare.

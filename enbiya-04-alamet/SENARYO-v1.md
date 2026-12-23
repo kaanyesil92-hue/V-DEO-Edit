@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v1 (ONAYLANDI, çiziliyor)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v1 (ONAYLANDI, çizildi: assets/video/enbiya-04-halka-v1.mp4)
 
 Kaynak: kullanıcının 76 sn'lik "alâmet" videosu (yalnız müzik, konuşma yok). İstek: görsellerin ve animasyonların yenilenmesi.
 
