@@ -75,6 +75,12 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Arka plan desenine kullanıcı isteğiyle dokunulmadı.
 - Kod: kod/ramazan-hoca/ (Python + FFmpeg; kaynak video yolu main.py içinde).
 
+### Enbiyâ 4 – "Halka" (alâmet) – SENARYO v1 ONAY BEKLİYOR, çizilmedi
+- Kullanıcının 76 sn'lik "alâmet" videosunun görsel/animasyon revizesi (kaynakta konuşma yok, yalnız müzik). Senaryo: `enbiya-04-alamet/SENARYO-v1.md`.
+- Omurga: ağaç halkası → su halkası → budak → göz → logo halkası; merkez hep (540,760). Örnek kareler: `enbiya-04-alamet/ornek/`.
+- `blender/doku.py CIKTI` dokuları, `blender/sahne.py kutuk|gece|su|tahta|goz TEX PNG` sahneleri üretir (PCT, SPP). %67/48 örnek ~25-40 sn/kare.
+- Suda tel/kıvrımlı çizgi çizme (yazıya benziyor), kırmızı şemsiye kullanma (kan lekesine benziyor).
+
 ### Enbiyâ 4 – "Fark ettin mi?" – v1 VİDEO, ANLATIM BEKLİYOR (assets/video/enbiya-04-fark-ettin-mi-v1.mp4, 57,5 sn)
 - Senaryo: `enbiya-04-fisilti/SENARYO-v7.md` (kullanıcı onayladı). Gizli altın ışık her sahnede aynı noktada (200,1395); sonda film kendi
   karelerini geri sarar (`Geri`, `score.geri.map`). Meal: Enbiyâ 4 ve 110. Kullanıcının cümlesi: "Biri duyar diye sesini kısarsın. Asıl düşünmen gereken, seni zaten duyan."
