@@ -98,29 +98,6 @@ def kutuk():
         f.append((s, s + 1, s + 2, s + 3))
     mesh('yonga', v, f, mc_, smooth=False)
 
-def tahta():
-    cam(1.42); world((.5, .55, .62), .35); lamp('AREA', (-2.4, 1.5, 1.1), (0, 0, 0), 62, (1, .82, .6), .7); lamp('AREA', (1.5, -2.5, 3), (0, 0, 0), 14, (.65, .78, 1), 2)
-    def board(x0, x1, tex, ox, y0=-1.7, y1=1.3):   # hafif kavisli kenarlı tahta; doku 1200x2400: genişlik 1 birim
-        m, b = mat(tex, tex + '_h', rough=.46, bump=.0022); n = 24; xs = np.linspace(x0, x1, n); v = []; uv = []; ys = np.linspace(y0, y1, 90)
-        for y in ys:
-            for x in xs: e = min(x - x0, x1 - x) / .02; z = -.02 * max(0, 1 - e) ** 2; v.append((x, y, z)); uv.append(((x - ox) + .5, .5 + y / 2))
-        f = grid(n, 90); mesh(tex, v, f, m, uv)
-        ms, _ = mat(col=(.16, .09, .04), rough=.8); v = []; f = []
-        for x in (x0, x1): s = len(v); v += [(x, y0, -.02), (x, y1, -.02), (x, y1, -.15), (x, y0, -.15)]; f.append((s, s + 1, s + 2, s + 3))
-        mesh('kenar', v, f, ms, smooth=False)
-    board(-.40, .52, 'cam', 0); board(-1.36, -.425, 'mese', -.9); board(.545, 1.5, 'mese', 1.05)
-    ml, _ = mat(col=(.78, .53, .28), rough=.55); 
-    def curl(x, y, d, R, W, turns, z):   # rende talaşı kıvrımı
-        v = []; n = 70
-        for i in range(n):
-            t = i / (n - 1) * turns * 2 * np.pi; r = R * (.55 + .45 * i / n); X, Z = r * math.cos(t), r * math.sin(t) + R
-            for w in (-W, -W / 3, W / 3, W): Y = w + .10 * R * t; v.append((x + X * math.cos(d) - Y * math.sin(d), y + X * math.sin(d) + Y * math.cos(d), z + Z + .003 * math.sin(5 * t)))
-        o = mesh('talas', v, grid(4, n), ml); s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .0015
-    for a in ((-.50, -.52, .5, .062, .045, 1.7, 0), (-.56, -.80, 1.9, .05, .036, 2.2, 0), (.30, -.93, 2.7, .066, .042, 1.5, 0), (.52, .38, 1.1, .05, .036, 1.9, 0), (.02, -1.04, .2, .05, .04, 2, 0), (-.36, -1.0, 2.4, .07, .045, 1.6, 0), (-.60, .44, .8, .042, .03, 2, 0)): curl(*a)
-    v = []; f = []
-    for _ in range(500): x, y = rng.uniform(-.75, .75), rng.choice([rng.uniform(-1.3, -.45), rng.uniform(.3, .85)], p=[.75, .25]); L, W = rng.uniform(.002, .010), rng.uniform(.001, .004); d = rng.uniform(0, 7); s = len(v); v += [(x + X * math.cos(d) - Y * math.sin(d), y + X * math.sin(d) + Y * math.cos(d), .003 + .4 * X) for X, Y in ((-L, -W), (L, -W), (L, W), (-L, W))]; f.append((s, s + 1, s + 2, s + 3))
-    mesh('toz', v, f, ml, smooth=False)
-
 def su():
     cam(2.6); w = world((.5, .56, .64), 1.); N = w.node_tree.nodes; L = w.node_tree.links; tc = N.new('ShaderNodeTexCoord'); n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 3.2; n.inputs['Detail'].default_value = 8; r = N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .38; r.color_ramp.elements[1].position = .66; r.color_ramp.elements[0].color = (.10, .125, .165, 1); r.color_ramp.elements[1].color = (.62, .68, .76, 1)
     L.new(tc.outputs['Generated'], n.inputs['Vector']); L.new(n.outputs[0], r.inputs[0]); L.new(r.outputs[0], N['Background'].inputs[0]); N['Background'].inputs[1].default_value = .8; lamp('AREA', (-3, 3, 2.2), (0, 0, 0), 90, (.8, .9, 1), 1.2)
@@ -144,29 +121,48 @@ def su():
     m2, b2 = mat(col=(.95, .90, .78), rough=.55); b2.inputs['Emission Color'].default_value = (.95, .88, .74, 1); b2.inputs['Emission Strength'].default_value = .40; u.data.materials.append(m2)   # iki renkli dilimler; tel çizme: suda kıvrılıp yazıya benziyor
     for p_ in u.data.polygons: c_ = p_.center; p_.material_index = int((math.atan2(c_.y, c_.x) / (2 * np.pi) % 1) * S) % 2
 
-def goz():
-    cam(1.78); world((.55, .58, .62), .55); lamp('AREA', (-1.25, 1.7, 3.6), (0, 0, 0), 75, (1, .95, .88), .8); lamp('AREA', (0, -1.5, 4), (0, -.2, 0), 26, (1, .93, .85), 1.5); lamp('AREA', (2.6, -.6, 2.2), (0, 0, .5), 14, (.75, .85, 1), 1.6)
-    R = 1.; m, b = mat('goz', rough=.32); b.inputs['Subsurface Weight'].default_value = .12; b.inputs['Subsurface Scale'].default_value = .05
-    q = 260; X, Y = np.meshgrid(np.linspace(-1.25, 1.25, q), np.linspace(-1.0, 1.0, q)); RR = 1.38; r = np.hypot(X, Y); Z = np.sqrt(np.clip(RR ** 2 - r ** 2, 0, None)) - RR; Z -= .05 * np.exp(-(r / .40) ** 4)
-    mesh('kure', np.stack([X, Y, Z], -1).reshape(-1, 3), grid(q, q), m, np.stack([.5 + X / 2 * 1.0, .5 + Y / 2], -1).reshape(-1, 2))
-    mk = ayna(.045, (1, 1, 1), .03); Z2 = np.sqrt(np.clip(RR ** 2 - r ** 2, 0, None)) - RR + .012 + .11 * np.clip(1 - (r / .56) ** 2, 0, 1) ** 1.3
-    k = mesh('kornea', np.stack([X, Y, Z2], -1).reshape(-1, 3), grid(q, q), mk); k.visible_shadow = False
-    ms, b = mat(rough=.52, bump=.012, noise=(26, (.50, .27, .15), (.62, .36, .215))); b.inputs['Subsurface Weight'].default_value = .25; b.inputs['Subsurface Scale'].default_value = .06; b.inputs['Subsurface Radius'].default_value = (1, .35, .2)
-    up = lambda x: .50 * np.clip(1 - np.abs((x + .06) / 1.12) ** 2.3, 0, 1) - .10 + .02 * x; lo = lambda x: -.42 * np.clip(1 - np.abs((x - .04) / 1.12) ** 2.1, 0, 1) - .06 + .02 * x
-    xs = np.linspace(-1.5, 1.5, 300); S = np.concatenate([np.linspace(0, .06, 10), np.linspace(.07, 2.3, 170)])
-    zs = lambda x, y: math.sqrt(max(RR ** 2 - x * x - y * y, .05)) - RR if x * x + y * y < 1.1 else math.sqrt(RR ** 2 - 1.1) - RR - .10 * (x * x + y * y - 1.1)
-    mh, _ = mat(col=(.012, .008, .006), rough=.4)
-    for g, sg in ((up, 1), (lo, -1)):
-        v = []
-        for s in S:
-            for x in xs:
-                y0 = float(g(x)); y = y0 + sg * s; b0 = zs(x * .8, max(-.8, min(.8, y * .8))); lip = .075 * min(1, s / .045) ** .5; fold = -.075 * math.exp(-((s - (.27 if sg > 0 else .33) - .05 * x * x) / .035) ** 2) * (1 if sg > 0 else .35); puff = .10 * (1 - math.exp(-s * 3)) + (.16 * s if sg > 0 else .02 * s)
-                z = b0 + lip + fold + puff + .006 * fbm(x * 7, y * 7) + .003 * fbm(x * 30, y * 22) - .012 * (.5 + .5 * math.sin(60 * s + 6 * x)) * math.exp(-s * 5) * .35; v.append((x, y, z))
-        mesh('kapak', v, grid(300, len(S)), ms); v = []; f = []
-        for _ in range(190 if sg > 0 else 105):      # kirpikler
-            x = rng.uniform(-1.0, 1.0); y0 = float(g(x)) + sg * .035; z0 = zs(x * .8, y0 * .8) + .075; L = (rng.uniform(.20, .34) if sg > 0 else rng.uniform(.09, .17)) * (1 - .35 * abs(x)); dx = .55 * x + rng.normal(0, .12); s = len(v); w = .0042
-            for i in range(8): u = i / 7; px, py, pz = x + dx * L * u, y0 + sg * L * (.35 * u + .65 * u * u) * .9, z0 + L * (1.0 * u - .45 * u * u); ww = w * (1 - u) + .0006; v += [(px - ww, py, pz), (px + ww, py, pz), (px, py, pz + 2 * ww)]
-            for i in range(7):
-                for e in range(3): p = s + 3 * i; f.append((p + e, p + (e + 1) % 3, p + 3 + (e + 1) % 3, p + 3 + e))
-        mesh('kirpik', v, f, mh)
+def torna(P, m, n=360, uvs=None, secim=None):   # profil (r,z) döndürülür
+    P = np.array(P); nr = len(P); a = np.arange(n + 1) / n * 2 * np.pi; v = [(r * math.cos(t), r * math.sin(t), z) for r, z in P for t in a]
+    f = [(j * (n + 1) + k, (j + 1) * (n + 1) + k, (j + 1) * (n + 1) + k + 1, j * (n + 1) + k + 1) for j in range(nr - 1) for k in range(n)]
+    return mesh('torna', v, f, m, None if uvs is None else [uvs(x, y) for x, y, _ in v])
+def tepsi():   # yarısı meşe yarısı çam, tornada halka halka oyulmuş tabak
+    cam(2.6); world((.5, .55, .62), .40); lamp('AREA', (-3.4, 2.4, 1.7), (0, 0, 0), 190, (1, .82, .6), .8); lamp('AREA', (2.5, -3.5, 4), (0, 0, 0), 40, (.65, .78, 1), 2.5)
+    pr = [(0, .10)]; R = .97
+    for r in np.linspace(.004, R, 420):
+        base = .10 + .16 * max(0, (r - .70) / .27) ** 1.6; gr = sum(-.020 * math.exp(-((r - g) / .0085) ** 2) for g in (.14, .28, .42, .56, .70, .80, .90)); pr.append((r, base + gr))
+    pr += [(R + .02, .255), (R + .03, .235), (R + .025, .18), (R - .06, .02), (.5, 0)]
+    for tex, sg, ox in (('mese', -1, .15), ('cam', 1, .30)):
+        m, b = mat(tex, tex + '_h', rough=.36, bump=.0012); b.inputs['Coat Weight'].default_value = .25; b.inputs['Coat Roughness'].default_value = .25; a = np.linspace(-np.pi / 2, np.pi / 2, 181) + (np.pi if sg < 0 else 0); P = np.array(pr); n = len(a)
+        v = [(r * math.cos(t) + sg * .0022, r * math.sin(t), z) for r, z in P for t in a]; uv = [(ox + x * .55, .5 + y * .28) for x, y, _ in v]; mesh(tex, v, grid(n, len(P))[:, ::-1], m, uv)
+    mb, _ = mat('mese', 'mese_h', rough=.6, bump=.004)
+    for k in range(-3, 4): x0, x1 = k * .62 - .306, k * .62 + .306; v = [(x, y, -.0) for y in (-3.4, 2.2) for x in (x0, x1)]; mesh('tezgah', v, [(0, 1, 3, 2)], mb, [(((x - x0) * .75 + .1 + .13 * k), .5 + y * .33 + .2 * k) for x, y, _ in v], smooth=False)
+    md, _ = mat(col=(.012, .007, .004), rough=1); mesh('alt', [(-3, -4, -.02), (3, -4, -.02), (3, 3, -.02), (-3, 3, -.02)], [(0, 1, 2, 3)], md, smooth=False)
+    ml, _ = mat(col=(.80, .56, .31), rough=.55); mk, _ = mat(col=(.34, .19, .09), rough=.55)
+    def curl(x, y, d, R, W, turns, m):
+        v = []; n = 90
+        for i in range(n):
+            t = i / (n - 1) * turns * 2 * np.pi; r = R * (.45 + .55 * i / n); X, Z = r * math.cos(t), r * math.sin(t) + R
+            for w in (-W, -W / 3, W / 3, W): Y = w * (.6 + .4 * math.sin(math.pi * i / n)) + .20 * R * t; v.append((x + X * math.cos(d) - Y * math.sin(d), y + X * math.sin(d) + Y * math.cos(d), Z + .003 * math.sin(7 * t)))
+        o = mesh('talas', v, grid(4, n), m); q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .0016
+    for i, a in enumerate(((-1.0, -1.12, .5, .07, .05), (-.55, -1.34, 1.9, .055, .04), (.70, -1.2, 2.7, .08, .05), (1.04, -.95, 1.1, .06, .04), (.15, -1.55, .2, .06, .045), (1.05, 1.05, 2.2, .07, .045), (-1.08, .98, .9, .055, .04), (-.2, -1.95, 2.4, .08, .05), (.85, -1.9, .4, .065, .045))): curl(*a, 2.2, mk if a[0] < -.3 else ml)
+    for m in (ml, mk):
+        v = []; f = []
+        for _ in range(420): x, y = rng.uniform(-1.3, 1.3), rng.uniform(-2.6, 1.5); r = math.hypot(x, y); L, W = rng.uniform(.003, .014), rng.uniform(.001, .005); d = rng.uniform(0, 7); s = len(v); f.append((s, s + 1, s + 2, s + 3)) if r > 1.02 else None; v += [(x + X * math.cos(d) - Y * math.sin(d), y + X * math.sin(d) + Y * math.cos(d), .006 + .4 * X) for X, Y in ((-L, -W), (L, -W), (L, W), (-L, W))]
+        mesh('toz', v, f, m, smooth=False)
+def kalp():   # hekimin dinleme aleti: metal halkalar, açık renk zar; beyaz önlük kumaşı
+    cam(2.5); w = world((.6, .66, .74), .34); lamp('AREA', (-3.0, 2.3, 1.7), (0, 0, 0), 125, (1, .95, .88), 1.4); lamp('AREA', (3, -2, 3.4), (0, 0, 0), 45, (.7, .82, 1), 2)
+    mc_, b = mat(col=(.80, .81, .80), rough=.9); b.inputs['Sheen Weight'].default_value = .3; q = 420; X, Y = np.meshgrid(np.linspace(-1.7, 1.7, q), np.linspace(-3.3, 2.2, 640)); D = X * .8 + Y * .6; Z = np.array([.16 * fbm(x * .55 + 3, y * .55, 1, 3) for x, y in zip(X.ravel(), Y.ravel())]).reshape(X.shape)
+    for c, a, wd in ((-1.15, .17, .15), (.95, .13, .12), (1.75, .2, .18), (-2.0, .2, .2), (-1.6, .09, .1)): Z += a * np.exp(-((D - c + .12 * np.sin(1.7 * (X * .6 - Y * .8))) / wd) ** 2)
+    r = np.hypot(X, Y); Z = Z * np.clip((r - .45) / .7, 0, 1) - .02 + .0016 * np.sin(X * 260) * np.sin(Y * 260); mesh('onluk', np.stack([X, Y, Z], -1).reshape(-1, 3), grid(q, 640), mc_)
+    me, b = mat(col=(.80, .78, .74), rough=.20); b.inputs['Metallic'].default_value = 1; mg, b = mat(col=(.83, .62, .30), rough=.24); b.inputs['Metallic'].default_value = 1
+    mz, b = mat(col=(.86, .83, .74), rough=.38); b.inputs['Coat Weight'].default_value = .5; b.inputs['Coat Roughness'].default_value = .12
+    zar = [(0, .150)] + [(x, .150 + .0035 * math.cos(x * 2 * np.pi / .095) * min(1, x / .06)) for x in np.linspace(.004, .50, 240)]; torna(zar, mz)
+    t = np.linspace(0, np.pi, 40); torna([(.545 - .045 * math.cos(x), .148 + .040 * math.sin(x)) for x in t], me); torna([(.590, .14)] + [(.625 - .032 * math.cos(x), .142 + .026 * math.sin(x)) for x in t], mg)
+    torna([(.657, .142), (.675, .135), (.690, .115), (.690, .05), (.62, .02), (.4, .0)], me)
+    mt, b = mat(col=(.012, .085, .062), rough=.33)
+    def tube(P, r, m):
+        c = bpy.data.curves.new('t', 'CURVE'); c.dimensions = '3D'; c.bevel_depth = r; c.bevel_resolution = 12; c.resolution_u = 24; sp = c.splines.new('BEZIER'); sp.bezier_points.add(len(P) - 1)
+        for p, co in zip(sp.bezier_points, P): p.co = co; p.handle_left_type = p.handle_right_type = 'AUTO'
+        o = bpy.data.objects.new('t', c); C.objects.link(o); c.materials.append(m)
+    tube([(.60, .28, .09), (.86, .40, .10)], .040, me); tube([(.80, .372, .10), (1.05, .62, .13), (.95, 1.02, .16), (.35, 1.13, .16), (-.45, 1.05, .15), (-1.05, .72, .16), (-1.6, .1, .2)], .062, mt)
 (kutuk if GECE else globals()[A])(); sc.render.image_settings.file_format = 'PNG'; sc.render.filepath = OUT; bpy.ops.render.render(write_still=True)
