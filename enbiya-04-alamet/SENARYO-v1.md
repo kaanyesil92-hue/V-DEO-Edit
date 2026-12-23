@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v1 (ONAY BEKLİYOR, çizilmedi)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v1 (ONAYLANDI, çiziliyor)
 
 Kaynak: kullanıcının 76 sn'lik "alâmet" videosu (yalnız müzik, konuşma yok). İstek: görsellerin ve animasyonların yenilenmesi.
 
@@ -12,8 +12,8 @@ yer değiştirmez (540,760); sahneler kesmeyle değil, halkanın halkaya dönü�
 | 10,5–16,5 | Bir damla düşer, ağaç halkası su halkasına dönüşür. Gökyüzü suda kararır; suda sarı-krem dilimli bir şemsiye açılır (kırmızı kullanma: kan lekesine benziyor). | Gökyüzü kararır, rüzgâr döner. / *Okuyan* şemsiyesini alır. *Okumayan* ıslanır. |
 | 16,5–22,5 | Su halkaları tornada oyulmuş ahşap bir tabağın halkalarına donar; yarısı meşe, yarısı çam. Talaşlar kıvrılıp düşer. | Usta marangoz, *damarından* / meşeyi çamdan ayırır. |
 | 22,5–29 | Tabak, hekimin dinleme aletine (metal halkalar) dönüşür. Kalp her attığında zarda ince halkalar yayılır; bir atış aksar. | İyi bir hekim, *kalbin sesinden* / içerideki hastalığı okur. |
-| 29–34 | Dört halka dört köşeden aynı merkeze oturur. | Haber veren her belirti: *alâmet.* |
-| 34–41 | Gece. Ay ışığı bulut aralığından halkanın yalnız bir dilimini gösterir, sonra başka bir dilimini. (Fener yok.) | Ama biz *parça parça* biliriz. / Bazen de *yanılırız.* |
+| 29–34 | Dört daire yan yana gelir (iç içe değil: göze benziyor); altlarında *geçmişi, yağmuru, farkı, hastalığı* yazar, altın çerçeveleri sırayla yanar. | Haber veren her belirti: *alâmet.* |
+| 34–41 | Gece. Ay ışığı halkanın yalnız bir dilimini gösterir; bir dilim su sanılır, ışık durulunca odun olduğu anlaşılır. (Fener yok.) | Ama biz *parça parça* biliriz. / Bazen de *yanılırız.* |
 | 41–47,5 | Gün ağarır, orman bütünüyle görünür. Aynı ağaç: filiz, ağaç, kütük. | Allah ise olmadan *önce* de, *olurken* de, / olduktan *sonra* da bilir. |
 | 47,5–54,5 | Aydınlık ve sakin ahşap zemin, yalnız meal. | "Peygamber, onlara dedi ki: 'Rabbim yerdeki ve gökteki *her sözü* bilir. O, hakkıyla *işitendir*, hakkıyla *bilendir.*'" (Enbiyâ, 4) |
 | 54,5–57,5 | Kütüğün yanından yeni bir filiz çıkar. | Her alâmet, *her şeyi bileni* haber verir. |

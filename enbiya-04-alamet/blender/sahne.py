@@ -1,7 +1,7 @@
 """Halka sahneleri; hepsinde halkanın merkezi ekranda aynı noktada (540,760). python sahne.py AD TEX CIKTI.png  (PCT, SPP)"""
 import bpy, sys, os, math, numpy as np
 from mathutils import Vector
-A, T, OUT = sys.argv[-3:]; GECE = A == 'gece'; PCT = int(os.environ.get('PCT', 50)); SPP = int(os.environ.get('SPP', 40)); rng = np.random.default_rng(7)
+A, T, OUT = sys.argv[-3:]; GECE = A in ('gece',); PCT = int(os.environ.get('PCT', 50)); SPP = int(os.environ.get('SPP', 40)); rng = np.random.default_rng(7)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; C = sc.collection
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 5; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, PCT; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
