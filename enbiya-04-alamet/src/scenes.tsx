@@ -83,20 +83,26 @@ const Say: React.FC<{T: number}> = ({T}) => {
 	const vur = Math.exp(-((k - tam) * 5));
 	return (
 		<>
-			<Full src={al('k_amb')} o={ac * (1 - son)} style={{filter: 'brightness(0.62) saturate(0.8)'}} />
+			<Full src={al('k_amb')} o={ac * (1 - son)} style={{filter: 'brightness(1.12) saturate(0.85)'}} />
 			<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: ac}}>
 				<defs>
 					<clipPath id="yil"><path d={yilYol(Math.max(0.004, E))} /></clipPath>
+					{/* yıllar yelpaze gibi bir dilimde sayılır: ortada parlak daire göz bebeğine benziyor */}
+					<mask id="dilim" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+						<path d={`M${CX},${CY} L${CX - 900},${CY - 560} L${CX},${CY - 1100} L${CX + 900},${CY - 560} Z`} fill="#fff" style={{filter: 'blur(5px)'}} />
+					</mask>
 				</defs>
+				<g mask="url(#dilim)">
 				<image href={al('k3')} width={W} height={H} clipPath="url(#yil)" style={{filter: 'brightness(1.1)'}} opacity={1 - son} />
 				{kurak > 0 ? <path d={yilYol((YIL[10] + YIL[13]) / 2)} fill="none" stroke="#D2541E" strokeWidth={(YIL[13] - YIL[10]) * 0.92 * KU} opacity={0.5 * kurak} style={{mixBlendMode: 'multiply'}} /> : null}
 				{bol > 0 ? <path d={yilYol((YIL[14] + yilE(Math.min(17, k))) / 2)} fill="none" stroke="#7FA83A" strokeWidth={Math.max(0, yilE(Math.min(17, k)) - YIL[14]) * 0.92 * KU} opacity={0.42 * bol} style={{mixBlendMode: 'multiply'}} /> : null}
 				{k > 0.02 && k < 23.98 ? (
 					<>
-						<path d={yilYol(E)} fill="none" stroke="#FFC861" strokeWidth={14} opacity={0.35} style={{filter: 'blur(7px)'}} />
+						<path d={yilYol(E)} fill="none" stroke="#FFC861" strokeWidth={12} opacity={0.2} style={{filter: 'blur(7px)'}} />
 						<path d={yilYol(E)} fill="none" stroke="#FFE3A0" strokeWidth={3.2} opacity={0.95} />
 					</>
 				) : null}
+				</g>
 				{k >= 24 ? <path d={yilYol(1, 6 + 60 * ip(T, [10.05, 10.45], [0, 1], lin1))} fill="none" stroke="#FFE3A0" strokeWidth={4} opacity={0.8 * (1 - son)} /> : null}
 			</svg>
 			<Isaret o={kurak} x1={CX - 118} y1={CY - 118} x2={226} y2={418} yazi="kurak yıllar" renk="#FFB38A" />
@@ -141,15 +147,16 @@ const Damla: React.FC<{T: number}> = ({T}) => {
 	);
 };
 
-/* ---------- sahneleri birbirine bağlayan halka: merkezden açılır ---------- */
+/* ---------- sahneleri birbirine bağlayan halka: şekil yerinde dönüşür ---------- */
 const Ac: React.FC<{T: number; t0: number; sure?: number; renk?: string; children: React.ReactNode}> = ({T, t0, sure = 0.75, renk = '#FFFFFF', children}) => {
 	const u = (T - t0) / sure;
 	if (u <= 0) return null;
-	const r = 1290 * Easing.in(Easing.quad)(Math.min(1, u)) + 130 * Math.min(1, u * 3);
-	const m = `radial-gradient(circle at ${CX}px ${CY}px, #000 ${Math.max(0, r - 26)}px, transparent ${r + 14}px)`;
+	// Merkezden açılan daire yok: içinde daire olan her daire göze benziyor. Şekil yerinde dönüşür, halka dışa yayılır.
+	const o = Easing.inOut(Easing.quad)(Math.min(1, u * 1.5));
+	const r = 470 + 900 * Easing.out(Easing.quad)(Math.min(1, u));
 	return (
 		<>
-			<div style={{position: 'absolute', inset: 0, WebkitMaskImage: u < 1 ? m : undefined, maskImage: u < 1 ? m : undefined}}>{children}</div>
+			<div style={{position: 'absolute', inset: 0, opacity: o}}>{children}</div>
 			{u < 1 ? (
 				<svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
 					<circle cx={CX} cy={CY} r={r} fill="none" stroke={renk} strokeWidth={26} opacity={0.22 * (1 - u)} style={{filter: 'blur(9px)'}} />
@@ -161,7 +168,17 @@ const Ac: React.FC<{T: number; t0: number; sure?: number; renk?: string; childre
 };
 
 /* ---------- 10,5–16,6 su ---------- */
-const Su: React.FC<{T: number}> = ({T}) => <Full src={staticFile(`al/su/s${pad(Math.min(516, Math.max(312, Math.round(T * 30))), 4)}.jpg`)} />;
+const suK = (f: number) => staticFile(`al/su/s${pad(Math.min(516, Math.max(312, f)), 4)}.jpg`);
+const Su: React.FC<{T: number}> = ({T}) => {
+	const f = T * 30 + 26 * ip(T, [10.5, 13.3], [1, 0], lin1);   // halkalar baştan yayılmış olsun: küçük tek halka yok
+	const i = Math.floor(f + 1e-6);
+	return (
+		<>
+			<Full src={suK(i)} />
+			{f - i > 0.02 ? <Full src={suK(i + 1)} o={f - i} /> : null}
+		</>
+	);
+};
 
 /* ---------- 16,6–22,6 tabak: döner, durunca meşe ile çam ayrılır ---------- */
 const Tabak: React.FC<{T: number}> = ({T}) => {
@@ -223,12 +240,12 @@ const Kalp: React.FC<{T: number}> = ({T}) => {
 	);
 };
 
-/* ---------- 29–34,2 dört alâmet yan yana (iç içe koyma: göze benziyor) ---------- */
+/* ---------- 29–34,2 dört alâmet yan yana kare kartlarda (iç içe daire göze benziyor) ---------- */
 const DISK: {src: string; r0: number; ox?: number; oy?: number; x: number; y: number; t: number; dx: number; dy: number; rot: number; ad: string}[] = [
-	{src: 'k3', r0: 392, x: 300, y: 440, t: 29.1, dx: -500, dy: -300, rot: -30, ad: 'geçmişi'},
+	{src: 'k3', r0: 400, x: 300, y: 440, t: 29.1, dx: -500, dy: -300, rot: -30, ad: 'geçmişi'},
 	{src: 'su/s0470', r0: 440, x: 780, y: 440, t: 29.35, dx: 500, dy: -300, rot: 30, ad: 'yağmuru'},
-	{src: 't53', r0: 416, x: 300, y: 930, t: 29.6, dx: -500, dy: 300, rot: -34, ad: 'farkı'},
-	{src: 'kalp', r0: 455, ox: -70, oy: 95, x: 780, y: 930, t: 29.85, dx: 500, dy: 300, rot: 26, ad: 'hastalığı'},
+	{src: 't53', r0: 440, x: 300, y: 930, t: 29.6, dx: -500, dy: 300, rot: -34, ad: 'farkı'},
+	{src: 'kalp', r0: 430, ox: -60, oy: 70, x: 780, y: 930, t: 29.85, dx: 500, dy: 300, rot: 26, ad: 'hastalığı'},
 ];
 const DR = 188;
 const Dort: React.FC<{T: number}> = ({T}) => (
@@ -240,7 +257,7 @@ const Dort: React.FC<{T: number}> = ({T}) => (
 				const yan = ip(T, [31.25 + i * 0.12, 31.6 + i * 0.12], [0, 1]);
 				return (
 					<React.Fragment key={i}>
-						<div style={{position: 'absolute', left: d.x - DR, top: d.y - DR, width: DR * 2, height: DR * 2, borderRadius: '50%', overflow: 'hidden', opacity: ip(u, [0, 0.2], [0, 1]), transform: `translate(${d.dx * (1 - u)}px, ${d.dy * (1 - u)}px) rotate(${d.rot * (1 - u)}deg) scale(${1 + 0.35 * (1 - u)})`, boxShadow: `0 ${14 + 50 * (1 - u)}px ${34 + 50 * (1 - u)}px rgba(0,0,0,0.65), 0 0 0 ${3 + 2 * yan}px rgba(255,210,122,${0.25 + 0.7 * yan}), 0 0 ${34 * yan}px rgba(255,190,90,${0.6 * yan})`}}>
+						<div style={{position: 'absolute', left: d.x - DR, top: d.y - DR, width: DR * 2, height: DR * 2, borderRadius: 54, overflow: 'hidden', opacity: ip(u, [0, 0.2], [0, 1]), transform: `translate(${d.dx * (1 - u)}px, ${d.dy * (1 - u)}px) rotate(${d.rot * (1 - u)}deg) scale(${1 + 0.35 * (1 - u)})`, boxShadow: `0 ${14 + 50 * (1 - u)}px ${34 + 50 * (1 - u)}px rgba(0,0,0,0.65), 0 0 0 ${3 + 2 * yan}px rgba(255,210,122,${0.25 + 0.7 * yan}), 0 0 ${34 * yan}px rgba(255,190,90,${0.6 * yan})`}}>
 							<Img src={al(d.src)} style={{position: 'absolute', width: W, height: H, left: DR - CX, top: DR - CY, transformOrigin: `${CX}px ${CY}px`, transform: `translate(${((d.ox ?? 0) * DR) / d.r0}px, ${((d.oy ?? 0) * DR) / d.r0}px) scale(${(DR / d.r0) * (1 + 0.03 * (T - 30))})`}} />
 						</div>
 						<div style={{position: 'absolute', left: d.x - 240, width: 480, top: d.y + DR + 14 + 12 * (1 - e), textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 48, color: '#FFE3AE', opacity: e, textShadow: '0 3px 12px rgba(0,0,0,0.9)'}}>{d.ad}</div>
@@ -259,13 +276,13 @@ const Gece: React.FC<{T: number}> = ({T}) => {
 	const su = ip(T, [36.9, 37.1], [0, 1]) * ip(T, [38.95, 39.5], [1, 0]);   // yanılma: aynı halkalar bir an su sanılır
 	const r = 235 + 16 * Math.sin(T * 1.7) + 70 * su;
 	const m = `radial-gradient(ellipse ${r * 1.15}px ${r * 0.86}px at ${px}px ${py}px, #000 30%, rgba(0,0,0,0.75) 55%, rgba(0,0,0,0.18) 82%, transparent 100%)`;
-	const f = 385 + Math.round((T - 36.9) * 24);
+	const f = 330 + Math.round((T - 36.9) * 22);
 	return (
 		<Zoom s={ip(T, [34, 41.6], [1, 1.06], lin1)}>
 			<Full src={al('g_amb')} />
 			<div style={{position: 'absolute', inset: 0, opacity: o, WebkitMaskImage: m, maskImage: m}}>
 				<Full src={al('g_ay')} style={{filter: 'brightness(1.25)'}} />
-				{su > 0 ? <Full src={staticFile(`al/su/s${pad(Math.min(400, Math.max(380, f)), 4)}.jpg`)} o={su} style={{filter: 'brightness(0.78) saturate(0.7) contrast(1.15)'}} /> : null}
+				{su > 0 ? <Full src={staticFile(`al/su/s${pad(Math.min(378, Math.max(330, f)), 4)}.jpg`)} o={su} style={{filter: 'brightness(0.78) saturate(0.7) contrast(1.15)'}} /> : null}
 			</div>
 		</Zoom>
 	);

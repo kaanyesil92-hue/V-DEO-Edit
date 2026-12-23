@@ -65,8 +65,8 @@ def is_agac():
     # yere inecekleri yer: kütüğün dışı
     tr = 1.03 + np.abs(q.normal(0, .75, n)); ta = th + q.normal(0, .35, n); bas = q.uniform(0, .55, n); sure = q.uniform(.38, .45, n); don3 = q.uniform(-5, 5, (3, n))
     F7 = Yapraklar(7, m, 'ilk'); fa = np.array([.3, 3.5, 1.9, 5.0, .9, 4.1, 2.6]); fy = np.array([1, 1, .72, .72, .42, .42, 1.02]); fL = np.array([.25, .25, .22, .22, .16, .16, .12]) * 1.75; fr = np.array([[.15, .34, .05]] * 7) * np.array([1, .9, .8, .85, .7, .7, 1.25])[:, None]
-    def ilk(f):   # "olmadan önce": ortada tek bir filiz
-        g = .62 + .38 * float(yum(f / 14)); h = .22 + .30 * g + .5 * max(0, f - 14) / 20; d = fL * g * .5; F7.koy(np.stack([d * np.cos(fa), d * np.sin(fa), g0 + h * fy + .05], -1), don(fa, np.full(7, -.15 - .5 * (1 - g)) + .05 * math.sin(f * .22), np.zeros(7)), fL * g, fr)
+    def ilk(f):   # kare 0: toprak boş ("olmadan önce"); filiz sonra çıkar
+        g = float(yum(f / 14)) + 1e-4; h = .22 + .30 * g + .5 * max(0, f - 14) / 20; d = fL * g * .5; F7.koy(np.stack([d * np.cos(fa), d * np.sin(fa), g0 + h * fy + .05], -1), don(fa, np.full(7, -.15 - .5 * (1 - g)) + .05 * math.sin(f * .22), np.zeros(7)), fL * g, fr)
     def tac(g, w):   # g: 0 filiz … 1 tam taç
         R = .17 + .95 * g ** 1.15; o = yum((g * 1.02 - dog) / .10 + 0); rad = R * rr * kum / max(.06, 1); s = o * (.80 + .20 * min(1, g * 2.2)); H = g0 + .10 + 1.65 * g; pos = np.stack([rad * np.cos(th), rad * np.sin(th), H + hz * .55 * g], -1); pos[:, :2] += .02 * g * np.stack([np.sin(w + 3 * th), np.cos(w * .9 + 2 * th)], -1)
         return pos, s

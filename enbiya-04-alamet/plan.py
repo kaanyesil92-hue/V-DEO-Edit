@@ -23,12 +23,12 @@ S['yil'] = [round(float(x), 5) for x in np.load(os.environ['TEX'] + '/yil.npy')]
 S['say'] = [[4.25, 0], [6.5, 10], [7.75, 13], [8.1, 14], [9.3, 17], [10.05, 24]]   # t → tamamlanan yıl
 S['damla'] = [10.5, 11.7, 12.9]; S['yagmur'] = [13.0, 16.2]; S['semsiye'] = [13.35, 14.05]
 S['atis'] = [23.0, 23.88, 24.76, 25.64, 26.12, 27.45, 28.33]   # 26.12 erken atış + uzun boşluk: aksama
-S['agac'] = [[41.0, 0], [42.9, 11], [44.55, 45], [44.75, 46], [46.3, 79]]
+S['agac'] = [[41.0, 0], [42.75, 0], [43.5, 14], [44.55, 45], [44.75, 46], [46.3, 79]]
 sf = [('whoosh', .15, .25)] + [('pluk', 4.25 + (6.5 - 4.25) * i / 10, .30) for i in range(10)] + [('pluk', 6.92, .3), ('pluk', 7.33, .3), ('pluk', 7.75, .3), ('pluk', 8.1, .4), ('pluk', 8.5, .45), ('pluk', 8.9, .5), ('pluk', 9.3, .5)] + [('pluk', 9.3 + .75 * i / 7, .28) for i in range(1, 8)]
 sf += [('damla', t, .9 if i == 0 else .5) for i, t in enumerate(S['damla'])] + [('pof', 13.4, .6)]
 sf += [('yonga', 17.0 + i * .11, .35) for i in range(9)] + [('tok', 18.15, .5)]
 for t in S['atis']: sf += [('kalp', t, .5)]
-sf += [('tok', 29.55, .4), ('tok', 29.8, .42), ('tok', 30.05, .44), ('tok', 30.3, .5), ('ting', 31.3, .7), ('yaprak', 42.9, .5), ('yaprak', 43.6, .5), ('yaprak', 44.8, .8), ('yaprak', 45.4, .8), ('yaprak', 46.0, .5), ('ting', 55.6, .5), ('whoosh', 57.5, .3), ('bell', 58.35, .8)]
+sf += [('tok', 29.55, .4), ('tok', 29.8, .42), ('tok', 30.05, .44), ('tok', 30.3, .5), ('ting', 31.3, .7), ('pluk', 42.8, .6), ('yaprak', 43.1, .5), ('yaprak', 43.6, .5), ('yaprak', 44.8, .8), ('yaprak', 45.4, .8), ('yaprak', 46.0, .5), ('ting', 55.6, .5), ('whoosh', 57.5, .3), ('bell', 58.35, .8)]
 S['sfx'] = [{'k': k, 't': round(t, 3), 'g': g} for k, t, g in sf] + [{'k': 'yagmur', 't': 13.0, 'len': 3.4, 'g': .5}, {'k': 'torna', 't': 16.6, 'len': 1.7, 'g': .5}, {'k': 'ruzgar', 't': 34.3, 'len': 6.6, 'g': .45}, {'k': 'ruzgar', 't': 11.0, 'len': 2.4, 'g': .5}]
 S['music'] = {'sus': [[33.95, 34.35]]}
 def bitis(t0, s, step=.09): return t0 + len(s.split()) * step + .32
