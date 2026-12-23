@@ -152,7 +152,7 @@ const Ac: React.FC<{T: number; t0: number; sure?: number; renk?: string; childre
 	const u = (T - t0) / sure;
 	if (u <= 0) return null;
 	// Merkezden açılan daire yok: içinde daire olan her daire göze benziyor. Şekil yerinde dönüşür, halka dışa yayılır.
-	const o = Easing.inOut(Easing.quad)(Math.min(1, u * 1.5));
+	const o = Easing.inOut(Easing.quad)(Math.min(1, u * 1.25));
 	const r = 470 + 900 * Easing.out(Easing.quad)(Math.min(1, u));
 	return (
 		<>
@@ -290,13 +290,13 @@ const Gece: React.FC<{T: number}> = ({T}) => {
 
 /* ---------- 41–47,5 gün: filiz → ağaç → kütük ---------- */
 const Gun: React.FC<{T: number}> = ({T}) => {
-	const f = Math.min(79, Math.max(0, kf(T, score.agac as [number, number][], lin1)));
+	const f = Math.min(95, Math.max(0, kf(T, score.agac as [number, number][], lin1)));
 	const i = Math.floor(f);
 	const safak = ip(T, [41.0, 42.0], [1, 0]);
 	return (
 		<Zoom s={ip(T, [41, 48.2], [1.05, 1], lin1)}>
 			<Full src={al(`a${pad(i)}`)} />
-			{f > i && i < 79 ? <Full src={al(`a${pad(i + 1)}`)} o={f - i} /> : null}
+			{f > i + 0.02 && i < 95 ? <Full src={al(`a${pad(i + 1)}`)} o={f - i} /> : null}
 			<div style={{position: 'absolute', inset: 0, background: '#0B1226', opacity: 0.8 * safak, mixBlendMode: 'multiply'}} />
 		</Zoom>
 	);

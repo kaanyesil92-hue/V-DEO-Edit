@@ -71,7 +71,7 @@ def is_agac():
         R = .17 + .95 * g ** 1.15; o = yum((g * 1.02 - dog) / .10 + 0); rad = R * rr * kum / max(.06, 1); s = o * (.80 + .20 * min(1, g * 2.2)); H = g0 + .10 + 1.65 * g; pos = np.stack([rad * np.cos(th), rad * np.sin(th), H + hz * .55 * g], -1); pos[:, :2] += .02 * g * np.stack([np.sin(w + 3 * th), np.cos(w * .9 + 2 * th)], -1)
         return pos, s
     ne = 420; Z = Yapraklar(ne, m, 'zemin'); er = .98 * np.sqrt(q.random(ne)); et = q.uniform(0, 7, ne); Z.koy(np.stack([er * np.cos(et), er * np.sin(et), g0 + q.uniform(.03, .13, ne)], -1), don(q.uniform(0, 7, ne), q.normal(0, .25, ne), q.normal(0, .3, ne)), q.uniform(.13, .24, ne), paleti[q.integers(0, 4, ne)] * q.uniform(.35, .85, (ne, 1)))   # kütük yokken orman tabanı
-    NB, ND = 46, 34
+    NB, ND = 46, 50
     for f in kareler(NB + ND):
         w = f * .16
         if f < NB:
