@@ -83,7 +83,7 @@ const Kutuk: React.FC<{T: number}> = ({T}) => {
 			})}
 			<K ad="s2_catlak" op={T < h0 - 0.1 ? 1 : ip(T, [YIL[13] + 0.1, YIL[13] + 0.5], [0, 1])} />
 			<K ad="s1_on" />
-			{kur > 0.01 ? <Ip u={kur} a={[262, 640]} b={[540 - 130, 1190 - 128]} /> : null}
+			{kur > 0.01 ? <Ip u={gir(T, YIL[7] - 0.15, 0.5)} a={[262, 640]} b={[540 - 130, 1190 - 128]} /> : null}
 			{gur > 0.01 ? <Ip u={gur} a={[840, 600]} b={[540 + 208, 1190 - 236]} /> : null}
 			<Etiket ad="kurak" x={250} y={610} u={kur} r={-4} s={1.05}><span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 52, color: '#FFF3DC'}}>kurak</span></Etiket>
 			<Etiket ad="gur" x={832} y={572} u={gur} r={3} s={1.18}><span style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 50, color: '#FFF9E4'}}>bereketli</span></Etiket>
@@ -128,6 +128,7 @@ const Bulut: React.FC<{T: number}> = ({T}) => {
 	const yag = ip(T, [a[0] + (a[1] - a[0]) * 0.62, a[1] + 0.3], [0, 1]);
 	const ac = ip(T, [b[0] + 0.45, b[0] + 0.95], [0, 1], Easing.bezier(0.2, 1.5, 0.4, 1));
 	const g = (d: number) => gir(T, t0 + d, 0.7);
+	const isl = ip(T, [b[1] - 0.25, b[1] + 0.05], [0, 1]);
 	const usu = ip(T, [c[0], c[0] + 0.3], [0, 1]);
 	const kb = (i: number, yon: number, d: number) => ({x: yon * 900 * (1 - gir(T, a[0] + d, 1.0)) + sal(T, i, 7, 0.5)});
 	return (
@@ -139,13 +140,13 @@ const Bulut: React.FC<{T: number}> = ({T}) => {
 			<Yagmur T={T} ad="s3_yag0" hiz={1500} op={0.8 * yag} />
 			<K ad="s3_ev" y={760 * (1 - g(0.18))} f={`brightness(${1 - 0.22 * kara})`} />
 			<K ad="s3_yol" y={760 * (1 - g(0.2))} />
-			<K ad="s3_k2" y={900 * (1 - g(0.34)) + usu * 10} x={usu * Math.sin(T * 34) * 2.2} />
-			<K ad="s3_gazete" y={900 * (1 - g(0.34)) + usu * 14} r={usu * (2 + Math.sin(T * 21) * 1.5)} x={usu * Math.sin(T * 34) * 2.2} />
-			<K ad="s3_semsiye" y={900 * (1 - g(0.28))} sx={0.13 + 0.87 * ac} sy={0.92 + 0.08 * ac} o={[422, 756]} r={sal(T, 1, 0.8)} />
+			<K ad={isl < 0.5 ? 's3_k2a' : 's3_k2'} y={900 * (1 - g(0.34)) + usu * 10 + 26 * Math.sin(Math.PI * isl)} x={usu * Math.sin(T * 34) * 2.2} />
+			<K ad="s3_gazete" op={isl > 0.5 ? 1 : 0} y={usu * 14 - 70 * (1 - isl)} r={usu * (2 + Math.sin(T * 21) * 1.5)} x={usu * Math.sin(T * 34) * 2.2} />
+			<K ad="s3_semsiye" y={900 * (1 - g(0.28))} sx={0.13 + 0.87 * ac} sy={0.92 + 0.08 * ac} o={[416, 756]} r={sal(T, 1, 0.8)} />
 			<K ad="s3_k1" y={900 * (1 - g(0.28))} />
 			<K ad="atki0" x={-272} y={-108 + 900 * (1 - g(0.28))} r={sal(T, 0, 7, 1.6)} sy={1 + 0.15 * sal(T, 2, 1, 2)} o={[540, 905]} s={0.8} />
 			<K ad="atki1" x={-272} y={-108 + 900 * (1 - g(0.28))} r={sal(T, 1.2, 9, 1.6)} o={[540, 905]} s={0.8} />
-			<Yagmur T={T} ad="s3_yag1" hiz={2100} op={0.95 * yag} />
+			<div style={{position: 'absolute', inset: 0, clipPath: ac > 0.4 ? 'polygon(evenodd, -100px -100px, 1180px -100px, 1180px 2020px, -100px 2020px, -100px -100px, 158px 640px, 220px 540px, 410px 460px, 600px 540px, 672px 640px, 540px 1285px, 40px 1285px, 158px 640px, -100px -100px)' : undefined}}><Yagmur T={T} ad="s3_yag1" hiz={2100} op={0.95 * yag} /></div>
 		</Kam>
 	);
 };

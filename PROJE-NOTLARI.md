@@ -83,8 +83,9 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Omurga: ağaç halkası → su halkası → meşe/çam tabak → dinleme aleti → logo halkası; merkez hep (540,760). Örnek kareler: `enbiya-04-alamet/ornek/`.
 - `blender/doku.py CIKTI` dokuları, `blender/sahne.py kutuk|gece|su|tepsi|kalp TEX PNG` sahneleri üretir (PCT, SPP). %67/48 örnek ~25-40 sn/kare.
 - Suda tel/kıvrımlı çizgi çizme (yazıya benziyor), kırmızı şemsiye kullanma (kan lekesine benziyor).
-- Yeni senaryo: `enbiya-04-alamet/SENARYO-v3.md` (onay bekliyor).
-- **İSTENEN v2 (24.12.2026):** kullanıcı bu videoyu yırtık kâğıt katman (kolaj) tarzında istiyor (örnek: finetoon.ai fiyort videosu). Önce senaryo değişikliklerini söyleyecek; onaydan önce çizme.
+- Yeni senaryo: `enbiya-04-alamet/SENARYO-v3.md` (onaylandı).
+- **v2 KÂĞIT KOLAJ (24.12.2026):** `enbiya-04-kagit/`, senaryo v3 onaylı. Tarz beceriye kaydedildi: `.claude/skills/kagit-kolaj/`. Parçalar `araclar/boya.sh` ile yeniden boyanır. Kılavuz sesle hazırlandı; Cem anlatımı ElevenLabs hakkı 25.12.2026 08:28 UTC'de yenilenince tek çağrıyla kaydedilecek (`audio/vo/v00..25.wav`), sonra `araclar/film.sh`.
+- İç içe halkalı bulut göze benziyordu; bulutlar yan yana binen kümelerle çizilir.
 - Tarzın tarifi: düz renk zeminle başlar; bulut, güneş, uzak dağ, su, yakın ağaç, ana nesne sırayla kenarlardan/alttan kayıp yavaşlayarak yerine oturur (sahne ~4-5 sn, ~2 sn kurulum); beyaz yırtık kenar, kâğıt dokusu, katman gölgesi; sonra yalnız küçük hareket (atkı, bayrak, su). Yandan görünüş ister, tepeden bakış uymaz.
 - Creative Claw kredisi 0 (görsel ~12 kredi).
 

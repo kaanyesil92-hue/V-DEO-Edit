@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v3 (ONAY BEKLİYOR, çizilmedi)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v3 (ONAYLANDI 24.12.2026; kâğıt kolaj olarak çizildi: enbiya-04-kagit/)
 
 **Tek fikir:** söylenmeyeni okumak. Ağaç → bulut → dostun sesi → kendi kalbin → söylemediğin söz; her sahne izleyiciye yaklaşır.
 **Dönüş:** biz alâmetle biliriz, Allah alâmetsiz bilir. Hemen ardından meal: "her sözü bilir".

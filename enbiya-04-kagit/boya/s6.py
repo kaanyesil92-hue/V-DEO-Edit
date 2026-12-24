@@ -28,7 +28,7 @@ def kartlar():
     k = kart('kart1', 311, '#8FB7BE', '#C9D2C2'); tepecik(k, 912, '#5C6C74', '#36434E'); semsiye(k, 540, 830, 105); bant(cerceve(k)).kaydet()   # güneşli hâli: 'yanlış okuma'
     k = Katman('kart1_gunes', 312); k.parca(elips(430, 640, 46, 46), '#F5B93E', '#E8962A', yirt=1.2, kenar=4).kaydet()
     k = Katman('kart1_kara', 313); k.parca(dik(332, 552, 748, 968, 4), '#33445A', '#64788A', yirt=0, kenar=0, golge=0).kaydet(); bulut(Katman('kart1_bulut', 314), 540, 690, 330, 130, '#A3AFB8', '#5A6A7C', 2).kaydet()
-    k = Katman('kart1_yag', 315); k.parca([[[x, y], [x + 5, y], [x - 9, y + 46], [x - 14, y + 46]] for x, y in zip(k.q.uniform(350, 745, 26), k.q.uniform(690, 900, 26))], '#DCEAF0', yirt=.5, kenar=0, golge=.25, gk=3, gm=3).kaydet()
+    k = Katman('kart1_yag', 315); k.parca([[[x, y], [x + 5, y], [x - 9, y + 46], [x - 14, y + 46]] for x, y in [(360 + 44 * (i % 9) + k.q.uniform(-12, 12) + 20 * (i // 9 % 2), 690 + 62 * (i // 9) + k.q.uniform(-16, 16)) for i in range(36)]], '#DCEAF0', yirt=.5, kenar=0, golge=.25, gk=3, gm=3).kaydet()
     k = kart('kart2', 316, '#6A3765', '#C9716A'); k.parca([dik(366, 660, 714, 850, 40), np.array([[410, 820], [352, 884], [470, 846]])], '#1F6E74', '#154E56', yirt=1.4, kenar=4, icer=True)
     for i, h in enumerate((44, 86, 120, 96, 130, 78, 60, 40, 26, 16)): k.parca(dik(398 + i * 29, 755 - h / 2, 412 + i * 29, 755 + h / 2, 6), '#F0B53A' if i < 6 else '#5FA8C8', yirt=.8, kenar=1.4, golge=.3, gk=3, gm=3)
     bant(cerceve(k)).kaydet(); k = kart('kart3', 317, '#E4B04A', '#B9772C')

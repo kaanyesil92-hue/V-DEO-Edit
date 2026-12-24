@@ -21,16 +21,16 @@ def yol():
     for x, y, w in ((210, 1290, 170), (640, 1262, 120), (900, 1305, 190)): k.parca(smooth([[x - w, y], [x - w * .4, y - 20], [x + w * .5, y - 16], [x + w, y + 4], [x + w * .3, y + 24], [x - w * .6, y + 18]], True, 8), '#9FB6C4', '#5F7F95', yirt=2.4, kenar=3, golge=.2, gk=3, gm=3)
     k.kaydet()
 def insan():
-    kisi(Katman('s3_k1', 113), 300, 1262, 1.0, '#1F4E63', '#F0DDB4', '#C0562B', 'yukari').kaydet(); kisi(Katman('s3_k2', 114), 815, 1258, .98, '#A8482C', None, '#3C4A5C', 'bas').kaydet(); atki_uc('atki')
+    kisi(Katman('s3_k1', 113), 300, 1262, 1.0, '#1F4E63', '#F0DDB4', '#C0562B', 'yukari').kaydet(); kisi(Katman('s3_k2', 114), 815, 1258, .98, '#A8482C', None, '#3C4A5C', 'bas').kaydet(); kisi(Katman('s3_k2a', 114), 815, 1258, .98, '#A8482C', None, '#3C4A5C', 'yan').kaydet(); atki_uc('atki')
     k = Katman('s3_gazete', 115); k.parca([[675, 640], [940, 612], [960, 662], [690, 700]], '#EDE6D2', '#BFB59A', yirt=1.5, kenar=3); [k.parca([[703 + i * 6, 662 + i * 9], [925 + i * 4, 636 + i * 9], [925 + i * 4, 640 + i * 9], [703 + i * 6, 667 + i * 9]], '#8E8672', yirt=.5, kenar=0, golge=0, icer=True) for i in range(3)]; k.kaydet()
     # şemsiye: yandan kubbe (sap elde: 472,706)
-    k = Katman('s3_semsiye', 116); cx, top, R = 422, 470, 290; k.parca([[416, top + 10], [428, top + 10], [428, 760], [416, 760]], '#5B3722', yirt=.8, kenar=1.5); D = lambda a, b: [[cx + R * np.sin(a + (b - a) * t) , top + 190 - 200 * np.cos((a + (b - a) * t) * .98)] for t in np.linspace(0, 1, 8)]; n = 6; A = np.linspace(-1.5, 1.5, n + 1)
+    k = Katman('s3_semsiye', 116); cx, top, R = 412, 470, 262; k.parca([[410, top + 10], [422, top + 10], [422, 760], [410, 760]], '#5B3722', yirt=.8, kenar=1.5); D = lambda a, b: [[cx + R * np.sin(a + (b - a) * t) , top + 190 - 200 * np.cos((a + (b - a) * t) * .98)] for t in np.linspace(0, 1, 8)]; n = 6; A = np.linspace(-1.5, 1.5, n + 1)
     for i in range(n):
         ya = D(A[i], A[i + 1]); x0, x1 = ya[0][0], ya[-1][0]; f = lambda x: cx + (x - cx); P = [[cx, top - 14]] + ya; yb = max(ya[0][1], ya[-1][1]); sc = [[x1 + (x0 - x1) * t, ya[-1][1] + (ya[0][1] - ya[-1][1]) * t - 20 * np.sin(np.pi * t) + 6] for t in np.linspace(0, 1, 7)]
         # panel: tepeden etek yayına
         e0, e1 = cx + R * (2 * i / n - 1), cx + R * (2 * (i + 1) / n - 1); et = [[e0 + (e1 - e0) * t, top + 196 - 26 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 9)]; g = lambda e: [[cx + (e - cx) * np.sin(t * np.pi / 2), top + 196 - 200 * np.cos(t * np.pi / 2) ** 1.0] for t in np.linspace(0, 1, 12)]
         k.parca(np.concatenate([g(e0), et, g(e1)[::-1]]), '#F0B53A' if i % 2 == 0 else '#F6E9CC', '#C97F1E' if i % 2 == 0 else '#D8C39A', yirt=1.4, kenar=3, golge=.4, gk=5, gm=5)
-    k.parca([[416, top - 40], [428, top - 40], [430, top + 4], [414, top + 4]], '#5B3722', yirt=.6, kenar=1.5); k.kaydet()
+    k.parca([[406, top - 40], [418, top - 40], [420, top + 4], [404, top + 4]], '#5B3722', yirt=.6, kenar=1.5); k.kaydet()
 def yagmur():
     for j, (n, L, w, c) in enumerate([(80, (50, 90), 3, '#A9C0CE'), (46, (90, 150), 5, '#DCEAF0')]):
         k = Katman(f's3_yag{j}', 120 + j, -200, 0, W + 200, 2000); Ps = []

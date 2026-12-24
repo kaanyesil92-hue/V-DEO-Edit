@@ -90,14 +90,14 @@ class Katman:
 def zemin(ad, c1, c2, tohum=1, bant=0, doku=1.25):
     k = Katman(ad, tohum, -120, -120, W + 120, H + 120); k.parca([[-200, -200], [W + 200, -200], [W + 200, H + 200], [-200, H + 200]], c1, c2, kenar=0, yirt=0, golge=0, doku=doku, bant=bant); return k
 def bulut(k, cx, cy, w, h, acik='#F6E8CE', koyu='#D3B68E', kat=4):
-    """kat kat yırtık bulut: yuvarlak tepeli, altı düz"""
-    q = k.q
-    for j in range(kat):
-        f = 1 - j * .16; ww, hh = w * f, h * f; ox = cx + q.uniform(-.05, .05) * w; oy = cy + j * h * .05; Ps = []; n = max(4, int(w / 95))
+    """yan yana binen yırtık kümeler; iç içe geçmez (göze benzemesin). Altı düz."""
+    q = k.q; yon = q.choice([-1, 1]); D = [(0, .66, 1.0, -.16), (-.25, .50, .72, -.02), (.24, .54, .80, .02), (-.03, .46, .50, .13)][:max(3, kat)]
+    for j, (dx, fw, fh, dy) in enumerate(D):
+        ww, hh = w * fw, h * fh; ox = cx + yon * dx * w; oy = cy + dy * h; n = max(3, int(ww / 105)); Ps = []
         for i in range(n):
-            t = (i + .5) / n; e = np.sin(np.pi * t) ** .7; r = (.30 + .34 * e) * hh * q.uniform(.85, 1.2); Ps.append(elips(ox - ww * .40 + ww * .80 * t, oy - r * .55 - e * hh * .16, r * 1.25, r))
-        P = [[ox - ww / 2, oy], [ox - ww * .44, oy - hh * .20], [ox + ww * .44, oy - hh * .20], [ox + ww / 2, oy], [ox + ww * .3, oy + hh * .07], [ox, oy + hh * .03], [ox - ww * .28, oy + hh * .08]]; Ps.append(smooth(P, True, 8))
-        k.parca(Ps, kar(koyu, acik, (j + .3) / kat), kar(koyu, acik, max(0, (j - .9) / kat)), yirt=2.6, kenar=4.5, golge=.36, gk=9, gm=9)
+            t = (i + .5) / n; e = np.sin(np.pi * (.12 + .76 * t)); r = (.26 + .34 * e) * hh * q.uniform(.8, 1.2); Ps.append(elips(ox - ww * .38 + ww * .76 * t, oy - r * .5 - e * hh * .2, max(r * 1.2, ww / n * .62), r))
+        Ps.append(smooth([[ox - ww / 2, oy], [ox - ww * .42, oy - hh * .22], [ox + ww * .42, oy - hh * .22], [ox + ww / 2, oy], [ox + ww * .3, oy + hh * .06], [ox - ww * .28, oy + hh * .07]], True, 8)); c = (.15, .5, .7, .95)[j]
+        k.parca(Ps, kar(koyu, acik, c), kar(koyu, acik, max(0, c - .35)), yirt=2.6, kenar=4.5, golge=.36, gk=9, gm=9)
     return k
 def zigzag(q, a, b, n=9, g=16):
     t = np.linspace(0, 1, n)[:, None]; a, b = np.asarray(a, float), np.asarray(b, float); P = a + (b - a) * t; v = np.array([-(b - a)[1], (b - a)[0]]); v = v / np.linalg.norm(v); P[1:-1] += v * (q.uniform(-1, 1, (n - 2, 1)) * g); return P

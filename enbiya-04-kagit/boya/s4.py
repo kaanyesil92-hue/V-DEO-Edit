@@ -42,5 +42,5 @@ def hekim():
     k = Katman('s5_nabiz', 250, -100, 900, W + 100, 1500); P = []
     x = -80
     while x < 1180: P += [[x, 1180], [x + 90, 1180], [x + 115, 1150], [x + 140, 1180], [x + 165, 1200], [x + 195, 1040], [x + 225, 1290], [x + 252, 1160], [x + 275, 1180]]; x += 330
-    k.parca([np.array(P, float)], '#F0B53A', '#E89A2E', cizgi=15, yirt=1, kenar=3, golge=.5, gk=9, gm=9).kaydet()
+    k.parca([np.array(P, float)], '#FFF8E8', '#F3E4C4', cizgi=16, yirt=1, kenar=3, golge=.5, gk=9, gm=9).kaydet()
 if __name__ == '__main__': [globals()[f]() for f in sys.argv[1:]]
