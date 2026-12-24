@@ -1,5 +1,3 @@
-node_modules
-out
-audio/mix.wav
-public/al/
-__pycache__/
+audio/mix4.wav
+public/v4/**/*.y
+out/
