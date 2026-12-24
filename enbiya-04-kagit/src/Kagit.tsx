@@ -52,10 +52,15 @@ export const Kagit: React.FC = () => {
 		});
 	}, [h]);
 	const T = f / fps;
+	// şeritler kendi sahnesinin sayfasına yapışıktır; yeni sayfa gelince altında kalır
+	const yazi = (ad: string) => {
+		const y = score.yazi.find((q) => q.ad === ad);
+		if (!hazir || !y || T < y.satir[0].t0 - 0.1 || T > y.t1 + 0.6) return null;
+		return <>{y.satir.map((l, j) => <Serit key={j} T={T} s={l.s} t0={l.t0} t1={y.t1} y={1428 + (j - (y.satir.length - 1) / 2) * 126} i={j} b0={l.s.includes('adı:') ? 68 : 55} />)}</>;
+	};
 	return (
 		<AbsoluteFill style={{background: '#0E1A22', overflow: 'hidden'}}>
-			<Film T={T} />
-			{hazir ? score.yazi.map((y, i) => (T > y.satir[0].t0 - 0.1 && T < y.t1 + 0.6 ? <React.Fragment key={i}>{y.satir.map((l, j) => <Serit key={j} T={T} s={l.s} t0={l.t0} t1={y.t1} y={1428 + (j - (y.satir.length - 1) / 2) * 126} i={j} b0={l.s.includes('adı:') ? 68 : 55} />)}</React.Fragment> : null)) : null}
+			<Film T={T} yazi={yazi} />
 			<div style={{position: 'absolute', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 45%, transparent 62%, rgba(8,14,20,0.28) 100%)', opacity: ip(T, [0, 0.01], [1, 1])}} />
 		</AbsoluteFill>
 	);

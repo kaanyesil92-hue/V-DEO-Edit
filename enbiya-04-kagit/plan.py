@@ -25,10 +25,10 @@ for ad, g, L, son in A:
         t += d + ara * k
     t += son * k; S['scenes'][ad] = [round(b, 3), round(t, 3)]; S['L'][ad] = Z
     if Y:
-        S['yazi'].append({'satir': Y, 't1': round(t - .12, 3)})
+        S['yazi'].append({'ad': ad, 'satir': Y, 't1': round(t + (0 if ad in ('kanca', 'alamet') else 2), 3)})   # sahne değişince yeni sayfa üstünü örter
         kal = t - .12 - (Y[-1]['t0'] + .45); print(ad, round(b, 2), round(t, 2), 'son şerit kalış', round(kal, 2), 'KISA' if kal < 1.5 else '')
 print('meal tam kalış', round(S['scenes']['meal'][1] - S['L']['meal'][2][1] + .6, 2)); S['scenes']['logo'] = [round(t, 3), round(t + LOGO, 3)]; S['duration'] = round(round((t + LOGO) * 30) / 30, 4); S['kilavuz'] = VO.endswith('kilavuz')
 # yıl halkaları
 h = S['L']['halka']; e = S['scenes']['halka'][1]; yil = []
-for (a, b, n) in ((h[0][0] + .1, h[1][0] - .15, 4), (h[1][0] + .1, h[2][0] - .12, 4), (h[2][0] + .1, h[2][1] + .1, 4), (h[2][1] + .25, h[2][1] + .55, 2)): yil += [round(a + (b - a) * i / max(1, n - 1), 3) for i in range(n)]
+for (a, b, n) in ((h[0][0] + .1, h[1][0] - .15, 4), (h[1][0] + .1, h[2][0] - .12, 4), (h[2][0] + .1, h[2][1] - .2, 4), (h[2][1] - .02, h[2][1] + .16, 2)): yil += [round(a + (b - a) * i / max(1, n - 1), 3) for i in range(n)]
 S['yil'] = yil; json.dump(S, open(os.path.join(HERE, 'src', 'score.json'), 'w'), ensure_ascii=False, indent=1); print('çarpan', round(k, 2), 'ses', round(ses, 1), 'süre', S['duration'], 'kılavuz' if S['kilavuz'] else 'CEM')

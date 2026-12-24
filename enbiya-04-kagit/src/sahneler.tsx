@@ -362,19 +362,19 @@ const Logo: React.FC<{T: number}> = ({T}) => {
 		</div>
 	) : null;
 };
-export const Film: React.FC<{T: number}> = ({T}) => {
+export const Film: React.FC<{T: number; yazi: (ad: string) => React.ReactNode}> = ({T, yazi}) => {
 	const v = (a: string, once = 0.2, sonra = 0.6) => T > SC[a][0] - once && T < SC[a][1] + sonra;
 	const D = score.duration;
 	return (
 		<>
-			{T < SC.halka[1] + 0.6 ? <Kanca T={T} /> : null}
-			{v('bulut') ? <Sayfa T={T} t0={SC.bulut[0]} yon="sag"><Bulut T={T} /></Sayfa> : null}
-			{v('dost') ? <Sayfa T={T} t0={SC.dost[0]}><Dost T={T} /></Sayfa> : null}
-			{v('hekim') ? <Sayfa T={T} t0={SC.hekim[0]} yon="sag"><Hekim T={T} /></Sayfa> : null}
-			{T > SC.alamet[0] - 0.2 && T < SC.sinir[1] + 0.6 ? <Sayfa T={T} t0={SC.alamet[0]}><Pano T={T} /></Sayfa> : null}
-			{v('asil') ? <Sayfa T={T} t0={SC.asil[0]}><Toprak T={T} /></Sayfa> : null}
+			{T < SC.halka[1] + 0.6 ? <><Kanca T={T} />{yazi('kanca')}{yazi('halka')}</> : null}
+			{v('bulut') ? <Sayfa T={T} t0={SC.bulut[0]} yon="sag"><Bulut T={T} />{yazi('bulut')}</Sayfa> : null}
+			{v('dost') ? <Sayfa T={T} t0={SC.dost[0]}><Dost T={T} />{yazi('dost')}</Sayfa> : null}
+			{v('hekim') ? <Sayfa T={T} t0={SC.hekim[0]} yon="sag"><Hekim T={T} />{yazi('hekim')}</Sayfa> : null}
+			{T > SC.alamet[0] - 0.2 && T < SC.sinir[1] + 0.6 ? <Sayfa T={T} t0={SC.alamet[0]}><Pano T={T} />{yazi('alamet')}{yazi('sinir')}</Sayfa> : null}
+			{v('asil') ? <Sayfa T={T} t0={SC.asil[0]}><Toprak T={T} />{yazi('asil')}</Sayfa> : null}
 			{v('meal') ? <Sayfa T={T} t0={SC.meal[0]} yon="sag"><Meal T={T} /></Sayfa> : null}
-			{v('son', 0.2, 0.9) ? <Sayfa T={T} t0={SC.son[0]}><Kam s={ip(T, [SC.son[0], SC.logo[0]], [1, 1.04], lin)} o={[540, 900]}><Agac T={T} t0={SC.son[0]} kur oturan /></Kam></Sayfa> : null}
+			{v('son', 0.2, 0.9) ? <Sayfa T={T} t0={SC.son[0]}><Kam s={ip(T, [SC.son[0], SC.logo[0]], [1, 1.04], lin)} o={[540, 900]}><Agac T={T} t0={SC.son[0]} kur oturan /></Kam>{yazi('son')}</Sayfa> : null}
 			{T > D - 0.6 ? <div style={{position: 'absolute', inset: 0}}><Agac T={0} t0={0} kur={false} /></div> : null}
 			<Logo T={T} />
 		</>
