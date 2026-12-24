@@ -83,6 +83,9 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Omurga: ağaç halkası → su halkası → meşe/çam tabak → dinleme aleti → logo halkası; merkez hep (540,760). Örnek kareler: `enbiya-04-alamet/ornek/`.
 - `blender/doku.py CIKTI` dokuları, `blender/sahne.py kutuk|gece|su|tepsi|kalp TEX PNG` sahneleri üretir (PCT, SPP). %67/48 örnek ~25-40 sn/kare.
 - Suda tel/kıvrımlı çizgi çizme (yazıya benziyor), kırmızı şemsiye kullanma (kan lekesine benziyor).
+- **İSTENEN v2 (24.12.2026):** kullanıcı bu videoyu yırtık kâğıt katman (kolaj) tarzında istiyor (örnek: finetoon.ai fiyort videosu). Önce senaryo değişikliklerini söyleyecek; onaydan önce çizme.
+- Tarzın tarifi: düz renk zeminle başlar; bulut, güneş, uzak dağ, su, yakın ağaç, ana nesne sırayla kenarlardan/alttan kayıp yavaşlayarak yerine oturur (sahne ~4-5 sn, ~2 sn kurulum); beyaz yırtık kenar, kâğıt dokusu, katman gölgesi; sonra yalnız küçük hareket (atkı, bayrak, su). Yandan görünüş ister, tepeden bakış uymaz.
+- Creative Claw kredisi 0 (görsel ~12 kredi).
 
 ### Enbiyâ 4 – "Fark ettin mi?" – v1 VİDEO, ANLATIM BEKLİYOR (assets/video/enbiya-04-fark-ettin-mi-v1.mp4, 57,5 sn)
 - Senaryo: `enbiya-04-fisilti/SENARYO-v7.md` (kullanıcı onayladı). Gizli altın ışık her sahnede aynı noktada (200,1395); sonda film kendi
