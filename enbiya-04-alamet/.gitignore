@@ -3,5 +3,5 @@ out
 audio/mix.wav
 audio/mix4.wav
 public/al/
-public/v4/
+public/v4/**/*.y
 __pycache__/

@@ -216,7 +216,7 @@ export const Anne: React.FC<{T: number; dus: number; balon: number; konus: numbe
 			<R src="anne/on.webp" />
 			<Ekran T={T} dus={dus} balon={balon} konus={konus} sure={k * 5} />
 			{/* ekranın masaya vuran rengi: altından maviye döner */}
-			<div style={{position: 'absolute', left: 120, top: 960, width: 840, height: 520, background: `radial-gradient(ellipse at 50% 0%, rgba(${Math.round(255 - 150 * dus)},${Math.round(190 - 20 * dus)},${Math.round(90 + 130 * dus)},0.20), transparent 68%)`, mixBlendMode: 'screen'}} />
+			<div style={{position: 'absolute', left: 60, top: 940, width: 940, height: 620, WebkitMaskImage: 'linear-gradient(transparent 6%, #000 34%)', maskImage: 'linear-gradient(transparent 6%, #000 34%)', background: `radial-gradient(ellipse at 50% 22%, rgba(${Math.round(255 - 150 * dus)},${Math.round(190 - 20 * dus)},${Math.round(90 + 130 * dus)},0.20), transparent 66%)`, mixBlendMode: 'screen'}} />
 		</div>
 		<Kat s={{background: '#0A1C38', opacity: 0.30 * dus, mixBlendMode: 'multiply'}} />
 	</Kat>

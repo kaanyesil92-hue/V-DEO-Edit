@@ -117,7 +117,7 @@ const sokakP = (T: number) => ({
 });
 const Bulut: React.FC<{T: number}> = ({T}) => {
 	const son = ip(T, [BULUT[1] - 0.55, BULUT[1] + 0.15], [0, 1], Easing.in(Easing.cubic)); // sondaki ışıklı pencereye dalış
-	return <Sokak {...sokakP(T)} z={1 + 0.05 * ip(T, [b0[1], BULUT[1]], [0, 1], lin1) + 4.2 * son} ox={540 + 455 * Math.min(1, son * 6)} oy={1290 - 690 * Math.min(1, son * 6)} />;
+	return <Sokak {...sokakP(T)} z={1 + 0.05 * ip(T, [b0[1], BULUT[1]], [0, 1], lin1) + 4.2 * son} ox={540 + 475 * Math.min(1, son * 6)} oy={1290 - 1010 * Math.min(1, son * 6)} />;
 };
 
 /* ================= 4. anne ================= */
@@ -179,7 +179,7 @@ const Dort: React.FC<{T: number}> = ({T}) => (
 		<R src="ahsap.jpg" o={ip(T, [ALM[0], ALM[0] + 0.4], [0, 1]) * ip(T, [s0[1], SON[1] + 0.3], [1, 0.0])} s={{filter: 'brightness(0.26) saturate(1.1)', transform: `scale(${ip(T, [ALM[0], SIN[1]], [1.12, 1.02], lin1)})`}} />
 		<Kat s={{background: 'radial-gradient(ellipse at 50% 34%, transparent 30%, rgba(4,3,2,0.85) 100%)'}} />
 		<Kart T={T} i={3} ofs={[600, 770]} z={0.52}><Hekim T={T} k={hekimK(T)} /></Kart>
-		<Kart T={T} i={0} ofs={[540, 800]} z={0.47}><Kamera u={0.62} /></Kart>
+		<Kart T={T} i={0} ofs={[770, 800]} z={0.74}><Kamera u={0.5} /></Kart>
 		<Kart T={T} i={1} ofs={[540, 760]} z={0.44}><Sokak {...sokakP(BULUT[1] - 0.6)} T={T} cy={800} /></Kart>
 		<Kart T={T} i={2} ofs={[535, 545]} z={0.50}><Anne {...anneP(ANNE[1] - 0.2)} T={T} /></Kart>
 	</Kat>
@@ -260,7 +260,9 @@ const Meal: React.FC<{T: number}> = ({T}) => {
 
 /* ================= 10-11. kapanış ve logo ================= */
 const SONB = SC.son, LOGO = SC.logo;
-const Kapanis: React.FC<{T: number}> = ({T}) => <Kamera u={ip(T, [SONB[0], LOGO[0] + 0.4], [0.86, 0.60], Easing.inOut(Easing.sin))} />;
+// yapraklar geri döner ve yazılanı örter: örtülü olanı da bilir (karelerin tersi; son kare ilk kareye bağlanır)
+const [n0, n1] = L.son;
+const Kapanis: React.FC<{T: number}> = ({T}) => <Kamera u={kf(T, [[SONB[0], 0.66], [n0[0] + 0.3, 0.57], [n0[1] + 0.25, 0.32], [n1[1] + 0.2, 0.12], [LOGO[0] + 0.45, 0.04]], lin1)} />;
 const LogoS: React.FC<{T: number}> = ({T}) => {
 	const [b, e] = LOGO;
 	const l = ip(T, [b + 0.45, b + 0.95], [0, 1], oq);

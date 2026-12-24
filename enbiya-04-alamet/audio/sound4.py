@@ -78,7 +78,7 @@ for i in range(4): q(m1[0] + .1 + i * .17, ting(), .35)
 q(m2[0] + (m2[1] - m2[0]) * .6, bell(), .8)
 for t in (s0[0] + (s0[1] - s0[0]) * .72, s0[1] + .12, s1[0] + (s1[1] - s1[0]) * .12, s1[1] + .35): q(t, pof(), .7)
 f0 = L['asil'][1][1] + .05; q(f0, yaprak(), .7); [q(f0 + .1 + i * .16, pluk(), .26) for i in range(6)]
-q(SC['son'][0] + .4, yaprak(), .7); q(SC['son'][0] + 2.6, yaprak(), .6); q(SC['logo'][0] + .5, ting(), .8); q(S['duration'] - .6, yaprak(), .6)
+n0 = L['son'][0]; q(n0[0], ruzgar(2.4), .6); [q(n0[0] + d, yaprak(), .8) for d in (.3, .8, 1.4)]; q(SC['logo'][0] + .5, ting(), .8); q(S['duration'] - .6, yaprak(), .6)
 
 # ---------- MÜZİK (davulsuz, yumuşak) ----------
 def pad(t0, t1, chords, sec=4.0, g=0.08):
