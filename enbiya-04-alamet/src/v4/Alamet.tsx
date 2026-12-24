@@ -7,13 +7,22 @@ import S from './score.json';
 const orta = (a: number[], f: number) => a[0] + (a[1] - a[0]) * f;
 const dik = (b: number): React.CSSProperties => (b > 0.4 ? {filter: 'url(#dikey)'} : {});
 
+/** kamera kütüğün köşesine kayar: tam daire ekranın ortasında durmaz, göze benzemez (iki sahnede ortak) */
+const kose = (T: number) => {
+	const e = SC.kanca[1];
+	const zu = ip(T, [e - 2.0, e + 0.1], [0, 1]);
+	const Z = 1 + 0.78 * zu + 0.06 * ip(T, [e, SC.halka[1]], [0, 1], lin1);
+	const MX = 540 - 240 * zu, MY = 760 + 225 * zu;
+	return {Z, MX, MY, s: {transformOrigin: '0 0', transform: `translate(${MX}px, ${MY}px) scale(${Z}) translate(-540px, -760px)`} as React.CSSProperties};
+};
+
 /* ================= 1. ağaç ================= */
 const [, k1] = L.kanca;
 const Kanca: React.FC<{T: number}> = ({T}) => {
 	const e = SC.kanca[1];
 	// yapraklar tam "Ama içine yazdı" derken savrulur (kare 0,30–0,55)
 	const u = kf(T, [[0, 0], [k1[0] - 0.12, 0.3], [k1[1] + 0.25, 0.55], [e + 0.15, 1]], lin1);
-	return <Kamera u={u} />;
+	return <Kat s={kose(T).s}><Kamera u={u} /></Kat>;
 };
 
 /* ================= 2. halkalar: yıllar dilim dilim sayılır ================= */
@@ -48,9 +57,7 @@ const Halkalar: React.FC<{T: number}> = ({T}) => {
 	const E = yilE(k);
 	const tam = Math.floor(k + 1e-6);
 	const vur = Math.exp(-((k - tam) * 5));
-	const zu = ip(T, [b - 0.05, b + 1.15], [0, 1]);
-	const Z = 1 + 0.78 * zu + 0.06 * ip(T, [b, e], [0, 1], lin1);
-	const MX = CX + (300 - CX) * zu, MY = CY + (985 - CY) * zu; // kütüğün göbeği ekranda buraya gelir
+	const {Z, MX, MY, s: ks} = kose(T);
 	const ek = (a: number, En: number) => {
 		const [x, y] = yon(a, 0.92 * En * KU);
 		return [MX + (x - CX) * Z, MY + (y - CY) * Z];
@@ -67,7 +74,7 @@ const Halkalar: React.FC<{T: number}> = ({T}) => {
 		) : null;
 	return (
 		<>
-			<Kat s={{transformOrigin: '0 0', transform: `translate(${MX}px, ${MY}px) scale(${Z}) translate(${-CX}px, ${-CY}px)`}}>
+			<Kat s={ks}>
 				<R src="kson.jpg" s={{filter: 'brightness(1.2) contrast(1.03)'}} />
 				<R src="kamb.jpg" o={ac * (1 - son)} s={{filter: 'brightness(1.3) saturate(0.85)'}} />
 				<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: ac}}>
@@ -75,7 +82,7 @@ const Halkalar: React.FC<{T: number}> = ({T}) => {
 						<clipPath id="yil"><path d={yilYol(Math.max(0.004, E))} /></clipPath>
 						<mask id="dilim" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><path d={DILIM} fill="#fff" style={{filter: 'blur(5px)'}} /></mask>
 					</defs>
-					<g mask="url(#dilim)">
+					<g mask="url(#dilim)" opacity={ip(k, [2.5, 5.5], [0, 1], lin1)}>
 						<image href={staticFile('v4/kson.jpg')} width={W} height={H} clipPath="url(#yil)" style={{filter: 'brightness(1.32) contrast(1.03)'}} opacity={1 - son} />
 						{kurak > 0 ? <path d={yilYol((YIL[10] + YIL[13]) / 2)} fill="none" stroke="#D2541E" strokeWidth={(YIL[13] - YIL[10]) * 0.92 * KU} opacity={0.5 * kurak * (1 - son)} style={{mixBlendMode: 'multiply'}} /> : null}
 						{bol > 0 ? <path d={yilYol((YIL[14] + yilE(Math.min(17, k))) / 2)} fill="none" stroke="#7FA83A" strokeWidth={Math.max(0, yilE(Math.min(17, k)) - YIL[14]) * 0.92 * KU} opacity={0.44 * bol * (1 - son)} style={{mixBlendMode: 'multiply'}} /> : null}
@@ -155,7 +162,7 @@ const GEL = [m0[0] + 0.05, orta(m0, 0.27), orta(m0, 0.52), ALM[0]];
 const SON = [orta(s0, 0.72), s1[1] + 0.35, orta(s1, 0.12), s0[1] + 0.12]; // sönme sırası: ağaç, kalp, ses; en son (yanlış okunan) bulut
 const Kart: React.FC<{T: number; i: number; children: React.ReactNode; ofs: [number, number]; z: number}> = ({T, i, children, ofs, z}) => {
 	const kalp = i === 3;
-	const g = ip(T, [GEL[i], GEL[i] + (kalp ? 0.6 : 0.55)], [0, 1], kalp ? Easing.inOut(Easing.cubic) : oq);
+	const g = ip(T, [GEL[i], GEL[i] + 0.6], [0, 1], kalp ? Easing.inOut(Easing.cubic) : Easing.out(Easing.quad));
 	if (T < GEL[i]) return null;
 	const [cx, cy] = YER[i];
 	const sn = ip(T, [SON[i], SON[i] + 0.32], [1, 0]);
@@ -163,13 +170,13 @@ const Kart: React.FC<{T: number; i: number; children: React.ReactNode; ofs: [num
 	// kalp kartı: tam ekrandan küçülerek yerine oturur; ötekiler masaya konur
 	const w = kalp ? W + (KW - W) * g : KW, h = kalp ? H + (KH - H) * g : KH;
 	const x = kalp ? 540 + (cx - 540) * g : cx, y = kalp ? 960 + (cy - 960) * g : cy;
-	const sc = kalp ? 1 : 1 + 0.55 * (1 - g);
+	const sc = kalp ? 1 : 1 + 0.3 * (1 - g);
 	const ic = kalp ? 1 + (z - 1) * g : z;
 	const ox = kalp ? 540 + (ofs[0] - 540) * g : ofs[0], oy = kalp ? 960 + (ofs[1] - 960) * g : ofs[1];
 	const bul = i === 1 ? ip(T, [s1[0], orta(s1, 0.7)], [0, 1]) : 0; // yanlış okuma: görüntü bulanır
 	const don = [-2.2, 1.6, 1.8, -1.5][i] * (kalp ? g : 1) + (kalp ? 0 : (1 - g) * [-14, 12, -12, 0][i]);
 	return (
-		<div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 34 * (kalp ? g : 1), overflow: 'hidden', opacity: (kalp ? 1 : ip(g, [0, 0.25], [0, 1])) * sn, transform: `translateY(${(kalp ? 0 : -160 * (1 - g))}px) rotate(${don}deg) scale(${sc * (1 - 0.06 * (1 - sn))})`, boxShadow: `0 ${16 + 60 * (1 - g)}px ${36 + 50 * (1 - g)}px rgba(0,0,0,0.7), 0 0 0 ${kalp ? 4 * g : 4}px rgba(255,205,115,${0.35 + 0.6 * Math.min(1, yan)}), 0 0 ${50 * Math.min(1, yan)}px rgba(255,180,80,${0.55 * Math.min(1, yan)})`}}>
+		<div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 34 * (kalp ? g : 1), overflow: 'hidden', opacity: (kalp ? 1 : ip(T, [GEL[i], GEL[i] + 0.16], [0, 1])) * sn, transform: `translate(${kalp ? 0 : [-620, 620, -620][i] * (1 - g)}px, ${kalp ? 0 : -60 * (1 - g)}px) rotate(${don}deg) scale(${sc * (1 - 0.06 * (1 - sn))})`, boxShadow: `0 ${16 + 60 * (1 - g)}px ${36 + 50 * (1 - g)}px rgba(0,0,0,0.7), 0 0 0 ${kalp ? 4 * g : 4}px rgba(255,205,115,${0.35 + 0.6 * Math.min(1, yan)}), 0 0 ${50 * Math.min(1, yan)}px rgba(255,180,80,${0.55 * Math.min(1, yan)})`}}>
 			<div style={{position: 'absolute', left: w / 2 - ox, top: h / 2 - oy, width: W, height: H, transformOrigin: `${ox}px ${oy}px`, transform: `scale(${ic})`, filter: `brightness(${1 + 0.15 * Math.min(1, yan)}) blur(${22 * bul}px) saturate(${1 - 0.5 * bul})`}}>{children}</div>
 		</div>
 	);
@@ -228,7 +235,7 @@ const Meal: React.FC<{T: number}> = ({T}) => {
 				})}
 				<path d={`M1160 -30 Q 860 ${150 + 6 * Math.sin(T * 0.8)} 470 330`} stroke="#3A2A12" strokeWidth={16} fill="none" />
 			</svg>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center'}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: ip(T, [e - 0.12, e + 0.1], [1, 0])}}>
 				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: C.gold, opacity: g}}>ENBİYÂ SÛRESİ · 4. ÂYET</div>
 				<div style={{width: 170 * g, height: 4, background: C.gold2, margin: '24px auto 52px'}} />
 				{MEAL.map((l, li) => {
@@ -324,7 +331,7 @@ const Film: React.FC<{T: number}> = ({T}) => {
 			{T > HEK[0] - 0.6 && T < HEK[1] + 0.3 ? <DalgaNabiz T={T} /> : null}
 			{T >= ASIL[0] && T < SC.meal[0] + 0.5 ? <Asil T={T} /> : null}
 			{T > SC.meal[0] - 0.1 && T < SONB[0] + 0.5 ? <Kat s={{opacity: gecis(SC.meal[0] - 0.1, 0.45)}}><Meal T={T} /></Kat> : null}
-			{T > SONB[0] - 0.05 && T < LOGO[0] + 0.45 ? <Kat s={{opacity: gecis(SONB[0] - 0.05, 0.45)}}><Kapanis T={T} /></Kat> : null}
+			{T > SONB[0] + 0.02 && T < LOGO[0] + 0.45 ? <Kat s={{opacity: gecis(SONB[0] + 0.02, 0.38)}}><Kapanis T={T} /></Kat> : null}
 			{T < SC.halka[1] - 0.2 || (T > SONB[0] && T < LOGO[0]) ? <Toz T={T} o={0.8} /> : null}
 			{T > LOGO[0] - 0.05 ? <Kat s={{opacity: gecis(LOGO[0] - 0.05, 0.4)}}><LogoS T={T} /></Kat> : null}
 		</>
