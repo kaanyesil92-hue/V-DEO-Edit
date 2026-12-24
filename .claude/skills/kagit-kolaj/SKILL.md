@@ -1,6 +1,6 @@
 ---
 name: kagit-kolaj
-description: EnbiyAnaliz için yırtık kâğıt katman (kolaj) tarzında 9:16 animasyon yapar. Kullanıcı "kâğıt tarzı", "kolaj", "alâmet videosundaki gibi", "bu animasyonlar gibi" dediğinde ya da yeni bir âyet videosu bu görünümde istendiğinde kullan.
+description: EnbiyAnaliz için yırtık kâğıt katman (kolaj) tarzında 9:16 animasyon yapar. Yalnız kullanıcı kâğıt ya da kolaj tarzını açıkça istediğinde kullan; senaryo onayı bu tarzın onayı sayılmaz.
 ---
 
 # Yırtık kâğıt kolaj animasyonu

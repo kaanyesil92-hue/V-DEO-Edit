@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v3 (ONAYLANDI 24.12.2026; kâğıt kolaj olarak çizildi: enbiya-04-kagit/)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v3 (onaylandı 24.12.2026; "dost" sahnesi yeniden yazılıyor; tarz: önceki 3B animasyon, kâğıt değil)
 
 **Tek fikir:** söylenmeyeni okumak. Ağaç → bulut → dostun sesi → kendi kalbin → söylemediğin söz; her sahne izleyiciye yaklaşır.
 **Dönüş:** biz alâmetle biliriz, Allah alâmetsiz bilir. Hemen ardından meal: "her sözü bilir".
