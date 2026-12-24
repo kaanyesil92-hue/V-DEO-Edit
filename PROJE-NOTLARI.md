@@ -85,7 +85,8 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Suda tel/kıvrımlı çizgi çizme (yazıya benziyor), kırmızı şemsiye kullanma (kan lekesine benziyor).
 - Yeni senaryo: `enbiya-04-alamet/SENARYO-v3.md` (onaylandı).
 - **KULLANICI DÜZELTMESİ (24.12.2026): bu video KÂĞIT TARZINDA İSTENMİYOR.** İstenen, önceki 3B animasyonun (`enbiya-04-halka-v1.mp4`, `enbiya-04-alamet/`) iyileştirilmesi ve senaryo v3'ün ona uygulanması. Senaryo onayı tarz onayı değildir; tarz değişecekse ayrıca sor.
-- "Dostun iyiyim der" sahnesi anlaşılmıyordu; kullanıcı anneli hâlini seçti. Güncel senaryo: `enbiya-04-alamet/SENARYO-v4.md` (onay bekliyor). Sıra: senaryo onayı, örnek kareler, görüntü onayı, sonra animasyon ve Cem kaydı.
+- "Dostun iyiyim der" sahnesi anlaşılmıyordu; kullanıcı anneli hâlini seçti. Güncel senaryo: `enbiya-04-alamet/SENARYO-v4.md` (ONAYLANDI 24.12.2026). Sıra: senaryo onayı, örnek kareler, görüntü onayı, sonra animasyon ve Cem kaydı.
+- v4 sahneleri: `enbiya-04-alamet/blender/ortak.py` (araçlar), `yagmur.py` (AC = şemsiye açıklığı, YAGMURSUZ), `anne.py` + `ekran.py` (telefon ekranı), `hekim.py` (VUR = kalp vuruşu), `yazi.py` (örnek kareye yazı). bpy==5.2.6 ayrı venv'de, TEX = `doku.py` çıktısı. Örnek kareler: `enbiya-04-alamet/ornek/v4/`.
 - Kâğıt denemesi (`enbiya-04-kagit/`, `enbiya-04-halka-v2.mp4`) kullanılmıyor.
 - İç içe halkalı bulut göze benziyordu; bulutlar yan yana binen kümelerle çizilir.
 - Tarzın tarifi: düz renk zeminle başlar; bulut, güneş, uzak dağ, su, yakın ağaç, ana nesne sırayla kenarlardan/alttan kayıp yavaşlayarak yerine oturur (sahne ~4-5 sn, ~2 sn kurulum); beyaz yırtık kenar, kâğıt dokusu, katman gölgesi; sonra yalnız küçük hareket (atkı, bayrak, su). Yandan görünüş ister, tepeden bakış uymaz.
