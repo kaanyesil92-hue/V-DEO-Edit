@@ -1,5 +1,7 @@
 # Enbiyâ 4 · "Halka" (alâmet) – SENARYO v2 (TASLAK, ONAY BEKLİYOR, çizilmedi)
 
+> Yerini SENARYO-v3.md aldı.
+
 Yalnız kullanıcının istediği satırlar değişir; animasyon tarzı (kâğıt katman) senaryodan sonra konuşulacak.
 
 1. Bu ağaç, *yaşını* üstüne yazmış. Sen *okuyabilir* misin?
