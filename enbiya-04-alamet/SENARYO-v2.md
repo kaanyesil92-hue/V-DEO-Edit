@@ -4,7 +4,7 @@ Yalnız kullanıcının istediği satırlar değişir; animasyon tarzı (kâğı
 
 1. Bu ağaç, *yaşını* üstüne yazmış. Sen *okuyabilir* misin?
 2. Her halka *bir yıl.* Dar halka *kurak,* geniş halka *bereketli.*
-3. **(değişti, öneri)** Kara bulut bir *mesajdır:* yağmur geliyor. *Mesajı okuyan* şemsiyesini alır. *Okuyamayan* ıslanır.
+3. **(değişti, KULLANICI ONAYLADI)** Kara bulut bir *mesajdır:* yağmur geliyor. *Mesajı okuyan* şemsiyesini alır. *Okuyamayan* ıslanır.
 4. Usta marangoz, *damarından* meşeyi çamdan ayırır.
 5. İyi bir hekim, *kalbin sesinden* içerideki hastalığı okur.
 6. Haber veren her belirti: *alâmet.*
