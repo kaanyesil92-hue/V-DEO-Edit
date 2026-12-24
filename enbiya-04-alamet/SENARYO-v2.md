@@ -13,4 +13,19 @@ Yalnız kullanıcının istediği satırlar değişir; animasyon tarzı (kâğı
 9. Meal (Diyanet, değişmez): Peygamber, onlara dedi ki: “Rabbim yerdeki ve gökteki her sözü bilir. O, hakkıyla işitendir, hakkıyla bilendir.” (Enbiyâ, 4)
 10. Her alâmet, *her şeyi bileni* haber verir. Devam edecek…
 
-Bekleyen öneriler (kullanıcı henüz karar vermedi): 8–9 arasına söz/kalp bağı; 7'den önce "sen" cümlesi; 4'ü çıkarmak.
+## Sahne puanları ve önerilen v3 sözleri (kullanıcı henüz karar vermedi)
+
+Omurga: söylenmeyeni okumak. Ağaç → bulut → dostun sesi → kalp; sonra dönüş: biz alâmetle biliriz, Allah alâmetsiz bilir.
+
+| Sahne | Şimdi | Önerilen söz | Sonra |
+|---|---|---|---|
+| 1 Kanca | 7 | Bu ağaç, yaşını *kimseye söylemedi.* Ama *içine yazdı.* Okuyabilir misin? | 9 |
+| 2 Halkalar | 7 | Her halka *bir yıl.* Dar halka: *kurak* yıl. Geniş halka: *bereketli* yıl. | 8,5 |
+| 3 Bulut | 8 | (onaylı, aynı) | 8,5 |
+| 4 Marangoz → dost | 5 | Dostun *"iyiyim"* der. *Sesi* "değilim" der. | 9 |
+| 5 Hekim | 8 | Hekim kalbi *dinler:* sahibinin bile *bilmediğini* duyar. | 9 |
+| 6 Alâmet | 7 | Ağaç, bulut, ses, kalp… hepsi *haber verdi.* Bunun adı: *alâmet.* | 8,5 |
+| 7 Sınır | 8 | Biz *alâmet varsa* biliriz. Bazen onu da *yanlış okuruz.* | 9,5 |
+| 8 Asıl cümle | 8 | Allah ise *alâmetsiz* bilir: olmadan *önce* de, sen *söylemeden önce* de. | 9,5 |
+| 9 Meal | – | değişmez | – |
+| 10 Kapanış | 7 | O, ağacın *içinde yazanı* da bilir, senin *içinden geçeni* de. Devam edecek… | 9 |
