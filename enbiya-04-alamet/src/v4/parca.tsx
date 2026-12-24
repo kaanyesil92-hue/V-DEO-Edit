@@ -20,6 +20,7 @@ export const R: React.FC<{src: string; o?: number; x?: number; y?: number; w?: n
 
 /* ---------- kütük kamerası: kareler arası yumuşak geçiş ---------- */
 const kareler = Array.from({length: 150}, (_, i) => i).filter((i) => (i >= 44 && i <= 100) || i % 2 === 0 || i === 149);
+const PARLAK = {filter: 'brightness(1.2) contrast(1.03)'};
 export const Kamera: React.FC<{u: number}> = ({u}) => {
 	const f = Math.min(149, Math.max(0, u * 149));
 	let a = 0;
@@ -27,8 +28,8 @@ export const Kamera: React.FC<{u: number}> = ({u}) => {
 	const k = (f - kareler[a]) / (kareler[a + 1] - kareler[a]);
 	return (
 		<>
-			<R src={`kutuk/c${pad(kareler[a], 3)}.jpg`} />
-			<R src={`kutuk/c${pad(kareler[a + 1], 3)}.jpg`} o={k} />
+			<R src={`kutuk/c${pad(kareler[a], 3)}.jpg`} s={PARLAK} />
+			<R src={`kutuk/c${pad(kareler[a + 1], 3)}.jpg`} o={k} s={PARLAK} />
 		</>
 	);
 };

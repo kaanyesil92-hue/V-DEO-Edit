@@ -68,15 +68,15 @@ const Halkalar: React.FC<{T: number}> = ({T}) => {
 	return (
 		<>
 			<Kat s={{transformOrigin: '0 0', transform: `translate(${MX}px, ${MY}px) scale(${Z}) translate(${-CX}px, ${-CY}px)`}}>
-				<R src="kson.jpg" />
-				<R src="kamb.jpg" o={ac * (1 - son)} s={{filter: 'brightness(1.12) saturate(0.85)'}} />
+				<R src="kson.jpg" s={{filter: 'brightness(1.2) contrast(1.03)'}} />
+				<R src="kamb.jpg" o={ac * (1 - son)} s={{filter: 'brightness(1.3) saturate(0.85)'}} />
 				<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: ac}}>
 					<defs>
 						<clipPath id="yil"><path d={yilYol(Math.max(0.004, E))} /></clipPath>
 						<mask id="dilim" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><path d={DILIM} fill="#fff" style={{filter: 'blur(5px)'}} /></mask>
 					</defs>
 					<g mask="url(#dilim)">
-						<image href={staticFile('v4/kson.jpg')} width={W} height={H} clipPath="url(#yil)" style={{filter: 'brightness(1.16)'}} opacity={1 - son} />
+						<image href={staticFile('v4/kson.jpg')} width={W} height={H} clipPath="url(#yil)" style={{filter: 'brightness(1.32) contrast(1.03)'}} opacity={1 - son} />
 						{kurak > 0 ? <path d={yilYol((YIL[10] + YIL[13]) / 2)} fill="none" stroke="#D2541E" strokeWidth={(YIL[13] - YIL[10]) * 0.92 * KU} opacity={0.5 * kurak * (1 - son)} style={{mixBlendMode: 'multiply'}} /> : null}
 						{bol > 0 ? <path d={yilYol((YIL[14] + yilE(Math.min(17, k))) / 2)} fill="none" stroke="#7FA83A" strokeWidth={Math.max(0, yilE(Math.min(17, k)) - YIL[14]) * 0.92 * KU} opacity={0.44 * bol * (1 - son)} style={{mixBlendMode: 'multiply'}} /> : null}
 						{k > 0.02 && k < 23.98 ? (

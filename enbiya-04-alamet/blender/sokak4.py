@@ -1,7 +1,7 @@
 """Sokak sahnesinin katmanları. python sokak4.py CIKTI_DIZINI is1,is2 ; işler: zemin gok adam1 atki semsiye adam2 islak (1080x2720 kadraj; üstteki 800 px gökyüzü)"""
 import sys, os, json; ORT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ORT)
 _s = open(ORT + '/yagmur.py').read(); _a = _s.index('        boru([(x - .07 * boy, y - .11'); _s = _s[:_a] + '        pass' + _s[_s.index('\n', _a):];   # atkının ucu ayrı katman
- D, ISLER = sys.argv[-2], sys.argv[-1].split(','); os.makedirs(D, exist_ok=True)
+D, ISLER = sys.argv[-2], sys.argv[-1].split(','); os.makedirs(D, exist_ok=True)
 exec(_s[_s.index('import ortak'):_s.index('kisi(-.50')]); r = sc.render; r.resolution_y = 2720; sc.camera.data.shift_y = -.32 + 400 / 1080; r.use_persistent_data = True; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; ON = set(o.name for o in C.objects)
 def yeni(): return [o for o in C.objects if o.name not in ON]
 G = {}   # katman adı -> nesneler
