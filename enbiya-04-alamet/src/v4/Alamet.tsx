@@ -330,7 +330,7 @@ const Film: React.FC<{T: number}> = ({T}) => {
 };
 const Grain: React.FC = () => {
 	const f = useCurrentFrame();
-	return <Kat s={{opacity: 0.06, mixBlendMode: 'overlay', backgroundImage: `url(${staticFile('al/grain.png')})`, backgroundPosition: `${(f * 137) % 512}px ${(f * 211) % 512}px`}} />;
+	return <Kat s={{opacity: 0.06, mixBlendMode: 'overlay', backgroundImage: `url(${staticFile('v4/grain.png')})`, backgroundPosition: `${(f * 137) % 512}px ${(f * 211) % 512}px`}} />;
 };
 export const Alamet: React.FC = () => {
 	const f = useCurrentFrame();
