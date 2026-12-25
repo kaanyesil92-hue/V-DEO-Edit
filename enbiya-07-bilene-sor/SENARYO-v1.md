@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" (arı) – SENARYO v1 (25.12.2026; ONAY BEKLİYOR, çizim yok)
+# Enbiyâ 7 · "Bir bilene sor" (arı) – SENARYO v1 (25.12.2026; yerini v2 aldı)
 
 **İstek:** "Tesadüf var mı" arı videosu (v3 taslak) "bir bilene sor" âyetine bağlansın. Nahl'dan yalnız "yaylım yolları" kısmı geçsin. Arılar bilseler de bir bilene sordular; sen yapıyor musun?
 **Tek fikir:** yolu bilen arı bile bilene danışıyor; biz adres sormaya çekiniyoruz.
