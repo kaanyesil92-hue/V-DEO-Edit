@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v5 (25.12.2026; kullanıcı onayı bekliyor)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v5 (25.12.2026; ONAYLANDI; örnek kareler `ornek/v5` içinde, görüntü onayı bekleniyor)
 
 **İstek:** alâmet, ilim ve âlim aynı kökten gelir. Allah el-Alîm'dir, mutlak bilendir. Biz ancak O'nun gösterdiği alâmetleri okuyarak ilim edinir, âlim olabiliriz. İzleyici bu farkı anlasın.
 **Tek fikir:** biz alâmeti *okuyarak* biliriz; Allah alâmeti *yaratandır*.
@@ -10,7 +10,7 @@
 | 5,4–8,8 | Halkalar | Her halka *bir yıl.* | v4 sahnesi; "kurak" ve "bereketli" yalnız etiket olarak kalır, söylenmez. |
 | 8,8–15,6 | Bulut | Kara bulut bir *mesajdır:* yağmur geliyor. / *Mesajı okuyan* şemsiyesini alır. / *Okuyamayan* ıslanır. | v4 sahnesi. |
 | 15,6–20,2 | Anne | *“İyiyim”* dersin. / Annen *sesinden* anlar: / iyi *değilsin.* | v4 sahnesi. |
-| 20,2–26,0 | Kök (YENİ) | Hepsinin adı: *alâmet.* / *Alâmet, ilim, âlim:* üçü de *aynı kökten.* | Kamera kütükten toprağın altına iner. Tek kalın kök üç kola ayrılır; her kolun ucunda bir kelime sırayla belirir. |
+| 20,2–26,0 | Kök (YENİ) | Hepsinin adı: *alâmet.* / *Alâmet, ilim, âlim:* üçü de *aynı kökten.* | Kamera kütükten toprağın altına iner. Tek kalın kök üç kola ayrılır; her kolun ucunda bir kelime sırayla belirir; ortak l ve m harfleri altın renkte. Kelimeler köklerde yazdığı için altyazıda yalnız "Üçü de aynı kökten" görünür. Çizim: `blender/kok5.py`, yazı: `blender/kok_yazi.py`. |
 | 26,0–31,9 | Hekim | Hekim, kalpteki *alâmeti* okur: bu, *ilimdir.* / İlimde derinleşen, *âlim* olur. | v4 sahnesi (ses dalgası kalp atışına dönüşür). |
 | 31,9–35,3 | İnsanın sınırı | Ama âlim, ancak *gösterileni* bilir. | Dört görüntü kart olur, tek tek söner. |
 | 35,3–45,3 | Fark | Allah ise *el-Alîm'dir:* mutlak bilen. / Biz alâmeti *okuruz.* / O, alâmeti *yaratandır.* / Olmadan *önce* de bilir, / sen *söylemeden önce* de. | Boş toprak; filiz ancak "yaratandır"dan sonra çıkar. Işık, hâle, parlama yok. |
