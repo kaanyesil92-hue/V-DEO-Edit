@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v5 (25.12.2026; ONAYLANDI; görüntüler onaylandı; film: assets/video/enbiya-04-halka-v4.mp4, Cem sesli)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v5 (25.12.2026; ONAYLANDI; görüntüler onaylandı; FİLM ONAYLANDI: assets/video/enbiya-04-halka-v4.mp4, Cem sesli)
 
 **İstek:** alâmet, ilim ve âlim aynı kökten gelir. Allah el-Alîm'dir, mutlak bilendir. Biz ancak O'nun gösterdiği alâmetleri okuyarak ilim edinir, âlim olabiliriz. İzleyici bu farkı anlasın.
 **Tek fikir:** biz alâmeti *okuyarak* biliriz; Allah alâmeti *yaratandır*.
