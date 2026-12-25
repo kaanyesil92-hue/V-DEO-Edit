@@ -4,6 +4,17 @@ from mathutils import Vector, noise as mn
 PCT = int(os.environ.get('PCT', 40)); SPP = int(os.environ.get('SPP', 32)); rng = np.random.default_rng(11)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; C = sc.collection
 sc.render.engine = 'CYCLES'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False
+def _gpu():   # GPU=1: ekran kartı (OptiX, yoksa CUDA); bulunamazsa işlemciyle sürer
+    p = bpy.context.preferences.addons['cycles'].preferences
+    for tur in ('OPTIX', 'CUDA'):
+        try: p.compute_device_type = tur; p.get_devices()
+        except Exception: continue
+        d = [x for x in p.devices if x.type == tur]
+        if d:
+            for x in p.devices: x.use = x.type == tur
+            sc.cycles.device = 'GPU'; sc.cycles.denoiser = 'OPENIMAGEDENOISE'; sc.cycles.denoising_use_gpu = True; print('EKRAN KARTI:', tur, [x.name for x in d], flush=True); return
+    print('EKRAN KARTI BULUNAMADI, islemciyle ciziliyor', flush=True)
+if os.environ.get('GPU') == '1': _gpu()
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, PCT; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
 SIS = None   # (renk, başlangıç, bitiş): uzaklıkla puslanma
 def fbm(x, y, z=0., o=5): return mn.fractal(Vector((x, y, z)), .9, 2.1, o)
