@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" (arı) – SENARYO v2 (25.12.2026; ONAY BEKLİYOR, çizim yok)
+# Enbiyâ 7 · "Bir bilene sor" (arı) – SENARYO v2 (25.12.2026; ONAYLANDI; örnek kareler görüntü onayı bekliyor)
 
 **Tek fikir:** yolu bilen arı bile bilene danışıyor; biz adres sormaya çekiniyoruz.
 **v1'den fark:** kullanıcı puanlamadaki düzeltmelerin hepsini onayladı (soru, kovan, Nahl, düğüm, biz, Enbiyâ 7 geçişi, kapanış, tabelalar).
