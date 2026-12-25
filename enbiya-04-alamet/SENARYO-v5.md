@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v5 (25.12.2026; ONAYLANDI; görüntüler onaylandı; film: assets/video/enbiya-04-halka-v4.mp4, kılavuz sesli, Cem kaydı bekliyor)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v5 (25.12.2026; ONAYLANDI; görüntüler onaylandı; film: assets/video/enbiya-04-halka-v4.mp4, Cem sesli)
 
 **İstek:** alâmet, ilim ve âlim aynı kökten gelir. Allah el-Alîm'dir, mutlak bilendir. Biz ancak O'nun gösterdiği alâmetleri okuyarak ilim edinir, âlim olabiliriz. İzleyici bu farkı anlasın.
 **Tek fikir:** biz alâmeti *okuyarak* biliriz; Allah alâmeti *yaratandır*.
@@ -20,7 +20,7 @@
 
 **v4'ten çıkanlar:** "Dar halka / Geniş halka" sözleri (etiketi kaldı), "sahibinin bile bilmediğini duyar", "Hepsi haber verdi", "Bazen onu da yanlış okuruz".
 **Canlandırmada çıkan:** "Olmadan önce de bilir, sen söylemeden önce de." 60 saniyeye sığmadı, yazılar okunamadan geçiyordu; anlamını kapanıştaki "senin içinden geçeni de" taşıyor.
-**Süre ölçümü:** kılavuz sesle 39,1 sn konuşma. Süreler taslaktır, Cem'in sesine göre ayarlanır.
+**Süre ölçümü:** Cem'in kaydı %6 hızlandırılmış hâliyle 40,5 sn konuşma, film 60 sn. Süreler taslaktır, Cem'in sesine göre ayarlanır.
 **Kaynak:** TDV İslâm Ansiklopedisi "Alîm" maddesi: isim Allah'ın mutlak ve sınırsız bilgisini anlatır, insanın bilgisinin kaynağı da O'dur. Vikisözlük: alâmet, ilim, âlim ve alîm aynı kökün türevleri. (Sayfalar arama özetinden okundu, asılları bu ortamdan açılmadı.)
 **Kurallar:** Arapça harf ve tilavet yok; "el-Alîm" kullanıcının isteğiyle Türk harfleriyle bir kez geçer. "el-Alîm" kök çiziminde yer almaz: Allah'ın ismi yaratılmış kelimelerle aynı ağaca konmaz. Kökler kalın çizilir (ince kıvrım yazıya benzer). Tek göz ya da onu andıran şekil yok; figür kuralları v4 ile aynı.
 **Sıra:** senaryo onayı → Kök sahnesinin örnek karesi → görüntü onayı → animasyon → Cem kaydı (metin değişti; eski metin kaydedilmeyecek).
