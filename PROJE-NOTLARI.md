@@ -128,7 +128,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
 ### Enbiyâ 2-3 – Öğüt (labirent) – v4, CEM SESLİ (assets/video/enbiya-02-ogut-labirent-v4.mp4, 60 sn)
-- v4 (25.12.2026): Cem kaydı tek çağrı (540 kredi) → `audio/vo/vo_all.mp3`; `audio/bol.py` → `vo/kes.json` (kelime zamanları) → `plan.py` → `araclar/film.sh` (KAZANC=4). Baloncuk çakışması ve göze benzeyen şekiller düzeltildi. Senaryo: `SENARYO-v4.md`.
+- v4 (25.12.2026): Cem kaydı tek çağrı (540 kredi) → `audio/vo/vo_all.mp3`; `audio/bol.py` → `vo/kes.json` (kelime zamanları) → `plan.py` → `araclar/film.sh` (KAZANC=5). Baloncuk çakışması ve göze benzeyen şekiller düzeltildi. Senaryo: `SENARYO-v4.md`.
 - v3: sağ/sol el ayrımı tamamen çıkarıldı (bir anlam yüklenmiş gibi duruyordu): öğüt "Girişteki duvara elini koy… ve hiç kaldırma." (hangi duvar sorusu için "girişteki");
   sınav "Hatırla…" + boşluklu öğüt kartı + "Öğüdün asıl kısmı neydi?".
 - v2: Arapça yazı ve tilavet çıkarıldı (kullanıcı kuralı); âyet sahnesi yalnızca Diyanet meali + vurgu (14,5 sn). v1 (tilavetli, 70 sn) eski hâli.

@@ -8,6 +8,9 @@ import score from './score.json';
 export type Cam = {x: number; y: number; z: number};
 export const toScreen = (cam: Cam, x: number, y: number) => [(x - cam.x) * cam.z + W / 2, (y - cam.y) * cam.z + H / 2];
 
+/** kamera boyalı alanın dışına çıkmaz (kenar çizgisi görünmesin) */
+const sinirla = ({x, y, z}: Cam): Cam => ({z, x: Math.max(8 - OX + W / 2 / z, Math.min(W + OX - 8 - W / 2 / z, x)), y: Math.max(8 - OY + H / 2 / z, Math.min(H + OY - 8 - H / 2 / z, y))});
+
 const LayerImg: React.FC<{name: string}> = ({name}) => (
 	<Img src={staticFile(`layers/${name}.png`)} style={{position: 'absolute', left: -OX, top: -OY, width: W + 2 * OX, height: H + 2 * OY}} />
 );
@@ -279,7 +282,7 @@ const camMaze = (t: number, w: number): Cam => {
 export const Maze: React.FC<{t: number}> = ({t: film}) => {
 	const w = lin(film, score.warp);
 	const t = lin(film, score.anim); // sahnenin iç saati (kamera ve geçişler)
-	const cam = camMaze(t, w);
+	const cam = sinirla(camMaze(t, w));
 	const hp = Math.min(ip(t, [3.25, 3.7], [0, 1]), ip(t, [5.7, 6.1], [1, 0]));
 	const slow = Math.min(ip(t, [14.9, 15.2], [0, 1]), ip(t, [17.8, 18.1], [1, 0]));
 	return (
@@ -321,7 +324,7 @@ const RH = maze.rh as number[][];
 const RH_D = RH.map((p) => p.join(',')).join(' ');
 const RH_LEN = RH.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - RH[i - 1][0], p[1] - RH[i - 1][1]) : 0), 0);
 export const Kopru: React.FC<{t: number}> = ({t}) => {
-	const cam = {x: 540, y: kf(t, [[0, 1080], [3.95, 1040]]), z: kf(t, [[0, 0.98], [3.95, 1.0]])};
+	const cam = sinirla({x: 540, y: 1036, z: kf(t, [[0, 1.0], [3.95, 1.03]])});
 	const p = ip(t, [0.2, 2.9], [0, 1], Easing.inOut(Easing.quad));
 	return (
 		<>
