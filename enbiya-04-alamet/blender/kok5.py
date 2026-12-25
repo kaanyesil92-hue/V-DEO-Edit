@@ -1,4 +1,4 @@
-"""Kök sahnesi (v5): filmdeki kütüğün önünden toprağın kesiti; tek kök üç kola ayrılır. python kok5.py x TEX CIKTI.jpg (PCT, SPP)"""
+"""Kök sahnesi (v5): filmdeki kütüğün önünden toprağın kesiti; tek kök üç kola ayrılır. python kok5.py x TEX CIKTI.jpg (PCT, SPP; UZ = üstte ek piksel; MASKE=1 kök maskesi)"""
 import sys, os
 _h = os.path.dirname(os.path.abspath(__file__)); _k = open(os.path.join(_h, 'kutuk4.py')).read(); _son = sys.argv[-1]; sys.argv[-1] = os.path.dirname(_son) or '.'
 exec(_k[:_k.index("# kütüğün üstünü örten yapraklar")]); KY = -1.16; W = 3.6
@@ -58,6 +58,12 @@ kok = mesh2('kok', vv, ff, km); q = kok.modifiers.new('r', 'REMESH'); q.mode = '
 tx = bpy.data.textures.new('t', 'CLOUDS'); tx.noise_scale = .07; tx.noise_depth = 4; q = kok.modifiers.new('d', 'DISPLACE'); q.texture = tx; q.strength = .035; q.mid_level = .5
 # kamera karşıdan, düz; üstte orman görünür
 fb = fon.data.materials[0].node_tree.nodes['Principled BSDF']; fb.inputs['Emission Color'].default_value = (.42, .30, .15, 1); fb.inputs['Emission Strength'].default_value = 1.1
-k, g, r = KAM, GUN, REN; k.data.lens = 85; d = W * 85 / 36; Z0 = .55; k.location = (0, KY - d, Z0); k.rotation_euler = (math.pi / 2, 0, 0); ust = G + 560 / 300; mer = ust - 960 / 300; k.data.shift_y = (mer - Z0) / W; k.data.dof.focus_distance = d - .05; k.data.dof.aperture_fstop = 1.0
+k, g, r = KAM, GUN, REN; k.data.lens = 85; d = W * 85 / 36; Z0 = .55; k.location = (0, KY - d, Z0); k.rotation_euler = (math.pi / 2, 0, 0); ust = G + 560 / 300; UZ = int(os.environ.get('UZ', 0)); r.resolution_y = 1920 + UZ; mer = ust + UZ / 300 - (960 + UZ / 2) / 300; k.data.shift_y = (mer - Z0) / W; k.data.dof.focus_distance = d - .05; k.data.dof.aperture_fstop = 1.0
 az, el = math.radians(212), math.radians(40); g.rotation_euler = (-Vector((math.cos(az) * math.cos(el), math.sin(az) * math.cos(el), math.sin(el)))).to_track_quat('-Z', 'Y').to_euler(); g.data.energy = 8.0; g.data.angle = .04
+if os.environ.get('MASKE'):   # yalnız kök beyaz: Remotion'da kolları sırayla aydınlatmak için
+    sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'; sc.cycles.use_denoising = False; sc.cycles.max_bounces = 0; sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0
+    def dz(c_): m = bpy.data.materials.new('z'); m.use_nodes = True; n_ = m.node_tree.nodes; n_.clear(); e_ = n_.new('ShaderNodeEmission'); e_.inputs[0].default_value = (c_, c_, c_, 1); o_ = n_.new('ShaderNodeOutputMaterial'); m.node_tree.links.new(e_.outputs[0], o_.inputs[0]); return m
+    ak, si = dz(1), dz(0)
+    for o in C.objects:
+        if o.type == 'MESH': o.data.materials.clear(); o.data.materials.append(ak if o == kok else si)
 r.filepath = _son; bpy.ops.render.render(write_still=True); print('BITTI')

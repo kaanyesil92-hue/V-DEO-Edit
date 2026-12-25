@@ -277,3 +277,40 @@ export const Cizgi: React.FC<{d: string; o?: number; w?: number}> = ({d, o = 1, 
 		</svg>
 	) : null;
 export {C, ip};
+
+/* ---------- kök: kütükten toprağın altına inen kesit; kollar sırayla aydınlanır (tuval 1080x2560, zemin çizgisi y=1200) ---------- */
+export const KOKH = 2560;
+const KP = (P: number[][]) => P.map(([x, z], i) => `${i ? 'L' : 'M'}${540 + 300 * x} ${1200 + 300 * (-0.93 - z)}`).join('');
+const GOVDE = KP([[0, -0.8], [0, -1.2], [0.02, -1.75]]);
+const KOLLAR = [
+	KP([[0.0, -1.55], [-0.1, -1.72], [-0.36, -1.9], [-0.66, -1.98], [-0.92, -2.16], [-1.1, -2.42], [-1.26, -2.66]]),
+	KP([[0.0, -1.55], [0.05, -1.8], [-0.03, -2.12], [0.06, -2.42], [0.0, -2.68], [0.05, -2.92], [0.01, -3.14]]),
+	KP([[0.0, -1.55], [0.14, -1.66], [0.4, -1.78], [0.7, -1.96], [0.9, -2.22], [1.12, -2.44], [1.24, -2.74]]),
+];
+export const KELIME = [['alâmet', 228, 1118], ['ilim', 545, 1284], ['âlim', 872, 1118]] as [string, number, number][];
+/** cy: kameranın indiği piksel (0–640), govde ve kol[i]: 0–1 aydınlanma, kel[i]: 0–1 kelime */
+export const Kok: React.FC<{cy: number; z: number; govde: number; kol: number[]; kel: number[]; ka: number}> = ({ka, cy, z, govde, kol, kel}) => (
+	<Kat s={{background: '#0a0705', overflow: 'hidden'}}>
+		<div style={{position: 'absolute', left: 0, top: 0, width: W, height: KOKH, transformOrigin: `540px ${cy + 1000}px`, transform: `translateY(${-cy}px) scale(${z})`}}>
+			<R src="kok.jpg" h={KOKH} s={{filter: 'brightness(0.9) saturate(0.95)'}} />
+			<svg width={W} height={KOKH} style={{position: 'absolute', inset: 0}}>
+				<defs>
+					<mask id="kolm" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={KOKH}>
+						<g style={{filter: 'blur(14px)'}} fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round">
+							{govde > 0.001 ? <path d={GOVDE} pathLength={1} strokeWidth={430} strokeDasharray={`${govde} 2`} strokeLinecap="butt" /> : null}
+							{KOLLAR.map((d, i) => (kol[i] > 0.001 ? <path key={i} d={d} pathLength={1} strokeWidth={150} strokeDasharray={`${kol[i]} 2`} /> : null))}
+						</g>
+					</mask>
+				</defs>
+				<g mask="url(#kolm)"><image href={staticFile('v4/kokisik.webp')} width={W} height={KOKH} style={{filter: 'brightness(1.24) saturate(1.08)'}} /></g>
+			</svg>
+			{/* toprağın altı, kamera inene kadar karanlık */}
+			<div style={{position: 'absolute', left: -40, right: -40, top: 1170, height: 1500, opacity: 1 - ka, background: 'linear-gradient(transparent, rgba(9,6,4,0.80) 7%, rgba(9,6,4,0.90) 30%)'}} />
+			{KELIME.map(([w, x, y], i) => (
+				<div key={w} style={{position: 'absolute', left: x - 300, width: 600, top: 640 + y - 92, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 80, lineHeight: 1.2, opacity: Math.min(1, kel[i] * 1.6), transform: `translateY(${-26 * (1 - kel[i])}px)`, color: '#FAF4E4', textShadow: '0 3px 20px rgba(8,5,3,0.95), 0 0 8px rgba(8,5,3,0.8)'}}>
+					{[...w].map((c, k) => <span key={k} style={{color: 'lm'.includes(c) ? '#FFC65C' : undefined}}>{c}</span>)}
+				</div>
+			))}
+		</div>
+	</Kat>
+);

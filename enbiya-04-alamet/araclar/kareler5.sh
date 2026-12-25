@@ -1,5 +1,5 @@
 #!/bin/bash
-# kareler4.sh CIKTI.png ÖLÇEK sn sn sn ... : verilen saniyelerden denetim levhası
+# kareler5.sh CIKTI.png ÖLÇEK sn sn sn ... : verilen saniyelerden denetim levhası
 O=$(realpath -m "$1"); K=$2; shift 2; cd "$(dirname "$0")/.."; D=$(mktemp -d)
 [ -n "$PAKET" ] || PAKET=out/paket4; [ -d "$PAKET" ] && [ -z "$YENI" ] || npx remotion bundle src/index.ts --out-dir=$PAKET --log=error
 F=$(python3 -c "import sys;print(' '.join(str(round(float(a)*30)) for a in sys.argv[1:]))" "$@"); printf '%s\n' $F | xargs -P 2 -I{} npx remotion still $PAKET Alamet $D/{}.png --frame={} --scale=$K --log=error

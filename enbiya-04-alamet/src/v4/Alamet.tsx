@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Easing, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig, Img} from 'remotion';
 import {C, FONT, H, Kinetic, SERIF, W, ip, kf} from '../lib';
-import {Anne, Cizgi, Hekim, Kamera, Kat, L, R, SC, Sokak, Toz, lin1, nabizYol, oq, pad} from './parca';
+import {Anne, Cizgi, Hekim, Kamera, Kok, Kat, L, R, SC, Sokak, Toz, lin1, nabizYol, oq, pad} from './parca';
 import S from './score.json';
 
 const orta = (a: number[], f: number) => a[0] + (a[1] - a[0]) * f;
@@ -51,9 +51,9 @@ const Halkalar: React.FC<{T: number}> = ({T}) => {
 	const [b, e] = SC.halka;
 	const ac = ip(T, [b, b + 0.45], [0, 1]);
 	const son = ip(T, [e - 0.35, e], [0, 1]);
-	const [, h1, h2] = L.halka;
-	const kurak = ip(T, [h1[0] + 0.1, h1[0] + 0.45], [0, 1]);
-	const bol = ip(T, [h2[0] + 0.15, h2[0] + 0.5], [0, 1]);
+	const [e0, e1] = S.etiket; // kurak ve bereketli söylenmez, yalnız etiketi görünür
+	const kurak = ip(T, [e0, e0 + 0.35], [0, 1]);
+	const bol = ip(T, [e1, e1 + 0.35], [0, 1]);
 	const E = yilE(k);
 	const tam = Math.floor(k + 1e-6);
 	const vur = Math.exp(-((k - tam) * 5));
@@ -142,62 +142,82 @@ const anneP = (T: number) => ({
 /* ================= 5. hekim ================= */
 const HEK = SC.hekim;
 const hekimK = (T: number) => ip(T, [HEK[0], HEK[1] + 0.5], [0, 1], lin1);
-/** telefondaki sönen dalga çizgiye uzar, göğsün önünde kalp atışına dönüşür */
+/** kökteki "ilim" kelimesinin hizasından bir çizgi uzar, göğsün önünde kalp atışına dönüşür */
 const DalgaNabiz: React.FC<{T: number}> = ({T}) => {
 	const t0 = HEK[0] - 0.55;
 	const u = ip(T, [t0, t0 + 0.65], [0, 1]);
 	const o = ip(T, [t0, t0 + 0.25], [0, 1]) * ip(T, [HEK[1] - 0.05, HEK[1] + 0.25], [1, 0]);
-	const y = ip(T, [t0 + 0.35, t0 + 1.05], [470, 1165]);
+	const y = ip(T, [t0 + 0.35, t0 + 1.05], [1330, 1165]);
 	const x0 = 540 - 600 * u;
 	return <Cizgi d={nabizYol(T, x0, 540 + 560 * u, y, ip(T, [HEK[0] + 0.3, HEK[0] + 0.5], [0, 1]))} o={o} />;
 };
 
-/* ================= 6-7. dört alâmet, sonra tek tek söner ================= */
-const ALM = SC.alamet, SIN = SC.sinir;
-const [m0, m1, m2] = L.alamet;
-const [s0, s1] = L.sinir;
-const KW = 432, KH = 490;
-const YER = [[286, 330], [794, 330], [286, 868], [794, 868]];
-const GEL = [m0[0] + 0.05, orta(m0, 0.27), orta(m0, 0.52), ALM[0]];
-const SON = [orta(s0, 0.72), s1[1] + 0.35, orta(s1, 0.12), s0[1] + 0.12]; // sönme sırası: ağaç, kalp, ses; en son (yanlış okunan) bulut
-const Kart: React.FC<{T: number; i: number; children: React.ReactNode; ofs: [number, number]; z: number}> = ({T, i, children, ofs, z}) => {
-	const kalp = i === 3;
-	const g = ip(T, [GEL[i], GEL[i] + 0.6], [0, 1], kalp ? Easing.inOut(Easing.cubic) : Easing.out(Easing.quad));
-	if (T < GEL[i]) return null;
-	const [cx, cy] = YER[i];
-	const sn = ip(T, [SON[i], SON[i] + 0.32], [1, 0]);
-	const yan = Math.exp(-(((T - (m1[0] + 0.1 + i * 0.17)) / 0.3) ** 2)) + ip(T, [m2[0] + 0.55, m2[0] + 0.95], [0, 0.55]);
-	// kalp kartı: tam ekrandan küçülerek yerine oturur; ötekiler masaya konur
-	const w = kalp ? W + (KW - W) * g : KW, h = kalp ? H + (KH - H) * g : KH;
-	const x = kalp ? 540 + (cx - 540) * g : cx, y = kalp ? 960 + (cy - 960) * g : cy;
-	const sc = kalp ? 1 : 1 + 0.3 * (1 - g);
-	const ic = kalp ? 1 + (z - 1) * g : z;
-	const ox = kalp ? 540 + (ofs[0] - 540) * g : ofs[0], oy = kalp ? 960 + (ofs[1] - 960) * g : ofs[1];
-	const bul = i === 1 ? ip(T, [s1[0], orta(s1, 0.7)], [0, 1]) : 0; // yanlış okuma: görüntü bulanır
-	const don = [-2.2, 1.6, 1.8, -1.5][i] * (kalp ? g : 1) + (kalp ? 0 : (1 - g) * [-14, 12, -12, 0][i]);
+/* ================= kart: görüntü masaya konur ya da tam ekrandan küçülerek yerine oturur ================= */
+type KartP = {T: number; gel: number; sn?: number; yer: number[]; en?: number; boy?: number; ofs: number[]; z: number; don: number; yon?: number[]; tam?: boolean; yan?: number; children: React.ReactNode};
+const Kart: React.FC<KartP> = ({T, gel, sn = 1, yer, en = 432, boy = 490, ofs, z, don, yon: gy = [0, 0], tam = false, yan = 0, children}) => {
+	if (T < gel || sn <= 0.002) return null;
+	const g = ip(T, [gel, gel + 0.6], [0, 1], tam ? Easing.inOut(Easing.cubic) : Easing.out(Easing.quad));
+	const [cx, cy] = yer;
+	const w = tam ? W + (en - W) * g : en, h = tam ? H + (boy - H) * g : boy;
+	const x = tam ? 540 + (cx - 540) * g : cx, y = tam ? 960 + (cy - 960) * g : cy;
+	const ic = tam ? 1 + (z - 1) * g : z;
+	const ox = tam ? 540 + (ofs[0] - 540) * g : ofs[0], oy = tam ? 960 + (ofs[1] - 960) * g : ofs[1];
+	const d = don * (tam ? g : 1) + (tam ? 0 : (1 - g) * Math.sign(don) * 11);
 	return (
-		<div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 34 * (kalp ? g : 1), overflow: 'hidden', opacity: (kalp ? 1 : ip(T, [GEL[i], GEL[i] + 0.16], [0, 1])) * sn, transform: `translate(${kalp ? 0 : [-620, 620, -620][i] * (1 - g)}px, ${kalp ? 0 : -60 * (1 - g)}px) rotate(${don}deg) scale(${sc * (1 - 0.06 * (1 - sn))})`, boxShadow: `0 ${16 + 60 * (1 - g)}px ${36 + 50 * (1 - g)}px rgba(0,0,0,0.7), 0 0 0 ${kalp ? 4 * g : 4}px rgba(255,205,115,${0.35 + 0.6 * Math.min(1, yan)}), 0 0 ${50 * Math.min(1, yan)}px rgba(255,180,80,${0.55 * Math.min(1, yan)})`}}>
-			<div style={{position: 'absolute', left: w / 2 - ox, top: h / 2 - oy, width: W, height: H, transformOrigin: `${ox}px ${oy}px`, transform: `scale(${ic})`, filter: `brightness(${1 + 0.15 * Math.min(1, yan)}) blur(${22 * bul}px) saturate(${1 - 0.5 * bul})`}}>{children}</div>
+		<div style={{position: 'absolute', left: x - w / 2, top: y - h / 2, width: w, height: h, borderRadius: 34 * (tam ? g : 1), overflow: 'hidden', opacity: (tam ? 1 : ip(T, [gel, gel + 0.16], [0, 1])) * sn, transform: `translate(${gy[0] * (1 - g)}px, ${gy[1] * (1 - g)}px) rotate(${d}deg) scale(${(tam ? 1 : 1 + 0.3 * (1 - g)) * (1 - 0.06 * (1 - sn))})`, boxShadow: `0 ${16 + 60 * (1 - g)}px ${36 + 50 * (1 - g)}px rgba(0,0,0,0.7), 0 0 0 ${tam ? 4 * g : 4}px rgba(255,205,115,${0.4 + 0.55 * yan}), 0 0 ${50 * yan}px rgba(255,180,80,${0.55 * yan})`}}>
+			<div style={{position: 'absolute', left: w / 2 - ox, top: h / 2 - oy, width: W, height: H, transformOrigin: `${ox}px ${oy}px`, transform: `scale(${ic})`, filter: `brightness(${1 + 0.15 * yan})`}}>{children}</div>
 		</div>
 	);
 };
-const Dort: React.FC<{T: number}> = ({T}) => (
-	<Kat s={{background: '#070504'}}>
-		<R src="ahsap.jpg" o={ip(T, [ALM[0], ALM[0] + 0.4], [0, 1]) * ip(T, [s0[1], SON[1] + 0.3], [1, 0.0])} s={{filter: 'brightness(0.26) saturate(1.1)', transform: `scale(${ip(T, [ALM[0], SIN[1]], [1.12, 1.02], lin1)})`}} />
-		<Kat s={{background: 'radial-gradient(ellipse at 50% 34%, transparent 30%, rgba(4,3,2,0.85) 100%)'}} />
-		<Kart T={T} i={3} ofs={[600, 770]} z={0.52}><Hekim T={T} k={hekimK(T)} /></Kart>
-		<Kart T={T} i={0} ofs={[770, 800]} z={0.74}><Kamera u={0.5} /></Kart>
-		<Kart T={T} i={1} ofs={[540, 760]} z={0.44}><Sokak {...sokakP(BULUT[1] - 0.6)} T={T} cy={800} /></Kart>
-		<Kart T={T} i={2} ofs={[535, 545]} z={0.50}><Anne {...anneP(ANNE[1] - 0.2)} T={T} /></Kart>
-	</Kat>
-);
+const AgacK = <Kamera u={0.5} />;
+const SokakK: React.FC<{T: number}> = ({T}) => <Sokak {...sokakP(BULUT[1] - 0.6)} T={T} cy={800} />;
+
+/* ================= 5. kök: üç alâmet yan yana, kamera kütüğün altına iner, tek kök üç kola ayrılır ================= */
+const KOKS = SC.kok;
+const [g0, g1] = L.kok;
+const KL = S.kelime as number[];
+const KokS: React.FC<{T: number}> = ({T}) => {
+	const in0 = g0[1] + 0.5, in1 = g1[0] + 0.1;
+	const cy = 90 + 550 * ip(T, [in0, in1], [0, 1], Easing.inOut(Easing.cubic));
+	const yan = Math.exp(-(((T - (g0[0] + (g0[1] - g0[0]) * 0.75)) / 0.45) ** 2));
+	const z = 1.03 + 0.05 * ip(T, [KOKS[0], KOKS[1] + 0.3], [0, 1], lin1);
+	const ust = {transform: `translateY(${-(cy - 90) * 1.7}px)`};
+	return (
+		<Kat>
+			<Kok ka={ip(T, [in0 + 0.1, in1], [0, 1])} cy={cy} z={z} govde={ip(T, [in0 + 0.25, g1[0] + 0.15], [0, 1], lin1)} kol={KL.map((k) => ip(T, [k - 0.2, k + 0.42], [0, 1], Easing.inOut(Easing.quad)))} kel={KL.map((k) => ip(T, [k + 0.05, k + 0.4], [0, 1], oq))} />
+			<Kat s={ust}>
+				<Kart T={T} gel={KOKS[0] + 0.12} yer={[196, 500]} en={308} boy={400} ofs={[770, 800]} z={0.6} don={-2.4} yon={[-520, -40]} yan={yan}>{AgacK}</Kart>
+				<Kart T={T} gel={KOKS[0] + 0.28} yer={[540, 470]} en={308} boy={400} ofs={[540, 760]} z={0.34} don={1.4} yon={[0, -560]} yan={yan}><SokakK T={T} /></Kart>
+				<Kart T={T} tam gel={KOKS[0]} yer={[884, 500]} en={308} boy={400} ofs={[535, 545]} z={0.4} don={2.2} yan={yan}><Anne {...anneP(ANNE[1] - 0.05)} T={T} /></Kart>
+			</Kat>
+		</Kat>
+	);
+};
+
+/* ================= 7. insanın sınırı: dört görüntü tek tek söner ================= */
+const SIN = SC.sinir;
+const [s0] = L.sinir;
+const SON = [orta(s0, 0.5), s0[1] + 0.02, orta(s0, 0.76), s0[1] + 0.34]; // ağaç, ses, bulut, en son kalp
+const Dort: React.FC<{T: number}> = ({T}) => {
+	const sn = (i: number) => ip(T, [SON[i], SON[i] + 0.32], [1, 0]);
+	return (
+		<Kat s={{background: '#070504'}}>
+			<R src="ahsap.jpg" o={ip(T, [SIN[0], SIN[0] + 0.4], [0, 1]) * ip(T, [s0[1], SON[3] + 0.3], [1, 0])} s={{filter: 'brightness(0.26) saturate(1.1)', transform: `scale(${ip(T, [SIN[0], SIN[1]], [1.12, 1.04], lin1)})`}} />
+			<Kat s={{background: 'radial-gradient(ellipse at 50% 34%, transparent 30%, rgba(4,3,2,0.85) 100%)'}} />
+			<Kart T={T} tam gel={SIN[0]} sn={sn(3)} yer={[794, 868]} ofs={[600, 770]} z={0.52} don={-1.5}><Hekim T={T} k={hekimK(T)} /></Kart>
+			<Kart T={T} gel={SIN[0] + 0.12} sn={sn(0)} yer={[286, 330]} ofs={[770, 800]} z={0.74} don={-2.2} yon={[-620, -60]}>{AgacK}</Kart>
+			<Kart T={T} gel={SIN[0] + 0.22} sn={sn(2)} yer={[794, 330]} ofs={[540, 760]} z={0.44} don={1.6} yon={[620, -60]}><SokakK T={T} /></Kart>
+			<Kart T={T} gel={SIN[0] + 0.32} sn={sn(1)} yer={[286, 868]} ofs={[535, 545]} z={0.5} don={1.8} yon={[-620, -60]}><Anne {...anneP(ANNE[1] - 0.2)} T={T} /></Kart>
+		</Kat>
+	);
+};
 
 /* ================= 8. asıl cümle: boş toprak ================= */
-const [, c1] = L.asil;
+const [c0, , c2] = L.asil;
 const ASIL = SC.asil;
-const FT = c1[1] + 0.05;
+const FT = orta(c2, 0.45); // filiz "yaratandır" denirken çıkar
 const Asil: React.FC<{T: number}> = ({T}) => {
-	const f = kf(T, [[FT, 0], [FT + 0.5, 9], [FT + 2.35, 44]], Easing.out(Easing.sin));
+	const f = kf(T, [[FT, 0], [FT + 0.45, 9], [Math.min(FT + 2.35, ASIL[1] + 0.1), 44]], Easing.out(Easing.sin));
 	const i = Math.min(43, Math.floor(f));
 	const y = (n: number, o: number) => (n > 0 ? <R src={`toprak/f${pad(n)}.jpg`} x={280} y={340} w={600} h={720} o={o} s={{WebkitMaskImage: 'radial-gradient(closest-side, #000 86%, transparent)', maskImage: 'radial-gradient(closest-side, #000 86%, transparent)'}} /> : null);
 	return (
@@ -287,22 +307,23 @@ const LogoS: React.FC<{T: number}> = ({T}) => {
 /* ================= yazılar ================= */
 const Yazilar: React.FC<{T: number}> = ({T}) => (
 	<>
-		{(S.yazi as {ad: string; satir: {s: string; t0: number; step: number}[]}[]).map((y) => {
-			const t1 = SC[y.ad][1] - (y.ad === 'sinir' ? 0.25 : 0.12);
+		<div style={{position: 'absolute', left: 0, right: 0, top: 1080, height: 840, opacity: ip(T, [c0[0] - 0.4, c0[0] + 0.05], [0, 1]) * ip(T, [ASIL[1] - 0.1, ASIL[1] + 0.2], [1, 0]), background: 'linear-gradient(transparent, rgba(6,8,12,0.58) 24%, rgba(6,8,12,0.66) 48%, rgba(6,8,12,0.42))'}} />
+		{(S.yazi as {ad: string; t1: number; satir: {s: string; t0: number; step: number}[]}[]).map((y) => {
+			const t1 = y.t1;
 			const ilk = y.ad === 'kanca';
 			const a = y.satir[0].t0;
 			if (T < a - 0.35 || T > t1 + 0.3) return null;
 			const o = ip(T, [t1, t1 + 0.25], [1, 0]);
 			const g = (ilk ? 1 : ip(T, [a - 0.3, a + 0.15], [0, 1])) * o;
 			const n = y.satir.length;
-			const kart = y.ad === 'alamet' || y.ad === 'sinir';
+			const kart = y.ad === 'sinir';
+			const cok = y.ad === 'asil' || y.ad === 'kok'; // çok sayfalı sahne: zemin gölgesi sayfa arasında sönmez
 			return (
-				<React.Fragment key={y.ad}>
-					<div style={{position: 'absolute', left: 0, right: 0, top: 1080, height: 840, opacity: kart ? 0 : g, background: 'linear-gradient(transparent, rgba(6,8,12,0.58) 24%, rgba(6,8,12,0.66) 48%, rgba(6,8,12,0.42))'}} />
+				<React.Fragment key={y.ad + a}>
+					<div style={{position: 'absolute', left: 0, right: 0, top: 1080, height: 840, opacity: kart || cok ? 0 : g, background: 'linear-gradient(transparent, rgba(6,8,12,0.58) 24%, rgba(6,8,12,0.66) 48%, rgba(6,8,12,0.42))'}} />
 					<div style={{position: 'absolute', left: 0, right: 0, top: (kart ? 1200 : 0) + (kart ? 0 : [0, 1352, 1300, 1262, 1228][n]), opacity: o}}>
 						{y.satir.map((l, j) => {
-							const buyuk = y.ad === 'alamet' && j === 2;
-							return <Kinetic key={j} t={ilk && j === 0 ? T + 1.2 : T} text={l.s} t0={l.t0} step={l.step} size={buyuk ? 78 : 57} style={{lineHeight: 1.44, whiteSpace: 'nowrap'}} />;
+							return <Kinetic key={j} t={ilk && j === 0 ? T + 1.2 : T} text={l.s} t0={l.t0} step={l.step} size={57} style={{lineHeight: 1.44, whiteSpace: 'nowrap'}} />;
 						})}
 					</div>
 				</React.Fragment>
@@ -325,14 +346,15 @@ const Film: React.FC<{T: number}> = ({T}) => {
 			{T < SC.halka[0] + 0.1 ? <Kanca T={T} /> : null}
 			{T >= SC.halka[0] - 0.05 && wp < 1 ? <Kat s={{opacity: gecis(SC.halka[0] - 0.05, 0.15), transform: `translateY(${H * wp}px)`, ...dik(hiz * 5)}}><Halkalar T={T} /></Kat> : null}
 			{wp > 0 && T < ANNE[0] + 0.2 ? <Kat s={{transform: `translateY(${-H * (1 - wp)}px)`, ...dik(wp < 1 ? hiz * 5 : 0)}}><Bulut T={T} /></Kat> : null}
-			{T > ANNE[0] - 0.12 && T < HEK[0] + 0.35 ? <Kat s={{opacity: gecis(ANNE[0] - 0.12, 0.3)}}><Anne {...anneP(T)} /></Kat> : null}
-			{T > HEK[0] - 0.2 && T < ALM[0] ? <Kat s={{opacity: gecis(HEK[0] - 0.2, 0.5)}}><Hekim T={T} k={hekimK(T)} /></Kat> : null}
-			{T >= ALM[0] && T < ASIL[0] ? <Dort T={T} /> : null}
+			{T > ANNE[0] - 0.12 && T < KOKS[0] ? <Kat s={{opacity: gecis(ANNE[0] - 0.12, 0.3)}}><Anne {...anneP(T)} /></Kat> : null}
+			{T >= KOKS[0] && T < HEK[0] + 0.35 ? <KokS T={T} /> : null}
+			{T > HEK[0] - 0.2 && T < SIN[0] ? <Kat s={{opacity: gecis(HEK[0] - 0.2, 0.5)}}><Hekim T={T} k={hekimK(T)} /></Kat> : null}
+			{T >= SIN[0] && T < ASIL[0] ? <Dort T={T} /> : null}
 			{T > HEK[0] - 0.6 && T < HEK[1] + 0.3 ? <DalgaNabiz T={T} /> : null}
 			{T >= ASIL[0] && T < SC.meal[0] + 0.5 ? <Asil T={T} /> : null}
 			{T > SC.meal[0] - 0.1 && T < SONB[0] + 0.5 ? <Kat s={{opacity: gecis(SC.meal[0] - 0.1, 0.45)}}><Meal T={T} /></Kat> : null}
 			{T > SONB[0] + 0.02 && T < LOGO[0] + 0.45 ? <Kat s={{opacity: gecis(SONB[0] + 0.02, 0.38)}}><Kapanis T={T} /></Kat> : null}
-			{T < SC.halka[1] - 0.2 || (T > SONB[0] && T < LOGO[0]) ? <Toz T={T} o={0.8} /> : null}
+			{T < SC.halka[1] - 0.2 || (T > SONB[0] && T < LOGO[0]) || (T > KOKS[0] + 0.6 && T < g0[1] + 0.6) ? <Toz T={T} o={0.8} /> : null}
 			{T > LOGO[0] - 0.05 ? <Kat s={{opacity: gecis(LOGO[0] - 0.05, 0.4)}}><LogoS T={T} /></Kat> : null}
 		</>
 	);

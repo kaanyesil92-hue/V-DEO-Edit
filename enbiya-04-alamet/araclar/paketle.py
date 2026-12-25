@@ -7,6 +7,7 @@ kutuk = [i for i in range(150) if 44 <= i <= 100 or i % 2 == 0 or i == 149]
 IS = [('kson', 'ksonb/c149.jpg', 'jpg'), ('kamb', 'kambb/c149.jpg', 'jpg')] + [(f'kutuk/c{i:03d}', f'kutuk/c{i:03d}.jpg', 'jpg') for i in kutuk]
 IS += [('sokak/gok', 'sokak/gok.png', 'jpg')] + [(f'sokak/{n}', f'sokak/{n}.png', 'webp') for n in ['zemin', 'adam1', 'islak'] + [f'atki{i:02d}' for i in range(20)] + [f'sem{i:02d}' for i in range(15)] + [f'gaz{i:02d}' for i in range(16)]]
 IS += [(f'anne/{n}', f'anne/{n}.png', 'webp') for n in ('arka', 'on')] + [('hekim/arka', 'hekim/arka.png', 'jpg')] + [(f'hekim/{n}', f'hekim/{n}.png', 'webp') for n in ('v0', 'v0.35', 'v0.7', 'v1')] + [(f'toprak/f{i:02d}', f'toprak/f{i:02d}.jpg', 'jpg') for i in range(45)]
+IS += [('kok', 'kok/kok.jpg', 'jpg')]
 def bul(p):
     for k in K:
         if os.path.exists(f'{k}/{p}'): return f'{k}/{p}', False
@@ -27,6 +28,8 @@ def yap(j):
     if s.endswith('.jpg') and t == 'jpg': shutil.copy(s, o); return
     im = Image.open(s); im.convert('RGB').save(o, quality=93) if t == 'jpg' else im.save(o, quality=91, method=4, exact=False)
 with ThreadPoolExecutor(3) as e: list(e.map(yap, IS))
+for k in K:   # kökün ışıklı katmanı: resim + maske = saydam webp
+    if os.path.exists(f'{k}/kok/maske.jpg'): im = Image.open(f'{k}/kok/kok.jpg').convert('RGB'); im.putalpha(Image.open(f'{k}/kok/maske.jpg').convert('L')); im.save(V + '/kokisik.webp', quality=91, method=4); break
 for k in K:
     if os.path.exists(f'{k}/anne/ekran.json'): shutil.copy(f'{k}/anne/ekran.json', V + '/../../src/v4/ekran.json'); break
 shutil.copy(V + '/../al/ahsap.jpg', V + '/ahsap.jpg'); print('eksik/yedek:', len(eksik), eksik[:6])

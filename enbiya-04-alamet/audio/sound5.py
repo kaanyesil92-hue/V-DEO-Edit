@@ -1,4 +1,4 @@
-"""Enbiyâ 4 · Alâmet v4 ses: davulsuz müzik + doğa efektleri + anlatım, score.json zamanlarından."""
+"""Enbiyâ 4 · Alâmet v5 ses: davulsuz müzik + doğa efektleri + anlatım, score.json zamanlarından."""
 import json, sys, numpy as np, wave, os
 from scipy.signal import butter, sosfilt, resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(os.path.join(HERE, '..', 'src', 'v4', 'score.json')))
@@ -70,14 +70,18 @@ for (t0, a), (t1, b) in zip(S['say'][:-1], S['say'][1:]):   # her tamamlanan yı
 b0, b1, b2 = L['bulut']; ry = b0[0] + (b0[1] - b0[0]) * .62; q(SC['bulut'][0] - .28, whoosh(), 1.0); q(SC['bulut'][0], ruzgar(3.2), .7); q(b0[0] + .5, gumbur(), .8); q(ry, yagmur(SC['bulut'][1] - ry + .5), .95); q(b1[0] + (b1[1] - b1[0]) * .42, ac_(), 1.0); q(b2[0] - .2, yaprak(), .7)
 for i in range(5): q(b2[0] + .5 + i * .27, damla(), .16)
 a0, a1, a2 = L['anne']; q(SC['anne'][0] - .1, yagmur(SC['anne'][1] - SC['anne'][0] + .4), .30); q(a0[0] + .24, bip(), 1.0)
-for t in S['atis']: q(t, kalp(), 1.0 if t < SC['hekim'][1] else (.30 if t < L['sinir'][1][0] else 0))
-m0, m1, m2 = L['alamet']; s0, s1 = L['sinir']
-q(SC['alamet'][0], whoosh(), .7)
-for t in (SC['alamet'][0] + .5, m0[0] + .5, m0[0] + (m0[1] - m0[0]) * .27 + .45, m0[0] + (m0[1] - m0[0]) * .52 + .45): q(t, kon(), 1.0)
-for i in range(4): q(m1[0] + .1 + i * .17, ting(), .35)
-q(m2[0] + (m2[1] - m2[0]) * .6, bell(), .8)
-for t in (s0[0] + (s0[1] - s0[0]) * .72, s0[1] + .12, s1[0] + (s1[1] - s1[0]) * .12, s1[1] + .35): q(t, pof(), .7)
-f0 = L['asil'][1][1] + .05; q(f0, yaprak(), .7); [q(f0 + .1 + i * .16, pluk(), .26) for i in range(6)]
+for t in S['atis']: q(t, kalp(), 1.0 if t < SC['hekim'][1] else (.30 if t < L['sinir'][0][1] else 0))
+g0, g1 = L['kok']; s0 = L['sinir'][0]; KB, SB = SC['kok'][0], SC['sinir'][0]
+def topr():   # kamera toprağa iner: yumuşak, alçak hışırtı
+    n = int(1.6 * SR); t = T(n); x = noise(n); return (lp(lp(x, .05), .2) * 2.2 + lp(x, .3) * .10 * (rng.random(n) > .5)) * np.sin(np.pi * t / 1.6) ** 1.5 * .8
+q(KB - .02, whoosh(), .7)
+for t in (KB + .5, KB + .62, KB + .78): q(t, kon(), .8)
+q(g0[0] + (g0[1] - g0[0]) * .7, bell(), .7); q(g0[1] + .4, topr(), 1.0)
+for i, t in enumerate(S['kelime']): q(t + .02, tok(), .55); _y[0] = 6 + 5 * i; q(t + .08, pluk(), .55)
+q(SB, whoosh(), .7)
+for t in (SB + .45, SB + .55, SB + .66, SB + .78): q(t, kon(), .9)
+for t in (s0[0] + (s0[1] - s0[0]) * .5, s0[0] + (s0[1] - s0[0]) * .76, s0[1] + .02, s0[1] + .34): q(t, pof(), .7)
+c2 = L['asil'][2]; f0 = c2[0] + (c2[1] - c2[0]) * .45; q(f0, yaprak(), .7); _y[0] = 6; [q(f0 + .1 + i * .16, pluk(), .26) for i in range(6)]
 n0 = L['son'][0]; q(n0[0], ruzgar(2.4), .6); [q(n0[0] + d, yaprak(), .8) for d in (.3, .8, 1.4)]; q(SC['logo'][0] + .5, ting(), .8); q(S['duration'] - .6, yaprak(), .6)
 
 # ---------- MÜZİK (davulsuz, yumuşak) ----------
@@ -110,8 +114,8 @@ for t0, m in ((.1, 81), (.8, 77), (1.5, 74), (2.4, 81), (4.0, 84)): pluck(t0, m,
 pad(A('bulut') - .4, Z('bulut'), [[50, 53, 57, 62], [46, 50, 53, 58], [48, 51, 55, 60]], sec=2.4, g=.11)
 pad(A('anne') - .4, Z('anne'), [[53, 57, 60, 65], [50, 53, 57, 62], [46, 53, 58, 62]], sec=1.8, g=.12); pluck(L['anne'][0][1], 77, .05, 1.0); pluck(L['anne'][1][1], 74, .05, 1.2); pluck(L['anne'][2][1], 69, .05, 1.4)
 pad(A('hekim') - .3, Z('hekim'), [[50, 57, 62], [46, 53, 58]], sec=2.4, g=.06)
-arp(A('alamet') + .1, L['alamet'][1][1], [62, 65, 69, 74, 77, 81], .27, .04); pad(A('alamet') - .2, L['sinir'][1][0] + .4, [[46, 53, 58, 62], [53, 60, 65, 69]], sec=2.4, g=.13); pluck(L['alamet'][2][1] - .3, 89, .06, 1.4)
-drone(L['sinir'][1][0], L['sinir'][1][1] + .1, 38, .05)
+arp(KB + .1, g0[1] + .4, [62, 65, 69, 74, 77, 81], .27, .035); pad(KB - .2, Z('kok') + .2, [[46, 53, 58, 62], [53, 60, 65, 69], [48, 55, 60, 64]], sec=2.4, g=.13); pluck(S['kelime'][2] + .5, 89, .05, 1.4)
+pad(SB - .2, s0[0] + (s0[1] - s0[0]) * .6, [[50, 57, 62]], sec=2.4, g=.09); drone(s0[0], s0[1] + .3, 38, .05)
 # kartlar bitince sessizlik; asıl cümle yalın başlar, filizle açılır
 pad(A('asil') + .3, f0 + .4, [[50, 57, 62], [48, 55, 60]], sec=2.2, g=.07)
 pad(f0 - .2, Z('asil') + .2, [[53, 60, 65, 69], [48, 55, 60, 67]], sec=1.6, g=.14); pluck(f0 + .5, 77, .05, 1.2); pluck(f0 + 1.1, 84, .05, 1.2)
@@ -125,9 +129,9 @@ for v in S['vo']:
     if w.getnchannels() == 2: x = x.reshape(-1, 2).mean(1)
     x = resample_poly(x, SR, r) if r != SR else x; x = sosfilt(hp, x); m = np.abs(x) > .02; x *= .13 / (np.sqrt(np.mean(x[m] ** 2)) + 1e-9); at(ses, v['t'], np.tanh(x * 1.3) / 1.3)
 z = lp(np.abs(ses), 1 / (.05 * SR)); kis = np.clip(lp((z > .006).astype(float), 1 / (.12 * SR)), 0, 1)
-tq = T(N); s0, s1_ = L['sinir'][1][1] + .1, A('asil') + .25; sus = np.clip(np.clip((s0 - tq) / .3, 0, 1) + np.clip((tq - s1_) / .4, 0, 1), 0, 1); bitis = np.clip((D - tq) / .12, 0, 1)
+tq = T(N); s0, s1_ = L['sinir'][0][1] + .3, A('asil') + .25; sus = np.clip(np.clip((s0 - tq) / .3, 0, 1) + np.clip((tq - s1_) / .4, 0, 1), 0, 1); bitis = np.clip((D - tq) / .12, 0, 1)
 MG, SG = .050 / np.sqrt(np.mean(mus ** 2)), .62; m = mus * MG * sus * (1 - .50 * kis); e = sfx * SG * (1 - .38 * kis); bed = (m + e) * bitis; mix = np.tanh((bed + ses) * 1.05) / 1.05; mix /= max(1., np.abs(mix).max() / .95); st = np.stack([mix, mix], 1)
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mix4.wav'); w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mix5.wav'); w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
 def db(x): return round(float(20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)), 1)
 print('sahne: müzik, efekt, anlatım (dB)')
 for k, (a, b) in SC.items(): c = slice(int(a * SR), int(b * SR)); print(f'{k:7}', db(m[c]), db(e[c]), db(ses[c]))
