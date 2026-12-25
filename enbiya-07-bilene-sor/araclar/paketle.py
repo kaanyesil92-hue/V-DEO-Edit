@@ -1,5 +1,5 @@
 """python3 araclar/paketle.py FILM_KLASORU : Blender karelerini public/film'e hazırlar (1080x1920 Lanczos + hafif keskinlik; arılar saydam webp, kanat kumlanması yumuşatılır).
-Eksik kareler en yakın kareyle doldurulur (önizleme). python3 araclar/paketle.py --video FILM : kareleri depoda saklanacak küçük mp4'lere yazar."""
+Eksik kareler en yakın kareyle doldurulur (önizleme). python3 araclar/paketle.py --video FILM : kareleri depoda saklanacak küçük dosyalara yazar (kareler/). --ac : kareler/ klasöründen public/film'i geri açar."""
 import sys, os, glob, re, shutil, subprocess
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image, ImageFilter
@@ -17,8 +17,16 @@ def ari(j):
 if __name__ == '__main__':
     if '--video' in sys.argv:
         os.makedirs(H + '/kareler', exist_ok=True)
-        for ad, ks in N.items(): open('/tmp/l.txt', 'w').write(''.join(f"file '{K}/{ad}/k{k:03d}.jpg'\nduration 0.0333333\n" for k in ks)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-f', 'concat', '-safe', '0', '-i', '/tmp/l.txt', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-r', '30', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', f'{H}/kareler/{ad}.mp4'], check=True)
-        sys.exit()
+        for ad, ks in N.items(): open('/tmp/l.txt', 'w').write(''.join(f"file '{K}/{ad}/k{k:03d}.jpg'\nduration 0.0333333\n" for k in ks)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-f', 'concat', '-safe', '0', '-i', '/tmp/l.txt', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-r', '30', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', f'{H}/kareler/{ad}.mp4'], check=True)
+        for h in ('kuru', 'mor', 'toz'): shutil.copytree(f'{O}/ari_{h}', f'{H}/kareler/ari_{h}', dirs_exist_ok=True)
+        shutil.copy(O + '/telefon.jpg', H + '/kareler/telefon.jpg'); sys.exit()
+    if '--ac' in sys.argv:   # depodaki kareler/ -> public/film
+        for ad, ks in N.items():
+            t = f'{O}/{ad}/_'; os.makedirs(t, exist_ok=True); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{H}/kareler/{ad}.mp4', '-fps_mode', 'passthrough', '-q:v', '2', t + '/%04d.png'], check=True); f = sorted(glob.glob(t + '/*.png')); assert len(f) == len(ks), (ad, len(f), len(ks))
+            for p, k in zip(f, ks): kare((p, f'{O}/{ad}/k{k:03d}.jpg'))
+            shutil.rmtree(t)
+        for h in ('kuru', 'mor', 'toz'): shutil.copytree(f'{H}/kareler/ari_{h}', f'{O}/ari_{h}', dirs_exist_ok=True)
+        shutil.copy(H + '/kareler/telefon.jpg', O + '/telefon.jpg'); sys.exit()
     I, B, eks = [], [], []
     for ad, ks in N.items():
         os.makedirs(f'{O}/{ad}', exist_ok=True); var = sorted(int(re.search(r'k(\d+)', p)[1]) for p in glob.glob(f'{K}/{ad}/k*.jpg'))

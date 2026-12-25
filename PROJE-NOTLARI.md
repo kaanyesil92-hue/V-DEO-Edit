@@ -78,12 +78,19 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 ### KURAL (kullanıcı): HİÇBİR ÇİZİMDE TEK GÖZ OLMASIN
 - Göz yakın planı, tek göz simgesi ve göze benzeyen şekil (badem damarlı budak, koyu merkezli halka) çizilmez; karelerde ayrıca kontrol et.
 
-### Enbiyâ 7 – "Bir bilene sor" (arı) – SENARYO v2 ONAYLI, ÖRNEK KARELER ONAY BEKLİYOR (enbiya-07-bilene-sor/)
+### Enbiyâ 7 – "Bir bilene sor" (arı) – v1 VİDEO: assets/video/enbiya-07-bir-bilene-sor-v1.mp4 (60 sn, Cem sesli; kullanıcının izlemesi bekleniyor)
 - Fikir: yolu bilen arı bile bilene danışıyor; biz adres sormaya çekiniyoruz. Eski "Tesadüf var mı" arı videosu bu âyete bağlandı.
 - Kullanıcı isteğiyle tek istisna: Nahl 69'dan yalnız "(yaylım) yollarına gir" kısmı geçer. Ana âyet Enbiyâ 7, tek meal kartı.
 - Tarz: Halka'nın 3B dünyası, daha ayrıntılı (tüylü arı, lavanta tarlası, petek, kasaba sokağı). Çizim: `blender/ari.py` (model), `tarla.py kuru|mor`, `kovan.py`, `sokak.py`; yazı: `araclar/ornek.cjs`.
 - Göz kuralı: arıya tam arkadan bakılmaz (karın halkaları iç içe halka olur), sırtı görünür. Arının gözü ayrı çizilmez; tekerler ve farlar yuvarlak görünmez.
-- Sıra: görüntü onayı → animasyon → Cem kaydı (tek sefer).
+- 25.12.2026: görüntü onayı ("Onayla ve canlandır"). Cem kaydı tek çağrıda alındı (820 kredi) → `audio/vo/vo_all.mp3` + `kelime.json`; YENİDEN KAYIT ALMA. `audio/bol.py` 22 parçaya böler, %5 hızlandırır.
+- Kod: `plan.py` (zamanlar sesten, `src/score.json`), `src/BileneSor.tsx`, `audio/sound.py`, `araclar/film.sh CIKTI.mp4`, `araclar/kareler.sh` (denetim levhası).
+- 3B kareler: `blender/ari_kat.py`, `kovan_film.py`, `tarla.py`, `sokak_film.py`, `telefon.py` (hepsi başında kullanım satırı; 520+ kare, 4 çekirdekte ~3,5 saat). Kareler depoda `enbiya-07-bilene-sor/kareler/` içinde; `python3 araclar/paketle.py --ac` ile `public/film` geri açılır, yeniden çizmek gerekmez.
+- Bekleyen fikir (kullanıcı 26.12.2026: "film bitsin sonra bakalım"): kovan sahnesini şaşırtıcı bir bilgiyle parlatmak. Öneri: uzaklık çubuğuna "1 saniye ≈ 1 kilometre" (önce kaynaktan doğrula). Yalnız ekran yazısı, yeni ses yok.
+
+### Kullanıcının ekran kartı (sonraki videolardan itibaren)
+- Kullanıcının Windows dizüstü bilgisayarında RTX 3060 (6 GB) var; Blender (bpy 5.2.6) orada kurulu ve kartı tanıyor. Orada masaüstü Claude oturumu açılarak kullanılır; buluttan o oturuma mesaj gönderilemiyor, yalnız okunabiliyor.
+- `enbiya-04-alamet/blender/ortak.py`: `GPU=1` ekran kartını seçer. Ölçülen: mor tarla, PCT=100 SPP=48, ilk kare 75 sn. Başlamadan 3-4 kare çizdirip gerçek hızı ölç.
 
 ### Enbiyâ 4 – "Halka" (alâmet) – ÇİZİLDİ: assets/video/enbiya-04-halka-v1.mp4 (60 sn, −13,7 LUFS, anlatım sesi yok). Daire içinde daire, ortada parlak daire ve merkezden açılan geçiş kullanma: göze benziyor
 - Kullanıcının 76 sn'lik "alâmet" videosunun görsel/animasyon revizesi (kaynakta konuşma yok, yalnız müzik). Senaryo: `enbiya-04-alamet/SENARYO-v1.md`.

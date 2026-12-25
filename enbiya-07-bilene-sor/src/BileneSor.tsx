@@ -347,7 +347,7 @@ export const BileneSor: React.FC = () => {
 			{T > KB - 0.16 && T < TC ? <Kat s={{opacity: a(KB - 0.16, 0.42)}}><Kovan T={T} /></Kat> : null}
 			{T >= TC && T < NB + 0.3 ? <Bulur T={T} /> : null}
 			{T > NB - 0.12 && T < DB + 0.3 ? <Kat s={{opacity: a(NB - 0.12)}}><Nahl T={T} /></Kat> : null}
-			{T > DB - 0.12 && T < BB + 0.2 ? <Kat s={{opacity: a(DB - 0.12), transform: `translate(${-50 * a(BB - 0.4, 0.5)}px, ${105 * a(BB - 0.4, 0.5)}px)`}}><Dugum T={T} /></Kat> : null}
+			{T > DB - 0.12 && T < BB + 0.2 ? <Kat s={{opacity: a(DB - 0.12), transformOrigin: '540px 645px', transform: `translate(${-50 * a(BB - 0.4, 0.5)}px, ${105 * a(BB - 0.4, 0.5)}px) scale(${1 + 0.2 * a(BB - 0.42, 0.44)})`}}><Dugum T={T} /></Kat> : null}
 			{T > T0 && T < LG + 0.4 && !(T > MB + 0.5 && T < KP - 0.4) ? <Kat s={{opacity: a(T0, 0.36)}}><Sokak T={T} /></Kat> : null}
 			{T > MB - 0.12 && T < KP + 0.2 ? <Kat s={{opacity: a(MB - 0.12, 0.45) * (1 - a(KP - 0.28, 0.42))}}><Meal T={T} /></Kat> : null}
 			{T < NB || (T > NB && T < BB) ? <Toz T={T} renk={T < TC ? '#FFE2A8' : '#FFE9F6'} o={0.75} /> : null}
