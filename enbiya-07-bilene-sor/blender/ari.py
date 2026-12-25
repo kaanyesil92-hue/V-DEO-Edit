@@ -49,7 +49,7 @@ def ari(ad, ucus=False, tozlu=False, tuy=1.):
     dm = M((.10, .055, .025), .5)
     for y in (-1, 1):
         if ucus:   # hızlı kanat: üst üste saydam duruşlar
-            for i, h in enumerate(np.linspace(-.35, .95, 7)): m = kanat_mal(.085 + .05 * (i in (0, 6))); kanat(y, (.07, .06, .115), .74, .27, 1.42 + .10 * math.sin(i), h, m); kanat(y, (.08, -.03, .10), .50, .22, 1.05 + .10 * math.sin(i), h * .95, m)
+            for i, h in enumerate(np.linspace(-.35, .95, 13)): m = kanat_mal(.040 + .020 * (i in (0, 12))); kanat(y, (.07, .06, .115), .74, .27, 1.42 + .10 * math.sin(i * .5), h, m); kanat(y, (.08, -.03, .10), .50, .22, 1.05 + .10 * math.sin(i * .5), h * .95, m)
             kanat(y, (.07, .06, .115), .74, .27, 1.46, .55, kanat_mal(.16), dm); kanat(y, (.08, -.03, .10), .50, .22, 1.08, .52, kanat_mal(.13), dm)
         else: kanat(y, (.055, .04, .135), .76, .26, .40, .10, kanat_mal(.24), dm); kanat(y, (.065, -.04, .12), .52, .21, .30, .04, kanat_mal(.20), dm)
     K_ = bpy.data.collections.new(ad)

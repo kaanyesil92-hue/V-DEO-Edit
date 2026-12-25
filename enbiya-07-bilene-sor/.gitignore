@@ -1,0 +1,6 @@
+node_modules
+public/film/
+out/
+__pycache__/
+audio/mix.wav
+audio/vo/v*.wav

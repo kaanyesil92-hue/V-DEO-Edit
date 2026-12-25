@@ -1,0 +1,41 @@
+"""python3 araclar/paketle.py FILM_KLASORU : Blender karelerini public/film'e hazırlar (1080x1920 Lanczos + hafif keskinlik; arılar saydam webp, kanat kumlanması yumuşatılır).
+Eksik kareler en yakın kareyle doldurulur (önizleme). python3 araclar/paketle.py --video FILM : kareleri depoda saklanacak küçük mp4'lere yazar."""
+import sys, os, glob, re, shutil, subprocess
+from concurrent.futures import ProcessPoolExecutor
+from PIL import Image, ImageFilter
+import numpy as np
+from scipy.ndimage import gaussian_filter
+K = sys.argv[-1]; H = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); O = H + '/public/film'
+N = {'kuru_dongu': range(54), 'kuru_dur': range(48), 'mor_giris': range(26), 'mor_dongu': range(60), 'mor_yol': range(60), 'tom_yol': range(60), 'kovan': [*range(84), *range(100, 136)], 'sokak_dur': range(40), 'sokak_gec': range(36), 'sokak_kol': range(16)}
+def kare(j):
+    s, o = j; im = Image.open(s).convert('RGB').resize((1080, 1920), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 55, 2)); im.save(o, quality=90, subsampling=0)
+def ari(j):
+    s, o = j; a = np.asarray(Image.open(s).convert('RGBA')).astype(np.float32) / 255; A = a[..., 3:]; p = a[..., :3] * A
+    b = lambda x, r: gaussian_filter(x, (r, r, 0))
+    q = np.concatenate([p, A], -1); y = b(q, 2.2); g = b((A > .72).astype(np.float32), 1.5); w = np.clip(g * 1.6, 0, 1); q = q * w + y * (1 - w); al = q[..., 3:]; c = np.where(al > 1e-3, q[..., :3] / np.maximum(al, 1e-3), 0)
+    Image.fromarray((np.clip(np.concatenate([c, al], -1), 0, 1) * 255 + .5).astype(np.uint8)).resize((1100, 900), Image.LANCZOS).save(o, quality=92, method=4)
+if __name__ == '__main__':
+    if '--video' in sys.argv:
+        os.makedirs(H + '/kareler', exist_ok=True)
+        for ad, ks in N.items(): open('/tmp/l.txt', 'w').write(''.join(f"file '{K}/{ad}/k{k:03d}.jpg'\nduration 0.0333333\n" for k in ks)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-f', 'concat', '-safe', '0', '-i', '/tmp/l.txt', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-r', '30', '-c:v', 'libx264', '-crf', '17', '-preset', 'slow', '-pix_fmt', 'yuv420p', f'{H}/kareler/{ad}.mp4'], check=True)
+        sys.exit()
+    I, B, eks = [], [], []
+    for ad, ks in N.items():
+        os.makedirs(f'{O}/{ad}', exist_ok=True); var = sorted(int(re.search(r'k(\d+)', p)[1]) for p in glob.glob(f'{K}/{ad}/k*.jpg'))
+        for k in ks:
+            o = f'{O}/{ad}/k{k:03d}.jpg'
+            if not var: eks.append(ad); break
+            v = min(var, key=lambda q: abs(q - k)); s = f'{K}/{ad}/k{v:03d}.jpg'; yed = v != k; eks += [f'{ad}{k}'] * yed
+            if os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(s) and not os.path.exists(o + '.y') : continue
+            if yed: open(o + '.y', 'w').close()
+            elif os.path.exists(o + '.y'): os.remove(o + '.y')
+            I.append((s, o))
+    for h in ('kuru', 'mor', 'toz'):
+        os.makedirs(f'{O}/ari_{h}', exist_ok=True)
+        for k in range(24):
+            s, o = f'{K}/ari_{h}/a{k:02d}.png', f'{O}/ari_{h}/a{k:02d}.webp'
+            if os.path.exists(s) and not (os.path.exists(o) and os.path.getmtime(o) > os.path.getmtime(s)): B.append((s, o))
+    with ProcessPoolExecutor(2) as e: list(e.map(kare, I, chunksize=4)); list(e.map(ari, B))
+    if os.path.exists(K + '/telefon.jpg'): Image.open(K + '/telefon.jpg').resize((1080, 1920), Image.LANCZOS).save(O + '/telefon.jpg', quality=92)
+    if os.path.exists(K + '/kovan/yer.json'): shutil.copy(K + '/kovan/yer.json', H + '/src/yer.json')
+    print('yazılan', len(I) + len(B), 'eksik/yedek', len(eks), eks[:5])
