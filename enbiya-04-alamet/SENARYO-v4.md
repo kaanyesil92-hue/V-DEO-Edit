@@ -1,4 +1,4 @@
-# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v4 (ONAYLANDI 24.12.2026; görüntüler onaylandı; film çizildi: assets/video/enbiya-04-halka-v3.mp4, kılavuz sesli, Cem kaydı bekliyor)
+# Enbiyâ 4 · "Halka" (alâmet) – SENARYO v4 (ONAYLANDI 24.12.2026; görüntüler onaylandı; film çizildi: assets/video/enbiya-04-halka-v3.mp4, kılavuz sesli, yerini SENARYO-v5 alıyor)
 
 **Tarz:** önceki gerçekçi 3B animasyonun iyileştirilmiş hâli (`enbiya-04-halka-v1.mp4`). Kâğıt değil.
 **Tek fikir:** söylenmeyeni okumak. Ağaç → bulut → annen → hekim → söylemediğin söz; her sahne izleyiciye yaklaşır.
