@@ -40,8 +40,10 @@ def araba(x, y, a):
     kutu((-.63, 1.28, 1.36), (.63, 2.60, 1.425), by, .035, 4)
     for i, j in ((0, 1), (1, 2), (2, 3), (3, 0)): mesh('cam', [A_[i], A_[j], B_[j], B_[i]], [(0, 1, 2, 3)], cm if i else CS, smooth=False)
     for i, j in ((0, 1),): boru([lr(A_[i], A_[j], t) for t in (.02, .5, .98)], [.022] * 3, si, n=8, k=8)
-    for s in (-1, 1): kutu((s * .27 - .15, 1.55, .80), (s * .27 + .15, 1.68, 1.06), ic, .04); kutu((s * .27 - .09, 1.57, 1.07), (s * .27 + .09, 1.65, 1.15), ic, .03)
-    v, _, f = elipsoit((-.27, 1.80, 1.235), (.088, .10, .112)); mesh('surucu', v, f, M((.03, .018, .012), .8)); boru([(-.47, 1.95, .86), (-.27, 1.95, 1.0), (-.07, 1.95, .86)], [.10, .13, .10], M((.40, .30, .16), .9), n=14, k=16)
+    for s in (-1, 1): kutu((s * .27 - .15, 1.55, .80), (s * .27 + .15, 1.68, 1.06 if s > 0 else .70), ic, .04)
+    kutu((.18, 1.57, 1.07), (.36, 1.65, 1.15), ic, .03)
+    v, _, f = elipsoit((-.27, 1.62, 1.205), (.080, .095, .100)); mesh('surucu', v, f, M((.34, .19, .10), .8).isi((.34, .19, .10), .22)); boru([(-.27, 1.63, 1.06), (-.27, 1.63, 1.16)], [.050, .048], M((.42, .25, .16), .55), n=6, k=16)
+    kutu((-.475, 1.60, .60), (-.065, 1.74, 1.075), M((.20, .27, .36), .9).gurultu(5, ((.15, .21, .29), (.25, .33, .43))), .085, 6); kutu((-.335, 1.61, 1.05), (-.205, 1.72, 1.10), M((.62, .60, .54), .9), .02)
     for s in (-1, 1):
         kutu((s * .60 - .135, -.022, .58), (s * .60 + .135, .03, .74), M((.55, .02, .012), .15, Coat_Weight=1.).isi((1, .04, .01), .5), .012); kutu((s * .60 - .135, -.024, .505), (s * .60 + .135, .03, .572), M((.80, .32, .03), .15, Coat_Weight=1.), .010)
         for yy in (.62, 3.25): t = np.arange(40) / 40 * 2 * np.pi; V = [(s * .78 + q * .09 - s * .05, yy + R * math.cos(u), .285 + R * math.sin(u)) for q, R in ((-1, .255), (-.85, .285), (.85, .285), (1, .255)) for u in t]; mesh('teker', V, [(j * 40 + k, j * 40 + (k + 1) % 40, j * 40 + 40 + (k + 1) % 40, j * 40 + 40 + k) for j in range(3) for k in range(40)] + [tuple(range(39, -1, -1)), tuple(range(120, 160))], la, smooth=False)
@@ -50,7 +52,7 @@ def araba(x, y, a):
     e_ = bpy.data.objects.new('araba', None); C.objects.link(e_)
     for o in [o for o in C.objects if o not in once and o is not e_]: o.parent = e_
     e_.location = (x, y, 0); e_.rotation_euler = (0, 0, a)
-CS = bpy.data.materials.new('cs'); CS.use_nodes = True; b_ = CS.node_tree.nodes['Principled BSDF']; b_.inputs['Base Color'].default_value = (.10, .13, .13, 1); b_.inputs['Roughness'].default_value = .04; b_.inputs['Alpha'].default_value = .42
+CS = bpy.data.materials.new('cs'); CS.use_nodes = True; b_ = CS.node_tree.nodes['Principled BSDF']; b_.inputs['Base Color'].default_value = (.10, .13, .13, 1); b_.inputs['Roughness'].default_value = .04; b_.inputs['Alpha'].default_value = .20
 araba(-.98, 1.15, .06)
 # çeşme: taş blok, sivri kemerli niş, dikdörtgen yalak; yazı yok
 def cesme(x, y, a):

@@ -24,7 +24,7 @@ def obek(sd):
         az = R_.uniform(0, 7); eg = R_.beta(2, 1.6) * (.85 if MOR else 1.0); h = R_.uniform(.40, .60) * (1 if MOR else .95); d = np.array([math.cos(az), math.sin(az), 0]); sark = (.02 if MOR else R_.uniform(.02, .20)); p = [d * .05 * eg + d * eg * h * .75 * u ** 1.15 + np.array([0, 0, h * math.cos(eg * .6) * u - sark * u ** 4]) for u in np.linspace(0, 1, 7)]; yon_ = np.array([-math.sin(az), math.cos(az), 0]); g = .0022
         c = np.array((.10, .17, .055) if MOR else (.23, .165, .085)) * R_.uniform(.7, 1.25); v = [q_ + s * yon_ * g for q_ in p for s in (-1, 1)] + [q_ + s * d * g for q_ in p for s in (-1, 1)]; ekle(v, [(b_ + 2 * j, b_ + 2 * j + 1, b_ + 2 * j + 3, b_ + 2 * j + 2) for b_ in (0, 14) for j in range(6)], c)
         if not MOR and R_.random() < .10: continue
-        T = p[-1] - p[-2]; T = T / np.linalg.norm(T); A_ = np.cross(T, [.3, .2, 1]); A_ /= np.linalg.norm(A_); B_ = np.cross(T, A_); Lb = R_.uniform(.085, .135) * (1 if MOR else .75); hal = 13 if MOR else 9; c0 = np.array((.25, .105, .42) if MOR else (.175, .115, .125)) * R_.uniform(.7, 1.35) + (np.array([.05, .0, .0]) * R_.random() if MOR else 0)
+        T = p[-1] - p[-2]; T = T / np.linalg.norm(T); A_ = np.cross(T, [.3, .2, 1]); A_ /= np.linalg.norm(A_); B_ = np.cross(T, A_); Lb = R_.uniform(.085, .135) * (1 if MOR else .75); hal = 13 if MOR else 9; c0 = np.array((.25, .105, .42) if MOR else (.235, .150, .070)) * R_.uniform(.7, 1.35) + (np.array([.05, .0, .0]) * R_.random() if MOR else 0)
         for k in range(hal):
             u = k / (hal - 1); m_ = p[-1] + T * (u * Lb - .012); rr = (.0098 if MOR else .0085) * math.sin(math.pi * (.18 + .74 * u)) + .002
             for t in range(6 if MOR else 4):
