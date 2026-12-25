@@ -86,7 +86,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - 25.12.2026: görüntü onayı ("Onayla ve canlandır"). Cem kaydı tek çağrıda alındı (820 kredi) → `audio/vo/vo_all.mp3` + `kelime.json`; YENİDEN KAYIT ALMA. `audio/bol.py` 22 parçaya böler, %5 hızlandırır.
 - Kod: `plan.py` (zamanlar sesten, `src/score.json`), `src/BileneSor.tsx`, `audio/sound.py`, `araclar/film.sh CIKTI.mp4`, `araclar/kareler.sh` (denetim levhası).
 - 3B kareler: `blender/ari_kat.py`, `kovan_film.py`, `tarla.py`, `sokak_film.py`, `telefon.py` (hepsi başında kullanım satırı; 520+ kare, 4 çekirdekte ~3,5 saat). Kareler depoda `enbiya-07-bilene-sor/kareler/` içinde; `python3 araclar/paketle.py --ac` ile `public/film` geri açılır, yeniden çizmek gerekmez.
-- 26.12.2026: kullanıcı filmi onayladı ("Film tamam"). Kovana "1 saniye ≈ 1 kilometre" yazısı önerilmişti, eklenmeden onaylandı; istenirse gönderi açıklamasında kullanılabilir (önce kaynaktan doğrula).
+- 26.12.2026: kullanıcı filmi onayladı ("Film tamam"). Kovan bilgisi v3'e eklendi; "1 saniye ≈ 1 km" YANLIŞ, doğrusu ≈ 600 m (kaynak SENARYO-v3.md içinde).
 - 26.12.2026 (sonra): kullanıcı videoyu beğendi ama iki mesajı düzeltti: (1) yolun kolaylaşması, arıların birbirine konum tarif etmesiyle bağlansın; (2) Enbiyâ 7'nin "erkekleri peygamber gönderdik" kısmı ve peygambere itiraz köprüsü çıksın, video bununla ilgili değil. Senaryo ve çizimler kökten değişmesin. → `SENARYO-v3.md` (onay bekliyor).
 
 ### Kullanıcının ekran kartı (sonraki videolardan itibaren)
