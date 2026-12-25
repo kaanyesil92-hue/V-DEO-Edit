@@ -214,7 +214,7 @@ sc = S['scenes']; M = S['music']
 # kanca + öğüt: merak uyandıran yumuşak pad, tek tük çan notası
 pad(0.0, M['playful'][0] + 0.6, [[50, 57, 62, 65], [46, 53, 58, 62]], sec=3.0, g=0.10)
 for i, m in enumerate([74, 77, 81]): pluck(0.4 + i * 0.5, m, 0.05, 0.6)
-pluck(3.1, 86, 0.05, 0.9)
+pluck(S['captions'][1]['k'][0], 86, 0.05, 0.9)
 # oyun: davulsuz, hafif "pizzicato" (80 BPM sekizlik), majör
 a, b = M['playful']; beat = 60 / 80 / 2
 seq = [67, 71, 74, 71, 69, 72, 76, 72, 67, 71, 74, 79, 76, 74, 72, 71]
@@ -244,7 +244,7 @@ if 'tilavet' in M:   # tilavet sırasında müzik tamamen susar
 mus *= np.clip(gate, 0, 1)
 bed = mus + sfx * 0.8
 
-# ---------- SES (şimdilik yalnız tilavet) ----------
+# ---------- SES (Cem) ----------
 import subprocess
 def load(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(HERE, '..', path), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
@@ -263,7 +263,7 @@ if act.any():
     vrms = np.sqrt(np.mean(voice[act] ** 2)); voice *= 0.12 / vrms
 nz = np.abs(bed) > 1e-5
 brms = np.sqrt(np.mean(bed[nz] ** 2)) + 1e-9
-BED_DB = float(os.environ.get('BED_DB', '-8'))   # anlatım yokken müzik daha önde; anlatım gelince -13
+BED_DB = float(os.environ.get('BED_DB', '-11'))   # anlatım yokken müzik daha önde; anlatım gelince -13
 bed *= (0.12 * 10 ** (BED_DB / 20)) / brms
 bed *= 1 - 0.45 * duck
 mix = voice + bed

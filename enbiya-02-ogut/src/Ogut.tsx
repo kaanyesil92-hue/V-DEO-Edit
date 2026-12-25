@@ -38,7 +38,7 @@ const Scene: React.FC<{C: React.FC<{t: number}>}> = ({C: Comp}) => {
 	);
 };
 
-type Cap = {t0: number; t1: number; text: string; step?: number};
+type Cap = {t0: number; t1: number; text: string; k: number[]};
 
 const Captions: React.FC = () => {
 	const t = useT();
@@ -48,7 +48,7 @@ const Captions: React.FC = () => {
 	return (
 		<div style={{position: 'absolute', left: 40, right: 40, top: 250, opacity: o}}>
 			<div style={{position: 'absolute', left: -40, right: -40, top: -120, height: 460, background: 'radial-gradient(ellipse at center, rgba(10,6,2,0.45), rgba(10,6,2,0) 68%)'}} />
-			<Kinetic t={t} text={cap.text} t0={cap.t0} step={cap.step ?? 0.09} size={68} style={{position: 'relative'}} />
+			<Kinetic t={t} text={cap.text} t0={cap.t0} k={cap.k} size={68} style={{position: 'relative'}} />
 		</div>
 	);
 };

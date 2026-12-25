@@ -55,29 +55,34 @@ export const Kinetic: React.FC<{
 	color?: string;
 	emColor?: string;
 	light?: boolean;
+	/** kelimelerin söylendiği saniyeler (varsa t0/step yerine) */
+	k?: number[];
 	style?: React.CSSProperties;
-}> = ({t, text, t0, step = 0.09, size = 72, color = C.cream, emColor = C.glow, light = false, style}) => {
-	const toks: {w: string; em: boolean}[] = [];
+}> = ({t, text, t0, step = 0.09, size = 72, color = C.cream, emColor = C.glow, light = false, k, style}) => {
+	const toks: {w: string; em: boolean; br?: boolean}[] = [];
 	let em = false;
 	text.split(' ').forEach((raw) => {
 		let w = raw;
+		const br = w.startsWith('|'); // satır başı
+		if (br) w = w.slice(1);
 		if (w.startsWith('*')) {
 			em = true;
 			w = w.slice(1);
 		}
 		const en = w.includes('*');
 		w = w.replace('*', '');
-		toks.push({w, em});
+		toks.push({w, em, br});
 		if (en) em = false;
 	});
 	return (
 		<div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.18, color, ...style}}>
 			{toks.map((tk, i) => {
-				const a = t0 + i * step;
+				const a = k ? k[i] - 0.1 : t0 + i * step;
 				const p = ip(t, [a, a + 0.32], [0, 1], Easing.out(Easing.cubic));
 				return (
+					<React.Fragment key={i}>
+					{tk.br ? <br /> : null}
 					<span
-						key={i}
 						style={{
 							display: 'inline-block',
 							margin: '0 0.16em',
@@ -94,6 +99,7 @@ export const Kinetic: React.FC<{
 					>
 						{tk.w}
 					</span>
+					</React.Fragment>
 				);
 			})}
 		</div>

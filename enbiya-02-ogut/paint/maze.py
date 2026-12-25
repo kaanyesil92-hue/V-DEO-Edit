@@ -44,7 +44,7 @@ def ground(hm):
     ent = M['entrance']; ex = M['exit']
     area = np.maximum(area, rects_mask([(ent[0] - 37, y0 + rows * P_, ent[0] + 37, H + OY + 10)]))
     area = np.maximum(area, rects_mask([(ex[0] - 37, ex[1] - 80, ex[0] + 37, ex[1] + 10)]))
-    area = np.maximum(area, ellipse(ex[0], ex[1] - 150, 170, 95))
+    area = np.maximum(area, rects_mask([(ex[0] - 165, ex[1] - 235, ex[0] + 165, ex[1] - 62)]))   # dikdörtgen avlu (oval meydan göze benziyordu)
     area = gblur(area, 1.5)
     peb = smooth(fbm(320, 1.3, 2), 0.55, 0.75)
     grav = col((186, 186, 180))[None, None] * (1 + (N('grain')[..., None] - 0.5) * 0.22) * (1 + (N('med')[..., None] - 0.5) * 0.08)

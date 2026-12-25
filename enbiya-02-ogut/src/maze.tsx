@@ -34,14 +34,14 @@ type Wk = {id: string; role: string; keys: Key[]; hug: number; tDev?: number};
 const WALKERS = maze.walkers as Wk[];
 const LOOK: Record<string, {shirt: string; head: string; hat?: string; s?: number}> = {
 	W1: {shirt: '#2F5D8A', head: '#3A2A1E'},
-	W2: {shirt: '#C9A24A', head: '#E9E2D2', hat: '#F1EBDD'},
+	W2: {shirt: '#C9A24A', head: '#E9E2D2', hat: '#8A5A2B'},
 	W3: {shirt: '#7A3B3B', head: '#2A2018'},
 	D: {shirt: '#3E7A6A', head: '#4A3424', s: 1.02},
 	L0: {shirt: '#B4533A', head: '#2C2018', hat: '#26313B'},
 	L1: {shirt: '#5B4E8C', head: '#3B2B20'},
 	L2: {shirt: '#D08A3A', head: '#1F1A16', hat: '#B33A2E'},
 	L3: {shirt: '#3D6E9E', head: '#5A4030'},
-	L4: {shirt: '#8E8A3E', head: '#2C241C', hat: '#E8E0CC'},
+	L4: {shirt: '#8E8A3E', head: '#2C241C', hat: '#5E6B2E'},
 	L5: {shirt: '#9A4A72', head: '#3A2A20'},
 };
 
@@ -94,8 +94,6 @@ const Person: React.FC<{wk: Wk; w: number; laugh?: number; armOverride?: number;
 	const s = (L.s ?? 1) * 1.3 * (1 + laugh * 0.06 * Math.abs(Math.sin(w * 18)));
 	const exitY = (maze.grid.y0 as number) - 10;
 	const hugArm = armOverride ?? (wk.hug && y > exitY ? 1 : 0);
-	const out = y < exitY;
-	const id = wk.id;
 	return (
 		<g>
 			<ellipse cx={x + 12} cy={y + 10} rx={22} ry={12} transform={`rotate(36 ${x + 12} ${y + 10})`} fill="#1E2A14" opacity={0.32} />
@@ -119,24 +117,24 @@ const Person: React.FC<{wk: Wk; w: number; laugh?: number; armOverride?: number;
 				<ellipse cx={0} cy={3} rx={12} ry={4} fill="#000" opacity={0.12} />
 				{/* baş */}
 				<g transform={`translate(${look * -3},${-1.5}) rotate(${look * -40})`}>
-					<circle cx={0} cy={0} r={6.8} fill={L.head} />
-					{L.hat ? <circle cx={0} cy={0} r={8.6} fill={L.hat} /> : null}
-					{L.hat ? <circle cx={0} cy={0} r={5.8} fill={L.hat} stroke="#0002" strokeWidth={1} /> : null}
-					<ellipse cx={-2} cy={-2.4} rx={3} ry={2} fill="#FFF" opacity={0.18} />
+					{L.hat ? (
+						<>
+							<path d="M-6.4,-4 Q0,-14.5 6.4,-4 Z" fill={L.hat} stroke="#0003" strokeWidth={0.8} />
+							<rect x={-7.2} y={-6.6} width={14.4} height={14} rx={5} fill={L.hat} />
+							<path d="M-6.4,-3.6 H6.4" stroke="#0004" strokeWidth={1.2} />
+						</>
+					) : (
+						<path d="M-6.6,-3 Q-7.4,6.6 0,7.4 Q7.4,6.6 6.6,-3 Q3.4,-7 0,-5.4 Q-3.4,-7 -6.6,-3 Z" fill={L.head} />
+					)}
 					<ellipse cx={0} cy={-6.2} rx={2.6} ry={1.6} fill="#D9A884" opacity={L.hat ? 0 : 0.9} />
 				</g>
 			</g>
-			{out && wk.role === 'win' ? <circle cx={x} cy={y} r={30} fill="url(#halo)" opacity={0.9} key={id} /> : null}
 		</g>
 	);
 };
 
 export const Defs: React.FC = () => (
 	<defs>
-		<radialGradient id="halo">
-			<stop offset="0" stopColor="#FFE7A8" stopOpacity={0.55} />
-			<stop offset="1" stopColor="#FFD27A" stopOpacity={0} />
-		</radialGradient>
 		<radialGradient id="bal" cx="35%" cy="32%" r="70%">
 			<stop offset="0" stopColor="#FF9A8A" />
 			<stop offset="0.45" stopColor="#D8283A" />
@@ -181,9 +179,9 @@ const Balloon: React.FC<{w: number}> = ({w}) => {
 	return (
 		<g>
 			<ellipse cx={x + 40} cy={y + 34} rx={15} ry={12} fill="#1E2A14" opacity={0.22} filter="url(#soft)" />
-			<path d={`M${x + 4},${y + 18} q 8 14 -2 26 q -8 10 4 22`} stroke="#EEE" strokeWidth={1.4} fill="none" opacity={0.8} />
+			<path d={`M${x + 4},${y + 18} L${x + 12},${y + 62}`} stroke="#EEE" strokeWidth={1.4} fill="none" opacity={0.8} />
 			<ellipse cx={x} cy={y} rx={17} ry={19} fill="url(#bal)" />
-			<ellipse cx={x - 6} cy={y - 7} rx={4} ry={6} fill="#FFF" opacity={0.55} />
+			<path d={`M${x - 5},${y + 21} L${x + 3},${y + 16} L${x + 7},${y + 23} Z`} fill="#8E1424" />
 		</g>
 	);
 };
@@ -216,8 +214,9 @@ const Bubbles: React.FC<{t: number; w: number; cam: Cam}> = ({t, w, cam}) => (
 			const [wx, wy] = walkerPos(b.w, w);
 			const [sx, sy] = toScreen(cam, wx, wy);
 			const big = b.text.length > 6;
+			const yari = b.text.length * 11 + 40; // ekran kenarına taşmaz
 			return (
-				<div key={i} style={{position: 'absolute', left: sx, top: sy - 40 * cam.z, transform: `translate(-50%,-100%) scale(${p})`, transformOrigin: '50% 100%'}}>
+				<div key={i} style={{position: 'absolute', left: Math.max(yari, Math.min(W - yari, sx)), top: sy - 40 * cam.z, transform: `translate(-50%,-100%) scale(${p})`, transformOrigin: '50% 100%'}}>
 					<div
 						style={{
 							background: '#FFFDF6',
@@ -247,7 +246,7 @@ const camMaze = (t: number, w: number): Cam => {
 	const full = {x: 540, y: 1050, z: 1.0};
 	const track = (k: number) => ({x: 540 + (dx - 540) * k, y: 1050 + (Math.min(dy, 1640) - 1050) * k});
 	const hook = (tt: number) => {
-		const [lx] = walkerPos('L0', Math.min(tt, 2.95));
+		const [lx] = walkerPos('L0', Math.min(w, 5.5));
 		const z = kf(tt, [[0, 1.55], [2.95, 1.7]]);
 		return {x: 540 + (lx - 540) * 0.45, y: 2010 - 960 / z, z};
 	};
@@ -277,13 +276,12 @@ const camMaze = (t: number, w: number): Cam => {
 	return {x: 540, y: 1050 + (470 - 1050) * k, z: 1.0 + (1.8 - 1.0) * k + ip(t, [20.7, 23], [0, 0.08])};
 };
 
-export const Maze: React.FC<{t: number}> = ({t}) => {
-	const w = lin(t, score.warp);
+export const Maze: React.FC<{t: number}> = ({t: film}) => {
+	const w = lin(film, score.warp);
+	const t = lin(film, score.anim); // sahnenin iç saati (kamera ve geçişler)
 	const cam = camMaze(t, w);
 	const hp = Math.min(ip(t, [3.25, 3.7], [0, 1]), ip(t, [5.7, 6.1], [1, 0]));
 	const slow = Math.min(ip(t, [14.9, 15.2], [0, 1]), ip(t, [17.8, 18.1], [1, 0]));
-	const [dx, dy] = walkerPos('D', w);
-	const ring = ip(w, [T_DEV - 0.1, T_DEV + 0.5], [0, 1]);
 	return (
 		<>
 			<World
@@ -298,14 +296,13 @@ export const Maze: React.FC<{t: number}> = ({t}) => {
 								</g>
 							</g>
 						) : null}
-						{ring > 0 && ring < 1 ? <circle cx={dx + 14} cy={dy - 4} r={10 + ring * 40} fill="none" stroke="#FFD27A" strokeWidth={3} opacity={1 - ring} /> : null}
 					</>
 				}
 			>
 				<Defs />
-				<Walkers w={w} t={t} />
+				<Walkers w={w} t={film} />
 			</World>
-			<Bubbles t={t} w={w} cam={cam} />
+			<Bubbles t={film} w={w} cam={cam} />
 			<Grade />
 			{/* yavaş çekim: hafif sinema bantları + desatürasyon */}
 			{slow > 0 ? (
@@ -324,8 +321,8 @@ const RH = maze.rh as number[][];
 const RH_D = RH.map((p) => p.join(',')).join(' ');
 const RH_LEN = RH.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - RH[i - 1][0], p[1] - RH[i - 1][1]) : 0), 0);
 export const Kopru: React.FC<{t: number}> = ({t}) => {
-	const cam = {x: 540, y: kf(t, [[0, 1080], [3.2, 1040]]), z: kf(t, [[0, 0.98], [3.2, 1.0]])};
-	const p = ip(t, [0.2, 2.4], [0, 1], Easing.inOut(Easing.quad));
+	const cam = {x: 540, y: kf(t, [[0, 1080], [3.95, 1040]]), z: kf(t, [[0, 0.98], [3.95, 1.0]])};
+	const p = ip(t, [0.2, 2.9], [0, 1], Easing.inOut(Easing.quad));
 	return (
 		<>
 			<World
@@ -342,7 +339,7 @@ export const Kopru: React.FC<{t: number}> = ({t}) => {
 			</World>
 			<Grade />
 			<Cover color="#000" o={ip(t, [0, 0.35], [0.6, 0])} />
-			<Cover color={C.cream} o={ip(t, [2.85, 3.2], [0, 1])} />
+			<Cover color={C.cream} o={ip(t, [3.65, 3.95], [0, 1])} />
 		</>
 	);
 };
@@ -361,17 +358,19 @@ export const Fisilti: React.FC<{t: number}> = ({t}) => {
 			{ids.map((id, i) => {
 				const [x, y] = walkerPos(id, 23);
 				const [sx, sy] = toScreen(cam, x, y);
-				const p = ip(t, [0.3 + i * 0.25, 0.6 + i * 0.25], [0, 1], Easing.out(Easing.back(2)));
+				const p = ip(t, [0.25 + i * 0.2, 0.5 + i * 0.2], [0, 1], Easing.out(Easing.back(2)));
 				return (
-					<div key={id} style={{position: 'absolute', left: sx, top: sy - 30 * cam.z, transform: `translate(-50%,-100%) scale(${p})`, opacity: 0.92}}>
+					<div key={id} style={{position: 'absolute', left: sx + (id === 'L4' ? -120 : id === 'L5' ? 60 : 0), top: sy - 30 * cam.z, transform: `translate(-50%,-100%) scale(${p})`, opacity: 0.92}}>
 						<div style={{background: '#2A3144', color: '#E8E4D8', fontFamily: FONT, fontWeight: 900, fontSize: 50, padding: '4px 24px 14px', borderRadius: 30, letterSpacing: 6, boxShadow: '0 8px 22px rgba(0,0,0,0.4)'}}>
-							{'•••'.slice(0, 1 + (Math.floor(t * 4 + i) % 3))}
+							{[0, 1, 2].map((n) => (
+								<span key={n} style={{opacity: 0.45 + 0.55 * Math.max(0, Math.sin(t * 7 + i - n * 0.9))}}>•</span>
+							))}
 						</div>
 					</div>
 				);
 			})}
 			<Cover color={C.cream} o={ip(t, [0, 0.4], [1, 0])} />
-			<Cover color={C.cream} o={ip(t, [2.2, 2.6], [0, 1])} />
+			<Cover color={C.cream} o={ip(t, [1.7, 2.0], [0, 1])} />
 		</>
 	);
 };

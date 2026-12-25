@@ -127,7 +127,8 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py`.
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
-### Enbiyâ 2-3 – Öğüt (labirent) – v3, ANLATIM BEKLİYOR (assets/video/enbiya-02-ogut-labirent-v3.mp4, 54,5 sn)
+### Enbiyâ 2-3 – Öğüt (labirent) – v4, CEM SESLİ (assets/video/enbiya-02-ogut-labirent-v4.mp4, 60 sn)
+- v4 (25.12.2026): Cem kaydı tek çağrı (540 kredi) → `audio/vo/vo_all.mp3`; `audio/bol.py` → `vo/kes.json` (kelime zamanları) → `plan.py` → `araclar/film.sh` (KAZANC=4). Baloncuk çakışması ve göze benzeyen şekiller düzeltildi. Senaryo: `SENARYO-v4.md`.
 - v3: sağ/sol el ayrımı tamamen çıkarıldı (bir anlam yüklenmiş gibi duruyordu): öğüt "Girişteki duvara elini koy… ve hiç kaldırma." (hangi duvar sorusu için "girişteki");
   sınav "Hatırla…" + boşluklu öğüt kartı + "Öğüdün asıl kısmı neydi?".
 - v2: Arapça yazı ve tilavet çıkarıldı (kullanıcı kuralı); âyet sahnesi yalnızca Diyanet meali + vurgu (14,5 sn). v1 (tilavetli, 70 sn) eski hâli.
@@ -137,8 +138,6 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   köprü "Sonu bilen, yolu baştan söyler." → Diyanet 2-3 mealinin ilk cümlesi → vurgu "Dinlemiyorlar demiyor…" → fısıltı (sonraki video: 3. âyetin devamı) → Devam edecek + logo.
 - Labirent: `plan_maze.py` (tohum 53, sağ el yolu 45 adım) → `src/maze.json`; boyama `paint/maze.py` (public/layers, git'te yok:
   `cd paint && python3 maze.py`). Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py` → `audio/mix.wav`.
-- Anlatım (Cem) henüz yok: ElevenLabs hesabında kredi bitti. Cümleler şimdilik kinetik yazı (score.json'da pending).
-  Kayıt gelince: kelime zamanları → plan.py captions/vo → `BED_DB=-13 python3 audio/sound.py` → render.
 
 ### Enbiyâ 11 – Trafik canavarı – SENARYO v6 ÇİZİLDİ (assets/video/enbiya-11-trafik-canavari-v6.mp4, ~72 sn)
 Senaryo: enbiya-11/SENARYO-v6.md (sade sürüm + 9. sahne C seçeneği). Önceki sesli sürüm (v5, 59,55 sn):

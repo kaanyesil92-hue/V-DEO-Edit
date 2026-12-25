@@ -14,20 +14,19 @@ const mixHex = (a: string, b: string, k: number) => {
    2 SINAV — "Hatırla… Öğüdün asıl kısmı neydi?"
    ========================================================= */
 export const Sinav: React.FC<{t: number}> = ({t}) => {
-	const ans = 5.25;
+	const {hatirla, soru, sil, cevap: ans} = score.sinav;
 	const card = ip(t, [0.8, 1.3], [0, 1], Easing.out(Easing.cubic));
-	const ringP = ip(t, [3.2, 5.2], [0, 1], (x) => x);
-	const ringO = Math.min(ip(t, [3.0, 3.3], [0, 1]), ip(t, [5.1, 5.3], [1, 0]));
-	const textO = ip(t, [5.0, 5.25], [1, 0]);
+	const ringP = ip(t, [sil + 0.05, ans - 0.05], [0, 1], (x) => x);
+	const ringO = Math.min(ip(t, [sil - 0.2, sil + 0.05], [0, 1]), ip(t, [ans - 0.15, ans], [1, 0]));
+	const textO = ip(t, [ans - 0.25, ans], [1, 0]);
 	const a = ip(t, [ans, ans + 0.45], [0, 1], Easing.out(Easing.back(1.8)));
-	const R = 120;
 	return (
 		<>
 			<MazeBackdrop blur={16} />
 			<Cover color="#0B1410" o={0.62} />
 			<div style={{opacity: textO}}>
 				<div style={{position: 'absolute', left: 40, right: 40, top: 330}}>
-					<Kinetic t={t} text="*Hatırla…*" t0={0.2} size={90} />
+					<Kinetic t={t} text="*Hatırla…*" t0={0.2} k={hatirla} size={90} />
 				</div>
 				{/* boşluklu öğüt kartı */}
 				<div style={{position: 'absolute', left: 90, right: 90, top: 640, padding: '46px 30px', borderRadius: 40, background: 'rgba(250,244,228,0.08)', border: '3px solid rgba(255,210,122,0.55)', textAlign: 'center', opacity: card, transform: `scale(${0.9 + 0.1 * card})`}}>
@@ -38,29 +37,14 @@ export const Sinav: React.FC<{t: number}> = ({t}) => {
 					</div>
 				</div>
 				<div style={{position: 'absolute', left: 40, right: 40, top: 1080}}>
-					<Kinetic t={t} text="Öğüdün *asıl kısmı* neydi?" t0={2.0} size={70} />
+					<Kinetic t={t} text="Öğüdün *asıl kısmı* neydi?" t0={2.0} k={soru} size={70} />
 				</div>
 			</div>
-			{/* sessizlik: geri sayım halkası */}
+			{/* sessizlik: azalan süre çizgisi (halka kullanılmaz) */}
 			{ringO > 0 ? (
-				<svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: ringO}}>
-					<circle cx={540} cy={1560} r={R} fill="none" stroke="#FFFFFF22" strokeWidth={10} />
-					<circle
-						cx={540}
-						cy={1560}
-						r={R}
-						fill="none"
-						stroke={C.glow}
-						strokeWidth={10}
-						strokeLinecap="round"
-						strokeDasharray={2 * Math.PI * R}
-						strokeDashoffset={2 * Math.PI * R * ringP}
-						transform="rotate(-90 540 1560)"
-					/>
-					<text x={540} y={1585} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={72} fill={C.cream}>
-						{Math.max(1, 2 - Math.floor(ringP * 2))}
-					</text>
-				</svg>
+				<div style={{position: 'absolute', left: 290, top: 1330, width: 500, height: 12, borderRadius: 6, background: '#FFFFFF22', opacity: ringO}}>
+					<div style={{width: 500 * (1 - ringP), height: 12, borderRadius: 6, background: C.glow, boxShadow: '0 0 16px rgba(255,200,100,0.6)'}} />
+				</div>
 			) : null}
 			{/* cevap */}
 			{a > 0 ? (
@@ -73,7 +57,7 @@ export const Sinav: React.FC<{t: number}> = ({t}) => {
 					<div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 132, color: C.glow, textShadow: glowGold}}>Hiç kaldırma.</div>
 				</div>
 			) : null}
-			<Cover color="#000" o={ip(t, [6.45, 6.8], [0, 0.6])} />
+			<Cover color="#000" o={ip(t, [7.25, 7.6], [0, 0.6])} />
 		</>
 	);
 };
@@ -184,10 +168,10 @@ const Vurgu: React.FC<{t: number}> = ({t}) => {
 				<div style={{width: 420 * g, height: 4, background: C.gold2, margin: '6px auto 0', borderRadius: 2}} />
 			</div>
 			<div style={{position: 'absolute', left: 50, right: 50, top: 860}}>
-				<Kinetic t={t} text="Dinlemiyorlar *demiyor.*" t0={V + 1.0} size={66} color={C.green} emColor={C.gold} light />
+				<Kinetic t={t} text="Dinlemiyorlar *demiyor.*" t0={V + 1.0} k={A.v1} size={66} color={C.green} emColor={C.gold} light />
 			</div>
 			<div style={{position: 'absolute', left: 50, right: 50, top: 1040}}>
-				<Kinetic t={t} text="*Dinliyorlar…* ama gülerek, kalpleri *başka yerde.*" t0={V + 2.5} step={0.16} size={62} color={C.green} emColor={C.gold} light />
+				<Kinetic t={t} text="*Dinliyorlar…* ama gülerek, kalpleri *başka yerde.*" t0={V + 2.5} k={A.v2} size={62} color={C.green} emColor={C.gold} light />
 			</div>
 		</>
 	);
@@ -203,7 +187,7 @@ export const Ayet: React.FC<{t: number}> = ({t}) => {
 			</div>
 			<Vurgu t={t} />
 			<Cover color={C.cream} o={ip(t, [0, 0.35], [1, 0])} />
-			<Cover color={C.cream} o={ip(t, [14.1, 14.5], [0, 1])} />
+			<Cover color={C.cream} o={ip(t, [A.son - 0.35, A.son], [0, 1])} />
 		</>
 	);
 };
@@ -213,17 +197,17 @@ export const Ayet: React.FC<{t: number}> = ({t}) => {
    ========================================================= */
 const DEVAM_TXT = 'Devam edecek…';
 export const End: React.FC<{t: number}> = ({t}) => {
-	const n = Math.round(ip(t, [1.0, 1.6], [0, DEVAM_TXT.length], (x) => x));
-	const logo = ip(t, [1.75, 2.4], [0, 1], Easing.out(Easing.back(1.4)));
+	const n = Math.round(ip(t, [score.end.devam[0], score.end.devam[1] + 0.4], [0, DEVAM_TXT.length], (x) => x));
+	const logo = ip(t, [0.85, 1.4], [0, 1], Easing.out(Easing.back(1.4)));
 	return (
 		<>
-			<AyetBg t={14.5 + t} />
+			<AyetBg t={A.son + t} />
 			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 74, color: C.green}}>
 				{DEVAM_TXT.slice(0, n)}
 				<span style={{opacity: 0}}>{DEVAM_TXT.slice(n)}</span>
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 770, display: 'flex', justifyContent: 'center', opacity: Math.min(1, logo)}}>
-				<Img src={staticFile('logo.png')} style={{width: 600, transform: `scale(${0.8 + 0.2 * logo})`, filter: 'drop-shadow(0 18px 30px rgba(23,54,46,0.25))'}} />
+				<Img src={staticFile('logo.png')} style={{width: 600, transform: `scale(${0.8 + 0.2 * logo})`, borderRadius: 64, boxShadow: '0 18px 40px rgba(23,54,46,0.25)'}} />
 			</div>
 			<Cover color={C.cream} o={ip(t, [0, 0.45], [1, 0])} />
 		</>
