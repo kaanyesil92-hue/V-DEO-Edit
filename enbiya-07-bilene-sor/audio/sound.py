@@ -70,11 +70,14 @@ sk = K['kovan'][11] - .05
 for t in (f0, (f0 + sk) / 2, sk, sk + 2.8, sk + 5.6):
     if t + .3 < TC: q(t, titrek(min(1.6, TC - t)), .95 if t < L['bulur'][0][0] else .7)
 for i in range(6): q(K['kovan'][9] + .05 * i, acilis(i), .30)
-for i in range(7): q(K['kovan'][14] + .25 + i * .13, acilis(i * 2 + 1), .26)
-# 3. mor tarla
+for i in range(7): q(K['kovan'][18] + .25 + i * .13, acilis(i * 2 + 1), .26)
+# 3. ok yola dönüşür, arı onu izler; mor tarla
+G0 = L['bulur'][0][1] - .35; q(G0, viz(TC - G0 + .2, 206, lambda u: np.interp(u, [0, 1], [.8, 1.25])) * zarf(TC - G0 + .2, .3, .1), .8); q(TC - .75, whoosh(), .8)
+for i in range(5): q(G0 + .1 + i * .11, acilis(i), .24)
+for i in range(6): q(TC + .15 + i * .28, acilis(i), .22)
 q(TC - .28, whoosh(), 1.3); q(TC, viz(1.6, 215, lambda u: np.interp(u, [0, 1], [1.25, 1])) * zarf(1.6, .02, .8), 1.0); q(TC + .6, viz(B('biz') - TC - .7, 206) * zarf(B('biz') - TC - .7, .6, .5), .42); q(TC, ruzgar(4.0), .55); AC = K['nahl'][6] + .42
 for i in range(16): q(AC + .1 + i * .105, acilis(i * 5 % 6 + (i > 8)), .34)
-q(AC, yaprak(), .9); q(AC + .7, yaprak(), .7); q(L['dugum'][1][0] - .4, viz(1.6, 236, lambda u: np.interp(u, [0, .5, 1], [.92, 1.06, 1])) * zarf(1.6, .4, .5), .55)
+q(AC, yaprak(), .9); q(AC + .7, yaprak(), .7); q(K['dugum'][4] - .4, viz(1.6, 236, lambda u: np.interp(u, [0, .5, 1], [.92, 1.06, 1])) * zarf(1.6, .4, .5), .55)
 # 4. sokak
 BB = B('biz'); UC = K['biz'][4] - .2; T0 = BB - .28; T1 = (T0 + UC) / 2 + .06; TEL = L['biz'][1][0] - .28; q(T0 - .1, whoosh(), .8); q(T0, araba(T1 - T0 + .1), 1.0); q(T1, araba(UC - T1 + .1), 1.0); q(UC, araba(1.5, .10, True), 1.1); q(UC + .75, fren(), 1.0)
 for t in (T0 + .05, T1 + .02, UC + .02): q(t, tok(), .55)
@@ -111,17 +114,18 @@ pad(TC - .1, Z('nahl') + .2, [[53, 60, 65, 69], [48, 55, 60, 67], [50, 57, 62, 6
 pad(B('dugum') - .2, Z('dugum') + .2, [[50, 57, 62, 65], [53, 60, 65, 69]], sec=2.5, g=.13); pluck(K['dugum'][7], 77, .05, 1.3); pluck(K['dugum'][7] + .6, 81, .05, 1.3)
 arp(BB, UC + .8, [62, 65, 62, 69], .26, .032); pad(BB - .2, Z('biz'), [[46, 53, 58, 62], [48, 55, 60, 64]], sec=2.4, g=.08); pluck(K['biz'][9], 65, .05, 1.4)
 pad(B('itiraz') - .1, Z('itiraz') + .2, [[50, 57, 62], [46, 53, 58]], sec=2.2, g=.08)
-pad(B('meal') - .2, Z('meal') + .3, [[53, 60, 65, 69], [50, 57, 62, 65], [46, 53, 58, 62], [53, 60, 65, 69]], sec=2.6, g=.12); pluck(K['meal'][10] - .25, 81, .05, 1.6)
+pad(B('meal') - .2, Z('meal') + .3, [[53, 60, 65, 69], [50, 57, 62, 65], [46, 53, 58, 62], [53, 60, 65, 69]], sec=2.6, g=.12); pluck(K['meal'][0] - .25, 81, .05, 1.6)
 pad(B('kapanis') - .2, D, [[46, 53, 58, 65], [48, 55, 60, 64], [53, 60, 65, 69]], sec=2.6, g=.14)
 for t0, m in ((.6, 77), (1.4, 81), (2.8, 84), (4.7, 81), (5.3, 84), (5.9, 89)): pluck(B('kapanis') + t0, m, .055, 1.3)
 # ---------- ANLATIM ----------
 VO = os.path.join(HERE, 'vo'); ses = np.zeros(N); hp = butter(2, 85, 'hp', fs=SR, output='sos')
 for v in S['vo']:
+    if not os.path.exists(os.path.join(VO, v['f'])): print('EKSİK SES', v['f']); continue
     w = wave.open(os.path.join(VO, v['f'])); r = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
     if w.getnchannels() == 2: x = x.reshape(-1, 2).mean(1)
     x = resample_poly(x, SR, r) if r != SR else x; x = sosfilt(hp, x); m = np.abs(x) > .02; x *= .13 / (np.sqrt(np.mean(x[m] ** 2)) + 1e-9); at(ses, v['t'], np.tanh(x * 1.3) / 1.3)
 z = lp(np.abs(ses), 1 / (.05 * SR)); kis = np.clip(lp((z > .006).astype(float), 1 / (.12 * SR)), 0, 1)
-tq = T(N); a_, b_2 = L['meal'][0][1] + .05, L['meal'][1][0] - .1; sus = np.clip(np.clip((a_ - tq) / .35, 0, 1) + np.clip((tq - b_2) / .3, 0, 1), .12, 1)   # mealin iki cümlesi arasında sessizlik
+tq = T(N); a_, b_2 = L['meal'][0][0] - .75, L['meal'][0][0] - .1; sus = np.clip(np.clip((a_ - tq) / .35, 0, 1) + np.clip((tq - b_2) / .3, 0, 1), .12, 1)   # mealden hemen önce sessizlik
 bitis = np.clip((D - tq) / .5, 0, 1)
 MG, SG = .050 / np.sqrt(np.mean(mus ** 2)), .62; m = mus * MG * sus * (1 - .50 * kis); e = sfx * SG * (1 - .38 * kis); bed = (m + e) * bitis; mix = np.tanh((bed + ses) * 1.05) / 1.05; mix /= max(1., np.abs(mix).max() / .95); st = np.stack([mix, mix], 1)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mix.wav'); w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
