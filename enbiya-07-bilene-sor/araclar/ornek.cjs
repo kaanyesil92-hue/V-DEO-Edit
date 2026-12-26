@@ -3,7 +3,7 @@ const {chromium} = require('playwright'), fs = require('fs'), path = require('pa
 const [G, O] = process.argv.slice(2).map((p) => path.resolve(p)), F = path.resolve(__dirname, '../../enbiya-04-alamet/node_modules/@fontsource');
 const b64 = (p) => fs.readFileSync(p).toString('base64');
 const font = (a, d, w, s) => ['latin', 'latin-ext'].map((k) => `@font-face{font-family:"${a}";font-weight:${w};font-style:${s};src:url(data:font/woff2;base64,${b64(`${F}/${d}/files/${d}-${k}-${w}-${s}.woff2`)});unicode-range:${k === 'latin' ? 'U+0000-00FF,U+0131,U+2000-206F' : 'U+0100-0130,U+0132-02BA,U+1E00-1E9F'}}`).join('');
-const D = JSON.parse(fs.readFileSync(`${G}/kovan.png.json`));
+const D = fs.existsSync(`${G}/kovan.png.json`) ? JSON.parse(fs.readFileSync(`${G}/kovan.png.json`)) : {bas: [0, 0], uc: [1, 1], dans: [0, 0]};
 const ok = (() => { const [x0, y0] = D.bas, [x1, y1] = D.uc, l = Math.hypot(x1 - x0, y1 - y0), u = [(x1 - x0) / l, (y1 - y0) / l], n = [-u[1], u[0]], a = [x0 + u[0] * 26, y0 + u[1] * 26], b = [x1 - u[0] * 46, y1 - u[1] * 46], q = (p, s) => `${p[0] + n[0] * s},${p[1] + n[1] * s}`; return `<svg width="1080" height="1920" style="position:absolute;inset:0;filter:drop-shadow(0 0 14px rgba(255,190,80,.8)) drop-shadow(0 4px 8px rgba(0,0,0,.6))"><polygon points="${q(a, 5)} ${q(b, 11)} ${q(b, 34)} ${x1},${y1} ${q(b, -34)} ${q(b, -11)} ${q(a, -5)}" fill="#FFE3A3"/></svg>
 <div class="et" style="left:${x1 - 190}px;top:${y1 - 70}px">yön</div>
 <div class="et" style="left:${D.dans[0] + 150}px;top:${D.dans[1] + 60}px">uzaklık</div><div style="position:absolute;left:${D.dans[0] + 154}px;top:${D.dans[1] + 138}px;width:250px;height:18px;border-radius:9px;background:rgba(20,8,0,.80);outline:3px solid rgba(255,227,163,.55);box-shadow:0 2px 10px rgba(0,0,0,.5)"><div style="width:66%;height:18px;border-radius:9px;background:#FFE3A3;box-shadow:0 0 16px rgba(255,190,80,.8)"></div></div>`; })();
@@ -11,6 +11,8 @@ const K = {
 	'1-kuru': ['kuru', 'Bu arı yolu <i>ezbere</i> biliyor.<br>Ama bugün <i>aç kaldı.</i>', ''],
 	'2-kovan': ['kovan', 'Dansın <i>yönü</i> yolu,<br><i>süresi</i> uzaklığı anlatıyor.', ok],
 	'3-mor': ['mor', 'Arkasına geçti, izledi<br>ve <i>hiç görmediği</i> çiçeği buldu.', '<div style="position:absolute;left:-200px;right:-200px;top:380px;height:420px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,196,120,.13),rgba(255,170,100,0));mix-blend-mode:screen"></div>'],
+	'5-araba-ici': ['ic', 'Bilen <i>karşımızda,</i><br>ama <i>sormaya</i> çekiniriz.', ''],
+	'6-tarif': ['sor', '<i>Sordu,</i> tarifi aldı,', ''],
 	'4-sokak': ['sokak', 'Biz ise aynı sokaktan<br><i>üçüncü kez</i> geçeriz,<br>yine de <i>sormayız.</i>', '<div style="position:absolute;left:0;right:0;top:120px;text-align:center;font:900 132px Montserrat;color:#FAF4E4;text-shadow:0 4px 24px rgba(0,0,0,.55)">3.<span style="font:italic 700 74px \'Playfair Display\';color:#FFD27A;margin-left:18px">tur</span></div>'],
 };
 (async () => {
