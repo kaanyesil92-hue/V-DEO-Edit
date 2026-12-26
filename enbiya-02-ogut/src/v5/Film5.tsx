@@ -89,6 +89,49 @@ const Balonlar: React.FC<{t: number}> = ({t}) => (
 	</>
 );
 
+/** dört köşeye oturan matrix3d: w x h dikdörtgen -> q (sol alt, sağ alt, sağ üst, sol üst) */
+const oturt = (w: number, h: number, q: number[][]) => {
+	const [d, c, b, a] = q; // a sol üst, b sağ üst, c sağ alt, d sol alt
+	const [dx1, dx2, sx] = [b[0] - c[0], d[0] - c[0], a[0] - b[0] + c[0] - d[0]];
+	const [dy1, dy2, sy] = [b[1] - c[1], d[1] - c[1], a[1] - b[1] + c[1] - d[1]];
+	const m = dx1 * dy2 - dx2 * dy1;
+	const g = (sx * dy2 - dx2 * sy) / m;
+	const k = (dx1 * sy - sx * dy1) / m;
+	const M = [(b[0] - a[0] + g * b[0]) / w, (b[1] - a[1] + g * b[1]) / w, 0, g / w, (d[0] - a[0] + k * d[0]) / h, (d[1] - a[1] + k * d[1]) / h, 0, k / h, 0, 0, 1, 0, a[0], a[1], 0, 1];
+	return `matrix3d(${M.join(',')})`;
+};
+
+/** telefon: cepten gelen titreşim baloncuğu; ekrandaki kart, 3B ekranın köşelerine oturur */
+const Telefon: React.FC<{t: number}> = ({t}) => {
+	const {bzz, sus} = score.telefon;
+	const [a, b] = [bzz[0], bzz[0] + 1.55];
+	const p = Math.min(ip(t, [a, a + 0.22], [0, 1], Easing.out(Easing.back(2))), ip(t, [b - 0.18, b], [1, 0]));
+	const tit = bzz.some((x) => t > x && t < x + 0.5) ? 1 : 0;
+	const q = (iz as unknown as {dalgin: Record<string, {tel: number[][]}>}).dalgin[String(fr(t) - fr(OY))]?.tel;
+	const k = ip(t, [sus, sus + 0.22], [0, 1], Easing.out(Easing.back(1.4)));
+	return (
+		<>
+			{t > a && t < b ? (
+				<div style={{position: 'absolute', left: 560, top: 1290, transformOrigin: '88% 150%', transform: `translate(${tit * 5 * Math.sin(t * 190)}px, ${tit * 3 * Math.cos(t * 230)}px) scale(${p})`}}>
+					<div style={{background: '#FFFDF6', color: C.green, fontFamily: FONT, fontWeight: 800, fontSize: 60, padding: '20px 40px', borderRadius: 36, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(10,20,10,0.38)'}}>bzz… bzz…</div>
+					<svg width={60} height={44} style={{position: 'absolute', right: 34, bottom: -40}}>
+						<path d="M4 0 L48 0 L58 42 Z" fill="#FFFDF6" />
+					</svg>
+				</div>
+			) : null}
+			{q && k > 0 ? (
+				<div style={{position: 'absolute', left: 0, top: 0, width: 700, height: 1514, transformOrigin: '0 0', transform: oturt(700, 1514, q)}}>
+					<div style={{position: 'absolute', left: 36, right: 36, top: 610, padding: '54px 0 60px', borderRadius: 56, background: '#FFFDF6', color: '#16302A', textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 132, lineHeight: 1.12, letterSpacing: -3, opacity: Math.min(1, k * 1.5), transform: `scale(${0.8 + 0.2 * k})`}}>
+						<span style={{color: '#B3261E'}}>Cevapsız</span>
+						<br />
+						arama
+					</div>
+				</div>
+			) : null}
+		</>
+	);
+};
+
 const Yazilar: React.FC<{t: number}> = ({t}) => {
 	const cap = score.captions.find((c) => t >= c.t0 && t <= c.t1);
 	if (!cap) return null;
@@ -169,7 +212,7 @@ const Ayet5: React.FC<{t: number}> = ({t}) => {
 				<AyetBody t={t} />
 			</div>
 			<div style={{position: 'absolute', inset: 0, transform: 'translateY(110px)', opacity: ip(t, [A.vurguT + 0.35, A.vurguT + 0.7], [0, 1])}}>
-				<Vurgu t={t} />
+				<Vurgu t={t} sil={score.telefon.bag - 0.1 - S.ayet[0]} />
 			</div>
 			<Cover color="#0A1020" o={ip(t, [A.son - 0.4, A.son], [0, 1])} />
 		</>
@@ -229,6 +272,7 @@ export const Film5: React.FC = () => {
 			{gun ? <Polen t={t} o={kop !== null ? 0.35 : 0.8} /> : null}
 			{gun ? <Perde o={0.8} /> : null}
 			{t >= OG && t < OY ? <Balonlar t={t} /> : null}
+			{t >= OY && t < YV + 0.2 ? <Telefon t={t} /> : null}
 			<Yazilar t={t} />
 			{kop !== null ? <Cover color="#EFE4CB" o={Math.max(ip(kop, [0, 0.3], [1, 0]) * 0.0, ip(kop, [3.55, 3.95], [0, 1]))} /> : null}
 			{a !== null ? <Ayet5 t={a} /> : null}

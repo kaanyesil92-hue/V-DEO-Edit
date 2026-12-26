@@ -157,13 +157,13 @@ export const AyetBody: React.FC<{t: number}> = ({t}) => {
 };
 
 /** vurgu: "dinlemesinler" büyür; ardından iki satır */
-export const Vurgu: React.FC<{t: number}> = ({t}) => {
+export const Vurgu: React.FC<{t: number; sil?: number}> = ({t, sil}) => {
 	const V = A.vurguT;
 	if (t < V) return null;
 	const g = ip(t, [V + 0.1, V + 1.0], [0, 1], Easing.out(Easing.cubic));
 	return (
 		<>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: g, transform: `scale(${0.8 + 0.2 * g})`}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', opacity: g * (sil ? ip(t, [sil - 0.35, sil], [1, 0]) : 1), transform: `scale(${0.8 + 0.2 * g})`}}>
 				<div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 120, color: C.gold}}>dinlemesinler.</div>
 				<div style={{width: 420 * g, height: 4, background: C.gold2, margin: '6px auto 0', borderRadius: 2}} />
 			</div>

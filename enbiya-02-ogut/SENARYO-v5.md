@@ -1,4 +1,4 @@
-# Enbiyâ 2–3 · "Duydun ama dinledin mi?" — SENARYO v5 (TASLAK, ONAY BEKLİYOR)
+# Enbiyâ 2–3 · "Duydun ama dinledin mi?" — SENARYO v5 (ONAYLANDI 26.12.2026)
 
 Kullanıcının isteği (26.12.2026): "bir an telefonu çalsın, dikkati dağılsın". Kırmızı balonun yerini telefon alır.
 Cem'in kaydı, meal ve toplam süre (59,9 sn) aynı kalır; yeni kayıt gerekmez. Kaynak: acikkuran.com, Diyanet meali (birebir).
