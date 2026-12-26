@@ -12,7 +12,7 @@ p = s - F
 while p < n:
     m = min(L, n - p); y[p:p + m] += (kus * w[:, None])[:m]; p += L - F
 t = np.arange(n) / SR
-g = np.interp(t, [0, 9.8, 9.9, 11.6, 12.4, SURE], [0, 0, 9, 9, 6, 6])   # "pıt" ve kuşlar duyulsun
+g = np.interp(t, [0, .8, 1.3, 2.45, 2.55, 9.8, 9.9, 11.6, 12.4, SURE], [0, 0, -5, -5, 0, 0, 9, 9, 8.5, 8.5])   # ilk çekiş kısılır; "pıt" ve kuşlar duyulsun
 y *= db(g)[:, None]; y *= np.interp(t, [0, 25.3, SURE], [1, 1, 0])[:, None]
 y *= 0.89 / np.abs(y).max()
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', 'out/mix.wav'], input=y.astype(np.float32).tobytes(), check=True)
