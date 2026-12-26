@@ -31,3 +31,29 @@ Shot 10 (41-45s): The same phone, same angle. "Hocam, bir şey soracaktım." is 
 
 RULES: The only readable text in the whole video is "Hocam, bir şey soracaktım." No subtitles, captions, labels, logos or watermarks, no Arabic writing. No people, faces or hands. No close-up of eyes, no eye shapes, no concentric circles. No lanterns, stars or religious symbols. The two bees never fly together.
 ```
+
+# Yalnız arı sahneleri (38 sn, konuşmasız; süreler v6 filmindeki Cem kaydına göre)
+
+```
+Vertical 9:16, 38 seconds, 7 shots with clean cuts. Photorealistic macro nature documentary, cinematic lighting, shallow depth of field, slow and calm camera, one camera move per shot.
+
+MAIN BEE: one small honeybee, golden brown with dark stripes and clear wings, the same bee in every shot. SCOUT BEE: a second honeybee, dusted with yellow pollen. Bees are always filmed from behind or from directly above.
+
+SOUND: only soft natural sounds, wings, light wind, hive hum. No music, no speech, no narrator.
+
+Shot 1 (0-7s): Main Bee flies away from camera, low over a dry grey-brown flower field with withered rows and cracked earth, overcast sky. Camera follows from behind, then the bee slows above the dead flowers, finding nothing.
+
+Shot 2 (7-9s): Inside a dark hive, top view of golden honeycomb. A warm pool of light follows Main Bee as it walks in from the lower left.
+
+Shot 3 (9-20s): Same comb, top view. The light moves to Scout Bee, who does the waggle dance: a short straight run toward the upper right with a fast shaking body, a turn back to the start, then the same run again, always in the same direction. Main Bee stands still beside it and watches. During the last run a soft golden arrow of light appears on the comb, pointing to the upper right.
+
+Shot 4 (20-23s): Same comb, slow push toward Main Bee, the light now on it. Scout Bee stays in the hive. Main Bee opens its wings and lifts off alone.
+
+Shot 5 (23-27s): Main Bee, completely alone, flies away from camera along a straight earth path and reaches a vast blooming purple lavender field in warm morning light.
+
+Shot 6 (27-34s): Same purple field, wide view from behind Main Bee. The lavender rows gently lean aside and the path ahead opens clear to the horizon, a few petals drifting.
+
+Shot 7 (34-38s): Back in the hive, top view. Scout Bee repeats one dance run beside the golden arrow of light, other bees calm around it. Hold to the end.
+
+RULES: Keep the lower third of the frame dark and simple. No text, subtitles, captions, labels, logos or watermarks. No people. No close-up of eyes, no eye shapes, no concentric circles. The two bees never fly together. Natural bee anatomy: six legs, four wings.
+```
