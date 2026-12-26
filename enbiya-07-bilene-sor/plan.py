@@ -1,22 +1,17 @@
-"""Zaman planı (SENARYO-v3): src/score.json. Süreler ve kelime anları Cem kaydından (audio/vo/kes.json). Boşluklar 60 sn'ye göre ölçeklenir."""
+"""Zaman planı (SENARYO-v5): src/score.json. Süreler ve kelime anları Cem kayıtlarından (audio/vo/kes*.json). Boşluklar 60 sn'ye göre ölçeklenir."""
 import json, os
-H = os.path.dirname(os.path.abspath(__file__)); V = json.load(open(H + '/audio/vo/kes.json')); LOGO = 2.6; k = .72
-# v3'ün üç yeni cümlesi: ek kayıt (audio/vo/kes_ek.json) yoksa süreler TAHMİNİ
-EK = ['Yani arı, konum atıyor.', 'İşte o kolaylıklardan biri: yolu bilen, bilmeyene tarif ediyor.', 'Oysa bize de yol gösterilmiş:']; YOL = H + '/audio/vo/kes_ek.json'; VAR = os.path.exists(YOL)
-V += json.load(open(YOL)) if VAR else [{'s': len(m) * .066, 'k': [m.index(w) * .066 for w in m.split()]} for m in EK]
-if not VAR: print('!!! ek kayıt yok, v22-v24 süreleri tahmini')
+H = os.path.dirname(os.path.abspath(__file__)); V = sum((json.load(open(f'{H}/audio/vo/{a}.json')) for a in ('kes', 'kes_ek', 'kes_v5')), []); LOGO = 2.6; k = .72   # v00-21, v22-24 (v2 filmi), v25-33 (v5)
 # (sahne, giriş boşluğu, [(ses no, sonrası boşluk)], sahne sonu payı, [sayfa: [satır,...]]) ; sayfadaki kelimeler seslerle sırayla eşleşir; '|' = yeni sayfa
 A = [
- ('kanca', .15, [(0, .28), (1, .28), (2, 0)], .95, ['Bu arı yolu *ezbere* biliyor.', 'Ama bugün *aç kaldı.*', 'Çünkü bildiği çiçek *kurudu.*']),
- ('soru', .20, [(3, 0)], 1.55, ['Sen olsan *ne yapardın?*']),
- ('kovan', 1.0, [(4, .30), (5, 1.40), (6, .35), (22, 1.25), (7, 0)], 1.05, ['O, *kovana döndü.*', 'Orada bir arı *dans ediyor.*', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatıyor.', 'Yani arı, *konum atıyor.*', '|', 'Çünkü o, *gidip görmüş.*']),
- ('bulur', .30, [(8, 1.80), (9, 0)], 1.35, ['Arkasına geçti, izledi', 've *hiç görmediği* çiçeği buldu.']),
+ ('kanca', .15, [(0, .28), (1, .28), (2, 0)], 1.05, ['Bu arı yolu *ezbere* biliyor.', 'Ama bugün *aç kaldı.*', 'Çünkü bildiği çiçek *kurudu.*']),
+ ('kovan', .75, [(4, .30), (5, 1.40), (6, .55), (25, 1.60), (7, 0)], 1.05, ['O, *kovana döndü.*', 'Orada bir arı *dans ediyor.*', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatıyor.', 'Sanki *konum attı.*', '|', 'Çünkü o, *gidip görmüş.*']),
+ ('bulur', .30, [(26, 2.05), (27, 0)], 1.25, ['Aç arı kovanda *izledi,*', '*tarifi aldı.*', '|', '*Tek başına* uçup,', 'hiç görmediği çiçeği *buldu.*']),
  ('nahl', .35, [(10, .35), (11, 0)], 2.5, []),
- ('dugum', .35, [(23, 0)], 1.9, ['İşte o *kolaylıklardan* biri:', 'yolu bilen, *bilmeyene*', '*tarif ediyor.*']),
- ('biz', .45, [(14, .30), (15, 0)], 1.6, ['Biz ise aynı sokaktan', '*üçüncü kez* geçeriz,', 'yine de *sormayız.*']),
- ('itiraz', .25, [(24, 0)], 1.55, ['Oysa bize de', '*yol gösterilmiş:*']),
- ('meal', .75, [(18, 0)], 3.0, []),
- ('kapanis', .45, [(19, .75), (20, 0)], 1.6, ['Arı bunu *yapıyor.*', 'Peki sen, *en son kime sordun?*'])]
+ ('dugum', .45, [(28, 0)], 1.55, ['İşte o *kolaylıklardan* biri:', 'bir *bilenin* tarifi.']),
+ ('biz', .75, [(29, 1.5), (30, 0)], 1.35, ['Biz de *yolu kaybederiz.*', '|', 'Bilen *karşımızda,*', 'ama *sormaya* çekiniriz.']),
+ ('meal', .75, [(18, 0)], 2.9, []),
+ ('sorar', .95, [(31, .85), (32, 0)], 2.2, ['*Sordu,* tarifi aldı,', '*buldu.*']),
+ ('soru', .20, [(33, 0)], 1.8, ['Peki *hayatta* en çok neyi', 'sormaya *çekiniyorsun?*'])]
 t = 0; S = {'fps': 30, 'scenes': {}, 'L': {}, 'K': {}, 'yazi': [], 'vo': []}
 for ad, g, L, son, Y in A:
     b = t; t += g * k; Z, W = [], []
