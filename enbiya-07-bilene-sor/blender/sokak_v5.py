@@ -105,14 +105,15 @@ def demet(P, yon, n=26, R=.075, L=.34):   # kraft kâğıda sarılı lavanta
             for _ in range(7): c_ = p0 + g * l * q + rng.normal(0, .006, 3); s_ = rng.uniform(.005, .0095) * (1.25 - .5 * q); a_, b_ = nrm(rng.normal(0, 1, (2, 3))) * s_; m_ = len(V); V += [c_ - a_, c_ + b_, c_ + a_ * 1.3, c_ - b_]; F.append((m_, m_ + 1, m_ + 2, m_ + 3)); K += [np.array((.26, .10, .46)) * rng.uniform(.6, 1.5)] * 4
     o.append(boya(mesh('lavanta', V, F, yes, smooth=False), K)); return o
 def ok(P0, P1, g=.34):   # kovandaki altın ok, taşların üstünde ışık
-    P0, P1 = np.array(P0), np.array(P1); d = nrm(P1 - P0); n = np.array([-d[1], d[0]]); L = np.linalg.norm(P1 - P0); b = L - .95 * g / .34; p = [P0 + n * g * .5, P0 + d * b + n * g * .5, P0 + d * b + n * g * 1.25, P1, P0 + d * b - n * g * 1.25, P0 + d * b - n * g * .5, P0 - n * g * .5]; m = M((.55, .24, .03), .7).isi((1, .43, .045), 1.25); mesh('ok', [(*q, .012) for q in p], [(0, 1, 5, 6), (2, 3, 4)], m, smooth=False)
+    P0, P1 = np.array(P0), np.array(P1); d = nrm(P1 - P0); n = np.array([-d[1], d[0]]); L = np.linalg.norm(P1 - P0); b = L - .95 * g / .34; p = [P0 + n * g * .5, P0 + d * b + n * g * .5, P0 + d * b + n * g * 1.25, P1, P0 + d * b - n * g * 1.25, P0 + d * b - n * g * .5, P0 - n * g * .5]; m = M((.95, .42, .03), .75).isi((1, .36, .02), .55); mesh('ok', [(*q, .012) for q in p], [(0, 1, 5, 6), (2, 3, 4)], m, smooth=False)
 def cicekci(y, yan=1):   # uzakta: önü mor çiçekli dükkân
     X = yan * 2.35
     for k in range(3):
         for j in range(2): kutu((X - yan * (.55 - j * .28) - .16, y + k * .62, 0), (X - yan * (.55 - j * .28) + .16, y + k * .62 + .5, .28 + j * .24), ahsap[1], .01); V, F, K = [], [], []
         for _ in range(900): c_ = np.array([X - yan * .40 + rng.normal(0, .17), y + k * .62 + .25 + rng.normal(0, .13), .55 + abs(rng.normal(0, .15))]); a_, b_ = nrm(rng.normal(0, 1, (2, 3))) * rng.uniform(.012, .028); s = len(V); V += [c_ - a_, c_ + b_, c_ + a_, c_ - b_]; F.append((s, s + 1, s + 2, s + 3)); K += [np.array((.28, .10, .48) if rng.random() < .75 else (.10, .20, .06)) * rng.uniform(.6, 1.5)] * 4
         boya(mesh('mor', V, F, yes, smooth=False), K)
-cesme(2.02, 4.35, -1.05); (MOD == 'sor' and kutu((1.35, 2.55, 0), (2.4, 3.05, .44), tasm, .03, 4)); asma([(-2.42, 1.7, .0), (-2.36, 1.8, 1.4), (-2.05, 2.5, 2.42), (-1.90, 5.2, 2.50)], 2600, .13); asma([(2.35, 2.6, 2.32), (2.1, 3.4, 2.40), (1.95, 4.4, 2.36), (1.9, 5.4, 2.42)], 1700, .11); tabela(1.30, 7.9, 2.06, 'TERZİ', .92, (.10, .20, .17), (.90, .78, .50));   # çiçekçi burada GÖRÜNMEZ: görünse sormaya gerek kalmazdı
+cesme(2.02, 4.35, -1.05) if MOD == 'sor' else cesme(2.02, 5.6, -1.25);   # araba içinde musluk amcanın ağzına denk gelmesin
+(MOD == 'sor' and kutu((1.35, 2.55, 0), (2.4, 3.05, .44), tasm, .03, 4)); asma([(-2.42, 1.7, .0), (-2.36, 1.8, 1.4), (-2.05, 2.5, 2.42), (-1.90, 5.2, 2.50)], 2600, .13); asma([(2.35, 2.6, 2.32), (2.1, 3.4, 2.40), (1.95, 4.4, 2.36), (1.9, 5.4, 2.42)], 1700, .11); tabela(1.30, 7.9, 2.06, 'TERZİ', .92, (.10, .20, .17), (.90, .78, .50));   # çiçekçi burada GÖRÜNMEZ: görünse sormaya gerek kalmazdı
 tabela(-1.72, 7.4, 2.02, 'HEKİM', .92, (.80, .77, .68), (.05, .16, .13))
 AMCA = {'upperarm01.R': ('yon', MH(.40, .90, .06)), 'lowerarm01.R': ('yon', MH(.20, .97, .14)), 'upperarm01.L': ('yon', MH(-.42, .0, -.90)), 'lowerarm01.L': ('yon', MH(-.50, .52, -.02)), 'neck01': ('don', (0, 1, 0), 8), 'spine03': ('don', (1, 0, 0), 5)}
 for f in range(2, 6): AMCA[f'finger{f}-1.R'] = ('don', (1, 0, 0), 0) if f == 2 else ('don', nrm(np.array(MH(1, 0, 0))), -70); AMCA[f'finger{f}-2.R'] = ('don', nrm(np.array(MH(1, 0, 0))), 0 if f == 2 else -85); AMCA[f'finger{f}-1.L'] = ('don', nrm(np.array(MH(0, 1, 0))), -55); AMCA[f'finger{f}-2.L'] = ('don', nrm(np.array(MH(0, 1, 0))), -60)
@@ -120,7 +121,7 @@ if MOD == 'sor':
     ARB = araba(-1.18, .55, .02); s_, Js, _ = insan('young', 'outfit_male_casualsuit03.pack', 'hair_short02.pack', SURUCU, giysi_m=doku('surucu.jpg', 'surucu_n.jpg', .9), ten='ten_genc.jpg', sac_m='sac_koyu.png'); s_.parent = ARB; s_.scale = (.95,) * 3; s_.location = (-.34, 1.70, .50 - .95 * Js['pelvis.L'][2]); s_.rotation_euler = (.13, 0, 0)
     A = insan('old', 'outfit_male_casualsuit05.pack', 'hair_short04.pack', AMCA, kilo=.4, giysi_m=doku('amca.jpg', 'amca_n.jpg', .9)); sakali(None, A, True); e_, J, X = A; w_ = J['wrist.L']; print('bilek', w_, J['wrist.R'], X['bas'])
     for o in demet(w_ + [.0, .085, .0], (-.10, .25, .95)): o.parent = e_
-    e_.location = (.14, 2.35, 0); e_.rotation_euler = (0, 0, .10); ok((.72, 3.5), (.80, 7.9), .38)
+    e_.location = (.14, 2.35, 0); e_.rotation_euler = (0, 0, .10); ok((.72, 3.5), (.80, 7.9), .38); isik('AREA', (-.9, 1.5, 1.33), (-1.5, 2.2, 1.1), 5, (1, .82, .62), .4); isik('AREA', (-1.9, 1.2, 2.3), (-1.5, 2.2, 1.0), 22, (.9, .92, 1), .8)
 if MOD == 'ic':
     EK = sys.argv[3]; X0, Y0 = -.45, -1.05; T = lambda x, y, z: (X0 + x, Y0 + y, z)   # arabanın içi: pano, cam çerçevesi, direksiyondaki eller, telefon
     deri_ = M((.055, .045, .038), .55, Coat_Weight=.15).gurultu(160, kab=.0012).gurultu(3, ((.060, .044, .034), (.10, .074, .056))); si = M((.012, .012, .013), .35, Coat_Weight=.5); kr = M((.70, .68, .64), .2, 1.); tav = M((.52, .45, .36), .9).gurultu(220, kab=.0008).gurultu(4, ((.44, .37, .29), (.58, .50, .40))); by = M((.055, .235, .27), .28, Coat_Weight=.8)
