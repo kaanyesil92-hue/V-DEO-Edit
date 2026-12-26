@@ -1,16 +1,16 @@
 """Zaman planı (SENARYO-v7): src/score.json. Süreler ve kelime anları Cem kayıtlarından (audio/vo/kes*.json). Boşluklar 60 sn'ye göre ölçeklenir."""
 import json, os
-H = os.path.dirname(os.path.abspath(__file__)); V = sum((json.load(open(f'{H}/audio/vo/{a}.json')) for a in ('kes', 'kes_ek', 'kes_v5', 'kes_v7')), []); LOGO = 2.6; k = .72   # v00-21, v22-24 (v2 filmi), v25-33 (v5), v34-41 (v7)
+H = os.path.dirname(os.path.abspath(__file__)); V = sum((json.load(open(f'{H}/audio/vo/{a}.json')) for a in ('kes', 'kes_ek', 'kes_v5', 'kes_v7', 'kes_v7b')), []); LOGO = 2.6; k = .72   # v00-21, v22-24 (v2 filmi), v25-33 (v5), v34-41 (v7), v43 (v7b)
 # (sahne, giriş boşluğu, [(ses no, sonrası boşluk)], sahne sonu payı, [sayfa: [satır,...]]) ; sayfadaki kelimeler seslerle sırayla eşleşir; '|' = yeni sayfa
 A = [
  ('kanca', .15, [(0, .28), (34, .28), (2, 0)], 1.05, ['Bu arı yolu *ezbere* biliyor.', 'Ama bugün *yeterince*', '*nektar* toplayamadı.', 'Çünkü bildiği çiçek *kurudu.*']),
- ('kovan', .75, [(4, .35), (35, .55), (36, 1.25), (6, .50), (25, 0)], 1.35, ['O, *kovana döndü.*', 'Başka bir arı, çiçek dolu', 'bir tarla *bulup gelmiş.*', 'Yerini *dansla tarif ediyor.*', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatıyor.', 'Sanki *konum attı.*']),
+ ('kovan', .75, [(4, .35), (35, .55), (36, 1.25), (6, .50), (43, 0)], 1.35, ['O, *kovana döndü.*', 'Başka bir arı, çiçek dolu', 'bir tarla *bulup gelmiş.*', 'Yerini *dansla tarif ediyor.*', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatıyor.', 'Yani *adresi verdi.*']),
  ('bulur', .45, [(37, 2.2), (27, 0)], 1.25, ['Bizim arı bu dansı', 'kovanda *izledi.*', '|', '*Tek başına* uçup,', 'hiç görmediği çiçeği *buldu.*']),
  ('nahl', .35, [(10, .35), (11, 0)], 2.4, []),
  ('dugum', .45, [(28, 0)], 1.5, ['İşte o *kolaylıklardan* biri:', 'bir *bilenin* tarifi.']),
  ('biz', .20, [(38, 1.78), (39, .92), (40, 0)], 2.2, ['Arı, *kendi dilince*', 'bir bilene *danıştı.*', '|', 'Peki biz *danışıyor muyuz?*', 'Yoksa *her şeyi* biliyor muyuz?']),
  ('meal', .75, [(18, 0)], 2.7, []),
- ('soru', 1.0, [(41, 0)], 3.2, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
+ ('soru', 1.0, [(41, 0)], 2.9, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
 t = 0; S = {'fps': 30, 'scenes': {}, 'L': {}, 'K': {}, 'yazi': [], 'vo': []}
 for ad, g, L, son, Y in A:
     b = t; t += g * k; Z, W = [], []

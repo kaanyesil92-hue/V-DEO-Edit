@@ -5,7 +5,7 @@
 | # | Sahne | sn (tahmin) | Söz (kalın = yeni kayıt) | Görüntü |
 |---|---|---|---|---|
 | 1 | Kanca | 6,9 | Bu arı yolu ezbere biliyor. **Ama bugün yeterince nektar toplayamadı.** Çünkü bildiği çiçek kurudu. | aynı |
-| 2 | Kovan | 12,9 | O, kovana döndü. **Başka bir arı, çiçek dolu bir tarla bulup gelmiş. Yerini dansla tarif ediyor.** Dansın yönü yolu, süresi uzaklığı anlatıyor. Sanki konum attı. | aynı |
+| 2 | Kovan | 12,9 | O, kovana döndü. **Başka bir arı, çiçek dolu bir tarla bulup gelmiş. Yerini dansla tarif ediyor.** Dansın yönü yolu, süresi uzaklığı anlatıyor. **Yani adresi verdi.** | aynı |
 | 3 | Bulur | 7,2 | **Bizim arı bu dansı kovanda izledi.** Tek başına uçup, hiç görmediği çiçeği buldu. | aynı kareler; dansçının oku söner, ışık izleyen arıya geçer; "bizim arı" etiketi ve onun kendi kısa oku |
 | 4 | Nahl 69 | 6,8 | Arıya şöyle ilham edilmişti: "…Rabbinin sana kolaylaştırdığı (yaylım) yollarına gir." | aynı |
 | 5 | Düğüm | 4,2 | İşte o kolaylıklardan biri: bir bilenin tarifi. (kayıt var) | aynı |
@@ -22,3 +22,4 @@ Toplam ~59 sn (kesin süre kayıttan sonra; taşarsa önce kovandaki sessiz aral
 - Cem kaydı: sekiz yeni cümle, 323 kredi (`audio/vo/vo_v7.mp3`, `v34–v41`, `bol.py v7`).
 - Yazma/silme anları `plan.py` içinde hesaplanır (`score.json: yaz, sil`), ekran ve tuş sesleri aynı listeden okur.
 - Bitmiş filmin ilk hâline denetçi 8/10 verdi; işlenenler: "kovana döndü" derken ışık ve "bizim arı" etiketi dönen arıda; Nahl satırları kenardan uzak; "1,6 saniyelik dans" küçük yazısı çıktı; üst yazıların arkası koyulaştı, "alıkoyan ne?" büyüdü; silme biraz geç başlar; "danıştı" derken altın ok yolda belirir. İşlenmeyen öneri: çiçekler bulunduktan sonra tarla Nahl sahnesinde yeşile dönüp yeniden açılıyor (onaylı görüntü, kullanıcıya soruldu).
+- v4 izlendi: "Sanki konum attı" olmadı, kullanıcı "Yani adresi verdi" seçti (68 kredi, `v43`). Film v5: `../assets/video/enbiya-07-bir-bilene-sor-v5.mp4`.

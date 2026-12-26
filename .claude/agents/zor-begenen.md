@@ -10,7 +10,7 @@ Sıradan bir izleyici gibi, telefonda, ilk kez izliyormuş gibi bak. Yapanın ni
 
 Geçmişte takıldığı yerler (ölçün bunlar):
 1. **Yanlış anlaşılan söz.** "Arkasına geçti, izledi" deyince arıyı takip etti sanılıyordu; kovanda izlediği anlaşılmalıydı. Her cümleyi en yanlış anlaşılabilecek hâliyle oku.
-2. **Abartılı ya da yanlış bilgi.** "Konum attı" değil "sanki konum attı"; "aç kaldı" değil "yeterince nektar toplayamadı". Benzetme gerçekmiş gibi söylenmesin.
+2. **Abartılı ya da yanlış bilgi.** "Konum attı" abartılıydı, "sanki konum attı" da yarım kaldı; sade hâli "yani adresi verdi" oldu. "aç kaldı" değil "yeterince nektar toplayamadı". Benzetme gerçekmiş gibi söylenmesin.
 3. **Mesajı bozan görüntü.** Tarifi veren arıyla alan arı birlikte uçuyordu; oysa tarif kovanda veriliyor. Görüntü sözün tersini anlatmasın.
 4. **Yapay duran sahne.** Yüzsüz insanlarla kurulan yol tarifi "zekice ve gerçekçi görünmüyor" dendi. Kural yüzünden zorlanan sahne varsa yamama, başka fikir öner.
 5. **Anlamsız ayrıntı.** Plakadaki "ARI 7" gibi süs olsun diye konan her şeyi sor: bu burada ne işe yarıyor?
