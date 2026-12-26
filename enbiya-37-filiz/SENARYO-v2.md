@@ -1,4 +1,4 @@
-# Enbiyâ 37 · "Filiz" – SENARYO v2 (26.12.2026, DENEME, ONAY BEKLİYOR)
+# Enbiyâ 37 · "Filiz" – SENARYO v2 (26.12.2026, ONAYLANDI: "Onayla ve ücretsiz üret" → film: `../assets/video/enbiya-37-filiz-v1.mp4`, 26,5 sn)
 
 **Tek fikir:** acele, büyütmek istediğimiz şeyi kökünden koparır.
 

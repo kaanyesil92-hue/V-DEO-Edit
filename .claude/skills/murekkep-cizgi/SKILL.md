@@ -24,9 +24,10 @@ description: EnbiyAnaliz için mürekkep çizgili, çizgi roman havasında, hız
 1. Senaryoyu yaz: sahne tablosu + tek parça İngilizce istem (`[0-3s]` gibi zaman aralıklarıyla). `zor-begenen` ajanına denetlet, düzelt.
 2. Kullanıcının onayını al. Onaysız üretim yok.
 3. **Ücret kapısı.** Kullanıcı "ücretli yapma" dedi (26.12.2026). Üretimden hemen önce Creative Claw `estimate_generation` çağır; yalnız `effectiveRequiredCredits: 0` ise üret. Değilse dur, tutarı söyle, açık izin iste. Kendiliğinden kredi harcama, model değiştirme, yeniden üretme.
-   - Ücretsiz hak hesap başına tek video: `video/muse-video-2`, en çok 15 sn, 720p, yeni klip. Açılış karesi, düzenleme ve uzatma ücretli.
+   - **Ücretsiz hak 26.12.2026'da "Filiz" için kullanıldı** (hesap başına tek video: `video/muse-video-2`, en çok 15 sn, 720p). Yeni klip ücretli. Açılış karesi, düzenleme ve uzatma ücretli.
    - Hak bitince bu tarz ücretsiz üretilemez; Remotion ya da Blender aynı görüntüyü vermez, bunu kullanıcıya söyle.
 4. `generate_video` bir kez çağrılır. Cevap kaybolursa yeniden gönderme, `check_job` ile bak. Hesap "Review" ayarındaysa onay düğmesine kullanıcı basar.
 5. Klibi projeye indir, saniyede en az 4 kare dök ve bak: göz, haç, yazı, yüz, fazladan parmak, tersine dönen anlam. Kusurlu planı kes ya da kadraj dışına al.
+   - Rötuş örneği `enbiya-37-filiz/araclar/temizle.py`; ağzı açık yuvarlak nesne (hortum, sulama kabı ağzı) göze benzer, istemde hiç istenmesin. Klip `cdn.creativeclaw.co`'dan iner (ortamda izinli).
 6. Remotion ile yazı, meal, soru, "Devam edecek…" ve logoyu ekle (720p klip 1080x1920'ye büyütülür). Yazılar ≥1,5 sn, meal ≥2 sn kalır; alt %20 ve sağ kenar boş.
 7. H.264 + AAC, 30 fps, −14 LUFS. Filmi `zor-begenen` ajanına denetlet, sonra kullanıcıya göster.
