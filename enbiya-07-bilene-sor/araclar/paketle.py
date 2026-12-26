@@ -17,7 +17,9 @@ def ari(j):
 if __name__ == '__main__':
     if '--video' in sys.argv:
         os.makedirs(H + '/kareler', exist_ok=True)
-        for ad, ks in N.items(): open('/tmp/l.txt', 'w').write(''.join(f"file '{K}/{ad}/k{k:03d}.jpg'\nduration 0.0333333\n" for k in ks)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-f', 'concat', '-safe', '0', '-i', '/tmp/l.txt', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-r', '30', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', f'{H}/kareler/{ad}.mp4'], check=True)
+        for ad, ks in N.items():
+            if os.environ.get('YALNIZ') and ad not in os.environ['YALNIZ'].split(','): continue   # YALNIZ=yol,sor : yalnız bu setler
+            open('/tmp/l.txt', 'w').write(''.join(f"file '{K}/{ad}/k{k:03d}.jpg'\nduration 0.0333333\n" for k in ks)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', '30', '-f', 'concat', '-safe', '0', '-i', '/tmp/l.txt', '-vf', 'pad=ceil(iw/2)*2:ceil(ih/2)*2', '-r', '30', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', f'{H}/kareler/{ad}.mp4'], check=True)
         for h in ('kuru', 'mor', 'toz'): shutil.copytree(f'{O}/ari_{h}', f'{H}/kareler/ari_{h}', dirs_exist_ok=True)
         shutil.copytree(O + '/ic', H + '/kareler/ic', dirs_exist_ok=True); sys.exit()
     if '--ac' in sys.argv:   # depodaki kareler/ -> public/film

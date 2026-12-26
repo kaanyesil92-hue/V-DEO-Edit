@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" – SENARYO v5 (26.12.2026; v4 + beş düzeltme; KULLANICI ONAYI BEKLİYOR)
+# Enbiyâ 7 · "Bir bilene sor" – SENARYO v5 (26.12.2026; v4 + beş düzeltme; ONAYLANDI, örnek kareler de onaylandı → film: `assets/video/enbiya-07-bir-bilene-sor-v3.mp4`)
 
 **Tek fikir:** arı da insan da çiçek arıyor. İkisi de gidip görmüş bir bilenin tarifiyle buluyor. Bilen yerinde kalır, tarifi alan tek başına gider.
 
