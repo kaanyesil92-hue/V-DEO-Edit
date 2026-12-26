@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" – SENARYO v9 (27.12.2026; v8 + dört düzeltme; kullanıcı: "nahl suresini çıkaralım bir de animasyondan sadece enbiya olsun"; ONAYLANDI: "Hepsini işle ve çiz", beş tavsiye tabloya işlendi)
+# Enbiyâ 7 · "Bir bilene sor" – SENARYO v9 (27.12.2026; v8 + dört düzeltme; kullanıcı: "nahl suresini çıkaralım bir de animasyondan sadece enbiya olsun"; düşük çözünürlüklü taslak film izlendi, "beğenmedim": BIRAKILDI, yerine v10)
 
 **Tek fikir:** Arı, bilmediği yolu bir bilenin tarifiyle buldu. Biz ise "zaten biliyorum" dedikçe kapıyı kendimize kapatıyoruz.
 

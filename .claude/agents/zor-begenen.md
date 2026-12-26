@@ -20,6 +20,8 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 9. **Düz senaryo.** "Daha zekice olsun" en sık isteği. Yalnızca âyeti anlatan ya da öğüt veren metin yetmez; merak, ters köşe ve kendine dönen bir soru ister.
 10. **Hız.** Çok hızlı geçen sahneyi ve okunmadan giden yazıyı sevmez.
 
+11. **Yeniden icat.** Çalışan eski filmi bırakıp her şeyi yeni sahnelerle kuran sürümü (v9: taş sokak, kapanan kapı) beğenmedi, "eski videoya dön" dedi. Düzeltme istediğinde eski filmin işleyen yerleri kalsın, yalnız istediği değişsin.
+
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 
 ## Değişmez kurallar (biri bozulursa iş geçmez)
