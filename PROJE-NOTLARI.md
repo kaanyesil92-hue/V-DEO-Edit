@@ -225,3 +225,7 @@ Ortam: oturum "V-DEO-Edit" ortamında; Whisper modeli için openaipublic.azureed
 ## Eksik (bu repoda henüz yok)
 Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), logo PNG'leri, kaynak videolar
 ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenmeli.
+
+### Enbiyâ 1 – Durak (27.12.2026)
+- Kullanıcının Kling 4.5 çizgi filmi (durağa ev kuran teyze) Enbiyâ 1'e uyarlanıyor. Senaryo: `enbiya-01-durak/SENARYO-v2.md`, onay bekliyor. Kaynak video depoya konmaz.
+- Bir bilene sor için Kling prompt'ları: `enbiya-07-bilene-sor/KLING-PROMPT.md`.
