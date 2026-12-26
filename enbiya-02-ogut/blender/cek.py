@@ -53,17 +53,17 @@ elif SAH in ('ogut', 'dalgin'):
         y0 = by - (1.05 if not D_ else .9) + HZ * t * (1 if not D_ else 1 - .35 * yum(t, 1.6, 2.6)); x0 = YUZ - .47; sal = math.sin(t * 2 * math.pi * .85); ey = np.array([x0, y0, 0]); bas = np.array([x0 - .10 + .006 * sal, y0 - .10, 1.60 + .008 * math.cos(t * 4 * math.pi * .85)])
         if not D_: k = yum(t, .55, TEM); geri = 0
         else: k = 1; geri = yum(t, KALK, KALK + .75)
-        he = np.array([YUZ - .055, y0 + .47, 1.36 + .004 * sal]); ba = np.array([x0 + .16, y0 + .26, .98]); el_ = np.array([YUZ - .27, y0 + .43, 1.36 - .04 * yum(t, 2.6, 4)]); B = ba + (he - ba) * k + np.array([-.05, .02, .03]) * math.sin(math.pi * k); B = B + (el_ - B) * geri
-        av = birim(np.array([1, .05, 0]) * (k * (1 - geri)) + np.array([.75, .35, -.55]) * (1 - k) + np.array([.55, .45, -.65]) * geri); pr = birim(np.array([.10, .80, .60]) * (k * (1 - geri)) + np.array([.3, .9, .15]) * (1 - k) + np.array([.12, .93, .34]) * geri)
+        he = np.array([YUZ - .055, y0 + .47, 1.36 + .004 * sal]); ba = np.array([x0 + .16, y0 + .26, .98]); el_ = np.array([YUZ - .31, y0 + .46, 1.37 + .03 * yum(t, 2.6, 4)]); B = ba + (he - ba) * k + np.array([-.05, .02, .03]) * math.sin(math.pi * k); B = B + (el_ - B) * geri
+        av = birim(np.array([1, .05, 0]) * (k * (1 - geri)) + np.array([.75, .35, -.55]) * (1 - k) + np.array([.30, .55, -.75]) * geri); pr = birim(np.array([.10, .80, .60]) * (k * (1 - geri)) + np.array([.3, .9, .15]) * (1 - k) + np.array([-.22, .90, .36]) * geri)
         ko.guncelle(ey, B, avuc=av, parmak=pr, kivrim=6 + 14 * (1 - k) + 16 * geri + 2.5 * math.sin(t * 3.1), ac=.5 + .5 * k * (1 - .6 * geri)); hd = B + pr * .09
         if not D_: b = bas + np.array([float(os.environ.get('KX', .09)), float(os.environ.get('KY', .13)), float(os.environ.get('KZ', .0))]); h = np.array([hd[0] - .08, hd[1] + .13, 1.36]); kam(b, h, 32, 2.6, float(np.linalg.norm(hd - b)))
         else:
-            z = yum(t, 0, 4.0); BA = np.array([bx - .30 + .08 * math.sin(t * .8), by + 1.62 + .16 * t, 1.02 + .27 * t]); bal.location = BA; bal.rotation_euler = (.05 * math.sin(t * 1.3), .06 * math.sin(t * 1.1 + 1), 0); b = bas + np.array([float(os.environ.get('KX', .09)), float(os.environ.get('KY', .13)), float(os.environ.get('KZ', .0))]); h0 = np.array([hd[0] - .08, hd[1] + .13, 1.36]); w = yum(t, 1.5, 3.0); u0, u1 = birim(h0 - b), birim(BA + [.12, 0, -.05] - b); h = b + birim(u0 * (1 - w * .66) + u1 * w * .66); d1, d2 = np.linalg.norm(hd - b), np.linalg.norm(BA - b); kam(b, h, 30, 2.2, float(1 / ((1 - w) / d1 + w / d2)))
+            z = yum(t, 0, 4.0); BA = np.array([bx - .16 + .06 * math.sin(t * .8), by + 1.62 + .16 * t, 1.02 + .27 * t]); bal.location = BA; bal.rotation_euler = (.05 * math.sin(t * 1.3), .06 * math.sin(t * 1.1 + 1), 0); b = bas + np.array([float(os.environ.get('KX', .09)), float(os.environ.get('KY', .13)), float(os.environ.get('KZ', .0))]); h0 = np.array([hd[0] - .08, hd[1] + .13, 1.36]); w = yum(t, 1.5, 3.0); u0, u1 = birim(h0 - b), birim(np.array([.13, 1, -.10])); h = b + birim(u0 * (1 - w) + u1 * w); d1, d2 = np.linalg.norm(hd - b), np.linalg.norm(BA - b); kam(b, h, 30, 2.2, float(1 / ((1 - w) / d1 + w / d2)))
 elif SAH == 'oyun':
     kur([], [(0, YG - 7, 12.)]); SIRA = ['L0', 'L1', 'W1', 'L2', 'W2', 'L3', 'D', 'L4', 'W3', 'L5']; ol = [c for c in op if len(op[c]) == 1 and c not in COZ and c != GIR]; ol.sort(key=lambda c: len(pm.bfs(op, GIR, c))); YL = {}
     for i, a in enumerate(SIRA):
         el_var = a[0] in 'WD'; o = .40 if el_var else (-.34, .02, -.18, .22, -.3, .1)[int(a[1])]; hc = HU_ if el_var else pm.bfs(op, GIR, ol[(int(a[1]) * 2 + 1) % len(ol)]); YL[a] = (yol(hc, o, dis(o, 17)), 17 + 1.0 - i * 1.25 + rg.uniform(-.15, .15), 1.80, el_var)
-    D = {0: ((-2.4, YG - 8.6, 4.6), (.1, YG - .3, .9), 27), 2.2: ((-1.9, YG - 7.0, 6.6), (.1, YG + 1.0, .6), 27), 4.6: ((-.7, YG - 4.3, 8.4), (.2, YG + 2.6, .2), 28), 7.4: ((.5, YG - 2.9, 9.4), (.9, YG + 3.9, 0), 28), 7.8: ((.6, YG - 2.7, 9.6), (.95, YG + 4.1, 0), 28)}
+    D = {0: ((-2.4, YG - 8.6, 4.6), (.1, YG - .3, .9), 27), 2.2: ((-1.9, YG - 7.0, 6.6), (.1, YG + 1.0, .6), 27), 4.6: ((-.7, YG - 4.0, 7.6), (.2, YG + 2.6, .2), 28), 7.4: ((.5, YG - 2.6, 8.3), (.8, YG + 3.4, 0), 28), 7.8: ((.6, YG - 2.4, 8.5), (.85, YG + 3.6, 0), 28)}
     def kare(t):
         for a, (Y, s0, v, e) in YL.items(): u = s0 + v * t; x, y, q = Y.at(u); kisi(a).poz(x, y, q, u + kay[a], 'yuru', yum(u, 16.7, 17.5) if e else 0)
         p, h, f = anahtar(D, t); kam(p, h, f, 11)
@@ -92,8 +92,8 @@ elif SAH in ('sonuc', 'kopru'):
         def kare(t):
             kalan(t + 9); g = Y.L * (.06 + .94 * (.35 * yum(t, .1, 3.45) + .65 * min(max((t - .1) / 3.35, 0), 1))); i = int(min(n - 1, g / .12)); W_ = VT.copy(); W_[i:n] = W_[i]; W_[n + i:] = W_[n + i]; cz.data.vertices.foreach_set('co', W_.astype(np.float32).ravel()); cz.data.update(); p, h, f = anahtar(D, t); kam(p, h, f, 16)
 elif SAH == 'fisilti':
-    c = m2(*pm.ctr((G['entC'] + 0, 7))); kur([], aksam=True); GR = {'L1': (-.62, .10, -10), 'L4': (.05, .62, -115), 'D': (.62, .05, 185), 'L2': (.02, -.62, 85)}
-    D = {0: ((c[0] - 1.5, c[1] - 5.0, 6.7), (c[0], c[1] + .5, 1.0), 33), 2.1: ((c[0] - 1.1, c[1] - 4.3, 6.0), (c[0], c[1] + .4, 1.0), 33)}
+    c = m2(*pm.ctr((G['entC'] + 0, 7))); kur([], aksam=True); GR = {'L1': (-.58, .22, 38), 'D': (.60, .20, 142), 'L2': (-.30, -.48, 74), 'L4': (.32, -.44, 108)}
+    D = {0: ((c[0] - .7, c[1] - 3.9, 5.0), (c[0], c[1] + .55, 1.15), 34), 2.1: ((c[0] - .45, c[1] - 3.3, 4.5), (c[0], c[1] + .5, 1.2), 34)}
     def kare(t):
         for a, (x, y, q) in GR.items(): kisi(a).poz(c[0] + x * .8, c[1] + y * .8, math.radians(q + 2 * math.sin(t * 2 + x * 9)), 0, 'dur')
         p, h, f = anahtar(D, t); kam(p, h, f, 4)

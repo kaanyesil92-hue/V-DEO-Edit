@@ -15,7 +15,7 @@ const Kare: React.FC<{ad: string; f: number; style?: React.CSSProperties}> = ({a
 );
 
 /** çekimler: [ad, başlangıç, bitiş, giriş geçişi]. Geçiş: öncekinin fazladan çizilmiş kareleri üstüne yakınlaşarak erir. */
-const GEC = 9;
+const GEC = 5;
 const CEKIM: {ad: string; a: number; b: number; gir: 'yok' | 'dal' | 'yuksel'}[] = [
 	{ad: 'kanca', a: 0, b: HK, gir: 'yok'},
 	{ad: 'ogut', a: HK, b: OG, gir: 'dal'},
@@ -75,11 +75,11 @@ const Balonlar: React.FC<{t: number}> = ({t}) => (
 			const p = Math.min(ip(t, [b.t0, b.t0 + 0.26], [0, 1], Easing.out(Easing.back(2))), ip(t, [b.t1 - 0.18, b.t1], [1, 0]));
 			const q = yer('oyun', KONUSAN[i], fr(t) - fr(OG));
 			if (!q) return null;
-			const yari = b.text.length * 13 + 46;
+			const yari = b.text.length * 15 + 50;
 			const x = Math.max(yari, Math.min(1080 - yari, q[0]));
 			return (
 				<div key={i} style={{position: 'absolute', left: 0, top: q[1] - 26, transformOrigin: `${q[0]}px 0px`, transform: `scale(${p})`}}>
-					<div style={{position: 'absolute', left: x, bottom: 16, transform: 'translateX(-50%)', background: '#FFFDF6', color: C.green, fontFamily: FONT, fontWeight: 800, fontSize: 44, padding: '16px 30px', borderRadius: 32, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(10,20,10,0.38)'}}>{b.text}</div>
+					<div style={{position: 'absolute', left: x, bottom: 16, transform: 'translateX(-50%)', background: '#FFFDF6', color: C.green, fontFamily: FONT, fontWeight: 800, fontSize: 50, padding: '17px 32px', borderRadius: 32, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(10,20,10,0.38)'}}>{b.text}</div>
 					<svg width={44} height={24} style={{position: 'absolute', left: q[0] - 22, bottom: -6}}>
 						<path d="M4 0 L40 0 L22 23 Z" fill="#FFFDF6" />
 					</svg>
@@ -93,10 +93,8 @@ const Yazilar: React.FC<{t: number}> = ({t}) => {
 	const cap = score.captions.find((c) => t >= c.t0 && t <= c.t1);
 	if (!cap) return null;
 	const o = ip(t, [cap.t1 - 0.25, cap.t1], [1, 0]);
-	const g = ip(t, [cap.t0, cap.t0 + (cap.t0 === 0 ? 0.01 : 0.35)], [cap.t0 === 0 ? 1 : 0, 1]);
 	return (
 		<>
-			<Perde o={o * g} />
 			<div style={{position: 'absolute', left: 40, right: 40, top: 230, opacity: o}}>
 				<Kinetic t={t} text={cap.text} t0={cap.t0} k={cap.t0 === 0 ? cap.k.map((x, i) => (i < 2 ? -1 : x)) : cap.k} size={68} />
 			</div>
@@ -137,7 +135,7 @@ const Sinav5: React.FC<{t: number}> = ({t}) => {
 			</div>
 			{t > ans ? (
 				<>
-					<Perde o={ac} h={800} />
+					<Perde o={0.8 * ac} />
 					<div style={{position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center', opacity: ac, transform: `translateY(${(1 - ac) * 30}px)`, fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 138, color: C.glow, textShadow: glowGold}}>Hiç kaldırma.</div>
 				</>
 			) : null}
@@ -159,18 +157,20 @@ const Duvar: React.FC<{t: number}> = ({t}) => {
 };
 const Ayet5: React.FC<{t: number}> = ({t}) => {
 	const A = score.ayet;
-	const k = ip(t, [A.vurguT, A.vurguT + 0.7], [0, 1]);
+	const k = ip(t, [A.vurguT, A.vurguT + 0.35], [0, 1]);
 	// köprüdeki altın yol yukarı çıkar, sûre adının altındaki çizgiye dönüşür
-	const y0 = ip(t, [0, 0.55], [1920, 543], Easing.out(Easing.cubic));
-	const y1 = ip(t, [0.25, 0.8], [1920, 543], Easing.inOut(Easing.cubic));
+	const y0 = ip(t, [0, 0.55], [1920, 653], Easing.out(Easing.cubic));
+	const y1 = ip(t, [0.25, 0.8], [1920, 653], Easing.inOut(Easing.cubic));
 	return (
 		<>
 			<Duvar t={t} />
 			{t < 0.85 ? <div style={{position: 'absolute', left: 536, width: 8, top: y0, height: Math.max(0, y1 - y0), borderRadius: 4, background: C.gold2}} /> : null}
-			<div style={{position: 'absolute', inset: 0, opacity: 1 - k}}>
+			<div style={{position: 'absolute', inset: 0, opacity: 1 - k, transform: 'translateY(110px)'}}>
 				<AyetBody t={t} />
 			</div>
-			<Vurgu t={t} />
+			<div style={{position: 'absolute', inset: 0, transform: 'translateY(110px)', opacity: ip(t, [A.vurguT + 0.35, A.vurguT + 0.7], [0, 1])}}>
+				<Vurgu t={t} />
+			</div>
 			<Cover color="#0A1020" o={ip(t, [A.son - 0.4, A.son], [0, 1])} />
 		</>
 	);
@@ -182,15 +182,15 @@ const Son5: React.FC<{t: number}> = ({t}) => {
 	const l = ip(t, [0.85, 1.45], [0, 1], Easing.out(Easing.cubic));
 	return (
 		<>
-			<Duvar t={score.ayet.son + t} />
-			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 78, color: C.green}}>
+			<Kare ad="fisilti" f={59} style={{transform: `scale(${1.08 + 0.02 * t})`, filter: `blur(${ip(t, [0, 0.7], [0, 14])}px)`}} />
+			<Cover color="#0A1020" o={ip(t, [0, 0.7], [0, 0.35])} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 80, color: C.cream, textShadow: '0 3px 16px rgba(0,0,0,0.6)'}}>
 				{T.slice(0, n)}
 				<span style={{opacity: 0}}>{T.slice(n)}</span>
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 750, display: 'flex', justifyContent: 'center', opacity: l}}>
 				<Img src={staticFile('logo.png')} style={{width: 600, transform: `translateY(${(1 - l) * 40}px)`, borderRadius: 64, boxShadow: '0 24px 50px rgba(60,40,10,0.28)'}} />
 			</div>
-			<Cover color="#0A1020" o={ip(t, [0, 0.4], [1, 0])} />
 		</>
 	);
 };
@@ -204,12 +204,12 @@ const Fisilti5: React.FC<{t: number}> = ({t}) => (
 			const q = yer('fisilti', k, Math.min(59, fr(t)));
 			if (!q || p <= 0) return null;
 			return (
-				<div key={k} style={{position: 'absolute', left: q[0], top: q[1] - 20, transform: `translate(-50%,-100%) scale(${p})`, transformOrigin: '50% 100%', background: 'rgba(226,234,250,0.93)', color: '#26344F', fontFamily: FONT, fontWeight: 900, fontSize: 58, lineHeight: '34px', padding: '8px 24px 24px', borderRadius: 26, letterSpacing: 3}}>
+				<div key={k} style={{position: 'absolute', left: q[0], top: q[1] - 20, transform: `translate(-50%,-100%) scale(${1.5 * p})`, transformOrigin: '50% 100%', background: 'rgba(226,234,250,0.93)', color: '#26344F', fontFamily: FONT, fontWeight: 900, fontSize: 58, lineHeight: '34px', padding: '8px 24px 24px', borderRadius: 26, letterSpacing: 3}}>
 					…
 				</div>
 			);
 		})}
-		<Cover color="#0A1020" o={Math.max(ip(t, [0, 0.35], [1, 0]), ip(t, [1.65, 2], [0, 1]))} />
+		<Cover color="#0A1020" o={ip(t, [0, 0.35], [1, 0])} />
 	</>
 );
 
@@ -227,6 +227,7 @@ export const Film5: React.FC = () => {
 			{t > SON - 0.35 && t < SON ? <Cover color="#0B1A16" o={ip(t, [SON - 0.35, SON], [0, 0.62])} /> : null}
 			{q !== null ? <Sinav5 t={q} /> : null}
 			{gun ? <Polen t={t} o={kop !== null ? 0.35 : 0.8} /> : null}
+			{gun ? <Perde o={0.8} /> : null}
 			{t >= OG && t < OY ? <Balonlar t={t} /> : null}
 			<Yazilar t={t} />
 			{kop !== null ? <Cover color="#EFE4CB" o={Math.max(ip(kop, [0, 0.3], [1, 0]) * 0.0, ip(kop, [3.55, 3.95], [0, 1]))} /> : null}
