@@ -106,7 +106,7 @@ export const AyetBg: React.FC<{t: number}> = ({t}) => (
 	</>
 );
 
-const AyetBody: React.FC<{t: number}> = ({t}) => {
+export const AyetBody: React.FC<{t: number}> = ({t}) => {
 	const V = A.vurguT;
 	const dim = ip(t, [V, V + 0.7], [1, 0.0]);
 	let idx = 0;
@@ -157,7 +157,7 @@ const AyetBody: React.FC<{t: number}> = ({t}) => {
 };
 
 /** vurgu: "dinlemesinler" büyür; ardından iki satır */
-const Vurgu: React.FC<{t: number}> = ({t}) => {
+export const Vurgu: React.FC<{t: number}> = ({t}) => {
 	const V = A.vurguT;
 	if (t < V) return null;
 	const g = ip(t, [V + 0.1, V + 1.0], [0, 1], Easing.out(Easing.cubic));

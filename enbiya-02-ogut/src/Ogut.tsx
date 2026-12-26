@@ -11,6 +11,7 @@ import {AbsoluteFill, Sequence, continueRender, delayRender, useCurrentFrame, us
 import {C, Kinetic, ip} from './lib';
 import {Fisilti, Kopru, Maze} from './maze';
 import {Ayet, End, Sinav} from './scenes';
+import {Film5} from './v5/Film5';
 import score from './score.json';
 
 const fontHandle = delayRender('fonts');
@@ -66,3 +67,6 @@ export const Ogut: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
+
+/** v5: 3B bahçe */
+export const Ogut5: React.FC = () => <Film5 />;

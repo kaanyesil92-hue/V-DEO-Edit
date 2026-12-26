@@ -2,5 +2,8 @@ node_modules
 dist
 out
 audio/mix.wav
+audio/mix5.wav
+public/v5/
+package-lock.json
 public/layers/
 __pycache__/
