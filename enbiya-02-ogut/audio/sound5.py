@@ -30,7 +30,7 @@ for i in range(46): q = OG + i * .155 + rg.uniform(-.04, .04); ekle(q, adim(1), 
 TL = S['telefon']; sfx_ = np.zeros((N, 2)); bah = zarf([(0, 1), (OY + 1.9, 1), (OY + 2.4, .22), (TL['in'], .22), (TL['in'] + .5, 1), (N / SR, 1)]); A *= bah[:, None]
 def titre(d=.5): u = np.arange(int(d * SR)) / SR; x = sum(np.sin(2 * np.pi * 172 * k * u + k) / k ** .55 for k in range(1, 15)) * (.72 + .28 * np.sin(2 * np.pi * 43 * u)); return (x + .5 * bp(rg.standard_normal(len(u)), 1500, 4000)) * np.clip(u / .015, 0, 1) * np.clip((d - u) / .04, 0, 1) * .045
 def koy(at, x, p, g): i = int(at * SR); sfx_[i:i + len(x)] += pan(x, p) * g
-for q in TL['bzz']: koy(q, titre(), .35, 1.)
+for q in TL['bzz']: koy(q, titre(), .35, 1.5)
 def zil(n):   # sade üç nota, tahta çubuk tınısı
     x = np.zeros(int(n * SR)); q = 0.
     while q < n - .05:
@@ -38,7 +38,7 @@ def zil(n):   # sade üç nota, tahta çubuk tınısı
             i = int(q * SR); u = np.arange(max(0, min(int(.35 * SR), len(x) - i))) / SR; x[i:i + len(u)] += (np.sin(2 * np.pi * f * u) + .25 * np.sin(2 * np.pi * f * 4 * u) * np.exp(-u / .02)) * np.exp(-u / .10); q += .15
         q += .17
     return x * np.clip((n - np.arange(len(x)) / SR) / .02, 0, 1)
-zl = zil(TL['sus'] - TL['zil']); zl *= np.linspace(.55, 1, len(zl)); koy(TL['zil'], zl, .3, .075); koy(TL['bag'], titre(.55), .15, 1.1)
+zl = zil(TL['sus'] - TL['zil']); zl *= np.linspace(.55, 1, len(zl)); koy(TL['zil'], zl, .3, .075); koy(TL['bag'], titre(.55), .15, 2.1)
 for i in range(6): ekle(YV + .3 + i * .42, adim(1), rg.uniform(-.2, .2), .06)
 # çite sürünen el: yaprak hışırtısı
 def hisir(a, b, g):

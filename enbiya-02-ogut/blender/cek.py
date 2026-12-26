@@ -63,13 +63,13 @@ elif SAH == 'dalgin':
         TP = bas + np.array([.035 + .003 * sal, .285, -.075 + .004 * math.sin(ad_ + 1)]); av2 = birim(np.array([-.10, -1, .20])); pr2 = birim(np.array([-.97, .10, .20])); of = np.array([.006, -.038, .030]); tb = TP - pr2 * .085 - of
         B = cit * (1 - k1) + cep * k1; B = B * (1 - k2) + tb * k2; B = B * (1 - k3) + (cep + [0, .05, .05]) * k3; B = B * (1 - k4) + bos * k4
         a0, p0 = np.array([1, .05, 0.]), np.array([.10, .80, .60]); aa, pa = np.array([-.75, .1, -.4]), np.array([.05, .75, -.65]); a3, p3 = np.array([.55, .10, -.80]), np.array([.62, .72, .34])
-        w = np.array([(1 - k1) * (1 - k2), k1 * (1 - k2), k2 * (1 - k3), k3 * (1 - k4), k3 * k4]); av = birim(sum(q * v for q, v in zip(w, (a0, aa, av2, av2, a3)))); pr = birim(sum(q * v for q, v in zip(w, (p0, pa, pr2, pr2, p3)))); tut = w[1] * .6 + w[2] + w[3]
+        ko_ = yum(t, 2.36, 2.62); w = np.array([(1 - k1) * (1 - ko_), k1 * (1 - ko_), ko_ * (1 - k3), k3 * (1 - k4), k3 * k4]); av = birim(sum(q * v for q, v in zip(w, (a0, aa, av2, av2, a3)))); pr = birim(sum(q * v for q, v in zip(w, (p0, pa, pr2, pr2, p3)))); tut = w[1] * .12 + w[2] + w[3]
         ko.guncelle(ey, B, avuc=av, parmak=pr, kivrim=6 * w[0] + 48 * tut + 16 * w[4] + 3 * math.sin(t * 3.1) * (1 - tut), ac=1 - 2 * tut, bas=[-37 * tut, -10 * tut, 0])
-        T_ = B + pr * .085 + of; govde_.hide_render = ekran.hide_render = not (2.45 < t < 4.75); govde_.location = T_; y_ = birim(T_ - bas); x_ = birim(np.cross(y_, (.06, 0, 1.))); z_ = np.cross(x_, y_); govde_.rotation_euler = Matrix(np.column_stack([x_, y_, z_]).tolist()).to_euler()
+        T_ = B + pr * .085 + of; govde_.hide_render = ekran.hide_render = not (2.56 < t < 4.75); govde_.location = T_; y_ = birim(T_ - bas); x_ = birim(np.cross(y_, (.06, 0, 1.))); z_ = np.cross(x_, y_); govde_.rotation_euler = Matrix(np.column_stack([x_, y_, z_]).tolist()).to_euler()
         hd = B + pr * .09; b = bas; q0 = birim(np.array([YUZ - .13 + .10 * k1, y0 + .75 - .16 * yum(t, 1.35, 2.2), 1.36 - .10 * k1]) - b); q1 = birim(np.array([.20, 1, -.62])); q2 = birim(TP + [-.012, 0, .012] - b); q3 = birim(np.array([.40, 1, -.30])); m1, m2_, m3 = yum(t, 2.12, 2.6), yum(t, 2.45, 2.95), yum(t, 4.35, 5.0)
         h = q0 * (1 - m1) + q1 * m1; h = h * (1 - m2_) + q2 * m2_; h = h * (1 - m3) + q3 * m3; od0, od1, od2, od3 = np.linalg.norm(hd - b), 1.8, np.linalg.norm(TP - b), 1.5; o_ = lambda a, b_, k: 1 / ((1 - k) / a + k / b_); kam(b, b + birim(h), 30 + 15 * m2_ - 18 * m3, 2.4 + 2.4 * m3, float(o_(o_(o_(od0, od1, m1), od2, m2_), od3, m3)))
     def ek_iz(d, f):
-        if 2.45 < f / 30 < 4.75: q = [wcv(sc, KAM, ekran.matrix_world @ v.co) for v in ekran.data.vertices]; d['tel'] = [[round(p.x * 1080, 1), round((1 - p.y) * 1920, 1)] for p in q]
+        if 2.56 < f / 30 < 4.75: q = [wcv(sc, KAM, ekran.matrix_world @ v.co) for v in ekran.data.vertices]; d['tel'] = [[round(p.x * 1080, 1), round((1 - p.y) * 1920, 1)] for p in q]
 elif SAH == 'oyun':
     kur([], [(0, YG - 7, 12.)]); SIRA = ['L0', 'L1', 'W1', 'L2', 'W2', 'L3', 'D', 'L4', 'W3', 'L5']; ol = [c for c in op if len(op[c]) == 1 and c not in COZ and c != GIR]; ol.sort(key=lambda c: len(pm.bfs(op, GIR, c))); YL = {}
     for i, a in enumerate(SIRA):
