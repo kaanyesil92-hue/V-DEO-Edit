@@ -19,6 +19,7 @@ def karin(u, t):   # karın yüzeyi: u baştan sona, t çevre
     s = (u * 6) % 1.; R = np.interp(u, KU, KR) * (1 + .035 * s * (u < .97)); return np.stack([R * np.cos(t), -.135 - .62 * u, -.015 - .11 * u ** 1.7 + .9 * R * np.sin(t)], -1)
 BAS_KIL = .86   # yandan görünen arıda 2: başın yanı da tüylü olur, koyu oval (göz gibi) kalmaz
 KANAT_ARA, KANAT_ON, KANAT_KATLI = (-.35, .95), (.55, .52), (.10, .04)   # uçuşta çırpma aralığı, belirgin kanadın kalkması (ön, arka), katlı kanadın kalkması
+POLEN, TOZ, TOZ_N, TOZ_R = (.86, .44, .03), (1., .62, .06), 1., 1.   # polen yükü ve toz rengi; tane sayısı ve boyu çarpanı
 AMBER, KOYU = np.array([.62, .25, .025]), np.array([.022, .011, .006])
 def kanat_mal(al):
     m = bpy.data.materials.new('kanat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; b.inputs['Base Color'].default_value = (.78, .66, .46, 1); b.inputs['Roughness'].default_value = .22; b.inputs['Alpha'].default_value = al; return m
@@ -45,9 +46,9 @@ def ari(ad, ucus=False, tozlu=False, tuy=1.):
         if ucus: K = ((.09, .11, -.10), (.13, .18, -.16), (.11, .11, -.24), (.10, .05, -.27)), ((.10, .0, -.11), (.17, -.02, -.20), (.15, -.12, -.27), (.14, -.18, -.30)), ((.09, -.09, -.11), (.17, -.20, -.18), (.17, -.38, -.27), (.16, -.50, -.31))
         for i, B in enumerate(K): boru([(y * a, b, c_) for a, b, c_ in B], [.026, .024 + .006 * (i == 2), .017, .009], by, n=26, k=10, basik=.8)
         pa = np.array(K[2][1]) * .45 + np.array(K[2][2]) * .55; p, q = rast((y * pa[0], pa[1], pa[2]), (.034, .06, .034), 500); tuyler(p, q, .03, (.25, .15, .07), kil, .002, .5)
-        if tozlu: v, _, f = elipsoit((0, 0, 0), (.050, .080, .046), 18, 24); v = v * (1 + .16 * np.array([fbm(*(q * 34)) for q in v]))[:, None] + [y * (pa[0] + .012), pa[1], pa[2] + .012]; mesh('polen', v, f, M((.84, .74, .50), .9).gurultu(60, kab=.006))
-    if tozlu:   # üstüne bulaşan çiçek tozu: iri taneler (lavanta poleni soluk, beyazımsıdır: ucanr.edu)
-        p, q = rast((0, .02, 0), (.150, .175, .142), 900); u = rng.uniform(.03, .7, 700); t = rng.uniform(.2, np.pi - .2, 700); p = np.vstack([p + q * rng.uniform(.03, .085, (900, 1)), karin(u, t) + np.stack([np.cos(t), 0 * t, np.sin(t)], -1) * .012]); R = rng.uniform(.0035, .0085, len(p)); O = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]); V = (p[:, None] + O * R[:, None, None]).reshape(-1, 3); F = [(k * 6 + a, k * 6 + b, k * 6 + c_) for k in range(len(p)) for a, b, c_ in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]; mesh('toz', V, F, M((.92, .84, .62), .85))
+        if tozlu: v, _, f = elipsoit((0, 0, 0), (.050, .080, .046), 18, 24); v = v * (1 + .16 * np.array([fbm(*(q * 34)) for q in v]))[:, None] + [y * (pa[0] + .012), pa[1], pa[2] + .012]; mesh('polen', v, f, M(POLEN, .85).gurultu(60, kab=.006))
+    if tozlu:   # üstüne bulaşan çiçek tozu: iri taneler
+        n1, n2 = int(900 * TOZ_N), int(700 * TOZ_N); p, q = rast((0, .02, 0), (.150, .175, .142), n1); u = rng.uniform(.03, .7, n2); t = rng.uniform(.2, np.pi - .2, n2); p = np.vstack([p + q * rng.uniform(.03, .085, (n1, 1)), karin(u, t) + np.stack([np.cos(t), 0 * t, np.sin(t)], -1) * .012]); R = rng.uniform(.0035, .0085, len(p)) * TOZ_R; O = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]); V = (p[:, None] + O * R[:, None, None]).reshape(-1, 3); F = [(k * 6 + a, k * 6 + b, k * 6 + c_) for k in range(len(p)) for a, b, c_ in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]; mesh('toz', V, F, M(TOZ, .8))
     dm = M((.10, .055, .025), .5)
     for y in (-1, 1):
         if ucus:   # hızlı kanat: üst üste saydam duruşlar

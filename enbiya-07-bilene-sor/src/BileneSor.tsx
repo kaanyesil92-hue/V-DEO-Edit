@@ -11,7 +11,9 @@ import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useC
 import {C, FONT, H, SERIF, W, glowGold, ip, kf, shadowTxt} from './lib';
 import S from './score.json';
 import YER from './yer.json';
-import {Mesaj, YolOku} from './Mesaj';
+import KV from './kovan9.json';
+import SO from './sokak.json';
+import {Mesaj} from './Mesaj';
 
 const SC = S.scenes as unknown as Record<string, [number, number]>;
 const L = S.L as unknown as Record<string, [number, number][]>;
@@ -36,51 +38,57 @@ export const Ari: React.FC<{T: number; set: 'kuru' | 'mor' | 'toz'; x: number; y
 );
 const sal = (T: number, a: number, h: number, f = 0) => a * (0.65 * Math.sin(T * h + f) + 0.35 * Math.sin(T * h * 1.73 + f * 2 + 1));
 
-/* ---------- 1. kanca: ezbere bildiği yol, kuruyan tarla ---------- */
-const FD = fr(K.kanca[9]) - 4; // "Çünkü" derken yavaşlar
-const Kuru: React.FC<{T: number}> = ({T}) => {
-	const f = fr(T);
-	const dur = f >= FD;
-	const se = SC.kanca[1], sb = se - 1.5;
-	const zi = ip(T, [sb, se + 0.4], [1, 1.07], lin1);
-	const git = ip(T, [FD / 30 + 0.9, sb + 0.9], [0, 1]);
-	const kal = ip(T, [se - 0.55, se + 0.15], [0, 1], Easing.in(Easing.cubic));
-	const gir = ip(T, [0, 0.75], [0, 1], oq);
-	const fren = Math.exp(-(((T - FD / 30 - 0.35) / 0.32) ** 2));
-	const x = 540 + sal(T, 30, 3.1) * (1 - 0.45 * git) + 34 * Math.sin((T - sb) * 1.9) * git;
-	const y = kf(T, [[0, 760], [0.75, 590], [FD / 30, 600], [FD / 30 + 0.55, 545], [sb + 0.9, 560]]) + sal(T, 14, 4.3, 1) - 760 * kal;
-	const w = (640 + 380 * (1 - gir)) * (1 - 0.53 * git) * (1 + 0.05 * fren);
+/* ---------- 1. kanca: ezbere bildiği çiçek kurumuş, konunca ufalanır; sonra bütün tarla ---------- */
+const kat = (set: string, k: number) => staticFile(`film/${set}/a${String(k).padStart(2, '0')}.webp`);
+const Sa: React.FC<{set: string; k: number; s?: React.CSSProperties}> = ({set, k, s}) => <Img src={kat(set, k)} style={{...TAM, ...s}} />;
+const KON = 0.85, UF = K.kanca[5] - 0.12, KLK = K.kanca[7] + 0.52, GEN = K.kanca[8] - 0.12; // konar, ufalanır, kalkar, geniş plana kesme
+const Yakin: React.FC<{T: number}> = ({T}) => {
+	const gel = ip(T, [-0.12, KON], [0, 1], oq), git = ip(T, [KLK, GEN + 0.1], [0, 1], Easing.in(Easing.quad));
+	const ucar = T < KON || T >= KLK, kr = Math.floor((T - UF) * 30), z = ip(T, [0, GEN], [1.05, 1.15], lin1);
+	const agir = T > KON ? 0.55 * Math.exp(-(T - KON) * 3.2) * Math.sin((T - KON) * 15) : 0; // başak ağırlıkla yaylanır
+	const sars = 0.35 * Math.exp(-(((T - UF - 0.15) / 0.22) ** 2)) * Math.sin(T * 60);
+	const ux = T < KON ? 300 * (1 - gel) + sal(T, 16, 5) * (1 - gel) : 330 * git + 20 * Math.sin(git * 6), uy = T < KON ? -260 * (1 - gel) + sal(T, 12, 6, 1) * (1 - gel) : -900 * git;
+	const us = T < KON ? 1 + 0.55 * (1 - gel) : 1 + 0.25 * git;
 	return (
-		<Kat s={{transform: `scale(${zi})`, transformOrigin: '540px 620px'}}>
-			{dur ? <Kare set="kuru_dur" k={Math.min(47, f - FD)} /> : <Kare set="kuru_dongu" k={mod(f - FD, 54)} />}
-			<Ari T={T} set="kuru" x={x} y={y} w={w} don={sal(T, 6, 3.1, 1.2) * (1 - 0.3 * git) - 10 * fren + 9 * Math.sin((T - sb) * 1.9 + 1.2) * git} />
-			<Yaprak T={T} t0={K.kanca[12] - 0.35} />
+		<Kat s={{transform: `scale(${z})`, transformOrigin: '535px 640px'}}>
+			<Kare set="kuru_dur" k={20} s={{filter: 'blur(9px) saturate(0.9)', transform: `scale(1.08) translate(${-10 * T}px, ${4 * T}px)`}} />
+			<Kat s={{transform: `rotate(${agir + sars}deg)`, transformOrigin: '535px 1920px'}}>
+				<Sa set="basak" k={0} />
+				{ucar ? null : <Sa set="yakin_kon" k={mod(Math.floor(T * 20), 16)} />}
+			</Kat>
+			{kr >= 0 && kr < 54 ? <Sa set="kirinti" k={kr} /> : null}
+			{ucar ? <Sa set="yakin_uc" k={mod(Math.floor(T * 30), 24)} s={{transform: `translate(${ux}px, ${uy}px) scale(${us}) rotate(${T < KON ? -9 * (1 - gel) : 14 * git}deg)`, transformOrigin: '535px 700px'}} /> : null}
 		</Kat>
 	);
 };
-/** tek kuru yaprak: süzülerek düşer */
-const Yaprak: React.FC<{T: number; t0: number}> = ({T, t0}) => {
-	const u = (T - t0) / 3.6;
-	if (u < 0 || u > 1) return null;
-	const q = u * 3.6;
-	const x = 800 + 105 * Math.sin(q * 2.0) - 60 * u, y = -90 + 1560 * u ** 1.12, r = 38 * Math.cos(q * 2.0) + 40 * u, eg = 0.45 + 0.5 * Math.abs(Math.cos(q * 1.5));
+const FD = fr(GEN) + 14; // geniş planda akış yavaşlar, tarla açılır
+const INIS = SC.yorgun[0] + 1.55; // yorgun arı bir kuru başağa iner
+const Tarla: React.FC<{T: number}> = ({T}) => {
+	const f = fr(T), e = SC.yorgun[1], b = SC.yorgun[0], zi = ip(T, [GEN, e + 0.3], [1, 1.10], lin1);
+	const git = ip(T, [GEN, GEN + 1.1], [0, 1], oq), yor = ip(T, [b - 0.3, INIS], [0, 1]); // yoruldukça alçalır, küçülür
+	const ara = (1 - yor * 0.75) * git, X1 = 742, Y1 = 872;
+	const x = (540 + 210 * Math.sin((T - GEN) * 1.75) * ara) * (1 - yor) + X1 * yor + sal(T, 13, 3.1), y = (560 - 420 * (1 - git) + 40 * Math.sin((T - GEN) * 3.1)) * (1 - yor) + (Y1 - 26) * yor + 46 * Math.sin(yor * Math.PI) + sal(T, 10, 4.3, 1);
+	const w = 470 - 270 * yor, kon = T >= INIS;
+	const O = 0.25;
 	return (
-		<svg width={W} height={H} style={TAM}>
-			<defs>
-				<linearGradient id="yp" x1="0" x2="1"><stop offset="0" stopColor="#5E3A18" /><stop offset="0.5" stopColor="#A9713A" /><stop offset="1" stopColor="#6E4520" /></linearGradient>
-			</defs>
-			<g transform={`translate(${x} ${y}) rotate(${r}) scale(${2.1 * eg} 2.1)`} style={{filter: 'drop-shadow(0 10px 8px rgba(0,0,0,0.35))'}}>
-				<path d="M0 -44 C10 -38 11 -30 19 -25 C17 -14 25 -6 20 6 C22 16 11 22 7 32 C4 38 1 41 0 46 C-3 38 -10 34 -13 25 C-22 18 -17 8 -22 -2 C-19 -12 -21 -20 -13 -27 C-10 -35 -5 -38 0 -44Z" fill="url(#yp)" />
-				<path d="M0 -40 L1 60 M0 -20 L12 -14 M0 -4 L14 4 M1 14 L9 21 M0 -12 L-12 -5 M0 6 L-13 13" stroke="#4A2C12" strokeWidth={1.7} fill="none" strokeLinecap="round" />
-			</g>
-		</svg>
+		<Kat s={{transform: `scale(${zi})`, transformOrigin: '640px 700px'}}>
+			{f >= FD ? <Kare set="kuru_dur" k={Math.min(47, f - FD)} /> : <Kare set="kuru_dongu" k={mod(f - FD, 54)} />}
+			<Kat s={{opacity: ip(T, [GEN + 1.2, GEN + 2.0], [0, 1]), transform: `translate(${X1 - 535 * O}px, ${Y1 - 700 * O}px) scale(${O})`, transformOrigin: '0 0', filter: 'brightness(0.74) saturate(0.9)'}}>
+				<Kat s={{width: W, height: H, clipPath: 'inset(0 420px 0 0)', maskImage: 'linear-gradient(black 1330px, transparent 1700px)', WebkitMaskImage: 'linear-gradient(black 1330px, transparent 1700px)', transform: `rotate(${kon ? 1.6 * Math.exp(-(T - INIS) * 2.6) * Math.sin((T - INIS) * 12) : 0}deg)`, transformOrigin: '535px 1700px'}}>
+					<Sa set="basak" k={0} />
+					{kon ? <Sa set="yakin_kon" k={mod(Math.floor(T * 9), 16)} /> : null}
+				</Kat>
+			</Kat>
+			{kon ? null : <Ari T={T} set="kuru" x={x} y={y} w={w} don={16 * Math.cos((T - GEN) * 1.75) * ara + sal(T, 5 + 9 * yor, 5.1, 1.2)} />}
+		</Kat>
 	);
 };
 
 /* ---------- 2. kovan: dans ---------- */
 const KB = SC.kovan[0];
-const FK = fr(KB) - 5; // yanaşma karesi 100 buradan başlar
-const SK = Math.round((K.kovan[19] - 0.05) * 30) - FK - 36; // dans koşusu tam "süresi" derken yeniden başlar
+const DN = K.kovan[9] - 0.75; // kâşif yerine varır, dans başlar
+const KG: [number, number][] = [[KB - 0.12, 0], [KB + 1.08, 36], [K.kovan[4] - 0.05, 53], [DN, 90]]; // gelir, bekler, kâşif gelir
+const SK = Math.round((K.kovan[19] - 0.05 - DN) * 30); // dans koşusu tam "süresi" derken yeniden başlar
 const SN = Math.max(1, Math.round(SK / 84)); // o ana kadar kaç koşu
 const TC = L.bulur[1][0] - 0.22; // kovandan mor tarlaya kesme
 const G0 = L.bulur[0][1] + 0.05; // bizim arının kendi oku doğar, kamera ona dalar
@@ -101,47 +109,37 @@ export const Ok: React.FC<{boy: number; o: number; kon?: number}> = ({boy, o, ko
 };
 const ISIK = `radial-gradient(ellipse 270px 235px at ${zx + 5}px ${zy - 10}px, black 35%, rgba(0,0,0,0.55) 68%, transparent 100%)`;
 const Kovan: React.FC<{T: number}> = ({T}) => {
-	const g = fr(T) - FK;
-	const d = g - 36;
-	const k = d < 0 ? 100 + clamp(0, 35, g) : d < SK ? mod(Math.floor((d * 84 * SN) / SK), 84) : mod(d - SK, 84);
-	const yon = K.kovan[17], sure = K.kovan[19], konum = K.kovan[23], bitis = SC.bulur[0] - 0.1;
-	// kamera: önce gelen arı, sonra dansçı; en son ışık izleyen (bizim) arıya geçer
+	const g = kf(T, KG, lin1), d = Math.floor((T - DN) * 30 + 0.01), bek = d < 0;
+	const k = bek ? 200 + clamp(0, 89, Math.floor(g)) : d < SK ? mod(Math.floor((d * 84 * SN) / SK), 84) : mod(d - SK, 84);
+	const yon = K.kovan[17], sure = K.kovan[19], konum = K.kovan[23], bitis = SC.bulur[0] - 0.1, kas = K.kovan[4] - 0.05;
+	// kamera: önce gelen bizim arı, sonra kâşif ve dansı; en son ışık yine izleyen (bizim) arıda
 	const n = ip(T, [bitis, bitis + 1.0], [0, 1]);
-	const z = kf(T, [[KB - 0.2, 1.24], [KB + 1.4, 1.04], [bitis, 1.1]]);
-	const ox = kf(T, [[KB - 0.2, 330], [KB + 1.4, 540]]), oy = kf(T, [[KB - 0.2, 900], [KB + 1.4, 700]]);
-	const kapat = ip(T, [bitis - 0.5, bitis - 0.1], [1, 0]), okx = zx + 62, oky = zy - 183; // kendi okunun ortası
+	const z = kf(T, [[KB - 0.2, 1.32], [KB + 1.3, 1.20], [kas, 1.20], [DN, 1.04], [bitis, 1.1]]);
+	const ox = kf(T, [[KB - 0.2, 120], [kas, 120], [DN, 540]]), oy = kf(T, [[KB - 0.2, 1150], [KB + 1.3, 860], [kas, 860], [DN, 700]]);
+	const okx = zx + 62, oky = zy - 183; // kendi okunun ortası
 	const g0 = ip(T, [DZ, TC], [0, 1], Easing.in(Easing.cubic)), g1 = Math.min(1, g0 * 1.35); // ok yukarı döner, kamera oka dalar
 	const zb = z + (ZB + 0.05 * ip(T, [bitis, TC], [0, 1], lin1) - z) * n, zz = zb * Math.exp(Math.log(4 / 1.6) * g1);
 	const tx = Math.min(0, ox * (1 - z) * (1 - n)), ty = oy * (1 - z) * (1 - n) + (YB - zy * zb) * n;
 	const PX = okx, PY = oky, SX = (tx + okx * zb) * (1 - g1) + 540 * g1, SY = (ty + oky * zb) * (1 - g1) + 960 * g1;
 	const yeni = ip(T, [G0, G0 + 0.4], [0, 1], oq);
-	// "O, kovana döndü": ışık yürüyüp gelen bizim arıda; "Başka bir arı" derken dansçıya geçer
-	const ilk = ip(T, [K.kovan[3] - 0.2, K.kovan[3] + 0.35], [1, 0]), gx = kf(g, [[0, 300], [14, 300], [21, 262], [35, zx]], lin1), gy = kf(g, [[0, 1620], [7, 1330], [14, 1150], [21, 1030], [28, 960], [35, zy]], lin1);
-	const izle = `radial-gradient(ellipse 250px 240px at ${gx}px ${gy}px, black 30%, rgba(0,0,0,0.5) 66%, transparent 100%)`;
-	const los = Math.max(0.7 * n, 0.55 * ilk);
-	const kon = Math.exp(-(((T - konum - 0.3) / 0.28) ** 2)); // "konum" derken ok ve sayaç parlar
-	const oy1 = ip(T, [yon - 0.08, yon + 0.42], [0, 1], oq), os = ip(T, [sure - 0.1, sure + 0.2], [0, 1]) * kapat;
-	const dolu = clamp(0, 1, (d - SK + 1) / 48); // 48 kare = 1,6 sn'lik dans koşusu
-	const km = Math.max(0, (dolu * 1.6 - 0.17) / 1.38); // Schürch ve ark. 2019: süre = 0,17 + 1,38 × km
-	const metre = dolu >= 1 ? '≈ 1 km' : `${Math.round((km * 1000) / 50) * 50} m`;
+	// ışık bizim arıyı, sonra kâşifi izler; dans başlayınca bütün kovan açılır
+	const gi = clamp(0, 89, Math.round(g)), [b1, b2] = KV.biz[gi], [k1, k2] = KV.kasif[gi], gec = ip(T, [kas + 0.05, kas + 0.6], [0, 1]), acl = ip(T, [DN - 0.35, DN + 0.25], [1, 0]);
+	const isik = (x: number, y: number) => `radial-gradient(ellipse 262px 262px at ${x}px ${y}px, black 34%, rgba(0,0,0,0.5) 68%, transparent 100%)`;
+	const los = Math.max(0.7 * n, 0.52 * acl);
+	const kon = Math.exp(-(((T - konum - 0.25) / 0.3) ** 2)); // "adresi" derken ok parlar
+	const dolu = clamp(0, 1, (T - sure) / 1.6); // 48 kare = 1,6 sn'lik dans koşusu: ok koşuyla birlikte uzar
+	const boy = 0.42 * ip(T, [yon - 0.08, yon + 0.42], [0, 1], oq) + 0.58 * dolu;
+	const M = (x: number, y: number, o: number, p = 1.3) => (o > 0.01 ? <Kare set="kovan" k={k} s={{filter: `brightness(${p})`, opacity: o, maskImage: isik(x, y), WebkitMaskImage: isik(x, y)}} /> : null);
 	return (
-		<>
 		<Kat s={{transform: `translate(${SX}px, ${SY}px) rotate(${-ACI * g0}deg) scale(${zz}) translate(${-PX}px, ${-PY}px)`, transformOrigin: '0 0', filter: g0 > 0.3 ? `blur(${1.4 * (g0 - 0.3)}px)` : undefined}}>
 			<Kare set="kovan" k={k} s={los > 0 ? {filter: `brightness(${1 - los}) saturate(${1 - 0.28 * los})`} : undefined} />
-			{ilk > 0 ? <Kare set="kovan" k={k} s={{filter: `brightness(${1.25 + 0.75 * ip(gy, [950, 1500], [0, 1], lin1)})`, opacity: ilk, maskImage: izle, WebkitMaskImage: izle}} /> : null}
+			{bek ? M(b1, b2 - 20, acl * (1 - 0.6 * gec), 1.25 + 0.8 * ip(b2, [950, 1500], [0, 1], lin1)) : null}
+			{bek ? M(k1, k2 - 20, acl * gec, 1.3 + 0.9 * ip(k2, [950, 1500], [0, 1], lin1)) : null}
 			{n > 0 ? <Kare set="kovan" k={k} s={{filter: 'brightness(1.2)', opacity: n, maskImage: ISIK, WebkitMaskImage: ISIK}} /> : null}
-			<Ok boy={oy1} o={Math.max(0, 1 - 2 * n) * ip(T, [yon - 0.08, yon], [0, 1])} kon={kon} />
+			<Ok boy={boy} o={Math.max(0, 1 - 2 * n) * ip(T, [yon - 0.08, yon], [0, 1])} kon={kon} />
 			<Kat s={{transform: `translate(${zx - 30 - bx}px, ${zy - 135 - by}px)`}}><Ok boy={0.52 * yeni * (1 + 1.2 * g0)} o={yeni} /></Kat>
-			<div style={{...ETIKET, left: ux - 196, top: uy - 62, opacity: kapat * ip(T, [yon + 0.1, yon + 0.4], [0, 1])}}>yön</div>
-			<div style={{...ETIKET, left: dx + 216, top: dy + 96, opacity: os}}>uzaklık</div>
-			<div style={{position: 'absolute', left: dx + 218, top: dy + 200, width: 205, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 54, color: C.cream, textShadow: '0 3px 14px rgba(0,0,0,0.85)', opacity: os, transform: `scale(${1 + 0.16 * kon + 0.1 * Math.exp(-(((d - SK - 49) / 4) ** 2))})`}}>{metre}</div>
-			<div style={{position: 'absolute', left: dx + 218, top: dy + 176, width: 205, height: 20, borderRadius: 10, background: 'rgba(20,8,0,0.8)', outline: '3px solid rgba(255,227,163,0.55)', opacity: os}}>
-				<div style={{width: `${100 * dolu}%`, height: 20, borderRadius: 10, background: '#FFE3A3', boxShadow: '0 0 16px rgba(255,190,80,0.8)'}} />
-			</div>
-			<Polen T={T} x={dx} y={dy} o={ip(T, [K.kovan[6], K.kovan[6] + 0.5], [0, 1]) * ip(T, [yon - 0.4, yon + 0.2], [1, 0])} />
+			<Polen T={T} x={dx} y={dy} o={ip(T, [DN, DN + 0.5], [0, 1]) * ip(T, [yon - 0.4, yon + 0.2], [1, 0])} />
 		</Kat>
-		<div style={{...ETIKET, fontSize: 68, left: zx * ZB + 185, top: YB + 40, opacity: ip(T, [bitis + 0.55, bitis + 0.9], [0, 1]) * ip(T, [DZ - 0.1, DZ + 0.2], [1, 0])}}>bizim arı</div>
-		</>
 	);
 };
 export const ETIKET: React.CSSProperties = {position: 'absolute', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 56, color: C.glow, textShadow: glowGold};
@@ -161,166 +159,121 @@ const Kalkis: React.FC<{T: number}> = ({T}) => {
 	const u = ip(T, [DZ, TC], [0, 1], Easing.in(Easing.cubic)); // kovanın dönüşüyle aynı eğri: bizim arı yerinden kalkıyor gibi
 	return u <= 0 ? null : <Ari T={T} set="mor" x={400 + 140 * u} y={880 + 120 * u} w={980 - 180 * u} don={ACI * (1 - u)} o={ip(T, [DZ + 0.12, DZ + 0.42], [0, 1])} blur={4 - u} />;
 };
-/** ok, tarlada yere yatmış yol gösterici; uzaklık sayacı 1 km'den iner */
-const YerOku: React.FC<{T: number; t0?: number; sayac?: boolean}> = ({T, t0 = TC, sayac = true}) => {
+/** ok, tarlada yere yatmış yol gösterici */
+const YerOku: React.FC<{T: number; t0?: number}> = ({T, t0 = TC}) => {
 	const u = (T - t0) / 1.9;
 	if (u < 0 || u > 1) return null;
-	const o = ip(u, [0.8, 1], [1, 0]), oo = ip(u, [0.5, 0.72], [1, 0]);
-	const v = Easing.inOut(Easing.quad)(Math.min(1, u * 1.15)), H0 = 655;
+	const oo = ip(u, [0.5, 0.72], [1, 0]), v = Easing.inOut(Easing.quad)(Math.min(1, u * 1.15)), H0 = 655;
 	const yb = H0 + 1180 * (1 - v) + 30, yu = H0 + (420 - 380 * v); // dip ve uç ufka doğru akar
-	const gen = (y: number) => (y - H0) * 0.115, ym = yu + (yb - yu) * 0.24;
-	const n = (y: number, s: number) => `${540 + s * gen(y)},${y}`;
-	const m = Math.round((1000 * (1 - ip(u, [0.05, 0.8], [0, 1]))) / 50) * 50;
+	const gen = (y: number) => (y - H0) * 0.115, ym = yu + (yb - yu) * 0.24, n = (y: number, s: number) => `${540 + s * gen(y)},${y}`;
 	return (
-		<>
-			<svg width={W} height={H} style={{...TAM, opacity: 0.92 * oo, filter: 'drop-shadow(0 0 16px rgba(255,190,80,0.75))'}}>
-				<polygon points={`${n(yb, -0.8)} ${n(ym, -0.8)} ${n(ym, -2.3)} 540,${yu} ${n(ym, 2.3)} ${n(ym, 0.8)} ${n(yb, 0.8)}`} fill="#FFE3A3" />
-			</svg>
-			{sayac ? <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 104, color: C.cream, textShadow: '0 4px 24px rgba(40,20,60,0.6)', opacity: o}}>{m >= 1000 ? '1 km' : `${m} m`}</div> : null}
-		</>
+		<svg width={W} height={H} style={{...TAM, opacity: 0.92 * oo, filter: 'drop-shadow(0 0 16px rgba(255,190,80,0.75))'}}>
+			<polygon points={`${n(yb, -0.8)} ${n(ym, -0.8)} ${n(ym, -2.3)} 540,${yu} ${n(ym, 2.3)} ${n(ym, 0.8)} ${n(yb, 0.8)}`} fill="#FFE3A3" />
+		</svg>
 	);
 };
 
-/* ---------- 3. mor tarla: bulur, Nahl 69, düğüm ---------- */
-const FC = fr(TC);
+/* ---------- 3. mor tarla: tek başına bulur, polenle döner ---------- */
+const FC = fr(TC), PD = L.bulur[2][0] - 0.30, SB = SO.Y0 / 30; // polenli dönüş, sokağa geçiş başı
 const morK = (f: number) => (f - FC < 26 ? {set: 'mor_giris', k: Math.max(0, f - FC)} : {set: 'mor_dongu', k: mod(f - FC - 26, 60)});
 const Bulur: React.FC<{T: number}> = ({T}) => {
-	const g = ip(T, [TC, TC + 1.15], [0, 1], oq);
+	const g = ip(T, [TC, TC + 1.15], [0, 1], oq), kon = ip(T, [PD - 0.75, PD + 0.2], [0, 1], Easing.in(Easing.quad)); // çiçeklere doğru alçalır
 	return (
 		<>
 			<Kare {...morK(fr(T))} />
 			<YerOku T={T} />
-			<Ari T={T} set="mor" x={540 + sal(T, 32, 2.7) * g} y={600 + sal(T, 15, 3.9, 1) * g + 400 * (1 - g)} w={620 + 180 * (1 - g)} don={sal(T, 7, 2.7, 1.2) * g} blur={3 * (1 - g)} />
+			<Ari T={T} set="mor" x={540 + sal(T, 32, 2.7) * g + 250 * kon} y={600 + sal(T, 15, 3.9, 1) * g + 400 * (1 - g) + 170 * kon} w={(620 + 180 * (1 - g)) * (1 - 0.6 * kon)} don={sal(T, 7, 2.7, 1.2) * g + 16 * kon} blur={3 * (1 - g)} />
 		</>
 	);
 };
-const NB = SC.nahl[0];
-const AC = K.nahl[6] + 0.42; // "yaylım"a varmadan ilk çiçekler açılır
-const Nahl: React.FC<{T: number}> = ({T}) => {
-	const f = fr(T) - fr(NB);
-	const k = mod(f, 60);
-	const y = ip(T, [AC, AC + 1.7], [2150, 330], Easing.inOut(Easing.quad)); // yakından ufka doğru açar
-	const m = `linear-gradient(to bottom, transparent ${y - 150}px, black ${y + 170}px)`;
+/** polen yüklü arı yolun üstünde uçar, kareden çıkar; yol sokağa döner */
+const Donus: React.FC<{T: number}> = ({T}) => {
+	const cik = ip(T, [SB - 0.62, SB + 0.22], [0, 1], Easing.in(Easing.quad)), gir = ip(T, [PD, PD + 0.55], [0, 1], oq);
+	const w = 1120 * (1 - 0.22 * cik), x = 520 - 700 * (1 - gir) + sal(T, 14, 2.4) + 1150 * cik, y = 610 + 120 * (1 - gir) + sal(T, 12, 3.6, 1) - 330 * cik;
 	return (
-		<Kat s={{transform: `scale(${ip(T, [NB, SC.nahl[1]], [1.0, 1.06], lin1)})`, transformOrigin: '540px 600px'}}>
-			<Kare set="tom_yol" k={k} />
-			{T > AC ? <Kare set="mor_yol" k={k} s={{maskImage: m, WebkitMaskImage: m}} /> : null}
-			<Ari T={T} set="mor" x={540 + sal(T, 46, 2.2)} y={455 + sal(T, 18, 3.3, 1)} w={430} don={sal(T, 9, 2.2, 1.2)} />
-			<Yapraklar T={T} t0={AC} />
-		</Kat>
+		<>
+			<Kare set="mor_yol" k={mod(fr(T) - fr(PD), 60)} s={{filter: cik < 0.98 ? `blur(${2.2 * (1 - cik)}px)` : undefined, transform: 'scale(1.03)'}} />
+			{cik < 1 ? <Img src={kat('ari_polen', mod(Math.floor(T * 30), 24))} style={{position: 'absolute', left: x - w / 2, top: y - (w * 11) / 26, width: w, height: (w * 11) / 13, transform: `rotate(${sal(T, 2.5, 2.4, 1) - 9 * cik}deg)`}} /> : null}
+			<Toz T={T} renk="#FFD88A" o={0.8 * gir * (1 - cik)} />
+		</>
 	);
 };
-/** açan çiçeklerden kalkan taç yaprakları */
-const Yapraklar: React.FC<{T: number; t0: number}> = ({T, t0}) => (
+
+/* ---------- 4. çıkmaz sokak: tarla yolu taş sokağa döner, kapı kapanır, ok kapıya varır, kapı açılır ---------- */
+const KP = K.kapi[6] + 0.02; // "kapatırız": kapı çarpar
+const AC = K.meal[4] - 0.04; // "sorun": ok kapıya değer, kapı açılır
+const OB = K.ok[2] - 0.12; // "tarifine": ok taşların üstünde belirir
+const kyT = (T: number) => { const i = clamp(0, SO.ky.length - 1, T * 30 - SO.I0), a = Math.floor(i); return SO.ky[a] + ((SO.ky[a + 1] ?? SO.ky[a]) - SO.ky[a]) * (i - a); };
+const HOR = 706.2, FO = 900; // ufuk satırı ve odak (piksel)
+const yerPx = (x: number, y: number, z: number, ky: number) => { const D = y - ky; return [540 + (FO * x) / D, HOR + (FO * (1.55 - z)) / D, FO / D] as const; };
+const OY = [2.05, 2.097, 2.146, 2.197, 2.25, 2.306, 2.363, 2.423, 2.485, 2.549, 2.615, 2.682, 2.751, 2.821, 2.892, 2.963, 3.034, 3.105, 3.173, 3.24, 3.304, 3.364, 3.42, 3.47, 3.514, 3.551, 3.581, 3.602, 3.616, 3.62, 3.667, 3.715, 3.763, 3.81, 3.857, 3.905, 3.953, 4.0]; // ok karelerinin ucu (blender/cikmaz_film.py ok)
+/** taşların üstünde kayan altın ok: iki çizim arası perspektifle tamamlanır */
+const TasOk: React.FC<{T: number}> = ({T}) => {
+	if (T < OB) return null;
+	const u = kf(T, [[OB, 2.05], [K.ok[5] - 0.05, 2.95], [K.meal[0] - 0.15, 3.70], [AC - 0.45, 3.72], [AC, 3.99]]);
+	let i = 0;
+	OY.forEach((y, j) => { if (Math.abs(y - u) < Math.abs(OY[i] - u)) i = j; });
+	return <Sa set="ok" k={i} s={{transform: `scale(${(OY[i] - 0.9) / (u - 0.9)})`, transformOrigin: `540px ${HOR}px`, opacity: ip(T, [OB, OB + 0.25], [0, 1]), filter: `drop-shadow(0 0 ${10 + 14 * Math.exp(-(((T - AC) / 0.25) ** 2))}px rgba(255,190,80,0.45))`}} />;
+};
+/** kapının altından ve açılan kapıdan süzülen mor yapraklar (taşların üstünde, perspektifle) */
+const Mor: React.FC<{T: number}> = ({T}) => (
 	<svg width={W} height={H} style={TAM}>
-		{Array.from({length: 54}, (_, i) => {
-			const a = t0 + 0.15 + (i % 18) * 0.10, u = (T - a) / (1.9 + (i % 5) * 0.25);
-			if (u < 0 || u > 1) return null;
-			const yan = i % 2 ? 1 : -1, uz = ((i * 0.618) % 1);
-			const x0 = 540 + yan * (150 + 420 * uz), y0 = 700 + 620 * uz;
-			const x = x0 - yan * 90 * u + 34 * Math.sin(T * 3 + i), y = y0 - (330 + 200 * uz) * u ** 0.8, b = (4 + 11 * uz) * (0.8 + (i % 3) * 0.2);
-			return <ellipse key={i} cx={x} cy={y} rx={b} ry={b * 0.5} transform={`rotate(${T * 130 + i * 47} ${x} ${y})`} fill={['#A56BE0', '#C99BF2', '#8447C4'][i % 3]} opacity={0.9 * Math.sin(Math.PI * u) ** 0.6} />;
+		{Array.from({length: 46}, (_, i) => {
+			const acik = i >= 16, r = (n: number) => mod(Math.sin(i * 12.9898 + n * 78.233) * 43758.5453, 1);
+			const t0 = acik ? AC + 0.25 + 1.5 * r(1) : K.yaprak[0] + 0.05 + (i / 16) * 2.3, q = T - t0;
+			if (q < 0) return null;
+			const yol = 1 - Math.exp(-q / (acik ? 1.3 : 1.7)), y = 4.08 - (0.5 + (acik ? 1.9 : 2.0) * r(2)) * yol, x = -0.05 + 0.86 * (r(3) - 0.5) + (r(4) - 0.5) * 1.5 * yol + 0.05 * Math.sin(q * 3 + i) * Math.exp(-q);
+			const z = 0.03 + (acik ? 0.75 * r(5) : 0.10 * r(5)) * Math.exp(-q * 1.15) * Math.abs(Math.sin(q * 2.6 + i)), [px, py, s] = yerPx(x, y, z, kyT(T)), [gx, gy] = yerPx(x, y, 0.02, kyT(T)), b = (0.034 + 0.022 * r(6)) * s, d = r(7) * 360 + 160 * yol * (r(8) - 0.3), e = 0.42 + 0.35 * Math.abs(Math.sin(q * 3 + i)) * Math.exp(-q);
+			return (
+				<g key={i} opacity={Math.min(1, q * 6)}>
+					<ellipse cx={gx + 2} cy={gy + 2} rx={b} ry={b * 0.36} fill="#1A1008" opacity={0.42} />
+					<path transform={`translate(${px} ${py}) scale(1 ${e}) rotate(${d}) scale(${b / 10})`} d="M-10 0 C-8 -7 3 -8 10 -2 C6 6 -5 7 -10 0Z" fill={['#8A4FCB', '#A874E2', '#7038AE'][i % 3]} />
+					<path transform={`translate(${px} ${py}) scale(1 ${e}) rotate(${d}) scale(${b / 10})`} d="M-9 0 C-3 -2 4 -2 9 -2" stroke="#D9BDF7" strokeWidth={1} fill="none" opacity={0.7} />
+				</g>
+			);
 		})}
 	</svg>
 );
-/** düğüm: tarif kovanda verilir (dans + ok); aynı okun ucunda, mor tarlada bizim arı TEK başınadır */
-const UG = S.ekran; // mesaj ekranı tarlanın üstüne açılır
-const DC = K.dugum[6] + 0.32; // "tarifi" derken oktan tarlaya kesme
-const Dugum: React.FC<{T: number}> = ({T}) => {
-	const b = SC.dugum[0];
-	if (T >= DC) {
-		const g = ip(T, [DC, DC + 1.0], [0, 1], oq);
-		return (
-			<>
-				<Kare {...morK(fr(T))} />
-				<YerOku T={T} t0={DC - 0.55} sayac={false} />
-				<Ari T={T} set="mor" x={540 + sal(T, 26, 2.5) * g} y={600 + sal(T, 14, 3.7, 1) * g + 330 * (1 - g)} w={600 + 160 * (1 - g)} don={sal(T, 6, 2.5, 1.2) * g} blur={3 * (1 - g)} />
-				<YolOku o={ip(T, [K.biz[5] - 0.1, K.biz[5] + 0.25], [0, 1])} />
-			</>
-		);
-	}
-	const g0 = ip(T, [DC - 0.55, DC], [0, 1], Easing.in(Easing.cubic)), g1 = Math.min(1, g0 * 1.35);
-	const z = ip(T, [b - 0.2, DC - 0.4], [1.2, 1.12], lin1) * Math.exp(Math.log(3) * g1);
-	const SX = dx + (540 - dx) * g1, SY = dy + (960 - dy) * g1, PX = dx + (715 - dx) * g1, PY = dy + (470 - dy) * g1;
-	const boy = ip(T, [b + 0.15, b + 0.75], [0, 1], oq) * (1 + 0.75 * g0), kon = Math.exp(-(((T - K.dugum[5] - 0.2) / 0.3) ** 2));
+const QB = SC.soru[0];
+const Sokak: React.FC<{T: number}> = ({T}) => {
+	const f = fr(T), son = SO.Y1 - SO.Y0; // yürüyüşün son karesi
+	const yi = f < SO.G0 ? clamp(0, son, f - SO.Y0) : clamp(son + 1, son + 1 + SO.G1 - SO.G0, f - SO.G0 + son + 1);
+	const kap = clamp(-1, 11, Math.floor((T - KP) * 30) + 11), acn = clamp(-1, 29, Math.floor((T - AC) * 30));
+	const ile = f >= SO.I0, y0 = L.sokak[1][0] + 0.55, sy = clamp(0, 1, (T - y0) / 0.25) * ip(T, [SC.kapi[0] - 0.45, SC.kapi[0] - 0.05], [1, 0]); // yerimizde sayarız: adım var, yol yok
+	const a = (T - y0) * Math.PI * 2.15, vur = T > KP ? Math.exp(-(T - KP) * 9) * Math.sin((T - KP) * 70) : 0;
+	const dal = ip(T, [QB - 0.30, QB + 0.35], [0, 1], Easing.in(Easing.quad)); // açılan kapıya yaklaşır
+	const kr = ip(T, [KP + 0.1, KP + 0.5], [0, 1]);
 	return (
-		<Kat s={{transform: `translate(${SX}px, ${SY}px) rotate(${-ACI * g0}deg) scale(${z}) translate(${-PX}px, ${-PY}px)`, transformOrigin: '0 0', filter: g0 > 0.3 ? `blur(${1.4 * (g0 - 0.3)}px)` : undefined}}>
-			<Kare set="kovan" k={mod(fr(T) - fr(b) - 4, 84)} />
-			<Ok boy={boy} o={ip(T, [b + 0.1, b + 0.3], [0, 1])} kon={kon} />
-			<Polen T={T} x={dx} y={dy} o={0.9 * ip(T, [K.dugum[4] - 0.2, K.dugum[4] + 0.3], [0, 1]) * (1 - g1)} />
+		<Kat s={{transform: `translate(${9 * Math.sin(a) * sy}px, ${(-15 * Math.abs(Math.sin(a)) + 7) * sy + 5 * vur}px) scale(${1.0 + 0.022 * sy + 1.5 * dal})`, transformOrigin: dal > 0 ? '540px 985px' : '540px 960px'}}>
+			{ile ? null : <Kare set="yuru" k={yi} />}
+			{!ile && kap >= 0 ? <Sa set="kapanir" k={kap} /> : null}
+			{ile || kr > 0 ? <Kare set="ileri" k={clamp(0, SO.I1 - SO.I0, f - SO.I0)} s={ile ? undefined : {opacity: kr}} /> : null}
+			{acn >= 0 ? <Sa set="acilir" k={acn} /> : null}
+			<Mor T={T} />
+			<TasOk T={T} />
 		</Kat>
 	);
 };
-
-/* ---------- 4. biz: yazıp gönderemediğimiz soru ---------- */
-const MB = SC.meal[0], QB = SC.soru[0];
-const say = (T: number, l: number[]) => l.filter((t) => t <= T).length;
-const KU = fr(UG) - FC - 26; // tarla akışı ekran açılırken yavaşlayıp durur
-const durK = (T: number) => { const u = clamp(0, 1.4, T - UG); return mod(Math.round(KU + 30 * (u - (u * u) / 2.8)), 60); };
-const Biz: React.FC<{T: number}> = ({T}) => {
-	const n = say(T, S.yaz), m = say(T, S.sil), M = S.mesaj;
-	const son = m ? S.sil[m - 1] : n ? S.yaz[n - 1] : -9, basili = T - son < 0.075;
-	const h = m ? 'sil' : n ? (M[n - 1] === '\n' ? ' ' : M[n - 1]) : undefined;
-	const g = ip(T, [UG, UG + 0.7], [0, 1]), u = ip(T, [UG - 0.1, UG + 0.9], [0, 1], lin1);
-	const yazi = M.slice(0, n - m), dolu = yazi.length / M.length;
-	const yan = basili || T - son < 0.5 || mod(T - son, 1.06) < 0.53;
-	return (
-		<>
-			<Mesaj T={T - UG} yazi={yazi} imlec={yan} bas={basili ? h : undefined} gir={g} ok={Math.max(1 - ip(T, [UG + 0.75, UG + 1.15], [0, 1]), 0.55 * dolu)} k={durK(T)} klavye={ip(T, [S.klavye, S.klavye + 0.38], [0, 1], oq)} />
-			{u < 1 ? <Ari T={T} set="mor" x={540 + sal(T, 26, 2.5) * (1 - u) + 60 * u * u} y={600 + sal(T, 14, 3.7, 1) * (1 - u) - 40 * u} w={600 * (1 - u) ** 1.6 + 46} don={sal(T, 6, 2.5, 1.2) + 6 * u} o={ip(u, [0.55, 0.95], [1, 0])} /> : null}
-		</>
-	);
-};
-
-/* ---------- 6. son soru: mesaj duruyor, göndermek izleyiciye kalıyor ---------- */
-const Son: React.FC<{T: number}> = ({T}) => {
-	const a = K.soru[4], p = (t: number) => Math.exp(-(((T - t) / 0.42) ** 2)); // iki yavaş parlama
-	return <Mesaj T={T - QB} yazi={S.mesaj} imlec={mod(T - QB, 1.06) < 0.53} ok={0.55 + 0.45 * Math.max(p(a + 0.1), p(a + 1.35), 0.35 * ip(T, [a + 1.35, a + 1.6], [0, 1]))} k={durK(99)} klavye={ip(T, [QB + 0.35, QB + 0.95], [1, 0])} />;
-};
-
-/* ---------- 5. meal kartı ---------- */
-const MEAL = [['“…Eğer', 'bilmiyorsanız'], ['ilim', 'sahiplerine'], ['sorun.”']];
+/** meal: açılan kapının önünde, yalnız âyet sözü */
+const MEAL: [string, boolean][][] = [[['“…Eğer', false], ['bilmiyorsanız', false]], [['ilim', true], ['sahiplerine', true], ['sorun.”', true]]];
 const Meal: React.FC<{T: number}> = ({T}) => {
-	const [b, e] = SC.meal;
-	const g = ip(T, [b + 0.02, b + 0.4], [0, 1]);
-	let i = -1;
-	return (
-		<Kat s={{background: '#F3EAD5'}}>
-			<Img src={staticFile('ahsap.jpg')} style={{...TAM, filter: 'saturate(0.55) brightness(1.18)', transform: `scale(${ip(T, [b - 0.3, e + 0.4], [1, 1.05], lin1)})`}} />
-			<Kat s={{background: 'linear-gradient(rgba(250,244,228,0.72), rgba(250,244,228,0.64))'}} />
-			<Dal T={T} />
-			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center'}}>
-				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: C.gold, opacity: g}}>ENBİYÂ SÛRESİ · 7. ÂYET</div>
-				<div style={{width: 170 * g, height: 4, background: C.gold2, margin: '24px auto 46px'}} />
-				{MEAL.map((l, li) => {
-					const vur = li > 0;
-					return (
-						<div key={li} style={{fontFamily: FONT, fontWeight: 800, fontSize: 74, lineHeight: 1.5, color: C.green, whiteSpace: 'nowrap'}}>
-							{l.map((w) => {
-								i++;
-								const t0 = K.meal[i] - 0.1;
-								const p = ip(T, [t0, t0 + 0.32], [0, 1], oq);
-								return <span key={w} style={{display: 'inline-block', margin: '0 0.14em', opacity: p, transform: `translateY(${(1 - p) * 18}px)`, ...(vur ? {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: li === 2 ? 158 : 112, lineHeight: 1.24, color: C.gold} : {})}}>{w}</span>;
-							})}
-						</div>
-					);
-				})}
-				<div style={{fontFamily: FONT, fontWeight: 700, fontSize: 36, color: C.sub, marginTop: 40, opacity: ip(T, [K.meal[4] + 0.4, K.meal[4] + 0.8], [0, 1])}}>(Enbiyâ, 7)</div>
-			</div>
+	const [b, e] = SC.meal, o = ip(T, [b + 0.02, b + 0.35], [0, 1]) * ip(T, [e - 0.30, e - 0.02], [1, 0]);
+	let i = 0;
+	return o < 0.01 ? null : (
+		<Kat s={{opacity: o}}>
+			<Kat s={{top: 1270, background: 'linear-gradient(transparent, rgba(12,8,6,0.62) 24%, rgba(12,8,6,0.74) 55%, rgba(12,8,6,0.76))'}} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1400, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: C.glow, textShadow: shadowTxt}}>ENBİYÂ SÛRESİ · 7. ÂYET</div>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1456}}>{MEAL.map((l, j) => <Satir key={j} T={T} boy={66} k={l.map(([w, em]) => [w, em, K.meal[i++] - 0.1] as Kel)} />)}</div>
 		</Kat>
 	);
 };
-/** kartın köşesine düşen lavanta gölgesi */
-const Dal: React.FC<{T: number}> = ({T}) => (
-	<svg width={W} height={H} style={{...TAM, opacity: 0.16, filter: 'blur(6px)'}}>
-		{[[1190, -190, 34], [1010, -330, 20], [-90, 2130, 208], [60, 2230, 192]].map(([x, y, r], j) => (
-			<g key={j} transform={`translate(${x} ${y}) rotate(${r + 2.2 * Math.sin(T * 0.9 + j)})`} fill="#3A2A12">
-				<rect x={-4} y={0} width={8} height={750} />
-				{Array.from({length: 13}, (_, k) => { const y = 330 + k * 33 + (k < 2 ? -30 : 0), q = 1 - (k / 13) ** 2 * 0.62; return <g key={k}><ellipse cx={-22 * q} cy={y} rx={27 * q} ry={11 * q} transform={`rotate(38 ${-22 * q} ${y})`} /><ellipse cx={22 * q} cy={y + 9} rx={27 * q} ry={11 * q} transform={`rotate(-38 ${22 * q} ${y + 9})`} /></g>; })}
-			</g>
-		))}
-	</svg>
-);
+
+/* ---------- 5. son soru: mesaj yazılmış, gönderilmemiş; imleç yanıp söner ---------- */
+const MG = QB + 0.12;
+const Son: React.FC<{T: number}> = ({T}) => {
+	const p = Math.exp(-(((T - K.soru[3] - 0.9) / 0.45) ** 2));
+	return <><Mesaj T={T - MG} yazi={S.mesaj} imlec={mod(T - MG, 1.06) < 0.53} ok={0.62 + 0.38 * Math.max(p, 1 - ip(T, [MG + 0.5, MG + 1.2], [0, 1]))} k={44} klavye={0} gir={ip(T, [MG, MG + 0.6], [0, 1])} satir={3} cubuk /></>;
+};
 
 /* ---------- 7. logo ---------- */
 const Logo: React.FC<{T: number}> = ({T}) => {
@@ -346,33 +299,26 @@ export const Satir: React.FC<{T: number; k: Kel[]; boy?: number}> = ({T, k, boy 
 		})}
 	</div>
 );
-const kn = K.nahl, q0 = kn[4];
-const h0 = (i: number) => q0 + (kn[i] - q0) * 0.6 - 0.1;
-const NAHL: Kel[][] = [
-	[['Arıya', false, kn[0] - 0.1], ['şöyle', false, kn[1] - 0.1], ['ilham', true, kn[2] - 0.1], ['edilmişti:', true, kn[3] - 0.1]],
-	[['“…Rabbinin', false, h0(4)], ['sana', false, h0(5)]],
-	[['kolaylaştırdığı', false, h0(6)], ['(yaylım)', true, h0(7)]],
-	[['yollarına', true, h0(8)], ['gir.”', false, h0(9)]],
-];
 const Yazilar: React.FC<{T: number}> = ({T}) => {
-	const Y = [...(S.yazi as unknown as {ad: string; ust?: boolean; t1: number; satir: Kel[][]}[]), {ad: 'nahl', ust: false, t1: SC.nahl[1] - 0.15, satir: NAHL}];
+	const Y = S.yazi as unknown as {ad: string; ust?: boolean; t1: number; satir: Kel[][]}[];
 	const pay = (y: (typeof Y)[0], i: number) => {
 		const a = y.satir[0][0][2];
-		return (y.ad === 'kanca' ? 1 : ip(T, [a - 0.3, a + 0.12], [0, 1])) * ip(T, [y.t1 + (i ? 0 : 0.1), y.t1 + 0.35], [1, 0]);
+		return (y === Y[0] ? 1 : ip(T, [a - 0.3, a + 0.12], [0, 1])) * ip(T, [y.t1 + (i ? 0 : 0.1), y.t1 + 0.35], [1, 0]);
 	};
-	const zemin = Math.max(...Y.map((y) => (y.ust ? 0 : pay(y, 0))));
+	const gok = (y: (typeof Y)[0]) => y.ad === 'ok'; // ok taşların üstünde kayarken yazı gökte durur
+	const zemin = Math.max(...Y.map((y, j) => (y.ust || gok(y) ? 0 : pay(y, 0) * (j ? 1 : 0.62)))), hava = Math.max(...Y.map((y) => (gok(y) ? pay(y, 0) : 0)));
 	const ust = Math.max(...Y.map((y) => (y.ust ? pay(y, 0) : 0)));
 	return (
 		<>
 			<Kat s={{opacity: ust, background: 'linear-gradient(transparent 330px, rgba(26,10,40,0.55) 440px, rgba(26,10,40,0.62) 640px, transparent 790px)'}} />
 			<Kat s={{top: 1060, opacity: zemin, background: 'linear-gradient(transparent, rgba(10,7,6,0.60) 24%, rgba(10,7,6,0.70) 50%, rgba(10,7,6,0.62))'}} />
+			<Kat s={{opacity: hava, background: 'linear-gradient(rgba(14,12,20,0.66), rgba(14,12,20,0.58) 400px, transparent 700px)'}} />
 			{Y.map((y, j) => {
 				const o = pay(y, 1);
 				if (o < 0.01) return null;
 				return (
-					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: y.ust ? 430 : [0, 1330, 1290, 1250, 1205][y.satir.length], opacity: o}}>
-						{y.satir.map((k, i) => (y.ad === 'kanca' && i === 0 ? <Satir key={i} T={T + 1.0} k={k} /> : <Satir key={i} T={T} k={k} boy={y.ad === 'soru' && i ? 84 : y.ust ? 60 : y.ad === 'nahl' && i ? 60 : 58} />))}
-						{y.ad === 'nahl' ? <div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 36, color: C.cream2, marginTop: 14, textShadow: shadowTxt, opacity: ip(T, [h0(9) + 0.2, h0(9) + 0.5], [0, 1])}}>(Nahl, 69)</div> : null}
+					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: gok(y) ? 190 : y.ust ? 430 : [0, 1330, 1290, 1250, 1205][y.satir.length], opacity: o}}>
+						{y.satir.map((k, i) => (j === 0 && i === 0 ? <Satir key={i} T={T + 1.0} k={k} /> : <Satir key={i} T={T} k={k} boy={y.ust ? 68 : 58} />))}
 					</div>
 				);
 			})}
@@ -398,21 +344,21 @@ export const BileneSor: React.FC = () => {
 	}, [h]);
 	const T = useCurrentFrame() / 30;
 	const a = (t0: number, s = 0.4) => ip(T, [t0, t0 + s], [0, 1]);
-	const DB = SC.dugum[0], LG = SC.logo[0];
+	const LG = SC.logo[0];
 	const isilti = Math.exp(-(((T - TC) / 0.16) ** 2)); // kovandan ışığa çıkış
+	const sg = ip(T, [SB, SB + 0.95], [2150, -260], Easing.inOut(Easing.quad)), sm = `linear-gradient(to bottom, transparent ${sg - 170}px, black ${sg + 170}px)`; // tarla yolu ayak ucundan ufka doğru taşa döner
 	return (
 		<AbsoluteFill style={{background: '#0E0A07', overflow: 'hidden'}}>
-			{T < KB + 0.3 ? <Kuru T={T} /> : null}
+			{T < GEN ? <Yakin T={T} /> : null}
+			{T >= GEN && T < KB + 0.3 ? <Tarla T={T} /> : null}
 			{T > KB - 0.16 && T < TC ? <Kat s={{opacity: a(KB - 0.16, 0.42)}}><Kovan T={T} /><Kalkis T={T} /></Kat> : null}
-			{T >= TC && T < NB + 0.3 ? <Bulur T={T} /> : null}
-			{T > NB - 0.12 && T < DB + 0.3 ? <Kat s={{opacity: a(NB - 0.12)}}><Nahl T={T} /></Kat> : null}
-			{T > DB - 0.12 && T < UG ? <Kat s={{opacity: a(DB - 0.12)}}><Dugum T={T} /></Kat> : null}
-			{T >= UG && T < MB + 0.36 ? <Biz T={T} /> : null}
-			{T > QB - 0.3 && T < LG + 0.4 ? <Son T={T} /> : null}
-			{T > MB - 0.12 && T < QB + 0.2 ? <Kat s={{opacity: a(MB - 0.12, 0.45) * (1 - a(QB - 0.28, 0.42))}}><Meal T={T} /></Kat> : null}
-			{T < UG ? <Toz T={T} renk={T < TC ? '#FFE2A8' : '#FFE9F6'} o={0.75} /> : null}
+			{T >= TC && T < PD + 0.3 ? <Bulur T={T} /> : null}
+			{T > PD && T < SB + 1 ? <Kat s={{opacity: a(PD, 0.28)}}><Donus T={T} /></Kat> : null}
+			{T >= SB && T < MG + 0.65 ? <Kat s={T < SB + 0.96 ? {maskImage: sm, WebkitMaskImage: sm} : undefined}><Sokak T={T} /></Kat> : null}
+			{T >= MG && T < LG + 0.4 ? <Kat s={{opacity: a(MG, 0.4)}}><Son T={T} /></Kat> : null}
+			{T < PD ? <Toz T={T} renk={T < TC ? '#FFE2A8' : '#FFE9F6'} o={0.75} /> : null}
 			{isilti > 0.02 ? <Kat s={{background: 'linear-gradient(#FFE9C0, #FFD48A)', opacity: 0.6 * isilti}} /> : null}
-			{T > DC - 0.5 && T < DC + 0.5 ? <Kat s={{background: 'linear-gradient(#FFE9C0, #FFD48A)', opacity: 0.55 * Math.exp(-(((T - DC) / 0.14) ** 2))}} /> : null}
+			<Meal T={T} />
 			<Yazilar T={T} />
 			{T > LG - 0.05 ? <Kat s={{opacity: a(LG - 0.05)}}><Logo T={T} /></Kat> : null}
 			<Grain />

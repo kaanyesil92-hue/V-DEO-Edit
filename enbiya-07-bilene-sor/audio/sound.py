@@ -1,5 +1,5 @@
 """Enbiyâ 7 · Bir bilene sor: davulsuz müzik + doğa efektleri + Cem anlatımı, src/score.json zamanlarından. python3 audio/sound.py [CIKTI.wav]"""
-import json, sys, numpy as np, wave, os
+import json, sys, subprocess, numpy as np, wave, os
 from scipy.signal import butter, sosfilt, resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(os.path.join(HERE, '..', 'src', 'score.json')))
 SR = 48000; N = int(SR * S['duration']); rng = np.random.default_rng(23); mus = np.zeros(N); sfx = np.zeros(N)
@@ -60,38 +60,51 @@ def su(l):   # çeşme: ince akış ve kabarcık
     n = int(l * SR); x = bp(noise(n), 900, 3800) * .05
     for _ in range(int(l * 16)): i = int(rng.random() * (n - 4000)); q = T(3600); x[i:i + 3600] += np.sin(2 * np.pi * (rng.uniform(500, 1300) + 2400 * q) * q) * np.exp(-q / .018) * rng.uniform(.02, .07)
     return x * zarf(l, .5, .8)
-SC, L, K = S['scenes'], S['L'], S['K']; q = lambda k, x, g=1.: at(sfx, max(0, k), x, g); D = S['duration']; B = lambda ad: SC[ad][0]; Z = lambda ad: SC[ad][1]
-# 1. kanca ve soru
-fr_ = K['kanca'][9]; q(0, viz(fr_ + 1.0, 212, lambda u: np.interp(u, [0, .12, .8, 1], [1.25, 1.0, 1.0, .86])) * zarf(fr_ + 1.0, .04, .5), .95); q(0, whoosh(), .9); q(0, ruzgar(fr_ + 1.5), .9); q(fr_ + .8, viz(B('kovan') - fr_ - .7, 196, lambda u: np.interp(u, [0, .75, 1], [1, 1, 1.35])) * zarf(B('kovan') - fr_ - .7, .4, .25), .34)
-q(fr_ + 1.0, ruzgar(3.2), 1.1); [q(K['kanca'][12] + d, yaprak(), .75) for d in (.1, .9, 1.9)]
-# 2. kovan
-KB = B('kovan'); TC = L['bulur'][1][0] - .22; q(KB - .15, whoosh(), .7); q(KB - .1, ugultu(TC - KB + .25), 1.0); f0 = KB - 5 / 30 + 36 / 30
-sk = K['kovan'][19] - .05; SN = max(1, round((sk - f0) * 30 / 84))   # görüntüdeki koşu sayısı
-for t in [f0 + (sk - f0) * i / SN for i in range(SN)] + [sk, sk + 2.8, sk + 5.6]:
+def citir():   # kuru yaprak ufalanması: kısa, kuru çıtırtılar
+    n = int(1.3 * SR); t = T(n); x = noise(n); y = np.zeros(n)
+    for _ in range(34): c = rng.uniform(.02, 1.0) ** 1.4; u = t - c; y += np.where(u > 0, np.exp(-np.clip(u, 0, 9) / rng.uniform(.002, .007)), 0) * rng.uniform(.25, 1)
+    return bp(x * y, 1400, 6500) * .55
+def adim(g=1.):   # taş üstünde adım: topuk ve taban
+    n = int(.3 * SR); t = T(n); y = np.zeros(n)
+    for d, a in ((0, 1.), (.085, .5)): u = np.clip(t - d, 0, None); y += (t >= d) * a * (np.sin(2 * np.pi * 118 * u) * np.exp(-u / .022) * .8 + bp(noise(n), 500, 2600) * np.exp(-u / .014) * .9) * np.clip(u / .0015, 0, 1)
+    return y * .30 * g
+def gicir(l, f0, f1, g=1.):   # ahşap kapı menteşesi: alçak, yumuşak gıcırtı
+    n = int(l * SR); t = T(n); f = np.interp(t / l, [0, 1], [f0, f1]) * (1 + .03 * np.sin(2 * np.pi * 5 * t)); p = 2 * np.pi * np.cumsum(f) / SR; v = (.5 + .5 * np.sin(2 * np.pi * np.cumsum(f / 9) / SR)) ** 3
+    return bp(sum(np.sin(k * p) / k for k in range(1, 6)) * v + .3 * noise(n) * v, 250, 2300) * zarf(l, .05, .12) * .15 * g
+def carp():   # kapının kapanışı: tok, ahşap; sokakta kısa yankı
+    n = int(1.4 * SR); t = T(n); x = (np.sin(2 * np.pi * 74 * t) * np.exp(-t / .10) + .7 * np.sin(2 * np.pi * 139 * t) * np.exp(-t / .06) + lp(noise(n), .22) * np.exp(-t / .025) * 1.1 + bp(noise(n), 900, 2600) * np.exp(-t / .012) * .5) * np.clip(t / .0015, 0, 1); y = x.copy()
+    for d, a in ((.11, .30), (.23, .17), (.37, .09)): k = int(d * SR); y[k:] += lp(x[:-k], .25) * a * 2
+    return y * .75
+SO = json.load(open(os.path.join(HERE, '..', 'src', 'sokak.json'))); SC, L, K = S['scenes'], S['L'], S['K']; q = lambda k, x, g=1.: at(sfx, max(0, k), x, g); D = S['duration']; B = lambda ad: SC[ad][0]; Z = lambda ad: SC[ad][1]
+# 1. kanca: arı konar, çiçek ufalanır, arı boş kalkar; geniş kuru tarla (zamanlar src/BileneSor.tsx ile aynı)
+kn = K['kanca']; KON, UF, KLK, GEN = .85, kn[5] - .12, kn[7] + .52, kn[8] - .12; q(0, viz(KON + .1, 214, lambda u: np.interp(u, [0, .7, 1], [1.3, 1.05, .8])) * zarf(KON + .1, .03, .12), 1.0); q(0, whoosh(), .8); q(KON - .02, yaprak(), .35); q(0, ruzgar(GEN + .5), .7)
+q(UF, citir(), 1.0); q(UF + .75, citir(), .45); q(UF + .2, yaprak(), .6); q(KLK - .05, viz(.8, 204, lambda u: np.interp(u, [0, 1], [.9, 1.25])) * zarf(.8, .10, .2), .9); q(GEN - .15, whoosh(), .55)
+KB = B('kovan'); q(GEN, ruzgar(KB - GEN + .3), 1.15); IN = B('yorgun') + 1.55; q(GEN + .1, viz(IN - GEN - .05, 194, lambda u: np.interp(u, [0, .6, 1], [1.08, 1, .80]), 3.) * zarf(IN - GEN - .05, .3, .25), .5); q(IN - .05, yaprak(), .3)
+# 2. kovan: bizim arı gelir, bekler; kâşif gelir ve dans eder
+TC = L['bulur'][1][0] - .22; DN = K['kovan'][9] - .75; kas = K['kovan'][4] - .05; q(KB - .15, whoosh(), .7); q(KB - .1, ugultu(TC - KB + .25), 1.0); q(kas, viz(DN - kas + .1, 226, lambda u: np.interp(u, [0, 1], [1.2, .95])) * zarf(DN - kas + .1, .3, .2), .45)
+sk = K['kovan'][19] - .05; SN = max(1, round((sk - DN) * 30 / 84))   # görüntüdeki koşu sayısı
+for t in [DN + (sk - DN) * i / SN for i in range(SN)] + [sk, sk + 2.8, sk + 5.6]:
     if t + .3 < TC: q(t, titrek(min(1.6, TC - t)), .95 if t < B('bulur') else .4)
 for i in range(6): q(K['kovan'][17] + .05 * i, acilis(i), .30)
-for i in range(7): q(K['kovan'][6] + .15 + i * .13, acilis(i * 2 + 1), .22)
-# 3. ok yola dönüşür, arı onu izler; mor tarla
-q(B('bulur') - .1, whoosh(), .35); G0 = L['bulur'][0][1] + .05; q(TC - .8, viz(1.0, 206, lambda u: np.interp(u, [0, 1], [.8, 1.25])) * zarf(1.0, .3, .1), .8); q(TC - .75, whoosh(), .8)
+for i in range(7): q(sk + .1 + i * .22, acilis(i * 2 + 1), .16)
+# 3. ok yola dönüşür; arı tek başına uçar, bulur, polenle döner
+q(B('bulur') - .1, whoosh(), .35); G0 = L['bulur'][0][1] + .05; q(TC - .8, viz(1.0, 206, lambda u: np.interp(u, [0, 1], [.8, 1.25])) * zarf(1.0, .3, .1), .8); q(TC - .75, whoosh(), .8); PD = L['bulur'][2][0] - .30; SB = SO['Y0'] / 30
 for i in range(5): q(G0 + .1 + i * .11, acilis(i), .24)
 for i in range(6): q(TC + .15 + i * .28, acilis(i), .22)
-q(TC - .28, whoosh(), 1.3); q(TC, viz(1.6, 215, lambda u: np.interp(u, [0, 1], [1.25, 1])) * zarf(1.6, .02, .8), 1.0); q(TC + .6, viz(B('dugum') - TC - .6, 206) * zarf(B('dugum') - TC - .6, .6, .5), .42); q(TC, ruzgar(4.0), .55); AC = K['nahl'][6] + .42
-for i in range(16): q(AC + .1 + i * .105, acilis(i * 5 % 6 + (i > 8)), .34)
-q(AC, yaprak(), .9); q(AC + .7, yaprak(), .7)
-DB, DC = B('dugum'), K['dugum'][6] + .32; q(DB - .15, whoosh(), .6); q(DB - .1, ugultu(DC - DB + .2), .9); q(DB + .13, titrek(1.6), .8)   # düğüm: yeniden kovan, ok, tek arı
-for i in range(5): q(DB + .2 + i * .09, acilis(i), .24)
-q(DC - .3, whoosh(), 1.1); UG = S['ekran']; q(DC, viz(UG - DC + .9, 214, lambda u: np.interp(u, [0, .3, .8, 1], [1.2, 1, 1, 1.12])) * zarf(UG - DC + .9, .03, .9), .75)
-# 4. mesaj ekranı: ok düğmeye yerleşir, yazılır, silinir (gerçek telefon gibi küçük, yumuşak tıklar)
-def tik(f=1.):
-    n = int(.09 * SR); t = T(n); return (np.sin(2 * np.pi * 1150 * f * t) * np.exp(-t / .009) * .5 + np.sin(2 * np.pi * 420 * f * t) * np.exp(-t / .016) + bp(noise(n), 1500, 5000) * np.exp(-t / .005) * .5) * np.clip(t / .0008, 0, 1) * .22
-ME = B('meal'); QB = B('soru'); q(UG - .05, whoosh(), .75); q(UG + .62, tok(), .35); q(UG + .66, acilis(3), .5); q(S['klavye'] - .02, whoosh(), .35)
-for i, t in enumerate(S['yaz']): q(t, tik(.92 + .04 * (i * 7 % 5)), .9 if i % 3 else 1.1)
-for i, t in enumerate(S['sil']): q(t, tik(.66 - .004 * i), 1.0)
-q(S['sil'][-1] + .12, ruzgar(max(.6, ME - S['sil'][-1])), .35)
-# 5. meal; son soru: klavye kapanır, gönder oku iki kez parlar
-q(ME - .1, kon(), .8); q(QB - .2, whoosh(), .5); q(QB + .35, whoosh(), .4); a5 = K['soru'][4]
-for d, g in ((.0, .62), (1.25, .5)): q(a5 + d, acilis(3), g); q(a5 + d + .07, acilis(5), g * .7)
-q(QB, ruzgar(B('logo') - QB), .4); q(B('logo') + .4, bell(), .8)
+q(TC - .28, whoosh(), 1.3); q(TC, viz(PD - TC + .1, 213, lambda u: np.interp(u, [0, .4, 1], [1.25, 1, .92])) * zarf(PD - TC + .1, .02, .4), .65); q(TC, ruzgar(SB - TC + .8), .5)
+q(PD, viz(SB + .3 - PD, 190, lambda u: np.interp(u, [0, .8, 1], [1, 1, 1.22])) * zarf(SB + .3 - PD, .25, .3), .95); [q(PD + .15 + i * .13, acilis(i * 2 + 1), .18) for i in range(5)]
+# 4. sokak: taş üstünde adımlar, duvarın önünde durur, yerinde sayar; kapı kapanır; ok varınca açılır
+q(SB, whoosh(), .6); q(SB + .3, ruzgar(B('meal') - SB), .35); n_ = SO['Y1'] - SO['Y0']; a0 = -1
+for f in range(n_ + 1):   # adım sesi, kameranın adım salınımıyla aynı anda
+    m_ = int(4.7 * (1 - (1 - f / n_) ** 1.75) / .74)
+    if m_ > a0: a0 = m_; f > 6 and q(SB + f / 30, adim(), .8 + .15 * (m_ % 2))
+y0 = L['sokak'][1][0] + .55; t = y0 + .01
+while t < B('kapi') - .30: q(t, adim(), .72); t += 1 / 2.15
+KP = K['kapi'][6] + .02; q(KP - .62, gicir(.60, 300, 420), .9); q(KP, carp(), 1.0); [q(K['yaprak'][0] + d, yaprak(), .55) for d in (.1, 1.0, 1.9)]
+OB = K['ok'][2] - .12; AC = K['meal'][4] - .04; q(OB, whoosh(), .5); [q(OB + i * .10, acilis(i), .26) for i in range(5)]; [q(SO['I0'] / 30 + d, adim(), .55) for d in (.35, .95, 1.5)]
+q(K['meal'][2] - .1, whoosh(), .35); q(AC - .02, tok(), .55); q(AC + .03, gicir(.95, 380, 250), .95); q(AC + .25, yaprak(), .8); [q(AC + .25 + i * .12, acilis(i), .30) for i in range(7)]; q(AC + .3, ruzgar(2.2), .5)
+# 5. son soru: ok gönder tuşuna yerleşir; mesaj duruyor, müzik susar
+QB = B('soru'); MG_ = QB + .12; q(MG_ - .1, whoosh(), .7); q(MG_ + .56, tok(), .35); q(MG_ + .60, acilis(3), .45); q(B('logo') + .4, bell(), .8)
 
 # ---------- MÜZİK (davulsuz, yumuşak) ----------
 def pad(t0, t1, chords, sec=4.0, g=0.08):
@@ -116,24 +129,26 @@ def arp(a, b, seq, step, g):
     k = 0; t0 = a
     while t0 < b:
         pluck(t0, seq[k % len(seq)], g * min(1, (b - t0) / 1.5 + .2), .7); k += 1; t0 += step
-pad(0, B('kovan') + .2, [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 58, 63]], sec=2.8, g=.12); drone(0, 3.4, 38, .05)
-for t0, m in ((.05, 81), (.7, 77), (1.35, 74), (fr_ + .3, 72), (fr_ + 1.5, 69), (fr_ + 2.2, 74)): pluck(t0, m, .05, 1.0)
-arp(B('kovan') + .9, TC - .2, [57, 62, 65, 69, 65, 62], .35, .030); pad(B('kovan') - .3, TC + .3, [[53, 57, 60, 65], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]], sec=2.8, g=.11)
-pad(TC - .1, Z('nahl') + .2, [[53, 60, 65, 69], [48, 55, 60, 67], [50, 57, 62, 65], [46, 53, 58, 65]], sec=2.6, g=.15); [pluck(TC + d, m, .055, 1.3) for d, m in ((.05, 77), (.45, 81), (.9, 84), (1.9, 89))]; [pluck(AC + d, m, .05, 1.4) for d, m in ((.2, 81), (.6, 84), (1.0, 86), (1.5, 89))]
-pad(B('dugum') - .2, Z('dugum') + .2, [[50, 57, 62, 65], [53, 60, 65, 69]], sec=2.5, g=.13); pluck(DC + .05, 77, .05, 1.3); pluck(DC + .5, 81, .05, 1.3)
-pad(B('biz') - .2, Z('biz') + .1, [[46, 53, 58, 62], [48, 55, 60, 64]], sec=2.4, g=.09); pluck(K['biz'][6], 74, .045, 1.4); pluck(S['sil'][0], 69, .04, 1.4); pluck(S['sil'][-1] + .1, 65, .05, 1.6)
-pad(B('meal') - .2, Z('meal') + .3, [[53, 60, 65, 69], [50, 57, 62, 65], [46, 53, 58, 62], [53, 60, 65, 69]], sec=2.6, g=.12); pluck(K['meal'][0] - .25, 81, .05, 1.6)
-pad(QB - .3, D, [[50, 57, 62, 65], [46, 53, 58, 65], [48, 55, 60, 64], [53, 60, 65, 69]], sec=2.1, g=.14)
-for t0, m in ((.4, 77), (1.1, 81), (3.3, 84), (4.2, 81), (5.9, 84), (6.5, 89)): pluck(QB + t0, m, .05, 1.3)
+pad(0, KB + .2, [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 58, 63]], sec=3.2, g=.12); drone(0, 3.4, 38, .05)
+for t0, m in ((.05, 81), (.55, 77), (1.1, 74), (UF + .1, 70), (GEN, 72), (GEN + 1.4, 69), (IN, 65), (IN + .8, 62)): pluck(t0, m, .05, 1.0)
+pad(KB - .3, DN + .2, [[46, 53, 58, 62], [48, 55, 60, 64]], sec=2.2, g=.09); arp(DN, TC - .2, [57, 62, 65, 69, 65, 62], .35, .030); pad(DN - .3, TC + .3, [[53, 57, 60, 65], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]], sec=2.8, g=.11)
+pad(TC - .1, SB + .5, [[53, 60, 65, 69], [48, 55, 60, 67], [50, 57, 62, 65]], sec=2.4, g=.15); [pluck(TC + d, m, .055, 1.3) for d, m in ((.05, 77), (.45, 81), (.9, 84), (1.9, 89))]; [pluck(PD + d, m, .05, 1.3) for d, m in ((.15, 81), (.6, 86))]
+pad(SB - .1, KP + .05, [[50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 58, 63]], sec=3.0, g=.11); [pluck(t0, m, .045, 1.4) for t0, m in ((L['sokak'][0][1], 69), (y0, 65), (B('kapi') + .2, 62))]
+pluck(K['yaprak'][3], 74, .040, 1.6); pluck(K['yaprak'][6], 77, .045, 1.6); pad(OB - .3, AC - .5, [[50, 57, 62], [53, 60, 65]], sec=2.4, g=.055)   # kapı kapanınca müzik kesilir, ok gelince kısık döner
+pad(AC - .1, QB + .5, [[53, 60, 65, 69], [48, 55, 60, 67]], sec=2.2, g=.15); [pluck(AC + d, m, .055, 1.6) for d, m in ((.05, 77), (.35, 81), (.7, 84), (1.1, 89))]
+pad(B('logo') - .15, D, [[53, 60, 65, 69]], sec=3.0, g=.12); pluck(B('logo') + .3, 81, .05, 1.6)
 # ---------- ANLATIM ----------
 VO = os.path.join(HERE, 'vo'); ses = np.zeros(N); hp = butter(2, 85, 'hp', fs=SR, output='sos')
+def tempo(x):   # perdeyi bozmadan hızlandır (plan.py TEMPO)
+    if S.get('tempo', 1) == 1: return x
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f"atempo={S['tempo']}", '-f', 'f64le', '-'], input=x.astype('<f8').tobytes(), stdout=subprocess.PIPE, check=True); return np.frombuffer(p.stdout, '<f8').copy()
 for v in S['vo']:
     if not os.path.exists(os.path.join(VO, v['f'])): print('EKSİK SES', v['f']); continue
     w = wave.open(os.path.join(VO, v['f'])); r = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
     if w.getnchannels() == 2: x = x.reshape(-1, 2).mean(1)
-    x = resample_poly(x, SR, r) if r != SR else x; x = sosfilt(hp, x); m = np.abs(x) > .02; x *= .13 / (np.sqrt(np.mean(x[m] ** 2)) + 1e-9); at(ses, v['t'], np.tanh(x * 1.3) / 1.3)
+    x = resample_poly(x, SR, r) if r != SR else x; x = tempo(x); x = sosfilt(hp, x); m = np.abs(x) > .02; x *= .13 / (np.sqrt(np.mean(x[m] ** 2)) + 1e-9); at(ses, v['t'], np.tanh(x * 1.3) / 1.3)
 z = lp(np.abs(ses), 1 / (.05 * SR)); kis = np.clip(lp((z > .006).astype(float), 1 / (.12 * SR)), 0, 1)
-tq = T(N); a_, b_2 = L['meal'][0][0] - .75, L['meal'][0][0] - .1; sus = np.clip(np.clip((a_ - tq) / .35, 0, 1) + np.clip((tq - b_2) / .3, 0, 1), .12, 1)   # mealden hemen önce sessizlik
+tq = T(N); sus = np.clip(np.clip((KP + .02 - tq) / .05, 0, 1) + np.clip((tq - K['yaprak'][0] - 1.) / .5, 0, 1), .0, 1) * np.clip(np.clip((QB + .35 - tq) / .5, 0, 1) + np.clip((tq - B('logo') + .2) / .3, 0, 1), 0, 1)   # kapı çarpınca ve son soruda müzik susar
 bitis = np.clip((D - tq) / .5, 0, 1)
 MG, SG = .050 / np.sqrt(np.mean(mus ** 2)), .62; m = mus * MG * sus * (1 - .50 * kis); e = sfx * SG * (1 - .38 * kis); bed = (m + e) * bitis; mix = np.tanh((bed + ses) * 1.05) / 1.05; mix /= max(1., np.abs(mix).max() / .95); st = np.stack([mix, mix], 1)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mix.wav'); w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()

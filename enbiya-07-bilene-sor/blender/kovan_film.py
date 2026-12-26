@@ -1,4 +1,5 @@
 """Kovanda dans filmi: 84 karelik döngü (0-47 titreyerek düz koşu, 48-83 dönüş) + önünde 36 karelik yanaşma (kareler 100-135).
+v9: 200-289 = bizim arı gelir (36), bekler (18), kâşif içeri yürür (36), dansın 0. karesine bağlanır.
 python kovan_film.py KLASOR [kare ...]  ; ADIM=2 seyrek önizleme. Petek düzlemi z=0, ekranda yukarı = +y."""
 from ari import *
 OUT = sys.argv[1]; r = sc.render; os.makedirs(OUT, exist_ok=True); sc.cycles.transparent_max_bounces = 24; sc.cycles.max_bounces = 7
@@ -37,12 +38,23 @@ TE = koy(T, (DX, DY, .27), 1.12); BE = koy(A, (-1, -.3, .235), 1.0)
 CEV = [(x, y, math.atan2(DX - x, DY + .05 - y), o) for x, y, o in ((1.18, -.46, .92), (-1.02, 1.55, .94), (.12, 2.42, .92), (1.72, .95, .9), (-1.65, -1.75, .95), (1.55, -1.75, .93), (.62, -2.75, .95), (-1.78, .72, .9), (1.55, 3.05, .92))]; CE = [koy(A, (x, y, .235 * o), o) for x, y, a, o in CEV]
 bz = isik('SPOT', (-2.2, -1.9, 3.6), (-.95, -.25, 0), 210, (1, .80, .52)); bz.data.spot_size = .42; bz.data.spot_blend = 1.; bz.data.shadow_soft_size = .3
 sc.view_settings.exposure = .32
+def kasif(t):   # alttan, arıların arasından yürüyüp dansın başlangıcına gelir (t 0-1)
+    P = np.array([(.10, -3.5), (-.12, -2.3), (.02, -1.15), (-.20, -.25), tuple(BAS)]); q = egri(np.column_stack([P, P[:, 0] * 0]), 400)[:, :2]; u = 1 - (1 - t) ** 1.55; i = u * 399; j = int(min(i, 398)); p = q[j] + (q[j + 1] - q[j]) * (i - j); d = q[min(399, j + 6)] - q[max(0, j - 6)]; a = math.atan2(d[0], d[1]); w = smooth(min(1, max(0, (t - .55) / .45))); return p, a * (1 - w) + D * w
 def kur(k):
+    if k >= 200:
+        g = k - 200; kk = g - 90; y9 = min(1, max(0, (g - 58) / 32)); y9 = smooth(y9)
+        if g < 53: TE.location = (0, -30, 0)
+        else: p, a = kasif((g - 53) / 37); TE.location = (*p, .27 + .010 * math.sin(g * 2.1)); TE.rotation_euler = (0, 0, -a + .05 * math.sin(g * 1.5) * (1 - y9))
+        p, a = biz(kk); a = a * y9 + (.62 + .20 * math.sin(g * .16)) * (1 - y9); p = p * y9 + np.array([-1.02, -.30]) * (1 - y9)   # beklerken sakin, etrafa bakınır; kâşif gelince ona döner
+        if g < 36: t = 1 - (1 - (g + 1) / 36) ** 2.2; p0 = np.array([-.75, -2.7]); p = p0 * (1 - t) + p * t + np.array([.10, 0]) * math.sin(math.pi * t); a = .30 * (1 - t) + a * t + .05 * math.sin(g * 1.3) * (1 - t)
+        BE.location = (*p, .235 + .004 * math.sin(kk * 1.05)); BE.rotation_euler = (0, .02 * math.sin(kk * 1.05), -a); cevre(kk); return
     g = k; k = k - 100 if k >= 100 else k; giris = g >= 100; kk = k + 48 if giris else k   # yanaşma, dansın dönüş bölümüyle biter
     p, a = dans(kk); TE.location = (*p, .27 + .012 * math.sin(kk * 2.1) * (kk % 84 < 48)); TE.rotation_euler = (0, 0, -a)
     p, a = biz(kk)
     if giris: t = 1 - (1 - (k + 1) / 36) ** 2.2; p0 = np.array([-.75, -2.7]); p = p0 * (1 - t) + p * t + np.array([.10, 0]) * math.sin(math.pi * t); a = .30 * (1 - t) + a * t + .05 * math.sin(k * 1.3) * (1 - t)
     BE.location = (*p, .235 + .004 * math.sin(kk * 1.05)); BE.rotation_euler = (0, .02 * math.sin(kk * 1.05), -a)
+    cevre(kk)
+def cevre(kk):
     for i, ((x, y, a, o), e) in enumerate(zip(CEV, CE)):
         w = 2 * math.pi * kk / 84; u = .030 * math.sin(w * (1 + i % 2) + i * 1.7); e.location = (x + u * math.sin(a), y + u * math.cos(a), .235 * o); e.rotation_euler = (0, 0, -a + .07 * math.sin(w + i * 2.3))
 from bpy_extras.object_utils import world_to_camera_view as W2; import json
