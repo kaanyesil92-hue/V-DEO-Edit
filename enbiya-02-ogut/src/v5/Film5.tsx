@@ -195,7 +195,7 @@ const Son5: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
-const FISILDAYAN = ['L1', 'D', 'L4', 'L2'];
+const FISILDAYAN = ['L1', 'L3', 'L4', 'L2'];
 const Fisilti5: React.FC<{t: number}> = ({t}) => (
 	<>
 		{FISILDAYAN.map((k, i) => {

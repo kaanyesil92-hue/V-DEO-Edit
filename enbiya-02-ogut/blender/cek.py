@@ -7,6 +7,7 @@ from scipy.interpolate import PchipInterpolator
 from bpy_extras.object_utils import world_to_camera_view as wcv
 import plan_maze as pm
 S = json.load(open(os.path.join(H, '../src/score.json'))); SAH, CIK = sys.argv[1], sys.argv[2]; os.makedirs(CIK, exist_ok=True)
+if os.path.exists(CIK.rstrip('/') + '.bekle'): print(SAH, 'bekletiliyor'); sys.exit()   # onay bekleyen sahne
 A_ = {b: a for a, b in S['anim']}; SN = S['scenes']; HK, OG, OY, YV, SON = (S['anim'][i][0] for i in (1, 2, 3, 5, 6))
 ARA = dict(kanca=(0, HK), ogut=(HK, OG), oyun=(OG, OY), dalgin=(OY, YV), sonuc=(YV, SON), kopru=tuple(SN['kopru']), fisilti=tuple(SN['fisilti'])); a_, b_ = ARA[SAH]; N0, N1 = round(a_ * 30), round(b_ * 30); NK = N1 - N0
 op = pm.gen(53); HU_ = [c for c, _ in pm.rh_walk(op, G['exitC']) if c]; GIR = (G['entC'], G['rows'] - 1); CIKC = (G['exitC'], 0); COZ = pm.bfs(op, GIR, CIKC)
@@ -92,7 +93,7 @@ elif SAH in ('sonuc', 'kopru'):
         def kare(t):
             kalan(t + 9); g = Y.L * (.06 + .94 * (.35 * yum(t, .1, 3.45) + .65 * min(max((t - .1) / 3.35, 0), 1))); i = int(min(n - 1, g / .12)); W_ = VT.copy(); W_[i:n] = W_[i]; W_[n + i:] = W_[n + i]; cz.data.vertices.foreach_set('co', W_.astype(np.float32).ravel()); cz.data.update(); p, h, f = anahtar(D, t); kam(p, h, f, 16)
 elif SAH == 'fisilti':
-    c = m2(*pm.ctr((G['entC'] + 0, 7))); kur([], aksam=True); GR = {'L1': (-.58, .22, 38), 'D': (.60, .20, 142), 'L2': (-.30, -.48, 74), 'L4': (.32, -.44, 108)}
+    c = m2(*pm.ctr((G['entC'] + 0, 7))); kur([], aksam=True); GR = {'L1': (-.58, .22, 38), 'L3': (.60, .20, 142), 'L2': (-.30, -.48, 74), 'L4': (.32, -.44, 108)}
     D = {0: ((c[0] - .7, c[1] - 3.9, 5.0), (c[0], c[1] + .55, 1.15), 34), 2.1: ((c[0] - .45, c[1] - 3.3, 4.5), (c[0], c[1] + .5, 1.2), 34)}
     def kare(t):
         for a, (x, y, q) in GR.items(): kisi(a).poz(c[0] + x * .8, c[1] + y * .8, math.radians(q + 2 * math.sin(t * 2 + x * 9)), 0, 'dur')

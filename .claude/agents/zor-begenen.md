@@ -19,6 +19,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 8. **Zor anlaşılan sahne.** Ses kapalıyken de, bir kez izleyince de anlaşılmalı.
 9. **Düz senaryo.** "Daha zekice olsun" en sık isteği. Yalnızca âyeti anlatan ya da öğüt veren metin yetmez; merak, ters köşe ve kendine dönen bir soru ister.
 10. **Hız.** Çok hızlı geçen sahneyi ve okunmadan giden yazıyı sevmez.
+11. **Uydurma sebep.** Labirentte dikkati kırmızı balon dağıtıyordu; "telefonu çalsın" dedi. Sebep, izleyicinin her gün yaşadığı bir şey olmalı.
 
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 

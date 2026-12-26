@@ -148,6 +148,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - v3: sağ/sol el ayrımı tamamen çıkarıldı (bir anlam yüklenmiş gibi duruyordu): öğüt "Girişteki duvara elini koy… ve hiç kaldırma." (hangi duvar sorusu için "girişteki");
   sınav "Hatırla…" + boşluklu öğüt kartı + "Öğüdün asıl kısmı neydi?".
 - v2: Arapça yazı ve tilavet çıkarıldı (kullanıcı kuralı); âyet sahnesi yalnızca Diyanet meali + vurgu (14,5 sn). v1 (tilavetli, 70 sn) eski hâli.
+- v5 (26.12.2026, 3B yeniden çizim; sürüyor): kullanıcı "bir an telefonu çalsın, dikkati dağılsın" dedi → `SENARYO-v5.md` (ONAY BEKLİYOR). Balonun yerini telefon alır; ses kaydı ve meal aynı. Onaydan önce `dalgin` ve `sonuc` çizilmez (`ham/SAHNE.bekle` dosyası bekletir).
 - Proje: `enbiya-02-ogut/` (Remotion). Senaryo: `SENARYO-v3.md` (v1 balıkçılar, v2 labirent, v3 puan 8,0 sonrası).
 - Akış: Kanca (tek kez söylenen kesin yol) → öğüt "Girişteki duvara elini koy… ve hiç kaldırma" → 10 kişi girer, gülenler
   (yalnız yazılı baloncuklar) → biri bir an balona bakıp elini kaldırır, kaybolur → "Üçü çıktı" → sınav (2 sn sessizlik) →
