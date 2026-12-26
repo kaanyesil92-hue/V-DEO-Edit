@@ -28,31 +28,23 @@ const kamera = (T: number): string => {
 	const ke = SC.kanca[1];
 	if (T < ke) return kam(1 - ip(T, [L.kanca[1][0] - 0.12, L.kanca[1][0] + 0.75], [0, 1]), 1.95, 560, 1000, 540, 860);
 	if (T >= SC.bavul[0] && T < AN.b1) return kam(ip(T, [SC.bavul[0], SC.bavul[0] + 1.3], [0, 1]) + 0.06 * ip(T, [SC.bavul[0] + 1, AN.b1], [0, 1], lin1), 1.7, 600, 1200, 480, 872);
-	if (T >= SC.soru[0] && T < SC.logo[0] + 0.5) return kam(ip(T, [SC.soru[0] + 0.1, SC.soru[0] + 2.3], [0.12, 0.94]) + 0.06 * ip(T, [SC.soru[0] + 2, SC.logo[0] + 0.4], [0, 1], lin1), 2.25, 235, 1185, 430, 830);
+	if (T >= SC.soru[0] && T < SC.logo[0] + 0.5) return kam(ip(T, [SC.soru[0], SC.logo[0] + 0.4], [0.93, 1], lin1), 2.9, 215, 1200, 400, 850);
+	if (T >= SC.meal[0] && T < SC.geri[0]) return kam(ip(T, [SC.meal[0], SC.geri[0]], [0, 1], lin1), 1.03, 540, 960, 540, 960);
 	return 'none';
 };
 
 const Goruntu: React.FC<{T: number; f: number}> = ({T, f}) => {
 	const g0 = SC.geri[0], geri = T >= g0 - 0.02 && T < AN.g1;
+	const [p, no] = S.kare[Math.min(f, S.kare.length - 1)].split('/').map(Number), far = p === 2 ? ip(no / 96, [1.45, 1.75], [0, 1]) : 0; // duran otobüsün farı: yumuşak parlama, halka seçilmesin
 	return (
 		<Kat s={{overflow: 'hidden'}}>
 			<div style={{...TAM, transformOrigin: '0 0', transform: kamera(T)}}>
-				<Img src={staticFile(`film/${S.kare[Math.min(f, S.kare.length - 1)]}.jpg`)} style={{...TAM, transform: geri ? `translateX(${14 * Math.sin(f * 2.4)}px) scale(1.03)` : undefined, filter: geri ? 'saturate(0.55) contrast(1.05)' : undefined}} />
+				<Img src={staticFile(`film/${S.kare[Math.min(f, S.kare.length - 1)]}.jpg`)} style={{...TAM, transform: geri ? `scale(1.02)` : undefined, filter: geri ? 'saturate(0.6) brightness(0.92)' : undefined}} />
 			</div>
-			{geri ? <Geri T={T} f={f} /> : null}
+			{far > 0 ? <div style={{position: 'absolute', left: 972 - 170, top: 1080 - 170, width: 340, height: 340, opacity: far, background: 'radial-gradient(circle, rgba(255,240,190,1) 0%, rgba(255,232,165,0.92) 24%, rgba(255,220,140,0.45) 42%, transparent 70%)'}} /> : null}
 		</Kat>
 	);
 };
-/** geri sarma: kayan şeritler ve ◀◀ işareti */
-const Geri: React.FC<{T: number; f: number}> = ({T, f}) => (
-	<svg width={W} height={H} style={TAM}>
-		{Array.from({length: 5}, (_, i) => <rect key={i} x={0} y={((i * 431 - f * 97) % 2000 + 2000) % 2000 - 40} width={W} height={10 + (i % 3) * 22} fill="#FFF6E0" opacity={0.16 + 0.05 * (i % 2)} />)}
-		<g fill="#FFF6E0" opacity={0.9 * ip(T, [SC.geri[0], SC.geri[0] + 0.12], [0, 1])} transform="translate(540 700)" style={{filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.5))'}}>
-			<path d="M-6 -62 L-6 62 L-104 0Z" /><path d="M100 -62 L100 62 L2 0Z" />
-		</g>
-	</svg>
-);
-
 /* ---------- meal ---------- */
 const MEAL: [string, boolean][][] = [
 	[['“İnsanların', false]],
@@ -65,7 +57,7 @@ const MEAL: [string, boolean][][] = [
 const Meal: React.FC<{T: number}> = ({T}) => {
 	const [b, e] = SC.meal;
 	if (T < b - 0.3 || T > e + 0.1) return null;
-	const o = ip(T, [e - 0.3, e], [1, 0]), g = ip(T, [b - 0.05, b + 0.35], [0, 1]);
+	const o = ip(T, [e - 0.6, e - 0.28], [1, 0]), g = ip(T, [b - 0.05, b + 0.35], [0, 1]);
 	let i = -1;
 	return (
 		<Kat s={{opacity: o}}>
@@ -82,7 +74,6 @@ const Meal: React.FC<{T: number}> = ({T}) => {
 						})}
 					</div>
 				))}
-				<div style={{fontFamily: FONT, fontWeight: 700, fontSize: 36, color: C.cream2, marginTop: 34, textShadow: shadowTxt, opacity: ip(T, [K.meal[9] + 0.35, K.meal[9] + 0.7], [0, 1])}}>(Enbiyâ, 1)</div>
 			</div>
 		</Kat>
 	);
@@ -115,10 +106,11 @@ const Yazilar: React.FC<{T: number}> = ({T}) => {
 	const Y = S.yazi as unknown as {ad: string; t1: number; satir: Kel[][]}[];
 	const pay = (y: (typeof Y)[0]) => (y.ad === 'kanca' ? 1 : ip(T, [y.satir[0][0][2] - 0.2, y.satir[0][0][2] + 0.12], [0, 1])) * ip(T, [y.t1, y.t1 + 0.22], [1, 0]);
 	const zemin = Math.max(...Y.map(pay), T > SC.kanca[0] && T < SC.dunya[1] - 0.3 ? 0.75 : 0, T > AN.g1 && T < SC.logo[0] ? 0.75 : 0);
+	const gok = ip(T, [L.dunya[1][1], L.dunya[2][0]], [0, 1]) * (T < SC.meal[1] ? 1 : 0); // düz gökte bant görünmesin
 	const yuz = ip(T, [SC.far[0], SC.far[0] + 0.1], [0, 1]) * ip(T, [AN.f1 - 0.05, AN.f1 + 0.05], [1, 0]); // yakın yüzde karartma hafif
 	return (
 		<>
-			<Kat s={{top: 1040, opacity: zemin * (1 - 0.55 * yuz), background: 'linear-gradient(transparent, rgba(12,8,10,0.56) 26%, rgba(12,8,10,0.66) 52%, rgba(12,8,10,0.40) 80%, rgba(12,8,10,0.25))'}} />
+			<Kat s={{top: 920, opacity: zemin * (1 - 0.55 * yuz) * (1 - 0.6 * gok), background: 'linear-gradient(transparent, rgba(12,8,10,0.10) 12%, rgba(12,8,10,0.32) 24%, rgba(12,8,10,0.56) 38%, rgba(12,8,10,0.64) 55%, rgba(12,8,10,0.40) 80%, rgba(12,8,10,0.25))'}} />
 			{Y.map((y, j) => {
 				const o = pay(y);
 				if (o < 0.01) return null;
@@ -144,7 +136,7 @@ export const Durak: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: '#0B1230', overflow: 'hidden'}}>
 			{T < LG + 0.4 ? <Goruntu T={T} f={f} /> : null}
-			{saat > 0.01 ? <Kat s={{opacity: saat, background: 'radial-gradient(ellipse 330px 300px at 540px 600px, transparent 45%, rgba(20,12,8,0.34) 100%)'}} /> : null}
+			{saat > 0.01 ? <Kat s={{opacity: saat, background: 'linear-gradient(rgba(20,12,8,0.42) 0px, rgba(20,12,8,0.36) 330px, transparent 500px, transparent 730px, rgba(20,12,8,0.34) 960px)'}} /> : null}
 			{kar > 0.01 ? <Kat s={{background: '#0B1230', opacity: 0.85 * kar}} /> : null}
 			{flas > 0.01 ? <Kat s={{background: '#FFF1D2', opacity: flas}} /> : null}
 			<Yazilar T={T} />

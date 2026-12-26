@@ -83,7 +83,7 @@ v = L['yerles'][1][0]; q(c1 + .5, otobus(c2 - c1 - .5, 70, 34, .15, .95), .9); q
 q(B('far') - .2, whoosh(), .4); q(B('far') + .1, otobus(AN['f1'] - B('far') + 1., 66, 32, .10, .9), 1.); q(AN['f1'] + .5, kapi(), .9); q(AN['f1'] + 1.35, cit(), 1.); q(AN['f1'], otobus(Z('kalan') - AN['f1'], 32, 32, .5, .5), .7)
 for i in range(4): q(B('kalan') + 1.0 + i * .42, adim(), .6)
 q(Z('kalan') - .35, kapi(), .7); q(AN['b1'] - .8, otobus(4.6, 38, 70, .75, .02), .9); q(B('bavul') + .1, whoosh(), .35)
-g = B('geri'); q(g - .03, sar(AN['g1'] - g + .03), 1.); q(AN['g1'], tok(), .5); q(AN['g1'] + .05, otobus(AN['g2'] - AN['g1'], 34, 34, .8, .6), .8); [q(AN['g1'] + .5 + i * .42, adim(), .6) for i in range(3)]
+g = B('geri'); q(g - .03, sar(AN['g1'] - g + .03), .45); q(AN['g1'], tok(), .5); q(AN['g1'] + .05, otobus(AN['g2'] - AN['g1'], 34, 34, .8, .6), .8); [q(AN['g1'] + .5 + i * .42, adim(), .6) for i in range(3)]
 [q(AN['g2'] + .1 + i * .10, acilis(i * 5 % 6), .5) for i in range(13)]; q(AN['g3'] - .95, bell(), .3); q(AN['g3'] + .6, cit(), .9); q(B('soru'), ruzgar(Z('soru') - B('soru')), .6); q(K['soru'][2] - .05, tok(), .3); q(B('logo') + .35, bell(), .8)
 
 # ---------- MÜZİK (davulsuz, yumuşak) ----------

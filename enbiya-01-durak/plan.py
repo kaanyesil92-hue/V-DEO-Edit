@@ -6,12 +6,12 @@ A = [
  ('kanca', .12, [(0, .28), (1, 0)], 1.6, ['Burası bir *ev* değil.', '*Otobüs durağı.*']),
  ('koltuk', .10, [(2, 0)], .45, ['Bu teyze, *koltuğunu*', 'buraya kadar sürüklemiş.']),
  ('saat', .15, [(3, .45), (4, 0)], .75, ['Duraktaki saatin', '*akrebi* de yok, *yelkovanı* da.', 'Otobüs ne zaman gelecek,', '*belli değil.*']),
- ('yerles', .10, [(5, .35), (6, .95), (7, 0)], .75, ['O ise *halısını* serdi,', '*tablosunu* astı.', 'Bir otobüs geldi, *amca bindi.*', 'O *avizesini* taktı, *çayını* aldı.']),
+ ('yerles', .10, [(5, .35), (6, .95), (7, 0)], .75, ['O ise *halısını* serdi,', '*tablosunu* astı.', '|', 'Bir otobüs geldi,', '*amca bindi.*', '|', 'O *avizesini* taktı,', '*çayını* aldı.']),
  ('far', .10, [(8, .40), (9, 0)], .30, ['Derken *farlar*', 'yüzüne vurdu.', 'Bu kez otobüs *onun içindi.*']),
  ('kalan', .85, [(10, .55), (11, 0)], 1.2, ['*Koltuk* kaldı.', '*Çay* daha sıcaktı.']),
  ('bavul', .15, [(12, .50), (13, 0)], .85, ['*Bavulundan* halı çıktı,', 'avize çıktı.', '*Yol için* hiçbir şey çıkmadı.']),
  ('dunya', .10, [(14, .40), (15, .35), (16, 0)], .35, ['*Dünya* da bir durak.', '*Hesap gününün* saatini', 'biz de bilmiyoruz.', '|', 'Ama *yaklaştığı*', 'bize haber verildi:']),
- ('meal', .35, [(17, .45), (18, 0)], 2.1, []),
+ ('meal', .35, [(17, .45), (18, 0)], 2.25, []),
  ('geri', .95, [(19, .30), (20, .55), (21, .15), (22, 0)], 1.2, ['Yanındaki amcanın', '*gittiğini gördü.*', 'Sonra döndü, *avizesini taktı.*', '|', '*Gaflet* bazen böyledir:', 'Görürsün, ama', '*üstüne alınmazsın.*']),
  ('soru', .45, [(23, 0)], 1.75, ['Peki senin bavulunda,', '*o gün için* ne var?'])]
 t = 0; S = {'fps': 30, 'scenes': {}, 'L': {}, 'K': {}, 'yazi': [], 'vo': []}
@@ -34,13 +34,14 @@ for ad, g, L, son, Y in A:
             for w in sat:
                 if a0 is None: a0 = w[2]
                 w[2] = round(a0 + (w[2] - a0) * .13, 3)
-                if w[0][-1] in '.?:' or w[0] == 'serdi,': a0 = None
+                if w[0][-1] in '.?:': a0 = None
     assert not Y or i == len(W), (ad, i, len(W))
     for p in P:
         if p and p[0]: S['yazi'].append({'ad': ad, 'satir': p})
 TOP = round((t + LOGO) * 30) / 30; S['scenes']['logo'] = [round(t, 3), TOP]; S['vo'].append({'f': 'devam.wav', 't': round(t + .5, 3)}); S['duration'] = TOP
 for y, z in zip(S['yazi'], S['yazi'][1:] + [None]):   # yazı, sonraki yazıya ya da meale/logoya kadar kalır
     e = S['scenes']['meal'][0] + .15 if y['satir'][0][0][0] == 'Ama' else (z['satir'][0][0][2] - .22 if z else t - .1)
+    if y['satir'][0][0][0] == 'Gaflet': e = S['scenes']['soru'][0] - .2
     y['t1'] = round(min(e, S['scenes'][y['ad']][1] + .5) if z else e, 3); kal = y['t1'] - y['satir'][-1][-1][2] - .3; print(f"{y['ad']:8} {y['satir'][0][0][2]:6.2f}-{y['t1']:6.2f}  tam yazı kalış {kal:.2f}", 'KISA' if kal < 1.5 else '')
 SC, K, L = S['scenes'], S['K'], S['L']; B = lambda a: SC[a][0]; Z = lambda a: SC[a][1]
 # film anı → kaynak saniyesi: her parça [film başı, film sonu, kaynak başı, kaynak sonu]
@@ -53,12 +54,14 @@ M = [[0, B('koltuk'), 14.08, 16.6], [B('koltuk'), B('saat'), 1.3, 2.99], [B('saa
  [B('far'), f1, 17.02, 18.98], [f1, Z('far'), 19.0, 20.85], [B('kalan'), k1, 20.85, 21.75], [k1, Z('kalan'), 21.75, 22.62], [B('bavul'), b1, 22.62, 22.98], [b1, Z('bavul'), 23.0, 24.5],
  [B('dunya'), Z('dunya'), 24.5, 28.3], [B('meal'), g0, 28.3, 30.0], [g0, g1, 0, 0], [g1, g2, 7.25, 8.72], [g2, g3, 11.5, 13.9], [g3, Z('geri'), 14.3, 16.95], [B('soru'), Z('soru') + .5, 23.05, 24.2], [Z('soru') + .5, TOP, 24.2, 24.2]]
 PAR = [(24, 72), (72, 144), (144, 216), (240, 336), (336, 408), (408, 456), (456, 552), (552, 636), (636, 721)]
+HR = json.load(open(H + '/hareket.json'))   # komşu kaynak kareler arasındaki en büyük yerel fark (hızlı el-kol → ara kare hayalet yapar)
 def kare(s):
-    f = min(s * 24, 720)
+    f = min(s * 24, 720); i = int(f)
+    if i < len(HR) and HR[i] > 28: f = i + (f - i >= .5)   # hızlı harekette yalnız gerçek kare
     for p, (a, b) in enumerate(PAR):
         if a <= f < b: return f'{p}/{min(int(round((f - a) * 4)), (b - a - 1) * 4 - 4) + 1:04d}'
     raise ValueError(s)
-R = [29, 27, 25.5, 24, 22, 20.5, 19.3, 18, 16.5, 15, 13.5, 12, 10.8, 8.9, 8.6, 8.3, 8.0, 7.7, 7.4]   # geri sarma: sondan başa sıçrayan kareler
+R = [29, 28.4, 27.9, 22.4, 21.5, 20.5, 19.5, 18.5, 17.6, 16.5, 15.5, 14.5, 13.6, 12.9, 12.2, 11.5, 10.9]   # geri sarma: otobüsün hareket ettiği yerler (7–9, 23–27) yok, geri geri gitmesin
 S['kare'] = []
 for f in range(round(TOP * 30)):
     q = f / 30; a, b, u, v = next(m for m in M if m[0] <= q + 1e-6 < m[1] or m is M[-1]); w = (q - a) / (b - a); S['kare'].append(kare(R[min(len(R) - 1, int(w * len(R)))] if u == v == 0 else u + (v - u) * max(0, w)))

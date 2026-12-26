@@ -227,5 +227,7 @@ Ses kayıtları (kanca*.mp3, 16-peygamber-ses.mp3), logo PNG'leri, kaynak videol
 ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenmeli.
 
 ### Enbiyâ 1 – Durak (27.12.2026)
-- Kullanıcının Kling 4.5 çizgi filmi (durağa ev kuran teyze) Enbiyâ 1'e uyarlanıyor. Senaryo: `enbiya-01-durak/SENARYO-v2.md`, onay bekliyor. Kaynak video depoya konmaz.
+- Kullanıcının Kling 4.5 çizgi filmi (durağa ev kuran teyze) Enbiyâ 1'e uyarlanıyor. Senaryo: `enbiya-01-durak/SENARYO-v2.md` (onaylı). Film: `assets/video/enbiya-01-durak-v1.mp4` (59,9 sn), izlenip onaylanması bekleniyor. Kaynak video depoya konmaz.
+- Otobüsün geri kaydığı yer (kaynak 9,1 sn sonrası) hiçbir planda, geri sarmada bile kullanılmaz. Hızlı harekette ara kare değil gerçek kare (`hareket.json`).
+- Kling damgası duruyor; damgasız dosya gelirse aynı araçlarla yeniden basılır.
 - Bir bilene sor için Kling prompt'ları: `enbiya-07-bilene-sor/KLING-PROMPT.md`.
