@@ -66,13 +66,13 @@ fr_ = K['kanca'][9]; q(0, viz(fr_ + 1.0, 212, lambda u: np.interp(u, [0, .12, .8
 q(fr_ + 1.0, ruzgar(3.2), 1.1); [q(K['kanca'][12] + d, yaprak(), .75) for d in (.1, .9, 1.9)]
 # 2. kovan
 KB = B('kovan'); TC = L['bulur'][1][0] - .22; q(KB - .15, whoosh(), .7); q(KB - .1, ugultu(TC - KB + .25), 1.0); f0 = KB - 5 / 30 + 36 / 30
-sk = K['kovan'][11] - .05
-for t in (f0, (f0 + sk) / 2, sk, sk + 2.8, sk + 5.6):
-    if t + .3 < TC: q(t, titrek(min(1.6, TC - t)), .95 if t < L['bulur'][0][0] else .7)
-for i in range(6): q(K['kovan'][9] + .05 * i, acilis(i), .30)
-for i in range(7): q(K['kovan'][17] + .25 + i * .13, acilis(i * 2 + 1), .26)
+sk = K['kovan'][19] - .05; SN = max(1, round((sk - f0) * 30 / 84))   # görüntüdeki koşu sayısı
+for t in [f0 + (sk - f0) * i / SN for i in range(SN)] + [sk, sk + 2.8, sk + 5.6]:
+    if t + .3 < TC: q(t, titrek(min(1.6, TC - t)), .95 if t < B('bulur') else .4)
+for i in range(6): q(K['kovan'][17] + .05 * i, acilis(i), .30)
+for i in range(7): q(K['kovan'][6] + .15 + i * .13, acilis(i * 2 + 1), .22)
 # 3. ok yola dönüşür, arı onu izler; mor tarla
-G0 = L['bulur'][0][1] - .35; q(G0, viz(TC - G0 + .2, 206, lambda u: np.interp(u, [0, 1], [.8, 1.25])) * zarf(TC - G0 + .2, .3, .1), .8); q(TC - .75, whoosh(), .8)
+q(B('bulur') - .1, whoosh(), .35); G0 = L['bulur'][0][1] + .05; q(TC - .8, viz(1.0, 206, lambda u: np.interp(u, [0, 1], [.8, 1.25])) * zarf(1.0, .3, .1), .8); q(TC - .75, whoosh(), .8)
 for i in range(5): q(G0 + .1 + i * .11, acilis(i), .24)
 for i in range(6): q(TC + .15 + i * .28, acilis(i), .22)
 q(TC - .28, whoosh(), 1.3); q(TC, viz(1.6, 215, lambda u: np.interp(u, [0, 1], [1.25, 1])) * zarf(1.6, .02, .8), 1.0); q(TC + .6, viz(B('dugum') - TC - .6, 206) * zarf(B('dugum') - TC - .6, .6, .5), .42); q(TC, ruzgar(4.0), .55); AC = K['nahl'][6] + .42
@@ -80,20 +80,18 @@ for i in range(16): q(AC + .1 + i * .105, acilis(i * 5 % 6 + (i > 8)), .34)
 q(AC, yaprak(), .9); q(AC + .7, yaprak(), .7)
 DB, DC = B('dugum'), K['dugum'][6] + .32; q(DB - .15, whoosh(), .6); q(DB - .1, ugultu(DC - DB + .2), .9); q(DB + .13, titrek(1.6), .8)   # düğüm: yeniden kovan, ok, tek arı
 for i in range(5): q(DB + .2 + i * .09, acilis(i), .24)
-q(DC - .3, whoosh(), 1.1); q(DC, viz(B('biz') - DC + .1, 214, lambda u: np.interp(u, [0, .5, 1], [1.2, 1, 1])) * zarf(B('biz') - DC + .1, .03, .3), .9)
-# 4. araba içi: iki tur; ikincide yavaşlar, sormadan hızlanır
-def kabin(l, hiz):   # içeriden motor: boğuk, hız eğrisine bağlı
-    n = int(l * SR); t = T(n); h = np.interp(t, np.linspace(0, l, len(hiz)), hiz); p = 2 * np.pi * np.cumsum(38 + 26 * h) / SR; mot = sum(np.sin(k * p + .4 * np.sin(p / 2)) * g for k, g in ((1, .5), (2, 1), (3, .7), (4, .5), (6, .3))); tas = bp(noise(n), 120, 700) * (.6 + .4 * np.sin(2 * np.pi * 11 * t + 2 * np.sin(7 * t)))
-    return (mot * .085 * (.5 + .5 * h) + tas * .24 * h) * zarf(l, .15, .3)
-BB = B('biz'); U0 = BB - .3; UC = K['biz'][4] - .3; ME = B('meal'); q(U0, whoosh(), .7); q(U0, kabin(UC - U0 + .12, [1, 1]), 1.0); q(UC, kabin(ME - UC + .3, [1, .95, .45, .22, .18, .22, .8, 1]), 1.0); q(UC - .16, whoosh(), .6)
-for t in (U0 + .28, UC + .03): q(t, tok(), .5)
-q(U0 + .5, bip(), .55); q(UC + .9, su(ME - UC - 1.0), .50)
-# 5. sorar: araba durur, tarif, altın ok, araba tek başına gider; çiçekçi
-q(ME - .1, kon(), .8); SB = B('sorar'); TS, TT, TA = K['sorar'][:3]; TB = K['sorar'][3] - .10; q(SB - .3, araba(TS - SB + .3, .05, True), .7); q(TS - .55, fren(), .7); q(SB - .3, su(TB - SB + .5), .5)
-for i in range(6): q(TT - .02 + i * .09, acilis(i), .30)
-q(TA - .05, araba(TB - TA + .9, .5), .9); q(TB - .25, whoosh(), .8)
-for i in range(6): q(TB + .05 + i * .16, acilis(i), .28)
-b_ = B('soru') - .1; q(TB, ruzgar(B('logo') - TB), .5); q(b_, viz(3.4, 214, lambda u: np.interp(u, [0, .3, .8, 1], [1.12, 1, .94, .86])) * zarf(3.4, .2, .9), .75); q(b_ + 2.75, yaprak(), .6); q(B('logo') + .4, bell(), .8)
+q(DC - .3, whoosh(), 1.1); UG = S['ekran']; q(DC, viz(UG - DC + .9, 214, lambda u: np.interp(u, [0, .3, .8, 1], [1.2, 1, 1, 1.12])) * zarf(UG - DC + .9, .03, .9), .75)
+# 4. mesaj ekranı: ok düğmeye yerleşir, yazılır, silinir (gerçek telefon gibi küçük, yumuşak tıklar)
+def tik(f=1.):
+    n = int(.09 * SR); t = T(n); return (np.sin(2 * np.pi * 1150 * f * t) * np.exp(-t / .009) * .5 + np.sin(2 * np.pi * 420 * f * t) * np.exp(-t / .016) + bp(noise(n), 1500, 5000) * np.exp(-t / .005) * .5) * np.clip(t / .0008, 0, 1) * .22
+ME = B('meal'); QB = B('soru'); q(UG - .05, whoosh(), .75); q(UG + .62, tok(), .35); q(UG + .66, acilis(3), .5); q(S['klavye'] - .02, whoosh(), .35)
+for i, t in enumerate(S['yaz']): q(t, tik(.92 + .04 * (i * 7 % 5)), .9 if i % 3 else 1.1)
+for i, t in enumerate(S['sil']): q(t, tik(.66 - .004 * i), 1.0)
+q(S['sil'][-1] + .12, ruzgar(max(.6, ME - S['sil'][-1])), .35)
+# 5. meal; son soru: klavye kapanır, gönder oku iki kez parlar
+q(ME - .1, kon(), .8); q(QB - .2, whoosh(), .5); q(QB + .35, whoosh(), .4); a5 = K['soru'][4]
+for d, g in ((.0, .62), (1.25, .5)): q(a5 + d, acilis(3), g); q(a5 + d + .07, acilis(5), g * .7)
+q(QB, ruzgar(B('logo') - QB), .4); q(B('logo') + .4, bell(), .8)
 
 # ---------- MÜZİK (davulsuz, yumuşak) ----------
 def pad(t0, t1, chords, sec=4.0, g=0.08):
@@ -123,10 +121,10 @@ for t0, m in ((.05, 81), (.7, 77), (1.35, 74), (fr_ + .3, 72), (fr_ + 1.5, 69), 
 arp(B('kovan') + .9, TC - .2, [57, 62, 65, 69, 65, 62], .35, .030); pad(B('kovan') - .3, TC + .3, [[53, 57, 60, 65], [50, 57, 62, 65], [46, 53, 58, 62], [48, 55, 60, 64]], sec=2.8, g=.11)
 pad(TC - .1, Z('nahl') + .2, [[53, 60, 65, 69], [48, 55, 60, 67], [50, 57, 62, 65], [46, 53, 58, 65]], sec=2.6, g=.15); [pluck(TC + d, m, .055, 1.3) for d, m in ((.05, 77), (.45, 81), (.9, 84), (1.9, 89))]; [pluck(AC + d, m, .05, 1.4) for d, m in ((.2, 81), (.6, 84), (1.0, 86), (1.5, 89))]
 pad(B('dugum') - .2, Z('dugum') + .2, [[50, 57, 62, 65], [53, 60, 65, 69]], sec=2.5, g=.13); pluck(DC + .05, 77, .05, 1.3); pluck(DC + .5, 81, .05, 1.3)
-arp(BB, UC + .9, [62, 65, 62, 69], .30, .028); pad(BB - .2, Z('biz') + .1, [[46, 53, 58, 62], [48, 55, 60, 64]], sec=2.4, g=.08); pluck(K['biz'][8], 65, .05, 1.4)
+pad(B('biz') - .2, Z('biz') + .1, [[46, 53, 58, 62], [48, 55, 60, 64]], sec=2.4, g=.09); pluck(K['biz'][6], 74, .045, 1.4); pluck(S['sil'][0], 69, .04, 1.4); pluck(S['sil'][-1] + .1, 65, .05, 1.6)
 pad(B('meal') - .2, Z('meal') + .3, [[53, 60, 65, 69], [50, 57, 62, 65], [46, 53, 58, 62], [53, 60, 65, 69]], sec=2.6, g=.12); pluck(K['meal'][0] - .25, 81, .05, 1.6)
-pad(SB - .3, TB + .2, [[50, 57, 62, 65], [48, 55, 60, 64]], sec=2.0, g=.10); pad(TB - .1, D, [[53, 60, 65, 69], [46, 53, 58, 65], [48, 55, 60, 64], [53, 60, 65, 69]], sec=2.4, g=.14)
-for t0, m in ((.05, 77), (.45, 81), (.9, 84), (2.4, 81), (3.6, 84), (4.6, 81), (6.4, 84), (7.0, 89)): pluck(TB + t0, m, .055, 1.3)
+pad(QB - .3, D, [[50, 57, 62, 65], [46, 53, 58, 65], [48, 55, 60, 64], [53, 60, 65, 69]], sec=2.1, g=.14)
+for t0, m in ((.4, 77), (1.1, 81), (3.3, 84), (4.2, 81), (5.9, 84), (6.5, 89)): pluck(QB + t0, m, .05, 1.3)
 # ---------- ANLATIM ----------
 VO = os.path.join(HERE, 'vo'); ses = np.zeros(N); hp = butter(2, 85, 'hp', fs=SR, output='sos')
 for v in S['vo']:

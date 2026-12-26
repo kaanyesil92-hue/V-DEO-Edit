@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" – SENARYO v7 (26.12.2026; v6 + "zor-begenen" ajanının beş düzeltmesi; ONAYLANDI: "Örnek kareleri çiz"; örnek kareler ve yeni mesaj cümlesi ONAY BEKLİYOR)
+# Enbiyâ 7 · "Bir bilene sor" – SENARYO v7 (26.12.2026; v6 + "zor-begenen" ajanının beş düzeltmesi; ONAYLANDI: "Örnek kareleri çiz"; sonra "Onayla ve canlandır" → film: `../assets/video/enbiya-07-bir-bilene-sor-v4.mp4`)
 
 **Tek fikir:** arı bir bilene danıştı. Peki biz danışıyor muyuz, yoksa her şeyi biliyor muyuz?
 
@@ -18,3 +18,6 @@ Toplam ~59 sn (kesin süre kayıttan sonra; taşarsa önce kovandaki sessiz aral
 
 - Gönder oku yuvarlak içinde çizilmez, profil resmi yok (tek göz kuralı).
 - Örnek kareler: `ornek/7-…` – `10-…` (`src/Ornek.tsx`, `src/Mesaj.tsx`). İlk hâline denetçi 7,5 verdi; bulguları işlendi: mesaj cümlesi, "bizim arı" etiketi, son sahnede klavyenin kapanması, gönder oku tuş biçiminde, sağ düğme şeridinden uzakta.
+
+- Cem kaydı: sekiz yeni cümle, 323 kredi (`audio/vo/vo_v7.mp3`, `v34–v41`, `bol.py v7`).
+- Yazma/silme anları `plan.py` içinde hesaplanır (`score.json: yaz, sil`), ekran ve tuş sesleri aynı listeden okur.

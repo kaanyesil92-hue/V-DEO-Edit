@@ -1,8 +1,8 @@
 """Cem kaydı (vo/vo_all.mp3 + kelime.json) → v00..v21.wav ve kes.json (kelime anları). Kesim, cümle arasındaki en sessiz an."""
 import subprocess, os, sys, json, wave, numpy as np
-EK = "ek" in sys.argv; V5 = "v5" in sys.argv; KEL, SES, KES, ILK = ("kelime_ek.json", "vo_ek.mp3", "kes_ek.json", 22) if EK else ("kelime_v5.json", "vo_v5.mp3", "kes_v5.json", 25) if V5 else ("kelime.json", "vo_all.mp3", "kes.json", 0)   # "bol.py ek": v3'ün üç yeni cümlesi → v22..v24; "bol.py v5": senaryo v5'in cümleleri → v25..v33 ("buldu" ayrı)
+EK = "ek" in sys.argv; V5 = "v5" in sys.argv; V7 = "v7" in sys.argv; KEL, SES, KES, ILK = ("kelime_ek.json", "vo_ek.mp3", "kes_ek.json", 22) if EK else ("kelime_v5.json", "vo_v5.mp3", "kes_v5.json", 25) if V5 else ("kelime_v7.json", "vo_v7.mp3", "kes_v7.json", 34) if V7 else ("kelime.json", "vo_all.mp3", "kes.json", 0)   # "bol.py ek": v3'ün üç yeni cümlesi → v22..v24; "bol.py v5": senaryo v5'in cümleleri → v25..v33 ("buldu" ayrı); "bol.py v7": senaryo v7 → v34..v41
 H = os.path.dirname(os.path.abspath(__file__)) + '/vo/'; SR = 48000; W = json.load(open(H + KEL)); HIZ = 1.05   # film 60 sn'ye sığsın diye; perde değişmez
-N = [5, 4, 4, 4, 3, 5, 6, 4, 3, 5, 4, 6, 4, 6, 7, 3, 7, 10, 5, 3, 6, 2] if not (EK or V5) else [4, 9, 5] if EK else [3, 6, 7, 7, 4, 5, 3, 1, 7]; assert sum(N) == len(W), (sum(N), len(W))
+N = [5, 4, 4, 4, 3, 5, 6, 4, 3, 5, 4, 6, 4, 6, 7, 3, 7, 10, 5, 3, 6, 2] if not (EK or V5 or V7) else [5, 9, 4, 6, 6, 4, 5, 6] if V7 else [4, 9, 5] if EK else [3, 6, 7, 7, 4, 5, 3, 1, 7]; assert sum(N) == len(W), (sum(N), len(W))
 C, i = [], 0
 for n in N: C.append(W[i:i + n]); i += n
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', H + SES, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout, np.int16) / 32768
