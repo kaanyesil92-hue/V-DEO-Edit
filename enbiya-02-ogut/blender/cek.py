@@ -85,7 +85,7 @@ elif SAH in ('sonuc', 'kopru'):
     for i, a in enumerate(['D', 'L0', 'L1', 'L2', 'L3', 'L4', 'L5']): h = pm.bfs(op, ol[i], ol[(i * 3 + 8) % len(ol)]) if (SAH, a) != ('sonuc', 'L0') else pm.bfs(op, *[c for c in ol if c[0] > 2][-2:]); KAL[a] = (yol(h + h[-2::-1], (-.15, .2, -.25, .1, .25, -.1, .15)[i]), rr.uniform(1, 9), rr.uniform(1.0, 1.5))
     def kalan(t):
         for a, (Y, s0, v) in KAL.items():
-            if a == 'D' and SAH == 'sonuc': kisi(a).poz(AX + .40, AYy - .30, math.pi / 2 - .25 + .45 * yum(t, .9, 1.6), 0, 'dur', 1 - yum(t, .55, 1.3)); continue
+            if a == 'D' and SAH == 'sonuc': kisi(a).poz(AX + .40, AYy - .30, math.pi / 2 - .25 + .45 * yum(t, .9, 1.6), 0, 'dur', .25 * (1 - yum(t, .1, .7))); continue
             u = (s0 + v * t) % (Y.L - .5); x, y, q = Y.at(u); kisi(a).poz(x, y, q, u + kay[a])
     AX, AYy = m2(*pm.ctr(AYR))
     DUR_ = {'W1': (ex - 1.05, YC + 5.35), 'W2': (ex - .25, YC + 5.95), 'W3': (ex + 1.15, YC + 4.95)}

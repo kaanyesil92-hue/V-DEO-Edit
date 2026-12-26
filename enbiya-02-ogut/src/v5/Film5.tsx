@@ -112,7 +112,7 @@ const Telefon: React.FC<{t: number}> = ({t}) => {
 	return (
 		<>
 			{t > a && t < b ? (
-				<div style={{position: 'absolute', left: 560, top: 1290, transformOrigin: '88% 150%', transform: `translate(${tit * 5 * Math.sin(t * 190)}px, ${tit * 3 * Math.cos(t * 230)}px) scale(${p})`}}>
+				<div style={{position: 'absolute', left: 560, top: 1440, transformOrigin: '88% 150%', transform: `translate(${tit * 5 * Math.sin(t * 190)}px, ${tit * 3 * Math.cos(t * 230)}px) scale(${p})`}}>
 					<div style={{background: '#FFFDF6', color: C.green, fontFamily: FONT, fontWeight: 800, fontSize: 60, padding: '20px 40px', borderRadius: 36, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(10,20,10,0.38)'}}>bzz… bzz…</div>
 					<svg width={60} height={44} style={{position: 'absolute', right: 34, bottom: -40}}>
 						<path d="M4 0 L48 0 L58 42 Z" fill="#FFFDF6" />
@@ -121,7 +121,7 @@ const Telefon: React.FC<{t: number}> = ({t}) => {
 			) : null}
 			{q && k > 0 ? (
 				<div style={{position: 'absolute', left: 0, top: 0, width: 700, height: 1514, transformOrigin: '0 0', transform: oturt(700, 1514, q)}}>
-					<div style={{position: 'absolute', left: 36, right: 36, top: 610, padding: '54px 0 60px', borderRadius: 56, background: '#FFFDF6', color: '#16302A', textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 132, lineHeight: 1.12, letterSpacing: -3, opacity: Math.min(1, k * 1.5), transform: `scale(${0.8 + 0.2 * k})`}}>
+					<div style={{position: 'absolute', left: 36, right: 36, top: 610, padding: '54px 0 60px', borderRadius: 56, background: '#FFFDF6', color: '#16302A', textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 121, lineHeight: 1.12, letterSpacing: -3, opacity: Math.min(1, k * 1.5), transform: `scale(${0.8 + 0.2 * k})`}}>
 						<span style={{color: '#B3261E'}}>Cevapsız</span>
 						<br />
 						arama
@@ -194,6 +194,8 @@ const Duvar: React.FC<{t: number}> = ({t}) => {
 		<>
 			<Kare ad="golge" f={i} />
 			<Kare ad="golge" f={(i + 1) % 120} style={{opacity: u - i}} />
+			{/* başlığın üstündeki yaprak öbeği yazıya benzemesin */}
+			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 46% 11% at 56% 28%, rgba(245,238,219,1) 0%, rgba(245,238,219,0.97) 60%, rgba(245,238,219,0) 100%)'}} />
 			<div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 46% at 50% 46%, rgba(247,240,222,0.86) 0%, rgba(247,240,222,0.62) 60%, rgba(247,240,222,0.12) 100%)'}} />
 		</>
 	);
@@ -277,6 +279,7 @@ export const Film5: React.FC = () => {
 			) : null}
 			{gun ? <Polen t={t} o={kop !== null ? 0.35 : 0.8} /> : null}
 			{gun ? <Perde o={0.8} /> : null}
+			{t > YV && t < SON ? <Perde o={0.75 * ip(t, [YV + 0.6, YV + 1.1], [0, 1])} h={760} /> : null}
 			{t >= OG && t < OY ? <Balonlar t={t} /> : null}
 			{t >= OY && t < YV + 0.2 ? <Telefon t={t} /> : null}
 			<Yazilar t={t} />
