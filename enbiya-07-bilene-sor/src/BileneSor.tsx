@@ -138,7 +138,6 @@ const Kovan: React.FC<{T: number}> = ({T}) => {
 			<div style={{position: 'absolute', left: dx + 218, top: dy + 176, width: 205, height: 20, borderRadius: 10, background: 'rgba(20,8,0,0.8)', outline: '3px solid rgba(255,227,163,0.55)', opacity: os}}>
 				<div style={{width: `${100 * dolu}%`, height: 20, borderRadius: 10, background: '#FFE3A3', boxShadow: '0 0 16px rgba(255,190,80,0.8)'}} />
 			</div>
-			<div style={{...ETIKET, left: gx + 118, top: gy + 30, opacity: ip(T, [K.kovan[0] - 0.1, K.kovan[0] + 0.2], [0, 1]) * ilk}}>bizim arı</div>
 			<Polen T={T} x={dx} y={dy} o={ip(T, [K.kovan[6], K.kovan[6] + 0.5], [0, 1]) * ip(T, [yon - 0.4, yon + 0.2], [1, 0])} />
 		</Kat>
 		<div style={{...ETIKET, fontSize: 68, left: zx * ZB + 185, top: YB + 40, opacity: ip(T, [bitis + 0.55, bitis + 0.9], [0, 1]) * ip(T, [DZ - 0.1, DZ + 0.2], [1, 0])}}>bizim arı</div>

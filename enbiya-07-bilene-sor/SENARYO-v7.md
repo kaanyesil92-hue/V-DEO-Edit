@@ -23,3 +23,4 @@ Toplam ~59 sn (kesin süre kayıttan sonra; taşarsa önce kovandaki sessiz aral
 - Yazma/silme anları `plan.py` içinde hesaplanır (`score.json: yaz, sil`), ekran ve tuş sesleri aynı listeden okur.
 - Bitmiş filmin ilk hâline denetçi 8/10 verdi; işlenenler: "kovana döndü" derken ışık ve "bizim arı" etiketi dönen arıda; Nahl satırları kenardan uzak; "1,6 saniyelik dans" küçük yazısı çıktı; üst yazıların arkası koyulaştı, "alıkoyan ne?" büyüdü; silme biraz geç başlar; "danıştı" derken altın ok yolda belirir. İşlenmeyen öneri: çiçekler bulunduktan sonra tarla Nahl sahnesinde yeşile dönüp yeniden açılıyor (onaylı görüntü, kullanıcıya soruldu).
 - v4 izlendi: "Sanki konum attı" olmadı, kullanıcı "Yani adresi verdi" seçti (68 kredi, `v43`). Film v5: `../assets/video/enbiya-07-bir-bilene-sor-v5.mp4`.
+- v5 izlendi: kovanın başında (7–8,8 sn) beliren "bizim arı" yazısı anlamsız bulundu, kaldırıldı; ışık yeterli. Film v6: `../assets/video/enbiya-07-bir-bilene-sor-v6.mp4`.

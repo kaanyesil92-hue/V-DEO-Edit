@@ -13,7 +13,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 2. **Abartılı ya da yanlış bilgi.** "Konum attı" abartılıydı, "sanki konum attı" da yarım kaldı; sade hâli "yani adresi verdi" oldu. "aç kaldı" değil "yeterince nektar toplayamadı". Benzetme gerçekmiş gibi söylenmesin.
 3. **Mesajı bozan görüntü.** Tarifi veren arıyla alan arı birlikte uçuyordu; oysa tarif kovanda veriliyor. Görüntü sözün tersini anlatmasın.
 4. **Yapay duran sahne.** Yüzsüz insanlarla kurulan yol tarifi "zekice ve gerçekçi görünmüyor" dendi. Kural yüzünden zorlanan sahne varsa yamama, başka fikir öner.
-5. **Anlamsız ayrıntı.** Plakadaki "ARI 7" gibi süs olsun diye konan her şeyi sor: bu burada ne işe yarıyor?
+5. **Anlamsız ayrıntı.** Plakadaki "ARI 7" gibi süs olsun diye konan her şeyi sor: bu burada ne işe yarıyor? Görüntünün üstüne konan açıklama etiketleri de buna girer: kovanın başında beliren "bizim arı" yazısı anlamsız bulundu; ışık ya da görüntü anlatıyorsa etiket koyma.
 6. **Zayıf geçiş.** Arıdan insana geçiş kopuktu. Her sahne bir öncekinden doğmalı.
 7. **Konuya hizmet etmeyen bölüm.** Âyetin bu videonun mesajıyla ilgisi olmayan kısmı kullanılmaz. Tek video tek fikir.
 8. **Zor anlaşılan sahne.** Ses kapalıyken de, bir kez izleyince de anlaşılmalı.
