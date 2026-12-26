@@ -218,7 +218,7 @@ const Dugum: React.FC<{T: number}> = ({T}) => {
 		return (
 			<>
 				<Kare {...morK(fr(T))} />
-				<YerOku T={T} t0={DC} sayac={false} />
+				<YerOku T={T} t0={DC - 0.55} sayac={false} />
 				<Ari T={T} set="mor" x={540 + sal(T, 26, 2.5) * g} y={600 + sal(T, 14, 3.7, 1) * g + 330 * (1 - g)} w={600 + 160 * (1 - g)} don={sal(T, 6, 2.5, 1.2) * g} blur={3 * (1 - g)} />
 			</>
 		);
