@@ -21,13 +21,13 @@ const fr = (t: number) => Math.round(t * 30);
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const clamp = (a: number, b: number, x: number) => Math.min(b, Math.max(a, x));
 const p3 = (n: number) => String(n).padStart(3, '0');
-const TAM: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: W, height: H};
+export const TAM: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: W, height: H};
 
-const Kat: React.FC<{s?: React.CSSProperties; children?: React.ReactNode}> = ({s, children}) => <div style={{position: 'absolute', inset: 0, ...s}}>{children}</div>;
-const Kare: React.FC<{set: string; k: number; s?: React.CSSProperties}> = ({set, k, s}) => <Img src={staticFile(`film/${set}/k${p3(k)}.jpg`)} style={{...TAM, ...s}} />;
+export const Kat: React.FC<{s?: React.CSSProperties; children?: React.ReactNode}> = ({s, children}) => <div style={{position: 'absolute', inset: 0, ...s}}>{children}</div>;
+export const Kare: React.FC<{set: string; k: number; s?: React.CSSProperties}> = ({set, k, s}) => <Img src={staticFile(`film/${set}/k${p3(k)}.jpg`)} style={{...TAM, ...s}} />;
 
 /** uçan arı katmanı: 24 karelik döngü; yatış (don) ve süzülme burada */
-const Ari: React.FC<{T: number; set: 'kuru' | 'mor' | 'toz'; x: number; y: number; w: number; don?: number; o?: number; faz?: number; blur?: number}> = ({T, set, x, y, w, don = 0, o = 1, faz = 0, blur = 0}) => (
+export const Ari: React.FC<{T: number; set: 'kuru' | 'mor' | 'toz'; x: number; y: number; w: number; don?: number; o?: number; faz?: number; blur?: number}> = ({T, set, x, y, w, don = 0, o = 1, faz = 0, blur = 0}) => (
 	<Img
 		src={staticFile(`film/ari_${set}/a${String(mod(Math.floor(T * 30 + faz), 24)).padStart(2, '0')}.webp`)}
 		style={{position: 'absolute', left: x - w / 2, top: y - (w * 9) / 22, width: w, height: (w * 9) / 11, transform: `rotate(${don}deg)`, opacity: o, filter: blur > 0.3 ? `blur(${blur}px)` : undefined}}
@@ -85,7 +85,7 @@ const G0 = L.bulur[0][1] - 0.35; // ok yeniden doğar, kamera ona döner
 const [dx, dy] = YER.dans, [bx, by] = YER.bas, [ux, uy] = YER.uc, [zx, zy] = YER.biz;
 const ACI = (Math.atan2(ux - bx, by - uy) * 180) / Math.PI; // okun dikten sapması
 /** dansın gösterdiği altın ok (kovan karesinin koordinatlarında) */
-const Ok: React.FC<{boy: number; o: number; kon?: number}> = ({boy, o, kon = 0}) => {
+export const Ok: React.FC<{boy: number; o: number; kon?: number}> = ({boy, o, kon = 0}) => {
 	const l = Math.hypot(ux - bx, uy - by), ex = (ux - bx) / l, ey = (uy - by) / l, nx = -ey, ny = ex;
 	const a = [bx + ex * 24, by + ey * 24], tip = [a[0] + ex * (l - 24) * boy, a[1] + ey * (l - 24) * boy], b = [tip[0] - ex * 46, tip[1] - ey * 46];
 	const q = (p: number[], s: number) => `${p[0] + nx * s},${p[1] + ny * s}`;
@@ -130,9 +130,9 @@ const Kovan: React.FC<{T: number}> = ({T}) => {
 		</Kat>
 	);
 };
-const ETIKET: React.CSSProperties = {position: 'absolute', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 56, color: C.glow, textShadow: glowGold};
+export const ETIKET: React.CSSProperties = {position: 'absolute', fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 56, color: C.glow, textShadow: glowGold};
 /** dansçının üstünden kalkan çiçek tozu */
-const Polen: React.FC<{T: number; x: number; y: number; o: number}> = ({T, x, y, o}) =>
+export const Polen: React.FC<{T: number; x: number; y: number; o: number}> = ({T, x, y, o}) =>
 	o < 0.01 ? null : (
 		<svg width={W} height={H} style={{...TAM, opacity: o}}>
 			{Array.from({length: 46}, (_, i) => {
@@ -342,8 +342,8 @@ const Logo: React.FC<{T: number}> = ({T}) => {
 };
 
 /* ---------- yazılar ---------- */
-type Kel = [string, boolean, number];
-const Satir: React.FC<{T: number; k: Kel[]; boy?: number}> = ({T, k, boy = 58}) => (
+export type Kel = [string, boolean, number];
+export const Satir: React.FC<{T: number; k: Kel[]; boy?: number}> = ({T, k, boy = 58}) => (
 	<div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: boy, lineHeight: 1.44, color: C.cream, textShadow: shadowTxt, whiteSpace: 'nowrap'}}>
 		{k.map(([w, em, t0], i) => {
 			const p = ip(T, [t0, t0 + 0.3], [0, 1], oq);
@@ -381,12 +381,12 @@ const Yazilar: React.FC<{T: number}> = ({T}) => {
 		</>
 	);
 };
-const Grain: React.FC = () => {
+export const Grain: React.FC = () => {
 	const f = useCurrentFrame();
 	return <Kat s={{opacity: 0.06, mixBlendMode: 'overlay', backgroundImage: `url(${staticFile('grain.png')})`, backgroundPosition: `${(f * 137) % 512}px ${(f * 211) % 512}px`}} />;
 };
 /** ışıkta süzülen toz */
-const Toz: React.FC<{T: number; renk: string; o: number}> = ({T, renk, o}) => (
+export const Toz: React.FC<{T: number; renk: string; o: number}> = ({T, renk, o}) => (
 	<svg width={W} height={H} style={{...TAM, opacity: o}}>
 		{Array.from({length: 34}, (_, i) => <circle key={i} cx={mod(i * 379.3 + 26 * Math.sin(T * 0.5 + i) + T * (6 + (i % 5) * 3), W)} cy={mod(i * 613.7 - T * (9 + (i % 7) * 4), H)} r={1.2 + (i % 4) * 0.8} fill={renk} opacity={0.24 + 0.24 * Math.sin(T * 1.3 + i * 2.4)} />)}
 	</svg>
