@@ -105,7 +105,7 @@ def demet(P, yon, n=26, R=.075, L=.34):   # kraft kâğıda sarılı lavanta
             for _ in range(7): c_ = p0 + g * l * q + rng.normal(0, .006, 3); s_ = rng.uniform(.005, .0095) * (1.25 - .5 * q); a_, b_ = nrm(rng.normal(0, 1, (2, 3))) * s_; m_ = len(V); V += [c_ - a_, c_ + b_, c_ + a_ * 1.3, c_ - b_]; F.append((m_, m_ + 1, m_ + 2, m_ + 3)); K += [np.array((.26, .10, .46)) * rng.uniform(.6, 1.5)] * 4
     o.append(boya(mesh('lavanta', V, F, yes, smooth=False), K)); return o
 def ok(P0, P1, g=.34):   # kovandaki altın ok, taşların üstünde ışık
-    P0, P1 = np.array(P0), np.array(P1); d = nrm(P1 - P0); n = np.array([-d[1], d[0]]); L = np.linalg.norm(P1 - P0); b = L - .95 * g / .34; p = [P0 + n * g * .5, P0 + d * b + n * g * .5, P0 + d * b + n * g * 1.25, P1, P0 + d * b - n * g * 1.25, P0 + d * b - n * g * .5, P0 - n * g * .5]; m = M((.95, .42, .03), .75).isi((1, .36, .02), .55); mesh('ok', [(*q, .012) for q in p], [(0, 1, 5, 6), (2, 3, 4)], m, smooth=False)
+    P0, P1 = np.array(P0), np.array(P1); d = nrm(P1 - P0); n = np.array([-d[1], d[0]]); L = np.linalg.norm(P1 - P0); b = L - .95 * g / .34; p = [P0 + n * g * .5, P0 + d * b + n * g * .5, P0 + d * b + n * g * 1.25, P1, P0 + d * b - n * g * 1.25, P0 + d * b - n * g * .5, P0 - n * g * .5]; m = M((0, 0, 0), 1., Specular_IOR_Level=0.).isi((1, .47, .07), .95); mesh('ok', [(*q, .012) for q in p], [(0, 1, 5, 6), (2, 3, 4)], m, smooth=False)
 def cicekci(y, yan=1):   # uzakta: önü mor çiçekli dükkân
     X = yan * 2.35
     for k in range(3):
@@ -121,7 +121,7 @@ if MOD == 'sor':
     ARB = araba(-1.18, .55, .02); s_, Js, _ = insan('young', 'outfit_male_casualsuit03.pack', 'hair_short02.pack', SURUCU, giysi_m=doku('surucu.jpg', 'surucu_n.jpg', .9), ten='ten_genc.jpg', sac_m='sac_koyu.png'); s_.parent = ARB; s_.scale = (.95,) * 3; s_.location = (-.34, 1.70, .50 - .95 * Js['pelvis.L'][2]); s_.rotation_euler = (.13, 0, 0)
     A = insan('old', 'outfit_male_casualsuit05.pack', 'hair_short04.pack', AMCA, kilo=.4, giysi_m=doku('amca.jpg', 'amca_n.jpg', .9)); sakali(None, A, True); e_, J, X = A; w_ = J['wrist.L']; print('bilek', w_, J['wrist.R'], X['bas'])
     for o in demet(w_ + [.0, .085, .0], (-.10, .25, .95)): o.parent = e_
-    e_.location = (.14, 2.35, 0); e_.rotation_euler = (0, 0, .10); ok((.72, 3.5), (.80, 7.9), .38); isik('AREA', (-.9, 1.5, 1.33), (-1.5, 2.2, 1.1), 5, (1, .82, .62), .4); isik('AREA', (-1.9, 1.2, 2.3), (-1.5, 2.2, 1.0), 22, (.9, .92, 1), .8)
+    e_.location = (.14, 2.35, 0); e_.rotation_euler = (0, 0, .10); ok((.72, 3.5), (.80, 7.9), .38); li = isik('AREA', (-.9, 1.5, 1.33), (-1.5, 2.2, 1.1), 7, (1, .86, .70), .4); li.visible_glossy = li.visible_transmission = li.visible_camera = False
 if MOD == 'ic':
     EK = sys.argv[3]; X0, Y0 = -.45, -1.05; T = lambda x, y, z: (X0 + x, Y0 + y, z)   # arabanın içi: pano, cam çerçevesi, direksiyondaki eller, telefon
     deri_ = M((.055, .045, .038), .55, Coat_Weight=.15).gurultu(160, kab=.0012).gurultu(3, ((.060, .044, .034), (.10, .074, .056))); si = M((.012, .012, .013), .35, Coat_Weight=.5); kr = M((.70, .68, .64), .2, 1.); tav = M((.52, .45, .36), .9).gurultu(220, kab=.0008).gurultu(4, ((.44, .37, .29), (.58, .50, .40))); by = M((.055, .235, .27), .28, Coat_Weight=.8)
