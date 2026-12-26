@@ -11,7 +11,7 @@ import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useC
 import {C, FONT, H, SERIF, W, glowGold, ip, kf, shadowTxt} from './lib';
 import S from './score.json';
 import YER from './yer.json';
-import {Mesaj} from './Mesaj';
+import {Mesaj, YolOku} from './Mesaj';
 
 const SC = S.scenes as unknown as Record<string, [number, number]>;
 const L = S.L as unknown as Record<string, [number, number][]>;
@@ -115,6 +115,10 @@ const Kovan: React.FC<{T: number}> = ({T}) => {
 	const tx = Math.min(0, ox * (1 - z) * (1 - n)), ty = oy * (1 - z) * (1 - n) + (YB - zy * zb) * n;
 	const PX = okx, PY = oky, SX = (tx + okx * zb) * (1 - g1) + 540 * g1, SY = (ty + oky * zb) * (1 - g1) + 960 * g1;
 	const yeni = ip(T, [G0, G0 + 0.4], [0, 1], oq);
+	// "O, kovana döndü": ışık yürüyüp gelen bizim arıda; "Başka bir arı" derken dansçıya geçer
+	const ilk = ip(T, [K.kovan[3] - 0.2, K.kovan[3] + 0.35], [1, 0]), gx = kf(g, [[0, 300], [14, 300], [21, 262], [35, zx]], lin1), gy = kf(g, [[0, 1620], [7, 1330], [14, 1150], [21, 1030], [28, 960], [35, zy]], lin1);
+	const izle = `radial-gradient(ellipse 250px 240px at ${gx}px ${gy}px, black 30%, rgba(0,0,0,0.5) 66%, transparent 100%)`;
+	const los = Math.max(0.7 * n, 0.55 * ilk);
 	const kon = Math.exp(-(((T - konum - 0.3) / 0.28) ** 2)); // "konum" derken ok ve sayaç parlar
 	const oy1 = ip(T, [yon - 0.08, yon + 0.42], [0, 1], oq), os = ip(T, [sure - 0.1, sure + 0.2], [0, 1]) * kapat;
 	const dolu = clamp(0, 1, (d - SK + 1) / 48); // 48 kare = 1,6 sn'lik dans koşusu
@@ -123,17 +127,18 @@ const Kovan: React.FC<{T: number}> = ({T}) => {
 	return (
 		<>
 		<Kat s={{transform: `translate(${SX}px, ${SY}px) rotate(${-ACI * g0}deg) scale(${zz}) translate(${-PX}px, ${-PY}px)`, transformOrigin: '0 0', filter: g0 > 0.3 ? `blur(${1.4 * (g0 - 0.3)}px)` : undefined}}>
-			<Kare set="kovan" k={k} s={n > 0 ? {filter: `brightness(${1 - 0.7 * n}) saturate(${1 - 0.2 * n})`} : undefined} />
+			<Kare set="kovan" k={k} s={los > 0 ? {filter: `brightness(${1 - los}) saturate(${1 - 0.28 * los})`} : undefined} />
+			{ilk > 0 ? <Kare set="kovan" k={k} s={{filter: `brightness(${1.25 + 0.75 * ip(gy, [950, 1500], [0, 1], lin1)})`, opacity: ilk, maskImage: izle, WebkitMaskImage: izle}} /> : null}
 			{n > 0 ? <Kare set="kovan" k={k} s={{filter: 'brightness(1.2)', opacity: n, maskImage: ISIK, WebkitMaskImage: ISIK}} /> : null}
 			<Ok boy={oy1} o={Math.max(0, 1 - 2 * n) * ip(T, [yon - 0.08, yon], [0, 1])} kon={kon} />
 			<Kat s={{transform: `translate(${zx - 30 - bx}px, ${zy - 135 - by}px)`}}><Ok boy={0.52 * yeni * (1 + 1.2 * g0)} o={yeni} /></Kat>
 			<div style={{...ETIKET, left: ux - 196, top: uy - 62, opacity: kapat * ip(T, [yon + 0.1, yon + 0.4], [0, 1])}}>yön</div>
 			<div style={{...ETIKET, left: dx + 216, top: dy + 96, opacity: os}}>uzaklık</div>
 			<div style={{position: 'absolute', left: dx + 218, top: dy + 200, width: 205, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 54, color: C.cream, textShadow: '0 3px 14px rgba(0,0,0,0.85)', opacity: os, transform: `scale(${1 + 0.16 * kon + 0.1 * Math.exp(-(((d - SK - 49) / 4) ** 2))})`}}>{metre}</div>
-			<div style={{position: 'absolute', left: dx + 178, top: dy + 266, width: 285, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 700, fontSize: 30, color: C.cream2, textShadow: '0 2px 10px rgba(0,0,0,0.9)', opacity: os * ip(T, [sure + 1.5, sure + 1.8], [0, 1])}}>1,6 saniyelik dans</div>
 			<div style={{position: 'absolute', left: dx + 218, top: dy + 176, width: 205, height: 20, borderRadius: 10, background: 'rgba(20,8,0,0.8)', outline: '3px solid rgba(255,227,163,0.55)', opacity: os}}>
 				<div style={{width: `${100 * dolu}%`, height: 20, borderRadius: 10, background: '#FFE3A3', boxShadow: '0 0 16px rgba(255,190,80,0.8)'}} />
 			</div>
+			<div style={{...ETIKET, left: gx + 118, top: gy + 30, opacity: ip(T, [K.kovan[0] - 0.1, K.kovan[0] + 0.2], [0, 1]) * ilk}}>bizim arı</div>
 			<Polen T={T} x={dx} y={dy} o={ip(T, [K.kovan[6], K.kovan[6] + 0.5], [0, 1]) * ip(T, [yon - 0.4, yon + 0.2], [1, 0])} />
 		</Kat>
 		<div style={{...ETIKET, fontSize: 68, left: zx * ZB + 185, top: YB + 40, opacity: ip(T, [bitis + 0.55, bitis + 0.9], [0, 1]) * ip(T, [DZ - 0.1, DZ + 0.2], [1, 0])}}>bizim arı</div>
@@ -231,6 +236,7 @@ const Dugum: React.FC<{T: number}> = ({T}) => {
 				<Kare {...morK(fr(T))} />
 				<YerOku T={T} t0={DC - 0.55} sayac={false} />
 				<Ari T={T} set="mor" x={540 + sal(T, 26, 2.5) * g} y={600 + sal(T, 14, 3.7, 1) * g + 330 * (1 - g)} w={600 + 160 * (1 - g)} don={sal(T, 6, 2.5, 1.2) * g} blur={3 * (1 - g)} />
+				<YolOku o={ip(T, [K.biz[5] - 0.1, K.biz[5] + 0.25], [0, 1])} />
 			</>
 		);
 	}
@@ -345,8 +351,9 @@ const kn = K.nahl, q0 = kn[4];
 const h0 = (i: number) => q0 + (kn[i] - q0) * 0.6 - 0.1;
 const NAHL: Kel[][] = [
 	[['Arıya', false, kn[0] - 0.1], ['şöyle', false, kn[1] - 0.1], ['ilham', true, kn[2] - 0.1], ['edilmişti:', true, kn[3] - 0.1]],
-	[['“…Rabbinin', false, h0(4)], ['sana', false, h0(5)], ['kolaylaştırdığı', false, h0(6)]],
-	[['(yaylım)', true, h0(7)], ['yollarına', true, h0(8)], ['gir.”', false, h0(9)]],
+	[['“…Rabbinin', false, h0(4)], ['sana', false, h0(5)]],
+	[['kolaylaştırdığı', false, h0(6)], ['(yaylım)', true, h0(7)]],
+	[['yollarına', true, h0(8)], ['gir.”', false, h0(9)]],
 ];
 const Yazilar: React.FC<{T: number}> = ({T}) => {
 	const Y = [...(S.yazi as unknown as {ad: string; ust?: boolean; t1: number; satir: Kel[][]}[]), {ad: 'nahl', ust: false, t1: SC.nahl[1] - 0.15, satir: NAHL}];
@@ -355,15 +362,17 @@ const Yazilar: React.FC<{T: number}> = ({T}) => {
 		return (y.ad === 'kanca' ? 1 : ip(T, [a - 0.3, a + 0.12], [0, 1])) * ip(T, [y.t1 + (i ? 0 : 0.1), y.t1 + 0.35], [1, 0]);
 	};
 	const zemin = Math.max(...Y.map((y) => (y.ust ? 0 : pay(y, 0))));
+	const ust = Math.max(...Y.map((y) => (y.ust ? pay(y, 0) : 0)));
 	return (
 		<>
+			<Kat s={{opacity: ust, background: 'linear-gradient(transparent 330px, rgba(26,10,40,0.55) 440px, rgba(26,10,40,0.62) 640px, transparent 790px)'}} />
 			<Kat s={{top: 1060, opacity: zemin, background: 'linear-gradient(transparent, rgba(10,7,6,0.60) 24%, rgba(10,7,6,0.70) 50%, rgba(10,7,6,0.62))'}} />
 			{Y.map((y, j) => {
 				const o = pay(y, 1);
 				if (o < 0.01) return null;
 				return (
-					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: y.ust ? 440 : [0, 1330, 1290, 1250, 1205][y.satir.length], opacity: o}}>
-						{y.satir.map((k, i) => (y.ad === 'kanca' && i === 0 ? <Satir key={i} T={T + 1.0} k={k} /> : <Satir key={i} T={T} k={k} boy={y.ust ? 60 : y.ad === 'nahl' && i ? 60 : 58} />))}
+					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: y.ust ? 430 : [0, 1330, 1290, 1250, 1205][y.satir.length], opacity: o}}>
+						{y.satir.map((k, i) => (y.ad === 'kanca' && i === 0 ? <Satir key={i} T={T + 1.0} k={k} /> : <Satir key={i} T={T} k={k} boy={y.ad === 'soru' && i ? 84 : y.ust ? 60 : y.ad === 'nahl' && i ? 60 : 58} />))}
 						{y.ad === 'nahl' ? <div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 36, color: C.cream2, marginTop: 14, textShadow: shadowTxt, opacity: ip(T, [h0(9) + 0.2, h0(9) + 0.5], [0, 1])}}>(Nahl, 69)</div> : null}
 					</div>
 				);

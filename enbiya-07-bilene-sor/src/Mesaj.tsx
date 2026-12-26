@@ -42,11 +42,13 @@ const GonderOk: React.FC<{ok: number; gir?: number}> = ({ok, gir = 1}) => (
 	<div style={{position: 'absolute', left: 816, top: 846, width: 150, height: 186}}>
 		<div style={{position: 'absolute', inset: 0, opacity: Math.max(0, gir * 2 - 1), borderRadius: 38, background: 'linear-gradient(#5A3580, #3A1D59)', boxShadow: `0 0 ${70 * ok}px rgba(255,196,96,${0.75 * ok}), inset 0 2px 0 rgba(255,255,255,0.25), 0 14px 36px rgba(8,2,16,0.5)`}} />
 		{/* arının yolundaki altın ok küçülüp gönder okuna dönüşür */}
-		<svg width={150} height={186} viewBox="-75 -93 150 186" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', opacity: Math.min(1, gir * 6), transform: `translate(${-351 * (1 - gir)}px, ${190 * (1 - gir)}px) scale(${1 + 2.4 * (1 - gir)})`, filter: `drop-shadow(0 0 ${18 * ok}px rgba(255,190,80,${0.9 * ok}))`}}>
+		<svg width={150} height={186} viewBox="-75 -93 150 186" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', transform: `translate(${-351 * (1 - gir)}px, ${120 * (1 - gir)}px) scale(${1 + 1.5 * (1 - gir)})`, filter: `drop-shadow(0 0 ${18 * ok}px rgba(255,190,80,${0.9 * ok}))`}}>
 			<polygon points="-11,60 -17,-10 -45,-10 0,-64 45,-10 17,-10 11,60" fill={ok > 0.02 ? '#FFE3A3' : '#C9BFD2'} opacity={0.4 + 0.6 * ok} />
 		</svg>
 	</div>
 );
+/** ekran açılmadan önce, arının yolunun üstünde duran altın ok (GonderOk'un ilk hâli) */
+export const YolOku: React.FC<{o: number}> = ({o}) => (o <= 0 ? null : <div style={{position: 'absolute', inset: 0, opacity: o}}><GonderOk ok={1} gir={0} /></div>);
 export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: string; ok?: number; k?: number; klavye?: number; gir?: number}> = ({T, yazi, imlec = true, bas, ok = 0, k = 0, klavye = 1, gir = 1}) => (
 	<Kat s={{background: '#170D22'}}>
 		<Kare set="mor_dongu" k={k} s={{transform: `translateY(${-40 * gir}px) scale(${1 + 0.14 * gir + 0.004 * Math.min(T, 8) * gir})`, transformOrigin: '540px 620px', filter: gir > 0.02 ? `blur(${3 * gir}px) saturate(${1 + 0.12 * gir}) brightness(${1 + 0.02 * gir})` : undefined}} />

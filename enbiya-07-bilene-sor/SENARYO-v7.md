@@ -21,3 +21,4 @@ Toplam ~59 sn (kesin süre kayıttan sonra; taşarsa önce kovandaki sessiz aral
 
 - Cem kaydı: sekiz yeni cümle, 323 kredi (`audio/vo/vo_v7.mp3`, `v34–v41`, `bol.py v7`).
 - Yazma/silme anları `plan.py` içinde hesaplanır (`score.json: yaz, sil`), ekran ve tuş sesleri aynı listeden okur.
+- Bitmiş filmin ilk hâline denetçi 8/10 verdi; işlenenler: "kovana döndü" derken ışık ve "bizim arı" etiketi dönen arıda; Nahl satırları kenardan uzak; "1,6 saniyelik dans" küçük yazısı çıktı; üst yazıların arkası koyulaştı, "alıkoyan ne?" büyüdü; silme biraz geç başlar; "danıştı" derken altın ok yolda belirir. İşlenmeyen öneri: çiçekler bulunduktan sonra tarla Nahl sahnesinde yeşile dönüp yeniden açılıyor (onaylı görüntü, kullanıcıya soruldu).

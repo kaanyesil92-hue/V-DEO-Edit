@@ -32,6 +32,6 @@ for ad, g, L, son, Y in A:
 # mesaj ekranı: yazma ve silme anları (sn); ekran ve ses aynı listeden okur
 kb = S['K']['biz']; M = 'Hocam, bir şey\nsoracaktım.'; bit = S['L']['biz'][0][1]; S['mesaj'] = M; S['ekran'] = round(bit - .10, 3)   # mesaj ekranının geldiği an
 def rit(a, b, n, us=1.): return [round(a + (b - a) * max(0, min(1, (i + .22 * ((i * 7) % 5 - 2) / 2) / (n - 1))) ** us, 3) for i in range(n)]
-v39 = S['L']['biz'][1]; S['klavye'] = round(v39[0] - .45, 3); S['yaz'] = rit(v39[0] - .02, v39[1] + .02, len(M)); S['sil'] = rit(kb[10] + .20, S['L']['biz'][2][1] + .22, len(M), .8)
+v39 = S['L']['biz'][1]; S['klavye'] = round(v39[0] - .24, 3); S['yaz'] = rit(v39[0] + .10, v39[1] + .02, len(M)); S['sil'] = rit(kb[10] + .52, S['L']['biz'][2][1] + .42, len(M), .8)
 TOP = round((t + LOGO) * 30) / 30; assert TOP <= 60; S['scenes']['logo'] = [round(t, 3), TOP]; S['vo'].append({'f': 'v21.wav', 't': round(t + .55, 3)}); S['duration'] = TOP; json.dump(S, open(H + '/src/score.json', 'w'), ensure_ascii=False, indent=1)
 print('TOPLAM', round(TOP, 2)); print({a: b for a, b in S['scenes'].items()}); print('meal tam kalış', round(S['scenes']['meal'][1] - S['K']['meal'][-1] - .4, 2), 'nahl', round(S['scenes']['nahl'][1] - S['K']['nahl'][-1] - .4, 2))
