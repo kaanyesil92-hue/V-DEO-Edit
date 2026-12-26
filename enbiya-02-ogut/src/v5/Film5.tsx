@@ -238,16 +238,17 @@ const Son5: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
-const FISILDAYAN = ['L1', 'L3', 'L4', 'L2'];
+// sol, sağ, sol, sağ: art arda gelen baloncuklar üst üste binmez
+const FISILDAYAN = ['L1', 'L3', 'L2', 'L4'];
 const Fisilti5: React.FC<{t: number}> = ({t}) => (
 	<>
 		{FISILDAYAN.map((k, i) => {
 			const a = 0.2 + i * 0.42;
-			const p = Math.min(ip(t, [a, a + 0.25], [0, 1], Easing.out(Easing.back(1.6))), ip(t, [a + 0.75, a + 0.95], [1, 0]));
+			const p = Math.min(ip(t, [a, a + 0.25], [0, 1], Easing.out(Easing.back(1.6))), ip(t, [a + 0.64, a + 0.82], [1, 0]));
 			const q = yer('fisilti', k, Math.min(59, fr(t)));
 			if (!q || p <= 0) return null;
 			return (
-				<div key={k} style={{position: 'absolute', left: q[0], top: q[1] - 20, transform: `translate(-50%,-100%) scale(${1.5 * p})`, transformOrigin: '50% 100%', background: 'rgba(226,234,250,0.93)', color: '#26344F', fontFamily: FONT, fontWeight: 900, fontSize: 58, lineHeight: '34px', padding: '8px 24px 24px', borderRadius: 26, letterSpacing: 3}}>
+				<div key={k} style={{position: 'absolute', left: q[0] + (i % 2 ? 62 : -62), top: q[1] - 20, transform: `translate(-50%,-100%) scale(${1.5 * p})`, transformOrigin: '50% 100%', background: 'rgba(226,234,250,0.93)', color: '#26344F', fontFamily: FONT, fontWeight: 900, fontSize: 58, lineHeight: '34px', padding: '8px 24px 24px', borderRadius: 26, letterSpacing: 3}}>
 					…
 				</div>
 			);
@@ -263,12 +264,17 @@ export const Film5: React.FC = () => {
 	const ic = (k: string) => (f >= fr(S[k][0]) && f < fr(S[k][1]) ? Math.max(0, t - S[k][0]) : null);
 	const [q, a, w, e] = ['sinav', 'ayet', 'fisilti', 'end'].map(ic);
 	const kop = ic('kopru');
+	// sınav, bahçenin üstüne eriyerek gelir ve köprünün üstünden eriyerek gider (sert kesme olmasın)
+	const sin = Math.min(ip(t, [S.sinav[0] - 0.33, S.sinav[0]], [0, 1]), ip(t, [S.sinav[1], S.sinav[1] + 0.33], [1, 0]));
 	const gun = q === null && a === null && w === null && e === null;
 	return (
 		<AbsoluteFill style={{background: C.cream}}>
 			<Cekimler f={f} />
-			{t > SON - 0.35 && t < SON ? <Cover color="#0B1A16" o={ip(t, [SON - 0.35, SON], [0, 0.62])} /> : null}
-			{q !== null ? <Sinav5 t={q} /> : null}
+			{sin > 0 ? (
+				<AbsoluteFill style={{opacity: sin}}>
+					<Sinav5 t={Math.max(0, t - S.sinav[0])} />
+				</AbsoluteFill>
+			) : null}
 			{gun ? <Polen t={t} o={kop !== null ? 0.35 : 0.8} /> : null}
 			{gun ? <Perde o={0.8} /> : null}
 			{t >= OG && t < OY ? <Balonlar t={t} /> : null}
