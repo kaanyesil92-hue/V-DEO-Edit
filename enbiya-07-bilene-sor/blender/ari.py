@@ -17,6 +17,8 @@ def rast(c, r, n): q = nrm(rng.normal(0, 1, (n, 3))); return np.array(c) + q * r
 KU, KR = [0, .06, .22, .48, .74, .92, 1], [.05, .125, .185, .192, .145, .066, .004]
 def karin(u, t):   # karın yüzeyi: u baştan sona, t çevre
     s = (u * 6) % 1.; R = np.interp(u, KU, KR) * (1 + .035 * s * (u < .97)); return np.stack([R * np.cos(t), -.135 - .62 * u, -.015 - .11 * u ** 1.7 + .9 * R * np.sin(t)], -1)
+BAS_KIL = .86   # yandan görünen arıda 2: başın yanı da tüylü olur, koyu oval (göz gibi) kalmaz
+KANAT_ARA, KANAT_ON, KANAT_KATLI = (-.35, .95), (.55, .52), (.10, .04)   # uçuşta çırpma aralığı, belirgin kanadın kalkması (ön, arka), katlı kanadın kalkması
 AMBER, KOYU = np.array([.62, .25, .025]), np.array([.022, .011, .006])
 def kanat_mal(al):
     m = bpy.data.materials.new('kanat'); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; b.inputs['Base Color'].default_value = (.78, .66, .46, 1); b.inputs['Roughness'].default_value = .22; b.inputs['Alpha'].default_value = al; return m
@@ -36,22 +38,22 @@ def ari(ad, ucus=False, tozlu=False, tuy=1.):
     boya(mesh('karin', P, [(i * 56 + (q + 1) % 56, i * 56 + q, (i + 1) * 56 + q, (i + 1) * 56 + (q + 1) % 56) for i in range(96) for q in range(56)], sert), c)
     n = int(9000 * tuy); u = np.concatenate([rng.integers(0, 6, n) / 6 + rng.uniform(.0, .055, n), rng.uniform(.02, .97, n // 2)]); t = rng.uniform(0, 2 * np.pi, len(u)); u = np.clip(u, .01, .97); e = 1e-3; p = karin(u, t); Nn = np.stack([np.cos(t), np.zeros_like(t), np.sin(t)], -1); Nn[:, 1] = -(u - .45) * .8; tuyler(p, nrm(Nn), .036, (.55, .38, .17), kil, .0013, 1.25, .18)
     v, _, f = elipsoit((0, .02, 0), (.150, .175, .142)); boya(mesh('gogus', v, f, sert), np.tile([.035, .018, .009], (len(v), 1))); p, q = rast((0, .02, 0), (.150, .175, .142), int(30000 * tuy)); tuyler(p, q, .082, (.62, .36, .10) if not tozlu else (.78, .50, .12), kil, .0015, .5, .28)
-    v, _, f = elipsoit((0, .245, -.035), (.118, .070, .108)); boya(mesh('bas', v, f, renkli(.7)), np.tile([.030, .016, .009], (len(v), 1))); p, q = rast((0, .245, -.035), (.118, .070, .108), int(8000 * tuy)); q_ = abs(q[:, 0]) < .86; tuyler(p[q_], q[q_], .040, (.42, .26, .10), kil, .0013, .2, .3)
+    v, _, f = elipsoit((0, .245, -.035), (.118, .070, .108)); boya(mesh('bas', v, f, renkli(.7)), np.tile([.030, .016, .009], (len(v), 1))); p, q = rast((0, .245, -.035), (.118, .070, .108), int(8000 * tuy)); q_ = abs(q[:, 0]) < BAS_KIL; tuyler(p[q_], q[q_], .040, (.42, .26, .10), kil, .0013, .2, .3)
     for y in (-1, 1):
         boru([(y * .035, .29, .02), (y * .070, .35, .085), (y * .085, .385, .095), (y * .125, .47, .055), (y * .155, .535, .0)], [.0095, .009, .011, .0115, .009], by, n=26, k=10)
         K = ((.10, .11, -.09), (.20, .22, -.06), (.27, .27, -.16), (.31, .36, -.215)), ((.12, .01, -.10), (.27, .03, -.05), (.37, -.03, -.16), (.44, -.08, -.215)), ((.11, -.08, -.10), (.25, -.17, -.03), (.33, -.33, -.13), (.37, -.47, -.215))
         if ucus: K = ((.09, .11, -.10), (.13, .18, -.16), (.11, .11, -.24), (.10, .05, -.27)), ((.10, .0, -.11), (.17, -.02, -.20), (.15, -.12, -.27), (.14, -.18, -.30)), ((.09, -.09, -.11), (.17, -.20, -.18), (.17, -.38, -.27), (.16, -.50, -.31))
         for i, B in enumerate(K): boru([(y * a, b, c_) for a, b, c_ in B], [.026, .024 + .006 * (i == 2), .017, .009], by, n=26, k=10, basik=.8)
         pa = np.array(K[2][1]) * .45 + np.array(K[2][2]) * .55; p, q = rast((y * pa[0], pa[1], pa[2]), (.034, .06, .034), 500); tuyler(p, q, .03, (.25, .15, .07), kil, .002, .5)
-        if tozlu: v, _, f = elipsoit((0, 0, 0), (.050, .080, .046), 18, 24); v = v * (1 + .16 * np.array([fbm(*(q * 34)) for q in v]))[:, None] + [y * (pa[0] + .012), pa[1], pa[2] + .012]; mesh('polen', v, f, M((.86, .44, .03), .85).gurultu(60, kab=.006))
-    if tozlu:   # üstüne bulaşan çiçek tozu: iri taneler
-        p, q = rast((0, .02, 0), (.150, .175, .142), 900); u = rng.uniform(.03, .7, 700); t = rng.uniform(.2, np.pi - .2, 700); p = np.vstack([p + q * rng.uniform(.03, .085, (900, 1)), karin(u, t) + np.stack([np.cos(t), 0 * t, np.sin(t)], -1) * .012]); R = rng.uniform(.0035, .0085, len(p)); O = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]); V = (p[:, None] + O * R[:, None, None]).reshape(-1, 3); F = [(k * 6 + a, k * 6 + b, k * 6 + c_) for k in range(len(p)) for a, b, c_ in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]; mesh('toz', V, F, M((1., .62, .06), .8))
+        if tozlu: v, _, f = elipsoit((0, 0, 0), (.050, .080, .046), 18, 24); v = v * (1 + .16 * np.array([fbm(*(q * 34)) for q in v]))[:, None] + [y * (pa[0] + .012), pa[1], pa[2] + .012]; mesh('polen', v, f, M((.84, .74, .50), .9).gurultu(60, kab=.006))
+    if tozlu:   # üstüne bulaşan çiçek tozu: iri taneler (lavanta poleni soluk, beyazımsıdır: ucanr.edu)
+        p, q = rast((0, .02, 0), (.150, .175, .142), 900); u = rng.uniform(.03, .7, 700); t = rng.uniform(.2, np.pi - .2, 700); p = np.vstack([p + q * rng.uniform(.03, .085, (900, 1)), karin(u, t) + np.stack([np.cos(t), 0 * t, np.sin(t)], -1) * .012]); R = rng.uniform(.0035, .0085, len(p)); O = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]); V = (p[:, None] + O * R[:, None, None]).reshape(-1, 3); F = [(k * 6 + a, k * 6 + b, k * 6 + c_) for k in range(len(p)) for a, b, c_ in ((0, 2, 4), (2, 1, 4), (1, 3, 4), (3, 0, 4), (2, 0, 5), (1, 2, 5), (3, 1, 5), (0, 3, 5))]; mesh('toz', V, F, M((.92, .84, .62), .85))
     dm = M((.10, .055, .025), .5)
     for y in (-1, 1):
         if ucus:   # hızlı kanat: üst üste saydam duruşlar
-            for i, h in enumerate(np.linspace(-.35, .95, 13)): m = kanat_mal(.040 + .020 * (i in (0, 12))); kanat(y, (.07, .06, .115), .74, .27, 1.42 + .10 * math.sin(i * .5), h, m); kanat(y, (.08, -.03, .10), .50, .22, 1.05 + .10 * math.sin(i * .5), h * .95, m)
-            kanat(y, (.07, .06, .115), .74, .27, 1.46, .55, kanat_mal(.16), dm); kanat(y, (.08, -.03, .10), .50, .22, 1.08, .52, kanat_mal(.13), dm)
-        else: kanat(y, (.055, .04, .135), .76, .26, .40, .10, kanat_mal(.24), dm); kanat(y, (.065, -.04, .12), .52, .21, .30, .04, kanat_mal(.20), dm)
+            for i, h in enumerate(np.linspace(*KANAT_ARA, 13)): m = kanat_mal(.040 + .020 * (i in (0, 12))); kanat(y, (.07, .06, .115), .74, .27, 1.42 + .10 * math.sin(i * .5), h, m); kanat(y, (.08, -.03, .10), .50, .22, 1.05 + .10 * math.sin(i * .5), h * .95, m)
+            kanat(y, (.07, .06, .115), .74, .27, 1.46, KANAT_ON[0], kanat_mal(.16), dm); kanat(y, (.08, -.03, .10), .50, .22, 1.08, KANAT_ON[1], kanat_mal(.13), dm)
+        else: kanat(y, (.055, .04, .135), .76, .26, .40, KANAT_KATLI[0], kanat_mal(.24), dm); kanat(y, (.065, -.04, .12), .52, .21, .30, KANAT_KATLI[1], kanat_mal(.20), dm)
     K_ = bpy.data.collections.new(ad)
     for o in [o for o in C.objects if o not in once]: K_.objects.link(o); C.objects.unlink(o)
     return K_

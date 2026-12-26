@@ -49,7 +49,7 @@ const GonderOk: React.FC<{ok: number; gir?: number}> = ({ok, gir = 1}) => (
 );
 /** ekran açılmadan önce, arının yolunun üstünde duran altın ok (GonderOk'un ilk hâli) */
 export const YolOku: React.FC<{o: number}> = ({o}) => (o <= 0 ? null : <div style={{position: 'absolute', inset: 0, opacity: o}}><GonderOk ok={1} gir={0} /></div>);
-export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: string; ok?: number; k?: number; klavye?: number; gir?: number}> = ({T, yazi, imlec = true, bas, ok = 0, k = 0, klavye = 1, gir = 1}) => (
+export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: string; ok?: number; k?: number; klavye?: number; gir?: number; satir?: number; cubuk?: boolean}> = ({T, yazi, imlec = true, bas, ok = 0, k = 0, klavye = 1, gir = 1, satir = 2, cubuk = false}) => (
 	<Kat s={{background: '#170D22'}}>
 		<Kare set="mor_dongu" k={k} s={{transform: `translateY(${-40 * gir}px) scale(${1 + 0.14 * gir + 0.004 * Math.min(T, 8) * gir})`, transformOrigin: '540px 620px', filter: gir > 0.02 ? `blur(${3 * gir}px) saturate(${1 + 0.12 * gir}) brightness(${1 + 0.02 * gir})` : undefined}} />
 		<Kat s={{opacity: gir, background: 'linear-gradient(rgba(30,14,48,0.6) 0, rgba(46,20,60,0.34) 330px, rgba(46,20,60,0.40) 600px, rgba(30,14,48,0.10) 760px, rgba(30,14,48,0.12) 1920px)'}} />
@@ -67,13 +67,16 @@ export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: st
 		</Kat>
 		{/* klavye kapanınca (klavye=0) tarla görünür, yalnız mesaj ve ok kalır */}
 		<Kat s={{opacity: (1 - klavye) * gir, background: 'linear-gradient(transparent 780px, rgba(24,10,38,0.35) 1100px, rgba(18,8,30,0.80) 1920px)'}} />
-		{/* yazı kutusu */}
-		<div style={{opacity: Math.min(1, gir * 1.6), transform: `translateX(${-120 * (1 - gir)}px) scale(${0.94 + 0.06 * gir})`, position: 'absolute', left: 60, top: 800, width: 734, height: 232, borderRadius: 44, background: 'linear-gradient(#FFFDF8, #F3ECE2)', boxShadow: `0 0 ${50 * ok}px rgba(255,200,110,${0.4 * ok}), 0 16px 44px rgba(8,2,16,0.55), inset 0 -3px 0 rgba(120,90,60,0.12)`, boxSizing: 'border-box', padding: '26px 0 0 44px', fontFamily: FONT, fontWeight: 700, fontSize: 70, lineHeight: '88px', letterSpacing: -0.5, color: '#2A1B33', whiteSpace: 'pre'}}>
+		{/* yazı kutusu; cubuk: kutu ve gönder tuşu tek yazma çubuğunda, ortada (henüz gönderilmedi) */}
+		<Kat s={{transform: cubuk ? 'translateX(27px)' : undefined}}>
+		{cubuk ? <div style={{position: 'absolute', opacity: gir, left: 30, top: 770 - 88 * (satir - 2), width: 966, height: 292 + 88 * (satir - 2), borderRadius: 66, background: 'linear-gradient(rgba(62,38,92,0.96), rgba(40,22,62,0.97))', boxShadow: '0 20px 60px rgba(8,2,16,0.55), inset 0 2px 0 rgba(255,255,255,0.18)'}} /> : null}
+		<div style={{opacity: Math.min(1, gir * 1.6), transform: `translateX(${-120 * (1 - gir)}px) scale(${0.94 + 0.06 * gir})`, position: 'absolute', left: 60, top: 800 - 88 * (satir - 2), width: 734, height: 232 + 88 * (satir - 2), borderRadius: 44, background: 'linear-gradient(#FFFDF8, #F3ECE2)', boxShadow: `0 0 ${50 * ok}px rgba(255,200,110,${0.4 * ok}), 0 16px 44px rgba(8,2,16,0.55), inset 0 -3px 0 rgba(120,90,60,0.12)`, boxSizing: 'border-box', padding: '26px 0 0 44px', fontFamily: FONT, fontWeight: 700, fontSize: 70, lineHeight: '88px', letterSpacing: -0.5, color: '#2A1B33', whiteSpace: 'pre'}}>
 			{yazi}
 			<span style={{display: 'inline-block', verticalAlign: 'middle', width: 7, height: 76, marginTop: -10, borderRadius: 3, marginLeft: 6, background: '#C98A1B', opacity: imlec ? 1 : 0}} />
 			{yazi ? null : <span style={{color: 'rgba(42,27,51,0.38)', marginLeft: 12}}>Mesaj yaz</span>}
 		</div>
 		<GonderOk ok={ok} gir={gir} />
+		</Kat>
 		{klavye > 0.01 ? <Kat s={{transform: `translateY(${(1 - klavye) * 860}px) scale(0.9)`, transformOrigin: `540px ${KY}px`}}>
 			<div style={{position: 'absolute', left: -80, right: -80, top: KY - 42, height: 1100, background: 'linear-gradient(rgba(36,19,56,0.88), rgba(20,10,32,0.96))', boxShadow: '0 -2px 0 rgba(255,255,255,0.10)'}} />
 			<Klavye bas={bas} />
