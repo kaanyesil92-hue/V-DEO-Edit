@@ -11,7 +11,7 @@ A = [
  ('soru', .20, [(3, 0)], 1.55, ['Sen olsan *ne yapardın?*']),
  ('kovan', 1.0, [(4, .30), (5, 1.40), (6, .35), (22, 1.25), (7, 0)], 1.05, ['O, *kovana döndü.*', 'Orada bir arı *dans ediyor.*', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatıyor.', 'Yani arı, *konum atıyor.*', '|', 'Çünkü o, *gidip görmüş.*']),
  ('bulur', .30, [(8, 1.80), (9, 0)], 1.35, ['Arkasına geçti, izledi', 've *hiç görmediği* çiçeği buldu.']),
- ('nahl', .35, [(10, .35), (11, 0)], 1.75, []),
+ ('nahl', .35, [(10, .35), (11, 0)], 2.5, []),
  ('dugum', .35, [(23, 0)], 1.9, ['İşte o *kolaylıklardan* biri:', 'yolu bilen, *bilmeyene*', '*tarif ediyor.*']),
  ('biz', .45, [(14, .30), (15, 0)], 1.6, ['Biz ise aynı sokaktan', '*üçüncü kez* geçeriz,', 'yine de *sormayız.*']),
  ('itiraz', .25, [(24, 0)], 1.55, ['Oysa bize de', '*yol gösterilmiş:*']),

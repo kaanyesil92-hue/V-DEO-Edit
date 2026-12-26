@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" (arı) – SENARYO v3 (26.12.2026; KULLANICI ONAYI BEKLİYOR)
+# Enbiyâ 7 · "Bir bilene sor" (arı) – SENARYO v3 (26.12.2026; ONAYLANDI: "Onayla ve bitir")
 
 **Tek fikir:** yolu kolaylaştıran şey, bilenin bilmeyene tarif etmesi. Arı bunu yapıyor, biz sormaktan çekiniyoruz.
 
@@ -19,8 +19,9 @@
 | Kapanış, logo | aynı | aynı |
 
 - "Kolaylıklardan biri" denir; âyetin tek anlamı buymuş gibi sunulmaz (bizim tefekkürümüz, meal değil).
-- Süre 59,7 sn (yeni üç cümlenin süresi kayıt gelene kadar tahmini).
+- Süre yaklaşık 59,9 sn.
 - Üç yeni cümle için Cem'den küçük ek kayıt gerekir (kullanıcı izniyle). Öteki cümleler eldeki kayıttan.
 - Kovan bilgisi (kullanıcı 26.12.2026: "bir de kovanı ekle"): yaygın "1 saniye = 1 km" sözü ölçümlere uymuyor, KULLANMA. Schürch ve ark. 2019 (Animal Behaviour 150) kalibrasyonu: süre = 0,17 + 1,38 × km → 1 sn ≈ 600 m; filmdeki 1,6 sn'lik dans koşusu ≈ 1 km. Koloniye göre değişir, bu yüzden "≈" yazılır.
 - 26.12.2026: kullanıcı kovan → tarla geçişini zayıf buldu; geçiş ve kovan sayacı kodda yapıldı (`Kalkis`, `YerOku`, `Kovan`). Eldeki 3B kareler kullanıldı.
-- Yeni ses gelince: v22, v23, v24.wav + `audio/vo/kes_ek.json` (kes.json ile aynı biçim: s, k) → `plan.py` → `araclar/film.sh`. Dosya yoksa plan tahmini süre kullanır, ses "EKSİK SES" der.
+- Üç yeni cümle Cem'e okutuldu (tek sefer, 131 kredi): `audio/vo/vo_ek.mp3` + `kelime_ek.json` → `python3 audio/bol.py ek` → v22–v24 ve `kes_ek.json` → `plan.py` → `araclar/film.sh`.
+- Film: `assets/video/enbiya-07-bir-bilene-sor-v2.mp4`.
