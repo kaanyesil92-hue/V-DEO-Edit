@@ -1,0 +1,155 @@
+import React from 'react';
+import '@fontsource/montserrat/latin-700.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/montserrat/latin-ext-700.css';
+import '@fontsource/montserrat/latin-ext-800.css';
+import '@fontsource/playfair-display/latin-700-italic.css';
+import '@fontsource/playfair-display/latin-ext-700-italic.css';
+import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
+import {C, FONT, H, SERIF, W, glowGold, ip, kf, shadowTxt} from './lib';
+import S from './score.json';
+
+const SC = S.scenes as unknown as Record<string, [number, number]>;
+const L = S.L as unknown as Record<string, [number, number][]>;
+const K = S.K as unknown as Record<string, number[]>;
+const AN = S.an;
+const oq = Easing.out(Easing.cubic);
+const lin1 = (n: number) => n;
+const TAM: React.CSSProperties = {position: 'absolute', left: 0, top: 0, width: W, height: H};
+const Kat: React.FC<{s?: React.CSSProperties; children?: React.ReactNode}> = ({s, children}) => <div style={{position: 'absolute', inset: 0, ...s}}>{children}</div>;
+const tepe = (T: number, t0: number, g: number) => Math.exp(-(((T - t0) / g) ** 2));
+
+/** kamera: kaynaktaki (x,y) noktasını, s büyütmeyle ekrandaki (ex,ey) noktasına getirir; u=0 iken görüntü olduğu gibi */
+const kam = (u: number, s1: number, x: number, y: number, ex: number, ey: number) => {
+	const s = 1 + (s1 - 1) * u, q = s1 > 1.0001 ? (s - 1) / (s1 - 1) : 0;
+	return `translate(${(ex - x * s1) * q}px, ${(ey - y * s1) * q}px) scale(${s})`;
+};
+const kamera = (T: number): string => {
+	const ke = SC.kanca[1];
+	if (T < ke) return kam(1 - ip(T, [L.kanca[1][0] - 0.12, L.kanca[1][0] + 0.75], [0, 1]), 1.95, 560, 1000, 540, 860);
+	if (T >= SC.bavul[0] && T < AN.b1) return kam(ip(T, [SC.bavul[0], SC.bavul[0] + 1.3], [0, 1]) + 0.06 * ip(T, [SC.bavul[0] + 1, AN.b1], [0, 1], lin1), 1.7, 600, 1200, 480, 872);
+	if (T >= SC.soru[0] && T < SC.logo[0] + 0.5) return kam(ip(T, [SC.soru[0] + 0.1, SC.soru[0] + 2.3], [0.12, 0.94]) + 0.06 * ip(T, [SC.soru[0] + 2, SC.logo[0] + 0.4], [0, 1], lin1), 2.25, 235, 1185, 430, 830);
+	return 'none';
+};
+
+const Goruntu: React.FC<{T: number; f: number}> = ({T, f}) => {
+	const g0 = SC.geri[0], geri = T >= g0 - 0.02 && T < AN.g1;
+	return (
+		<Kat s={{overflow: 'hidden'}}>
+			<div style={{...TAM, transformOrigin: '0 0', transform: kamera(T)}}>
+				<Img src={staticFile(`film/${S.kare[Math.min(f, S.kare.length - 1)]}.jpg`)} style={{...TAM, transform: geri ? `translateX(${14 * Math.sin(f * 2.4)}px) scale(1.03)` : undefined, filter: geri ? 'saturate(0.55) contrast(1.05)' : undefined}} />
+			</div>
+			{geri ? <Geri T={T} f={f} /> : null}
+		</Kat>
+	);
+};
+/** geri sarma: kayan şeritler ve ◀◀ işareti */
+const Geri: React.FC<{T: number; f: number}> = ({T, f}) => (
+	<svg width={W} height={H} style={TAM}>
+		{Array.from({length: 5}, (_, i) => <rect key={i} x={0} y={((i * 431 - f * 97) % 2000 + 2000) % 2000 - 40} width={W} height={10 + (i % 3) * 22} fill="#FFF6E0" opacity={0.16 + 0.05 * (i % 2)} />)}
+		<g fill="#FFF6E0" opacity={0.9 * ip(T, [SC.geri[0], SC.geri[0] + 0.12], [0, 1])} transform="translate(540 700)" style={{filter: 'drop-shadow(0 4px 16px rgba(0,0,0,0.5))'}}>
+			<path d="M-6 -62 L-6 62 L-104 0Z" /><path d="M100 -62 L100 62 L2 0Z" />
+		</g>
+	</svg>
+);
+
+/* ---------- meal ---------- */
+const MEAL: [string, boolean][][] = [
+	[['“İnsanların', false]],
+	[['hesaba', true], ['çekilmeleri', true]],
+	[['yaklaştı.', true]],
+	[['Halbuki', false], ['onlar', false]],
+	[['gaflet', false], ['içinde', false]],
+	[['yüz', true], ['çevirmekteler.”', true]],
+];
+const Meal: React.FC<{T: number}> = ({T}) => {
+	const [b, e] = SC.meal;
+	if (T < b - 0.3 || T > e + 0.1) return null;
+	const o = ip(T, [e - 0.3, e], [1, 0]), g = ip(T, [b - 0.05, b + 0.35], [0, 1]);
+	let i = -1;
+	return (
+		<Kat s={{opacity: o}}>
+			<Kat s={{opacity: g, background: 'radial-gradient(ellipse 760px 720px at 540px 850px, rgba(10,18,48,0.42), rgba(10,18,48,0.20) 65%, transparent)'}} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center'}}>
+				<div style={{fontFamily: FONT, fontWeight: 800, fontSize: 38, letterSpacing: 6, color: C.glow, opacity: g}}>ENBİYÂ SÛRESİ · 1. ÂYET</div>
+				<div style={{width: 170 * g, height: 4, background: C.gold2, margin: '24px auto 40px'}} />
+				{MEAL.map((l, li) => (
+					<div key={li} style={{fontFamily: FONT, fontWeight: 800, fontSize: 76, lineHeight: 1.42, color: C.cream, whiteSpace: 'nowrap', marginTop: li === 3 ? 34 : 0, textShadow: shadowTxt}}>
+						{l.map(([w, vur]) => {
+							i++;
+							const t0 = K.meal[i] - 0.1, p = ip(T, [t0, t0 + 0.32], [0, 1], oq);
+							return <span key={w} style={{display: 'inline-block', margin: '0 0.13em', opacity: p, transform: `translateY(${(1 - p) * 18}px)`, ...(vur ? {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: li === 2 ? 128 : 98, lineHeight: 1.26, color: C.glow, textShadow: glowGold} : {})}}>{w}</span>;
+						})}
+					</div>
+				))}
+				<div style={{fontFamily: FONT, fontWeight: 700, fontSize: 36, color: C.cream2, marginTop: 34, textShadow: shadowTxt, opacity: ip(T, [K.meal[9] + 0.35, K.meal[9] + 0.7], [0, 1])}}>(Enbiyâ, 1)</div>
+			</div>
+		</Kat>
+	);
+};
+
+const Logo: React.FC<{T: number}> = ({T}) => {
+	const [b] = SC.logo;
+	const l = ip(T, [b + 0.3, b + 0.75], [0, 1], oq);
+	return (
+		<Kat s={{background: `radial-gradient(ellipse at 50% 42%, #FFFCF2 0%, ${C.cream} 45%, ${C.cream2} 100%)`}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 520, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 78, color: C.green, opacity: ip(T, [b + 0.12, b + 0.45], [0, 1])}}>Devam edecek…</div>
+			<div style={{position: 'absolute', left: 234, top: 729, width: 612, height: 612, borderRadius: 74, overflow: 'hidden', opacity: l, transform: `translateY(${30 * (1 - l)}px) scale(${0.97 + 0.03 * l + 0.01 * (T - b)})`, boxShadow: '0 18px 40px rgba(23,54,46,0.28)'}}>
+				<Img src={staticFile('logo.png')} style={{width: 628, margin: -8}} />
+			</div>
+		</Kat>
+	);
+};
+
+/* ---------- yazılar ---------- */
+type Kel = [string, boolean, number];
+const Satir: React.FC<{T: number; k: Kel[]; boy: number}> = ({T, k, boy}) => (
+	<div style={{textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: boy, lineHeight: 1.44, color: C.cream, textShadow: shadowTxt, whiteSpace: 'nowrap'}}>
+		{k.map(([w, em, t0], i) => {
+			const p = ip(T, [t0, t0 + 0.3], [0, 1], oq);
+			return <span key={i} style={{display: 'inline-block', margin: '0 0.14em', opacity: p, transform: `translateY(${(1 - p) * 20}px)`, ...(em ? {fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: boy * 1.12, color: C.glow, textShadow: glowGold} : {})}}>{w}</span>;
+		})}
+	</div>
+);
+const Yazilar: React.FC<{T: number}> = ({T}) => {
+	const Y = S.yazi as unknown as {ad: string; t1: number; satir: Kel[][]}[];
+	const pay = (y: (typeof Y)[0]) => (y.ad === 'kanca' ? 1 : ip(T, [y.satir[0][0][2] - 0.2, y.satir[0][0][2] + 0.12], [0, 1])) * ip(T, [y.t1, y.t1 + 0.22], [1, 0]);
+	const zemin = Math.max(...Y.map(pay), T > SC.kanca[0] && T < SC.dunya[1] - 0.3 ? 0.75 : 0, T > AN.g1 && T < SC.logo[0] ? 0.75 : 0);
+	const yuz = ip(T, [SC.far[0], SC.far[0] + 0.1], [0, 1]) * ip(T, [AN.f1 - 0.05, AN.f1 + 0.05], [1, 0]); // yakın yüzde karartma hafif
+	return (
+		<>
+			<Kat s={{top: 1040, opacity: zemin * (1 - 0.55 * yuz), background: 'linear-gradient(transparent, rgba(12,8,10,0.56) 26%, rgba(12,8,10,0.66) 52%, rgba(12,8,10,0.40) 80%, rgba(12,8,10,0.25))'}} />
+			{Y.map((y, j) => {
+				const o = pay(y);
+				if (o < 0.01) return null;
+				return (
+					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: [0, 1370, 1325, 1275, 1235][y.satir.length], opacity: o}}>
+						{y.satir.map((k, i) => <Satir key={i} T={y.ad === 'kanca' && i === 0 ? T + 1 : T} k={k} boy={y.satir.length > 3 ? 56 : 62} />)}
+					</div>
+				);
+			})}
+		</>
+	);
+};
+
+export const Durak: React.FC = () => {
+	const [h] = React.useState(() => delayRender('yazı tipleri'));
+	React.useEffect(() => {
+		Promise.all(['800 40px Montserrat', '700 40px Montserrat', 'italic 700 40px "Playfair Display"'].map((x) => document.fonts.load(x, 'Aığşİç'))).then(() => continueRender(h));
+	}, [h]);
+	const f = useCurrentFrame(), T = f / 30, LG = SC.logo[0];
+	const saat = ip(T, [K.saat[1] - 0.1, K.saat[1] + 0.5], [0, 1]) * ip(T, [L.saat[1][0] + 0.2, L.saat[1][0] + 1], [1, 0]);
+	const flas = Math.max(0.75 * tepe(T, SC.kanca[1], 0.09), 0.5 * tepe(T, AN.g1, 0.07), 0.35 * tepe(T, SC.geri[0], 0.07));
+	const kar = kf(T, [[SC.soru[0] - 0.22, 0], [SC.soru[0], 1], [SC.soru[0] + 0.3, 0]]);
+	return (
+		<AbsoluteFill style={{background: '#0B1230', overflow: 'hidden'}}>
+			{T < LG + 0.4 ? <Goruntu T={T} f={f} /> : null}
+			{saat > 0.01 ? <Kat s={{opacity: saat, background: 'radial-gradient(ellipse 330px 300px at 540px 600px, transparent 45%, rgba(20,12,8,0.34) 100%)'}} /> : null}
+			{kar > 0.01 ? <Kat s={{background: '#0B1230', opacity: 0.85 * kar}} /> : null}
+			{flas > 0.01 ? <Kat s={{background: '#FFF1D2', opacity: flas}} /> : null}
+			<Yazilar T={T} />
+			<Meal T={T} />
+			{T > LG - 0.05 ? <Kat s={{opacity: ip(T, [LG - 0.05, LG + 0.35], [0, 1])}}><Logo T={T} /></Kat> : null}
+		</AbsoluteFill>
+	);
+};

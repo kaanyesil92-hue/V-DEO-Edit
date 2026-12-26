@@ -1,4 +1,4 @@
-# Enbiyâ 1 · "Durak" – SENARYO v2 (27.12.2026; onay bekliyor)
+# Enbiyâ 1 · "Durak" – SENARYO v2 (27.12.2026; ONAYLANDI: "Onayla ve filmi kur"; film: `../assets/video/enbiya-01-durak-v1.mp4`)
 
 Kaynak görüntü: kullanıcının Kling 4.5'e yaptırdığı 30 sn'lik çizgi film (1080x1920, 24 kare/sn; depoya konmaz). İsteği: "insanların hesaba çekilmesi yaklaştı ama insanlar otobüsün ne zaman geleceğini bilmiyorlar gibi". v1'e zor-begenen denetçisi 7/10 verdi, beş düzeltmesi işlendi (v2 yeniden puanlanmadı).
 
@@ -23,3 +23,9 @@ Tahmini 56–59 sn (119 kelime, Cem'in bilinen hızıyla). Yeni çizim gerekmez.
 - Otobüsün farı Allah'ı ya da ilahî bir ışığı temsil etmez, yalnızca fardır.
 - Sağ altta "KlingAI" damgası, sol üstte "AI" yazısı var; yazılar bunlara binmez. Damgasız indirme kullanıcıdan istendi.
 - Kling'in kendi sesi yüksek (−17 LUFS); içinde müzik olup olmadığı dinlenemediği için kullanıcıya soruldu.
+
+## Yapım
+- Kullanıcı ayrıca uyardı: "otobüs ilk seferde yaşlı adamı alınca geri geri gidiyor". Ölçüldü: kapı 8,9'da kapanıyor, geri kayma 9,1'de başlıyor; kurgu 8,78'de kesiyor, gidiş yalnız motor sesi.
+- Cem kaydı: 23 cümle, 779 kredi (`audio/vo/vo_v2.mp3`, `kelime.json`); hız 1,08. "Devam edecek" Enbiyâ 7 kaydından (`devam.wav`).
+- Sıra: `araclar/ara.sh KAYNAK.mp4` (ara kareler, ~8 dk) → `python3 audio/bol.py` → `python3 plan.py` → `python3 araclar/temel.py` → `bash araclar/film.sh CIKTI.mp4`. Denetim: `araclar/kareler.sh`.
+- Kling'in kendi sesi kullanılmadı; müzik ve efektler `audio/sound.py`.
