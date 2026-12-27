@@ -1,6 +1,6 @@
 # Enbiyâ 7 · "Bir bilene sor" – SENARYO v11 (Kling sürümü)
 
-> 27.12.2026 · TASLAK, kullanıcı onayı bekliyor. Kullanıcının isteği: "arının dansı onun senaryosunu yapıp klingde yapalım sonra". Onaysız Kling üretimi başlatılmaz.
+> 27.12.2026 · REDDEDİLDİ ("bu senaryo değil"); yerine `SENARYO-v12.md`. Kullanıcının isteği: "arının dansı onun senaryosunu yapıp klingde yapalım sonra". Onaysız Kling üretimi başlatılmaz.
 
 **Tek fikir:** Arı, bilmediği yolu bir bilenin tarifiyle buldu. Biz "zaten biliyorum" deyip soruyu siliyoruz. (v10 ile aynı)
 

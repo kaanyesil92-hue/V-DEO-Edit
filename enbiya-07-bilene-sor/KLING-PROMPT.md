@@ -1,6 +1,6 @@
 # "Bir bilene sor" – Kling AI için tek prompt (45 sn, 9:16)
 
-> **Eski (27.12.2026):** Bu dosya senaryo v7'ye göre yazıldı, güncel v10'a uymuyor (ör. çıkarılan Nahl 69 hâlâ içinde). Bu hâliyle üretme; yalnız biçim örneğidir.
+> **Not (27.12.2026):** Senaryo v7 için yazıldı. Güncel hâli v12 (v7, Nahl 69 olmadan). 6. ve 7. planlar artık yok; telefon, yazı ve meal planları Kling'e yaptırılmaz.
 
 Kling 4.5 Preview için (tek seferde 45 sn, Türkçe konuşma). Söz senaryo v7 ile aynı; "Devam edecek…", logo, altyazı ve âyet etiketleri sonradan eklenir.
 
