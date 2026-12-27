@@ -75,3 +75,6 @@ RULES: Static camera, no zoom. No new bees, no bee leaves. The Dancer never walk
 
 ## Kredi denetimi (`kling-tasarruf`)
 Bakiye 1501. Bu iş yaklaşık 48 kredi (tahmin, doğrulanmadı). En çok iki deneme; ikisi de bozulursa eski `kareler/kovan.mp4` kalır. Ücret ölçülmeden tarlalara geçilmez.
+
+## 1. denemenin sonucu (27.12.2026)
+Bozuldu, 48 kredi (`kling/kovan-deneme-1.mp4`). Koşu ve dönüş yok, arının görünüşü değişiyor. Yan yana: `kling/karsilastirma.mp4`. Bu prompt aynı ayarlarla yinelenmesin.
