@@ -27,6 +27,7 @@ Enbiyâ 1 – Durak'ın 30 sn'lik kaynak filmi (4.5) defterden önce yapıldı; 
 - Kling 4.5, durağa gelen otobüsü amca bindikten sonra geri geri götürdü (Enbiyâ 1). Taşıtta yön ve bitiş açıkça yazılır.
 - 4.5 Preview'de süre seçilmezse 30 sn, çözünürlük seçilmezse 1080p üretir.
 - 3.0, ilk ve son karesi aynı verilen arı dansını yapamadı; model hareket üretmek yerine yerinde kaldı. Özel, sıralı hareket (dans) için resimden video yerine kendi 3B videomuz kullanılmalı ya da hareket örneği olarak verilmeli (`omni_ref_video`).
+- Arı Kling'e yaptırılmaz: Kling yalnız mekânı üretir, saydam zeminli kendi arımız (`kareler/ari_kuru`, `ari_mor`, `ari_toz`) kurguda üstüne konur.
 - 3.0 modelinde `prefer_multi_shots` varsayılan olarak açık; tek plan isteniyorsa kapatılır. Resimden videoda oran ayarı yok, resmin kendisi 1080x1920 olmalı.
 - Üretim cevabındaki `creditsConsumed` alanı harcanan krediyi hemen yazar.
 - Yükleme `kling.ai`, indirme `v15-kling.klingai.com` adresinden yapılır; ikisinin de ortama izni eklendi (27.12.2026).
