@@ -202,40 +202,49 @@ const Donus: React.FC<{T: number}> = ({T}) => {
 };
 
 /* ---------- 4. yol ayrımı (Kling çekimi): araç durur; önce sol, sonra sağ sinyal ---------- */
-const BB = SC.biz[0], MB = SC.meal[0], UB = SC.soru[0], QB = UB + 1.15; // UB: arı mor yolda, sözsüz; QB: araba içi, çiftçi gider
+const BB = SC.biz[0], MB = SC.meal[0], UB = SC.soru[0], UK = UB + 0.2, QB = UB + 1.75; // UB: arı mor yolda, sözsüz; QB: araba içi, çiftçi gider
 const KL = 150; // Kling çekimlerinin kare sayısı (5 sn)
 const klK = (T: number, t0: number, hiz = 1) => clamp(0, KL - 1, Math.floor((T - t0) * 30 * hiz));
 const yanar = (T: number, t0: number, n: number) => { const u = (T - t0) / 0.68, i = Math.floor(u); return u < 0 || i >= n ? 0 : Math.min(ip(u - i, [0, 0.12], [0, 1]), ip(u - i, [0.5, 0.64], [1, 0])); };
 const Sinyal: React.FC<{x: number; o: number}> = ({x, o}) =>
 	o > 0.01 ? (
 		<>
-			<div style={{position: 'absolute', left: x - 120, top: 902, width: 240, height: 240, opacity: 0.6 * o, mixBlendMode: 'screen', background: 'radial-gradient(closest-side, rgba(255,150,30,0.85), rgba(255,120,10,0.25) 45%, transparent)'}} />
-			<div style={{position: 'absolute', left: x - 12, top: 1007, width: 24, height: 29, borderRadius: 4, opacity: o, background: '#FFB53A', filter: 'blur(1.5px)'}} />
+			<div style={{position: 'absolute', left: x - 190, top: 832, width: 380, height: 380, opacity: 0.95 * o, mixBlendMode: 'screen', background: 'radial-gradient(closest-side, rgba(255,150,30,0.85), rgba(255,120,10,0.25) 45%, transparent)'}} />
+			<div style={{position: 'absolute', left: x - 15, top: 1003, width: 30, height: 36, borderRadius: 6, opacity: o, background: '#FFD27A', boxShadow: '0 0 26px 12px rgba(255,150,30,0.8)'}} />
 		</>
 	) : null;
 const Ayrim: React.FC<{T: number}> = ({T}) => {
-	const s = K.cikmaz[0] + 0.35; // sol iki kez, sonra sağ iki kez: kararsızlık
-	return <><Kare set="kl_yol" k={klK(T, CB - 0.3, 0.92)} /><Sinyal x={333} o={yanar(T, s, 2)} /><Sinyal x={741} o={yanar(T, s + 1.75, 2)} /></>;
+	const s = K.cikmaz[0] + 0.1; // sol iki, sağ iki, yine sol: kararsızlık sahne kesilene kadar sürer
+	return <><Kare set="kl_yol" k={klK(T, CB - 0.3, 0.92)} /><Sinyal x={333} o={yanar(T, s, 2) + yanar(T, s + 3, 2)} /><Sinyal x={741} o={yanar(T, s + 1.5, 2)} /></>;
 };
 
 /* ---------- 5. biz (Kling): cam "kapatırız" derken kapanır, sonra netlik çiftçiye geçer ---------- */
 const NT = K.biz[6] - 0.45; // "Oysa…": netlik çekimi başlar (ilk karesi kapalı camın son karesi)
-const Cam: React.FC<{T: number}> = ({T}) => (
-	<>
-		<Kare set="kl_cam" k={klK(T, BB - 0.1)} />
-		{T > NT ? <Kat s={{opacity: ip(T, [NT, NT + 0.3], [0, 1])}}><Kare set="kl_net" k={klK(T, NT)} /></Kat> : null}
-	</>
-);
+const PUS = 'radial-gradient(ellipse 560px 520px at 640px 840px, #000 45%, transparent 100%)'; // yalnız çiftçi ve mor kasalar; camın üstündeki lekeler durur
+const Cam: React.FC<{T: number}> = ({T}) => {
+	const ac = ip(T, [K.biz[8] - 0.3, K.biz[8] + 1.1], [0, 1]), k = klK(T, NT); // "daha iyi bilen": pus aralanır, bilen belirginleşir
+	return (
+		<Kat s={{transform: `scale(${ip(T, [NT, UK + 0.2], [1, 1.09], Easing.inOut(Easing.quad))})`, transformOrigin: '700px 860px'}}>
+			<Kare set="kl_cam" k={klK(T, BB - 0.1)} />
+			{T > NT ? <Kat s={{opacity: ip(T, [NT, NT + 0.3], [0, 1])}}><Kare set="kl_net" k={k} />{ac > 0 ? <Kare set="kl_net" k={k} s={{opacity: ac, filter: 'contrast(1.42) saturate(1.45) brightness(0.93)', clipPath: 'inset(300px 0 612px 150px)', maskImage: PUS, WebkitMaskImage: PUS}} /> : null}</Kat> : null}
+		</Kat>
+	);
+};
 
 /* ---------- 7. arı tarife uydu; biz hâlâ sormadık, bilen uzaklaşıyor ---------- */
 const Uydu: React.FC<{T: number}> = ({T}) => (
 	<>
 		<Kare {...morK(fr(T))} />
 		<Ari T={T} set="mor" x={540 + sal(T, 26, 2.5)} y={600 + sal(T, 14, 3.7, 1)} w={600} don={sal(T, 6, 2.5, 1.2)} />
-		<YolOku o={ip(T, [UB + 0.3, UB + 0.65], [0, 1])} />
+		<YolOku o={ip(T, [UK + 0.15, UK + 0.45], [0, 1])} />
 	</>
 );
-const Gider: React.FC<{T: number}> = ({T}) => <Kare set="kl_git" k={klK(T, QB - 0.1, 0.94)} />;
+const Gider: React.FC<{T: number}> = ({T}) => (
+	<>
+		<Kare set="kl_git" k={klK(T, QB - 0.1)} s={{filter: 'brightness(0.84) contrast(1.06) saturate(1.1)'}} />
+		<Kat s={{mixBlendMode: 'multiply', background: 'linear-gradient(#B79BC4 300px, #FFB27A 600px, #F2A878 1300px, #C9A6A0 1500px)', opacity: 0.62}} />
+	</>
+); // akşam olmuş: vakit geçti, hâlâ sormadık
 
 /* ---------- 6. meal kartı ---------- */
 const MEAL = [['“…Eğer', 'bilmiyorsanız'], ['ilim', 'sahiplerine'], ['sorun.”']];
@@ -359,8 +368,8 @@ export const BileneSor: React.FC = () => {
 			{T >= TC && T < PD + 0.3 ? <Bulur T={T} /> : null}
 			{T > PD && T < MB + 0.36 ? <Kat s={{opacity: a(PD, 0.28)}}><Donus T={T} /></Kat> : null}
 			{T > CB - 0.3 && T < BB + 0.5 ? <Ayrim T={T} /> : null}
-			{T >= BB - 0.1 && T < UB + 0.36 ? <Kat s={{opacity: a(BB - 0.1, 0.35)}}><Cam T={T} /></Kat> : null}
-			{T > UB - 0.12 && T < QB + 0.3 ? <Kat s={{opacity: a(UB - 0.12, 0.45)}}><Uydu T={T} /></Kat> : null}
+			{T >= BB - 0.1 && T < UK ? <Kat s={{opacity: a(BB - 0.1, 0.35)}}><Cam T={T} /></Kat> : null}
+			{T >= UK && T < QB + 0.3 ? <Uydu T={T} /> : null}
 			{T >= QB - 0.1 && T < LG + 0.4 ? <Kat s={{opacity: a(QB - 0.1, 0.35)}}><Gider T={T} /></Kat> : null}
 			{T > MB - 0.12 && T < CB + 0.2 ? <Kat s={{opacity: a(MB - 0.12, 0.45) * (1 - a(CB - 0.28, 0.42))}}><Meal T={T} /></Kat> : null}
 			{T < PD ? <Toz T={T} renk={T < TC ? '#FFE2A8' : '#FFE9F6'} o={0.75} /> : null}

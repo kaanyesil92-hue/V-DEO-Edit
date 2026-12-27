@@ -45,3 +45,10 @@
 - 8: çiftçi sırtı dönük, hafif sola patikaya girip uzaklaşır, küçülür; el ve cam kıpırdamaz.
 
 **Hareket (kullanıcı: "Kareleri hareketlendir"):** Kling 4.0, 1080p, sahne başına 5 sn = 75 kredi; dört sahne 300 kredi. 7a'nın başlangıç ve bitiş karesi verildi. Çekimler `kling/*.mp4`; kareleri `kling/ac.sh` ile `public/film/kl_*` klasörlerine açılır. Yazılar araba içi sahnelerde kapı panelinin üstünde (çiftçiyi ve eli kapatmaz). Sinyaller kurguda: sol iki kez, sağ iki kez.
+
+## Taslak denetiminden sonra kurguda düzeltilenler
+- Sinyal sol iki, sağ iki, yine sol: kararsızlık sahne kesilene kadar sürüyor.
+- "Daha iyi bilen" derken camın pusu çiftçinin olduğu yerde aralanıyor, görüntü yavaşça yaklaşıyor. Cam kapalı, lekeler duruyor.
+- Arının araya girişi düz kesme (yazı silindikten sonra), yaklaşık 1,5 sn.
+- Son araba içi sahne akşam ışığında: vakit geçti, hâlâ sorulmadı.
+- Sürücünün eli kapı kolunda hiç kıpırdamıyor (net ve git çekimlerinde ilk kareden sabitlendi).
