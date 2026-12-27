@@ -7,6 +7,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 27.12.2026 | başlangıç bakiyesi | – | – | – | – | 1501 | – | – | – |
 | 27.12.2026 | Arı v12, kovan dansı, 1. deneme (`enbiya-07-bilene-sor/KLING-KOVAN.md`) | 3.0, sessiz | 1080p | 6 sn | 1501 | 1453 | 48 | **8** | **BOZULDU:** koşu ve dönüş yok, arı yerinde titriyor; kanatlar kayboluyor, 2,7. sn'den sonra başka arıya dönüşüyor. Kamera, petek ve izleyen arı düzgün |
+| 27.12.2026 | Arı v12, kuru tarla (arısız), 1. deneme (`enbiya-07-bilene-sor/KLING-KURU.md`) | 3.0, sessiz | 1080p | 6 sn | 1453 | 1405 | 48 | **8** | **TUTTU, KULLANILMADI:** tarla düzgün akıyor; kullanıcı üretim başladıktan hemen sonra "eski tarla kalsın" dedi |
 
 Enbiyâ 1 – Durak'ın 30 sn'lik kaynak filmi (4.5) defterden önce yapıldı; kaç kredi harcandığı bilinmiyor.
 
@@ -27,6 +28,8 @@ Enbiyâ 1 – Durak'ın 30 sn'lik kaynak filmi (4.5) defterden önce yapıldı; 
 - Kling 4.5, durağa gelen otobüsü amca bindikten sonra geri geri götürdü (Enbiyâ 1). Taşıtta yön ve bitiş açıkça yazılır.
 - 4.5 Preview'de süre seçilmezse 30 sn, çözünürlük seçilmezse 1080p üretir.
 - 3.0, ilk ve son karesi aynı verilen arı dansını yapamadı; model hareket üretmek yerine yerinde kaldı. Özel, sıralı hareket (dans) için resimden video yerine kendi 3B videomuz kullanılmalı ya da hareket örneği olarak verilmeli (`omni_ref_video`).
+- Başlayan üretim iptal edilemez, kredisi geri gelmez.
+- Sabit hızla ileri süzülen mekân görüntüsünde 3.0 başarılı; ilk kareye sadık kalır, görünüş pek değişmez.
 - Arı Kling'e yaptırılmaz: Kling yalnız mekânı üretir, saydam zeminli kendi arımız (`kareler/ari_kuru`, `ari_mor`, `ari_toz`) kurguda üstüne konur.
 - 3.0 modelinde `prefer_multi_shots` varsayılan olarak açık; tek plan isteniyorsa kapatılır. Resimden videoda oran ayarı yok, resmin kendisi 1080x1920 olmalı.
 - Üretim cevabındaki `creditsConsumed` alanı harcanan krediyi hemen yazar.

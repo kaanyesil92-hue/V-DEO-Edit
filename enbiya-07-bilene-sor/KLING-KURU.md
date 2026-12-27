@@ -28,3 +28,6 @@ Tarla akmazsa yeniden üretilmez; hazır 3B tarla (`kareler/kuru_dongu.mp4`, `ku
 
 ## Kurguda
 Arı, yazı ve ses. "Çünkü bildiği çiçek kurudu" derken (4,5 sn) tarla hız ayarıyla yavaşlayıp durur, arı havada asılı kalır.
+
+## Sonuç (27.12.2026)
+Tarla düzgün aktı (`kling/kuru-deneme-1.mp4`, 48 kredi) ama kullanıcı "eski tarla kalsın" dedi; filmde kullanılmaz, arşivde durur.

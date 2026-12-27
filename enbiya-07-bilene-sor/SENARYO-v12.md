@@ -16,4 +16,4 @@ Kullanıcı v11'i istemedi: "açıkçası bu senaryo değil ... biz bilen bir ho
 
 - v7'den tek fark: Nahl 69 sahnesi ve ona bağlı "İşte o kolaylıklardan biri: bir bilenin tarifi." yok; kullanıcı bu âyeti v9'da çıkarttı. İsterse aynen geri gelir (Cem kaydı var, film 60 sn olur).
 - Süreler v6 filminin kayıtlarından (`git show db597a0:enbiya-07-bilene-sor/src/score.json`).
-- Sıra: önce yalnız kovan (dans). Tutarsa tarlalar. Taslak sessiz gösterilir.
+- **Güncel karar:** Kling yok; bütün görüntüler eski filmden (dans ve tarla). Tablodaki "Kling" kaynakları geçersiz. Sessiz taslak: `../assets/video/enbiya-07-bir-bilene-sor-v12-sessiz-taslak.mp4`.
