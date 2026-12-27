@@ -9,7 +9,7 @@ def km(al): m = _km(min(1, al * (1.0 if HAL == 'polen' else .85))); b = m.node_t
 A_.kanat_mal = km; A_.BAS_KIL = 2.
 if HAL == 'polen': A_.KANAT_ARA, A_.KANAT_ON = (.80, 1.32), (1.12, 1.02)   # kanatlar yukarıda: gövdenin ve bacağın önüne binmez
 else: A_.KANAT_KATLI = (.24, .17)
-A_.POLEN, A_.TOZ, A_.TOZ_N, A_.TOZ_R = (.84, .74, .50), (.92, .84, .62), .7, .58   # lavanta poleni soluk, beyazımsıdır (ucanr.edu)
+A_.TOZ_N, A_.TOZ_R = .7, .58   # polen rengi kâşifinkiyle aynı: aynı tarladan geliyorlar
 FILM = not OUT.endswith('.png'); r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; R = math.radians
 def diz(ad, n, f):   # n karelik katman: f(k) sahneyi kurar
     os.makedirs(f'{OUT}/{ad}', exist_ok=True)

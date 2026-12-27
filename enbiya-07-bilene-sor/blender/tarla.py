@@ -1,5 +1,5 @@
 """Lavanta tarlası, uçuş döngüsü. python tarla.py kuru|mor|tomurcuk DUZEN KLASOR [ilk son]
-DUZEN: dongu (kusursuz döner) | dur (döngüden yavaşlayıp durur, yükselir) | giris (yüksekten alçalıp döngüye girer) | yol (alçak uçuş döngüsü)
+DUZEN: dongu (kusursuz döner) | dur (döngüden yavaşlayıp durur, yükselir) | giris (yüksekten alçalıp döngüye girer) | yol (alçak uçuş döngüsü) | tikali (yolun önü boydan boya kuru otla kapalı, önünde durur)
 Tarla y yönünde PD metrede bir kendini tekrar eder; arı ayrı katmandır (ari_kat.py)."""
 from ari import *
 AR = sys.argv[1:]; HAL, DUZ, OUT = AR[:3]; MOR = HAL != 'kuru'; TOM = HAL == 'tomurcuk'; PD = 3.4; RD = PD / 2 / math.pi
@@ -50,6 +50,10 @@ for i in range(-34, 35):
             y += t * PD
             if y < -1.7 or bos or abs(x0) >= 1.6 + (y + 1) * .62 or (y > 28 and rng.random() < .25): continue
             o = bpy.data.objects.new('o', OB[k]); C.objects.link(o); x = x0 + dx; o.location = (x, y, yz(x, y) - .02); o.rotation_euler = (0, 0, don); o.scale = [ol] * 3; say += 1
+if DUZ == 'tikali':   # yolu enine kesen, göz hizasına varan sık kuru otlar
+    TK = 3.5
+    for sr in range(7):
+        for x in np.arange(-7, 7, .20): o = bpy.data.objects.new('o', OB[rng.integers(7)]); C.objects.link(o); xx = x + rng.normal(0, .07); yy_ = TK + sr * .21 + rng.normal(0, .07) + .10 * math.sin(x * 1.7); o.location = (xx, yy_, yz(xx, yy_) - .03); o.rotation_euler = (rng.normal(0, .10), rng.normal(0, .12), rng.uniform(0, 7)); q_ = rng.uniform(1.25, 1.75) + .07 * sr; o.scale = (q_ * .9, q_ * .9, q_ * 1.12); say += 1
 print('obek', say, flush=True)
 if MOR and not TOM:
     V, F, K = [], [], []
@@ -67,8 +71,9 @@ if DUZ == 'dongu': N_ = ND if HAL == 'kuru' else 60; YOL = [(PD * k / N_, 1.02) 
 if DUZ == 'dur': YOL = [(v * NS * (t - t ** 2 / 2) , 1.02 + .75 * t * t * (3 - 2 * t)) for t in (np.arange(NS) + 1) / NS]
 if DUZ == 'giris': YOL = [(v * (k - NG) + PD, 1.02 + 2.3 * (1 - k / NG) ** 2.2) for k in range(NG)]
 if DUZ == 'yol': YOL = [(PD * k / NY, .70) for k in range(NY)]
+if DUZ == 'tikali': YOL = [(2.55 * (1 - (1 - t) ** 2.1), 1.02) for t in np.linspace(0, 1, 78)]
 if DUZ in ('dongu', 'yol'): YOL2 = [(YOL[1][0] * k, YOL[0][1]) for k in range(-1, len(YOL) + 1)]
-else: YOL2 = [(2 * YOL[0][0] - YOL[1][0], 2 * YOL[0][1] - YOL[1][1])] + YOL + [YOL[-1] if DUZ == 'dur' else (YOL[-1][0] * 2 - YOL[-2][0], YOL[-1][1])]
+else: YOL2 = [(2 * YOL[0][0] - YOL[1][0], 2 * YOL[0][1] - YOL[1][1])] + YOL + [YOL[-1] if DUZ in ('dur', 'tikali') else (YOL[-1][0] * 2 - YOL[-2][0], YOL[-1][1])]
 B0 = [(o, o.location.y) for o in BAG]; r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = .4; sc.cycles.max_bounces = 4; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .04; os.makedirs(OUT, exist_ok=True)
 for k, (y, z) in enumerate(YOL2):
     KAM.location = (0, -1 + y, z); KAM.keyframe_insert('location', frame=k)

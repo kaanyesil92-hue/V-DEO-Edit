@@ -49,9 +49,9 @@ const GonderOk: React.FC<{ok: number; gir?: number}> = ({ok, gir = 1}) => (
 );
 /** ekran açılmadan önce, arının yolunun üstünde duran altın ok (GonderOk'un ilk hâli) */
 export const YolOku: React.FC<{o: number}> = ({o}) => (o <= 0 ? null : <div style={{position: 'absolute', inset: 0, opacity: o}}><GonderOk ok={1} gir={0} /></div>);
-export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: string; ok?: number; k?: number; klavye?: number; gir?: number; satir?: number; cubuk?: boolean}> = ({T, yazi, imlec = true, bas, ok = 0, k = 0, klavye = 1, gir = 1, satir = 2, cubuk = false}) => (
+export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: string; ok?: number; k?: number; klavye?: number; gir?: number; satir?: number; cubuk?: boolean; zemin?: string; cevrim?: number}> = ({T, yazi, imlec = true, bas, ok = 0, k = 0, klavye = 1, gir = 1, satir = 2, cubuk = false, zemin = 'mor_dongu', cevrim}) => (
 	<Kat s={{background: '#170D22'}}>
-		<Kare set="mor_dongu" k={k} s={{transform: `translateY(${-40 * gir}px) scale(${1 + 0.14 * gir + 0.004 * Math.min(T, 8) * gir})`, transformOrigin: '540px 620px', filter: gir > 0.02 ? `blur(${3 * gir}px) saturate(${1 + 0.12 * gir}) brightness(${1 + 0.02 * gir})` : undefined}} />
+		<Kare set={zemin} k={k} s={{transform: `translateY(${-40 * gir}px) scale(${1 + 0.14 * gir + 0.004 * Math.min(T, 8) * gir})`, transformOrigin: '540px 620px', filter: gir > 0.02 ? `blur(${3 * gir}px) saturate(${1 + 0.12 * gir}) brightness(${1 + 0.02 * gir})` : undefined}} />
 		<Kat s={{opacity: gir, background: 'linear-gradient(rgba(30,14,48,0.6) 0, rgba(46,20,60,0.34) 330px, rgba(46,20,60,0.40) 600px, rgba(30,14,48,0.10) 760px, rgba(30,14,48,0.12) 1920px)'}} />
 		{/* üst çubuk: karşıdaki belli ve orada */}
 		<Kat s={{transform: `translateY(${-340 * (1 - gir)}px)`}}>
@@ -62,8 +62,8 @@ export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: st
 			<rect x={74} y={9} width={60} height={30} rx={8} fill="none" stroke="#FBF6FF" strokeWidth={3.5} opacity={0.85} /><rect x={80} y={15} width={36} height={18} rx={3} fill="#FBF6FF" opacity={0.85} /><rect x={137} y={18} width={5} height={12} rx={2} fill="#FBF6FF" opacity={0.85} />
 		</svg>
 		<svg width={40} height={64} style={{position: 'absolute', left: 54, top: 180}}><path d="M32 6 L8 32 L32 58" stroke="#FFE3A3" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
-		<div style={{position: 'absolute', left: 132, top: 150, fontFamily: FONT, fontWeight: 800, fontSize: 66, color: C.cream}}>Hocam</div>
-		<div style={{position: 'absolute', left: 135, top: 236, fontFamily: FONT, fontWeight: 700, fontSize: 36, color: '#B9E6B4'}}>çevrimiçi</div>
+		<div style={{position: 'absolute', left: 132, top: 150, fontFamily: FONT, fontWeight: 800, fontSize: 66, color: C.cream, opacity: cevrim ? 0 : 1}}>Hocam</div>
+		<div style={{position: 'absolute', left: 135, top: 236, fontFamily: FONT, fontWeight: 700, fontSize: 36, color: '#B9E6B4', opacity: cevrim === undefined ? 1 : cevrim ? 0 : 0.38}}>çevrimiçi</div>
 		</Kat>
 		{/* klavye kapanınca (klavye=0) tarla görünür, yalnız mesaj ve ok kalır */}
 		<Kat s={{opacity: (1 - klavye) * gir, background: 'linear-gradient(transparent 780px, rgba(24,10,38,0.35) 1100px, rgba(18,8,30,0.80) 1920px)'}} />
@@ -84,5 +84,14 @@ export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: st
 		{/* cam: pencereden vuran eğik yansıma, kenarlara doğru kararma */}
 		<Kat s={{inset: -120, opacity: gir, background: 'linear-gradient(112deg, transparent 12%, rgba(255,240,215,0.10) 34%, transparent 56%)', transform: `translateX(${40 * Math.sin(T * 0.5)}px)`}} />
 		<Kat s={{opacity: gir, background: 'radial-gradient(ellipse 90% 75% at 50% 48%, transparent 62%, rgba(8,3,14,0.42) 100%)'}} />
+		{/* "yanı başımızda": ekran kararır, "Hocam · çevrimiçi" satırı büyüyüp aydınlanır */}
+		{cevrim ? <>
+			<Kat s={{opacity: 0.66 * cevrim, background: 'linear-gradient(transparent 300px, #0C0514 420px)'}} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 330, opacity: cevrim, background: 'linear-gradient(#4A2C6C, #6A4592)', boxShadow: `0 0 ${90 * cevrim}px rgba(255,214,140,0.45)`}} />
+			<div style={{position: 'absolute', left: 132, top: 150, transformOrigin: '0 60%', transform: `scale(${1 + 0.32 * cevrim}) translateY(${-18 * cevrim}px)`, whiteSpace: 'nowrap', fontFamily: FONT}}>
+				<div style={{fontWeight: 800, fontSize: 66, lineHeight: 1.22, color: '#FFFDF6'}}>Hocam</div>
+				<div style={{fontWeight: 800, fontSize: 40, opacity: 0.38 + 0.62 * cevrim, color: '#A8F59E', textShadow: '0 0 24px rgba(150,245,140,0.7)'}}>çevrimiçi</div>
+			</div>
+		</> : null}
 	</Kat>
 );
