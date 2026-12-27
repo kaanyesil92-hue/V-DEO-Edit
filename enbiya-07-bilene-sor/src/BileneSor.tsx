@@ -245,11 +245,11 @@ const Uydu: React.FC<{T: number}> = ({T}) => (
 		<YolOku o={ip(T, [UK + 0.15, UK + 0.45], [0, 1])} />
 	</>
 );
-const BILEN = 'radial-gradient(ellipse 150px 210px at 790px 730px, rgba(0,0,0,0.25) 35%, #000 100%)'; // giden bilen, çevresinden bir ton açık kalır
+const BILEN = 'radial-gradient(ellipse 420px 420px at 790px 740px, rgba(0,0,0,0.78), #000 100%)'; // çok hafif: çiftçinin çevresinde hâle gibi ışık OLUŞMASIN
 const Gider: React.FC<{T: number}> = ({T}) => (
 	<>
 		<Kare set="kl_git" k={klK(T, QB - 0.1)} s={{filter: 'brightness(0.9) contrast(1.05)'}} />
-		<Kat s={{mixBlendMode: 'soft-light', background: 'radial-gradient(ellipse 85px 150px at 665px 985px, rgba(255,236,215,0.75) 30%, transparent 100%)'}} />
+		<Kat s={{mixBlendMode: 'soft-light', background: 'radial-gradient(ellipse 85px 150px at 665px 985px, rgba(255,236,215,0.34) 20%, transparent 100%)'}} />
 		<Kat s={{mixBlendMode: 'multiply', background: 'linear-gradient(#A98FC0 250px, #D6A3A6 560px, #C795A0 800px, #B78FA2 1300px, #B79AA8 1500px)', opacity: 0.72, maskImage: BILEN, WebkitMaskImage: BILEN}} />
 	</>
 ); // akşam olmuş: vakit geçti, hâlâ sormadık
