@@ -36,7 +36,7 @@ for ad, g, L, son, Y in A:
     assert not Y or i == len(W), (ad, i, len(W))
     for j, p in enumerate(P):
         if not p: continue
-        t1 = P[j + 1][0][0][2] - .30 if j + 1 < len(P) else t - .15 + {'yabiz': .05, 'bulur': .10}.get(ad, 0); kal = t1 - p[-1][-1][2] - .3; S['yazi'].append({'ad': ad, 'gok': p[0][0][0] == 'Ya', 'ust': ad in ('soru', 'biz'), 'satir': p, 't1': round(t1, 3)}); print(f'{ad:8}{b:6.2f}-{t:6.2f}  tam yazı kalış {kal:.2f}', 'KISA' if kal < 1.5 else '')
+        t1 = P[j + 1][0][0][2] - .30 if j + 1 < len(P) else t - .15 + {'yabiz': .05, 'bulur': -.22}.get(ad, 0); kal = t1 - p[-1][-1][2] - .3; S['yazi'].append({'ad': ad, 'gok': p[0][0][0] == 'Ya', 'ust': ad in ('soru', 'biz'), 'satir': p, 't1': round(t1, 3)}); print(f'{ad:8}{b:6.2f}-{t:6.2f}  tam yazı kalış {kal:.2f}', 'KISA' if kal < 1.5 else '')
 # mesaj ekranı: "Hocam," yazılı gelir, gerisi sessizce yazılır, durur; "Zaten biliyorum" ile silinmeye başlar, "kapatırız" derken biter
 M = 'Hocam, bir şey\nsoracaktım.'; kb = S['K']['biz']; bb = S['scenes']['biz'][0]; HZ = 7; S['mesaj'] = M
 def rit(a, b, n, us=1.): return [round(a + (b - a) * max(0, min(1, (i + .22 * ((i * 7) % 5 - 2) / 2) / (n - 1))) ** us, 3) for i in range(n)]
