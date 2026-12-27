@@ -75,7 +75,7 @@ export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: st
 			<span style={{display: 'inline-block', verticalAlign: 'middle', width: 7, height: 76, marginTop: -10, borderRadius: 3, marginLeft: 6, background: '#C98A1B', opacity: imlec ? 1 : 0}} />
 			{yazi ? null : <span style={{color: 'rgba(42,27,51,0.38)', marginLeft: 12}}>Mesaj yaz</span>}
 		</div>
-		<GonderOk ok={ok} gir={gir} />
+		{zemin === 'tikali' ? <Kat s={{opacity: gir}}><GonderOk ok={ok} /></Kat> : <GonderOk ok={ok} gir={gir} />}
 		</Kat>
 		{klavye > 0.01 ? <Kat s={{transform: `translateY(${(1 - klavye) * 860}px) scale(0.9)`, transformOrigin: `540px ${KY}px`}}>
 			<div style={{position: 'absolute', left: -80, right: -80, top: KY - 42, height: 1100, background: 'linear-gradient(rgba(36,19,56,0.88), rgba(20,10,32,0.96))', boxShadow: '0 -2px 0 rgba(255,255,255,0.10)'}} />

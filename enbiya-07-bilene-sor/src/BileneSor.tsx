@@ -204,9 +204,9 @@ const Donus: React.FC<{T: number}> = ({T}) => {
 /* ---------- 4. çıkmaz: aynı yol, bu kez kuru; önü boydan boya kapalı, önünde dururuz ---------- */
 const DUR = K.cikmaz[7] - 0.1; // "kalırız": dururuz
 const Cikmaz: React.FC<{T: number}> = ({T}) => {
-	const k = clamp(0, 77, Math.round(77 - (DUR - T) * 30)), a = K.cikmaz[10] - 0.1; // "yerimizde sayarız": iki adım atarız, aynı yere döneriz
+	const yolu = ip(T, [CB - 0.1, DUR + 0.15], [0, 1], Easing.inOut(Easing.cubic)), k = Math.round(77 * (1 - (1 - yolu) ** (1 / 2.1))), a = K.cikmaz[10] - 0.1; // "yerimizde sayarız": iki adım atarız, aynı yere döneriz
 	const it = (t: number) => { const u = (T - t) / 0.62; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 1.4 : 0; }, h = it(a) + it(a + 0.66);
-	return <Kare set="tikali" k={k} s={{transform: `translateY(${-9 * h + (T < DUR ? 5 * Math.sin(T * 7) : 0)}px) scale(${1.02 + 0.075 * h})`, transformOrigin: '540px 1080px'}} />;
+	return <Kare set="tikali" k={k} s={{transform: `translateY(${-16 * h + (T < DUR ? 5 * Math.sin(T * 7) : 0)}px) rotate(${1.1 * (it(a) - it(a + 0.66))}deg) scale(${1.03 + 0.19 * h})`, transformOrigin: '540px 1000px', filter: `brightness(${1.16 + 0.14 * h})`}} />;
 };
 
 /* ---------- 5. biz: yazıp gönderemediğimiz soru, kuru yolun üstünde ---------- */
