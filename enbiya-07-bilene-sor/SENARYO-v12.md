@@ -27,3 +27,14 @@
 2. Üstte asılı kalan ikinci cam parçası kalkar; tek cam, alttan çıkan düz kenar, ince toz.
 3. Parmağın ucu düğmenin tam üstünde.
 4. Çekimde cam yalnız kapanır (açılma yok): başlangıç karesi yarı açık, bitiş karesi kapalı cam. 7b ayrı çekim. Çiftçi başını hiç çevirmez. 6. sahnedeki araba aynı eski yüksek kasalı araç olur.
+
+**Kling, ikinci tur (8 kredi, bakiye 1395):** `ornek/18…22`. Mor tarla ve üstteki ikinci cam gitti; cam yarı açık → kapalı çifti tutuyor. "zor-begenen" 7 verdi. Üçüncü turda düzeltilecekler:
+1. **Çiftçi gitmiyor** (21): duvarın öte yanında, ekin içindeki dar patikada, sırtı tam dönük, omzunda kasa, yarı boyda, adım atarken; duvarın üstü boş, sağda geçilecek açıklık. Kapalı cam karesinden türetilir.
+2. **Parmak düğmeye değmiyor** (19, 20, 21): önce 19'da düzeltilir, ötekiler ondan türer. Kapıdaki küçük vida silinir.
+3. **Yol ayrımı** (18): yalnız iki yol, ortada kesintisiz ekin; solda, aracın yanında taş duvarın ucu ve mor çiçekli bir kasa (sonraki sahneye bağ). Işık ve gök araba içi kareyle aynı; egzoz ağzı görünmez.
+
+**Hareket metinleri:** hepsinde sabit kamera, kesme ve yakınlaşma yok, yeni insan/nesne/yazı belirmez.
+- 6: araç yavaşça ileri gelir, ayrımdan önce durur; geri gitmez, dönmez. Sinyaller kurguda eklenir (önce sol, sonra sağ).
+- 7a (başlangıç yarı açık, bitiş kapalı): 1 sn kıpırtısız; parmak basar; tek cam alttan yukarı sabit hızla kapanır. Çiftçi yalnız ellerini oynatır, başını çevirmez.
+- 7b (kapalı cam): netlik camdaki tozdan çiftçiye ve mor çiçeklere geçer.
+- 8: çiftçi sırtı dönük, patikada uzaklaşıp küçülür; el ve cam kıpırdamaz.
