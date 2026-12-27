@@ -234,3 +234,4 @@ ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenm
 - Otobüsün geri kaydığı yer (kaynak 9,1 sn sonrası) hiçbir planda, geri sarmada bile kullanılmaz. Hızlı harekette ara kare değil gerçek kare (`hareket.json`).
 - Kling damgası duruyor; damgasız dosya gelirse aynı araçlarla yeniden basılır.
 - Bir bilene sor için Kling prompt'ları: `enbiya-07-bilene-sor/KLING-PROMPT.md`.
+- 27.12.2026: kullanıcı arı filminin (dans merkezde) senaryolaştırılıp Kling'de yapılmasını istedi → `enbiya-07-bilene-sor/SENARYO-v11.md` (onay bekliyor). Sözler v10 ile aynı, Cem kaydı hazır; Kling 37 sn, üç küme, önce yalnız kovan (14 sn).
