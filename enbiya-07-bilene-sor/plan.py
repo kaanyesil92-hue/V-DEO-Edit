@@ -1,8 +1,8 @@
 """Zaman planı (SENARYO-v11): src/score.json. Süreler ve kelime anları Cem kayıtlarından (audio/vo/kes*.json). Boşluklar 60 sn'ye göre ölçeklenir."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); V = sum((json.load(open(f'{H}/audio/vo/{a}.json')) for a in ('kes', 'kes_ek', 'kes_v5', 'kes_v7', 'kes_v7b', 'kes_v9', 'kes_v10')), []); LOGO = 2.3; k = .80; TEMPO = 1.06   # tempo: anlatım bir tık hızlı (perde değişmez, sound.py uygular)
-# v11'in yeni cümleleri (v60-71) henüz kaydedilmedi: süre harf sayısından tahmin edilir; kayıt gelince kes_v11.json okunur
-YENI = ['Bu arı, hiç görmediği bir çiçeği bulacak.', 'Hep gittiği bahçe kurudu.', 'Peki çiçeğini nasıl bulacak?', 'Kovana döner ve bekler.', 'Derken bir kâşif arı gelir,', 'bulduğu çiçeklerin yerini titreşimli dansıyla tarif eder.', 'Dansın yönü yolu, süresi uzaklığı anlatır.', 'Yani adresi verir.', 'Bekleyen arı, bu dansı kovanda izler.', 'Tek başına uçar, hiç görmediği çiçeği bulur.', 'Kovana polenle döner.', 'Yolu bilmiyordu, bir bilenden öğrendi.']
+# v11'in yeni cümleleri (v60-72) henüz kaydedilmedi: süre harf sayısından tahmin edilir; kayıt gelince kes_v11.json okunur
+YENI = ['Bu arı, hiç görmediği bir çiçeği bulacak.', 'Hep gittiği bahçe kurudu.', 'Peki çiçeğini nasıl bulacak?', 'Kovana döner ve bekler.', 'Derken bir kâşif arı gelir,', 'bulduğu çiçeklerin yerini titreşimli dansıyla tarif eder.', 'Dansın yönü yolu, süresi uzaklığı anlatır.', 'Yani adresi verir.', 'Bekleyen arı, bu dansı kovanda izler.', 'Tek başına uçar, hiç görmediği çiçeği bulur.', 'Kovana nektar ve polenle döner.', 'Yolu bilmiyordu, bir bilenden öğrendi.', 'Biz de amacımıza giderken yolumuzu kaybedebiliriz.']
 def tahmin(c): s = .10 + .0545 * len(c); return {'s': s, 'k': [.05 + (s - .1) * sum(len(w) + 1 for w in c.split()[:i]) / (len(c) + 1) for i in range(len(c.split()))]}
 _y = f'{H}/audio/vo/kes_v11.json'; V += json.load(open(_y)) if os.path.exists(_y) else [tahmin(c) for c in YENI]
 for v in V: v['s'] /= TEMPO; v['k'] = [q / TEMPO for q in v['k']]
@@ -11,10 +11,10 @@ for v in V: v['s'] /= TEMPO; v['k'] = [q / TEMPO for q in v['k']]
 A = [
  ('kanca', .20, [(60, .15), (61, 1.00), (46, .20), (62, 0)], .85, ['Bu arı, *hiç görmediği*', 'bir çiçeği *bulacak.*', 'Hep gittiği bahçe *kurudu.*', '|', 'Bütün gün rastgele arasa,', 'gücü *boşa* gidebilir.', 'Peki çiçeğini', '*nasıl bulacak?*']),
  ('kovan', .15, [(63, .15), (64, .40), (65, .55), (66, .10), (67, 0)], .70, ['Kovana döner ve *bekler.*', 'Derken bir *kâşif arı* gelir,', '|', 'bulduğu çiçeklerin yerini', '*titreşimli dansıyla* tarif eder.', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatır.', 'Yani *adresi verir.*']),
- ('bulur', .05, [(68, 1.00), (69, .75), (70, 0)], 1.15, ['Bekleyen arı,', 'bu dansı kovanda *izler.*', '|', '*Tek başına* uçar,', 'hiç görmediği çiçeği *bulur.*', '|', 'Kovana *polenle* döner.']),
+ ('bulur', .05, [(68, 1.00), (69, .75), (70, 0)], 1.15, ['Bekleyen arı,', 'bu dansı kovanda *izler.*', '|', '*Tek başına* uçar,', 'hiç görmediği çiçeği *bulur.*', '|', 'Kovana *nektar ve polenle* döner.']),
  ('yabiz', .10, [(71, .85), (56, 0)], 1.80, ['Yolu *bilmiyordu,*', 'bir *bilenden öğrendi.*', '|', '*Ya biz?*']),
  ('meal', .35, [(18, 0)], 2.60, []),
- ('cikmaz', .45, [(51, 0)], 1.95, ['Hedefimize giderken', 'biz de bazen', '*çıkmaz sokakta* kalırız.']),
+ ('cikmaz', .45, [(72, 0)], 1.95, ['Biz de amacımıza giderken', '*yolumuzu kaybedebiliriz.*']),
  ('biz', 2.40, [(58, .35), (59, 0)], 1.00, ['*“Zaten biliyorum”* dedikçe,', 'öğrenmeye kendimizi *kapatırız.*', '|', 'Oysa bizden *daha iyi bilen* biri,', 'belki *yanı başımızda.*']),
  ('soru', 2.40, [(41, 0)], 2.40, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
 t = 0; S = {'fps': 30, 'tempo': TEMPO, 'scenes': {}, 'L': {}, 'K': {}, 'yazi': [], 'vo': []}

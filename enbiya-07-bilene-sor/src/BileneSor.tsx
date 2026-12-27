@@ -202,7 +202,7 @@ const Donus: React.FC<{T: number}> = ({T}) => {
 };
 
 /* ---------- 4. çıkmaz: aynı yol, bu kez kuru; önü boydan boya kapalı, önünde dururuz ---------- */
-const DUR = K.cikmaz[7] - 0.1; // "kalırız": dururuz
+const DUR = K.cikmaz[5] + 0.25; // "kaybedebiliriz": yol otların içinde kaybolur, dururuz
 const Cikmaz: React.FC<{T: number}> = ({T}) => {
 	const yolu = ip(T, [CB - 0.1, DUR + 0.15], [0, 1], Easing.inOut(Easing.cubic)), k = Math.round(77 * (1 - (1 - yolu) ** (1 / 2.1))), a = DUR + 0.75; // önü kapalı: iki adım atarız, aynı yere döneriz
 	const it = (t: number) => { const u = (T - t) / 0.62; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 1.4 : 0; }, h = it(a) + it(a + 0.66);
