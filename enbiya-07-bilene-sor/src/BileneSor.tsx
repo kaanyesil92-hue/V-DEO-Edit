@@ -12,7 +12,7 @@ import {C, FONT, H, SERIF, W, glowGold, ip, kf, shadowTxt} from './lib';
 import S from './score.json';
 import YER from './yer.json';
 import KV from './kovan9.json';
-import {Mesaj, YolOku} from './Mesaj';
+import {YolOku} from './Mesaj';
 
 const SC = S.scenes as unknown as Record<string, [number, number]>;
 const L = S.L as unknown as Record<string, [number, number][]>;
@@ -201,27 +201,33 @@ const Donus: React.FC<{T: number}> = ({T}) => {
 	);
 };
 
-/* ---------- 4. çıkmaz: aynı yol, bu kez kuru; önü boydan boya kapalı, önünde dururuz ---------- */
-const DUR = K.cikmaz[5] + 0.25; // "kaybedebiliriz": yol otların içinde kaybolur, dururuz
-const Cikmaz: React.FC<{T: number}> = ({T}) => {
-	const yolu = ip(T, [CB - 0.1, DUR + 0.15], [0, 1], Easing.inOut(Easing.cubic)), k = Math.round(77 * (1 - (1 - yolu) ** (1 / 2.1))), a = DUR + 0.75; // önü kapalı: iki adım atarız, aynı yere döneriz
-	const it = (t: number) => { const u = (T - t) / 0.62; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 1.4 : 0; }, h = it(a) + it(a + 0.66);
-	return <Kare set="tikali" k={k} s={{transform: `translateY(${-16 * h + (T < DUR ? 5 * Math.sin(T * 7) : 0)}px) rotate(${1.1 * (it(a) - it(a + 0.66))}deg) scale(${1.03 + 0.19 * h})`, transformOrigin: '540px 1000px', filter: `brightness(${1.16 + 0.14 * h})`}} />;
+/* ---------- 4. yol ayrımı (Kling çekimi): araç durur; önce sol, sonra sağ sinyal ---------- */
+const BB = SC.biz[0], MB = SC.meal[0], UB = SC.soru[0], QB = UB + 1.15; // UB: arı mor yolda, sözsüz; QB: araba içi, çiftçi gider
+const KL = 150; // Kling çekimlerinin kare sayısı (5 sn)
+const klK = (T: number, t0: number, hiz = 1) => clamp(0, KL - 1, Math.floor((T - t0) * 30 * hiz));
+const yanar = (T: number, t0: number, n: number) => { const u = (T - t0) / 0.68, i = Math.floor(u); return u < 0 || i >= n ? 0 : Math.min(ip(u - i, [0, 0.12], [0, 1]), ip(u - i, [0.5, 0.64], [1, 0])); };
+const Sinyal: React.FC<{x: number; o: number}> = ({x, o}) =>
+	o > 0.01 ? (
+		<>
+			<div style={{position: 'absolute', left: x - 120, top: 902, width: 240, height: 240, opacity: 0.6 * o, mixBlendMode: 'screen', background: 'radial-gradient(closest-side, rgba(255,150,30,0.85), rgba(255,120,10,0.25) 45%, transparent)'}} />
+			<div style={{position: 'absolute', left: x - 12, top: 1007, width: 24, height: 29, borderRadius: 4, opacity: o, background: '#FFB53A', filter: 'blur(1.5px)'}} />
+		</>
+	) : null;
+const Ayrim: React.FC<{T: number}> = ({T}) => {
+	const s = K.cikmaz[0] + 0.35; // sol iki kez, sonra sağ iki kez: kararsızlık
+	return <><Kare set="kl_yol" k={klK(T, CB - 0.3, 0.92)} /><Sinyal x={333} o={yanar(T, s, 2)} /><Sinyal x={741} o={yanar(T, s + 1.75, 2)} /></>;
 };
 
-/* ---------- 5. biz: yazıp gönderemediğimiz soru, kuru yolun üstünde ---------- */
-const BB = SC.biz[0], MB = SC.meal[0], UB = SC.soru[0], QB = UB + 1.15; // UB: arı mor yolda, sözsüz; QB: ok gönder okuna dönüşür
-const say = (T: number, l: number[]) => l.filter((t) => t <= T).length;
-const Biz: React.FC<{T: number}> = ({T}) => {
-	const n = say(T, S.yaz), m = say(T, S.sil), M = S.mesaj, son = m ? S.sil[m - 1] : n > 7 ? S.yaz[n - 1] : -9, basili = T - son < 0.075;
-	const h = m ? 'sil' : n > 7 ? (M[n - 1] === '\n' ? ' ' : M[n - 1]) : undefined, yazi = M.slice(0, n - m);
-	const yani = K.biz[12] - 0.1; // "belki yanı başımızda": üstteki satır aydınlanır
-	return <Mesaj T={T - BB} yazi={yazi} imlec={basili || T - son < 0.5 || mod(T - son, 1.06) < 0.53} bas={basili ? h : undefined} gir={ip(T, [BB - 0.1, BB + 0.45], [0, 1])} ok={0.5 * (yazi.length / M.length)} zemin="tikali" k={77} cevrim={ip(T, [yani, yani + 0.45], [0, 1], oq)} klavye={ip(T, [BB, BB + 0.42], [0, 1], oq)} />;
-};
+/* ---------- 5. biz (Kling): cam "kapatırız" derken kapanır, sonra netlik çiftçiye geçer ---------- */
+const NT = K.biz[6] - 0.45; // "Oysa…": netlik çekimi başlar (ilk karesi kapalı camın son karesi)
+const Cam: React.FC<{T: number}> = ({T}) => (
+	<>
+		<Kare set="kl_cam" k={klK(T, BB - 0.1)} />
+		{T > NT ? <Kat s={{opacity: ip(T, [NT, NT + 0.3], [0, 1])}}><Kare set="kl_net" k={klK(T, NT)} /></Kat> : null}
+	</>
+);
 
-/* ---------- 7. arı tarife uydu; aynı altın ok gönder okuna dönüşür, mesaj gönderilmeden durur ---------- */
-const KU = fr(QB) - FC - 26;
-const durK = (T: number) => { const u = clamp(0, 1.4, T - QB); return mod(Math.round(KU + 30 * (u - (u * u) / 2.8)), 60); };
+/* ---------- 7. arı tarife uydu; biz hâlâ sormadık, bilen uzaklaşıyor ---------- */
 const Uydu: React.FC<{T: number}> = ({T}) => (
 	<>
 		<Kare {...morK(fr(T))} />
@@ -229,15 +235,7 @@ const Uydu: React.FC<{T: number}> = ({T}) => (
 		<YolOku o={ip(T, [UB + 0.3, UB + 0.65], [0, 1])} />
 	</>
 );
-const Son: React.FC<{T: number}> = ({T}) => {
-	const a = K.soru[4], p = (t: number) => Math.exp(-(((T - t) / 0.42) ** 2)), u = ip(T, [QB - 0.1, QB + 0.9], [0, 1], lin1); // iki yavaş parlama
-	return (
-		<>
-			<Mesaj T={T - QB} yazi={S.mesaj.slice(0, Math.round(S.mesaj.length * ip(T, [QB + 0.4, QB + 1.35], [0, 1], lin1)))} imlec={mod(T - QB, 1.06) < 0.53} gir={ip(T, [QB, QB + 0.7], [0, 1])} ok={0.55 + 0.45 * Math.max(1 - ip(T, [QB + 0.75, QB + 1.15], [0, 1]), p(a + 0.1), p(a + 1.35), 0.35 * ip(T, [a + 1.35, a + 1.6], [0, 1]))} k={durK(T)} klavye={0} />
-			{u < 1 ? <Ari T={T} set="mor" x={540 + sal(T, 26, 2.5) * (1 - u) + 60 * u * u} y={600 + sal(T, 14, 3.7, 1) * (1 - u) - 40 * u} w={600 * (1 - u) ** 1.6 + 46} don={sal(T, 6, 2.5, 1.2) + 6 * u} o={ip(u, [0.55, 0.95], [1, 0])} /> : null}
-		</>
-	);
-};
+const Gider: React.FC<{T: number}> = ({T}) => <Kare set="kl_git" k={klK(T, QB - 0.1, 0.94)} />;
 
 /* ---------- 6. meal kartı ---------- */
 const MEAL = [['“…Eğer', 'bilmiyorsanız'], ['ilim', 'sahiplerine'], ['sorun.”']];
@@ -318,15 +316,15 @@ const Yazilar: React.FC<{T: number}> = ({T}) => {
 	const ust = Math.max(...Y.map((y) => (y.ust ? pay(y, 0) : 0)));
 	return (
 		<>
-			<Kat s={{opacity: ust, background: 'linear-gradient(transparent 330px, rgba(26,10,40,0.55) 440px, rgba(26,10,40,0.62) 640px, transparent 790px)'}} />
+			<Kat s={{opacity: ust, background: 'linear-gradient(transparent 1290px, rgba(10,7,6,0.55) 1370px, rgba(10,7,6,0.55) 1480px, transparent 1600px)'}} />
 			<Kat s={{top: 1060, opacity: zemin, background: 'linear-gradient(transparent, rgba(10,7,6,0.60) 24%, rgba(10,7,6,0.70) 50%, rgba(10,7,6,0.62))'}} />
 			<Kat s={{opacity: hava, background: 'linear-gradient(rgba(14,12,20,0.66), rgba(14,12,20,0.58) 400px, transparent 700px)'}} />
 			{Y.map((y, j) => {
 				const o = pay(y, 1);
 				if (o < 0.01) return null;
 				return (
-					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: gok(y) ? 330 : y.ust ? (y.ad === 'biz' ? 420 : 430) : [0, 1330, 1290, 1250, 1205][y.satir.length], opacity: o}}>
-						{y.satir.map((k, i) => (j === 0 && i === 0 ? <Satir key={i} T={T + 1.0} k={k} /> : <Satir key={i} T={T} k={k} boy={gok(y) ? 150 : y.ad === 'soru' && i ? 84 : y.ust ? 56 : 58} />))}
+					<div key={j} style={{position: 'absolute', left: 0, right: 0, top: gok(y) ? 330 : y.ust ? (y.ad === 'biz' ? 1352 : 1338) : [0, 1330, 1290, 1250, 1205][y.satir.length], opacity: o}}>
+						{y.satir.map((k, i) => (j === 0 && i === 0 ? <Satir key={i} T={T + 1.0} k={k} /> : <Satir key={i} T={T} k={k} boy={gok(y) ? 150 : y.ad === 'soru' && i ? 76 : y.ust ? 56 : 58} />))}
 					</div>
 				);
 			})}
@@ -360,10 +358,10 @@ export const BileneSor: React.FC = () => {
 			{T > KB - 0.16 && T < TC ? <Kat s={{opacity: a(KB - 0.16, 0.42)}}><Kovan T={T} /><Kalkis T={T} /></Kat> : null}
 			{T >= TC && T < PD + 0.3 ? <Bulur T={T} /> : null}
 			{T > PD && T < MB + 0.36 ? <Kat s={{opacity: a(PD, 0.28)}}><Donus T={T} /></Kat> : null}
-			{T > CB - 0.3 && T < BB + 0.5 ? <Cikmaz T={T} /> : null}
-			{T >= BB - 0.1 && T < UB + 0.36 ? <Biz T={T} /> : null}
-			{T > UB - 0.12 && T < QB ? <Kat s={{opacity: a(UB - 0.12, 0.45)}}><Uydu T={T} /></Kat> : null}
-			{T >= QB && T < LG + 0.4 ? <Son T={T} /> : null}
+			{T > CB - 0.3 && T < BB + 0.5 ? <Ayrim T={T} /> : null}
+			{T >= BB - 0.1 && T < UB + 0.36 ? <Kat s={{opacity: a(BB - 0.1, 0.35)}}><Cam T={T} /></Kat> : null}
+			{T > UB - 0.12 && T < QB + 0.3 ? <Kat s={{opacity: a(UB - 0.12, 0.45)}}><Uydu T={T} /></Kat> : null}
+			{T >= QB - 0.1 && T < LG + 0.4 ? <Kat s={{opacity: a(QB - 0.1, 0.35)}}><Gider T={T} /></Kat> : null}
 			{T > MB - 0.12 && T < CB + 0.2 ? <Kat s={{opacity: a(MB - 0.12, 0.45) * (1 - a(CB - 0.28, 0.42))}}><Meal T={T} /></Kat> : null}
 			{T < PD ? <Toz T={T} renk={T < TC ? '#FFE2A8' : '#FFE9F6'} o={0.75} /> : null}
 			{isilti > 0.02 ? <Kat s={{background: 'linear-gradient(#FFE9C0, #FFD48A)', opacity: 0.6 * isilti}} /> : null}

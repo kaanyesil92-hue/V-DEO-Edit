@@ -1,4 +1,4 @@
-# Enbiyâ 7 · "Bir bilene sor" – SENARYO v12 (27.12.2026; onay bekliyor)
+# Enbiyâ 7 · "Bir bilene sor" – SENARYO v12 (27.12.2026; kareler onaylandı, hareket aşamasında)
 
 **Kullanıcı isteği (aynen):** "hocaya sormak yerine başka ne olabilir" … "yol tarifi olabilir bunu klingle yapabilir miyiz?"
 
@@ -43,3 +43,5 @@
 - 7a (başlangıç yarı açık, bitiş kapalı): 1 sn kıpırtısız; parmak basar; tek cam alttan yukarı sabit hızla kapanır. Çiftçi yalnız ellerini oynatır, başını çevirmez.
 - 7b (kapalı cam): netlik camdaki tozdan çiftçiye ve mor çiçeklere geçer.
 - 8: çiftçi sırtı dönük, hafif sola patikaya girip uzaklaşır, küçülür; el ve cam kıpırdamaz.
+
+**Hareket (kullanıcı: "Kareleri hareketlendir"):** Kling 4.0, 1080p, sahne başına 5 sn = 75 kredi; dört sahne 300 kredi. 7a'nın başlangıç ve bitiş karesi verildi. Çekimler `kling/*.mp4`; kareleri `kling/ac.sh` ile `public/film/kl_*` klasörlerine açılır. Yazılar araba içi sahnelerde kapı panelinin üstünde (çiftçiyi ve eli kapatmaz). Sinyaller kurguda: sol iki kez, sağ iki kez.
