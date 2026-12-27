@@ -221,12 +221,18 @@ const Ayrim: React.FC<{T: number}> = ({T}) => {
 /* ---------- 5. biz (Kling): cam "kapatırız" derken kapanır, sonra netlik çiftçiye geçer ---------- */
 const NT = K.biz[6] - 0.45; // "Oysa…": netlik çekimi başlar (ilk karesi kapalı camın son karesi)
 const PUS = 'radial-gradient(ellipse 560px 520px at 640px 840px, #000 45%, transparent 100%)'; // yalnız çiftçi ve mor kasalar; camın üstündeki lekeler durur
+const PusAc = () => ( // camın tozlu perdesini geri alır; sayılar açık cam (kl_cam/k000) ile kapalı cam (kl_net) karşılaştırılarak ölçüldü
+	<svg width={0} height={0} style={{position: 'absolute'}}><filter id="pusac" colorInterpolationFilters="sRGB"><feComponentTransfer>
+		<feFuncR type="linear" slope={1.526} intercept={-0.329} /><feFuncG type="linear" slope={1.541} intercept={-0.253} /><feFuncB type="linear" slope={1.529} intercept={-0.17} />
+	</feComponentTransfer></filter></svg>
+);
 const Cam: React.FC<{T: number}> = ({T}) => {
 	const ac = ip(T, [K.biz[8] - 0.3, K.biz[8] + 1.1], [0, 1]), k = klK(T, NT); // "daha iyi bilen": pus aralanır, bilen belirginleşir
 	return (
 		<Kat s={{transform: `scale(${ip(T, [NT, UK + 0.2], [1, 1.09], Easing.inOut(Easing.quad))})`, transformOrigin: '700px 860px'}}>
+			<PusAc />
 			<Kare set="kl_cam" k={klK(T, BB - 0.1)} />
-			{T > NT ? <Kat s={{opacity: ip(T, [NT, NT + 0.3], [0, 1])}}><Kare set="kl_net" k={k} />{ac > 0 ? <Kare set="kl_net" k={k} s={{opacity: ac, filter: 'contrast(1.42) saturate(1.45) brightness(0.93)', clipPath: 'inset(300px 0 612px 150px)', maskImage: PUS, WebkitMaskImage: PUS}} /> : null}</Kat> : null}
+			{T > NT ? <Kat s={{opacity: ip(T, [NT, NT + 0.3], [0, 1])}}><Kare set="kl_net" k={k} />{ac > 0 ? <Kare set="kl_net" k={k} s={{opacity: ac, filter: 'url(#pusac)', clipPath: 'inset(300px 0 612px 150px)', maskImage: PUS, WebkitMaskImage: PUS}} /> : null}</Kat> : null}
 		</Kat>
 	);
 };
@@ -239,10 +245,12 @@ const Uydu: React.FC<{T: number}> = ({T}) => (
 		<YolOku o={ip(T, [UK + 0.15, UK + 0.45], [0, 1])} />
 	</>
 );
+const BILEN = 'radial-gradient(ellipse 150px 210px at 790px 730px, rgba(0,0,0,0.25) 35%, #000 100%)'; // giden bilen, çevresinden bir ton açık kalır
 const Gider: React.FC<{T: number}> = ({T}) => (
 	<>
-		<Kare set="kl_git" k={klK(T, QB - 0.1)} s={{filter: 'brightness(0.84) contrast(1.06) saturate(1.1)'}} />
-		<Kat s={{mixBlendMode: 'multiply', background: 'linear-gradient(#B79BC4 300px, #FFB27A 600px, #F2A878 1300px, #C9A6A0 1500px)', opacity: 0.62}} />
+		<Kare set="kl_git" k={klK(T, QB - 0.1)} s={{filter: 'brightness(0.9) contrast(1.05)'}} />
+		<Kat s={{mixBlendMode: 'soft-light', background: 'radial-gradient(ellipse 85px 150px at 665px 985px, rgba(255,236,215,0.75) 30%, transparent 100%)'}} />
+		<Kat s={{mixBlendMode: 'multiply', background: 'linear-gradient(#A98FC0 250px, #D6A3A6 560px, #C795A0 800px, #B78FA2 1300px, #B79AA8 1500px)', opacity: 0.72, maskImage: BILEN, WebkitMaskImage: BILEN}} />
 	</>
 ); // akşam olmuş: vakit geçti, hâlâ sormadık
 
