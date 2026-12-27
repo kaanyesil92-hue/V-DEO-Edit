@@ -12,6 +12,8 @@ Instagram (Reels), TikTok, X, Facebook, YouTube (Shorts).
 
 ## Kurallar (tüm videolar)
 - **Zor beğenen denetçi:** `.claude/agents/zor-begenen.md`. Kullanıcının isteği (26.12.2026). Her senaryo, örnek kare ve film kullanıcıya gösterilmeden önce bu ajana denetletilir. Kullanıcı yeni bir düzeltme verince ajan dosyasındaki "takıldığı yerler" listesine eklenir. Onayı kullanıcının onayı yerine geçmez.
+- **Üretim ekibi (kullanıcının isteği, 27.12.2026):** `senarist` senaryoyu yazar → `zor-begenen` denetler → kullanıcı onaylar → `prompt-ustasi` Kling prompt'unu yazar → `kling-tasarruf` krediyi denetler → kullanıcı onaylar → üretim. Hepsi `.claude/agents/` içinde.
+- **Kling kredisi:** Hiçbir Kling üretimi `kling-tasarruf` denetimi ve kullanıcı onayı olmadan başlatılmaz. Önceki ve sonraki bakiye `KLING-DEFTERI.md` dosyasına yazılır.
 - Format: Instagram Reels, 9:16, 1080p MP4, ~60 sn civarı.
 - Mealler: Açık Kuran'daki Diyanet İşleri meali, kelimesi kelimesine. "Anlamından" özet yok.
 - **Âyetin Arapçası yok** (kullanıcı kuralı): ne ekranda Arapça yazı ne Arapça tilavet; Latin harfli Arapça isimler
