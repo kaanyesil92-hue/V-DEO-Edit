@@ -1,19 +1,22 @@
-"""Zaman planı (SENARYO-v10): src/score.json. Süreler ve kelime anları Cem kayıtlarından (audio/vo/kes*.json). Boşluklar 60 sn'ye göre ölçeklenir."""
+"""Zaman planı (SENARYO-v11): src/score.json. Süreler ve kelime anları Cem kayıtlarından (audio/vo/kes*.json). Boşluklar 60 sn'ye göre ölçeklenir."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__)); V = sum((json.load(open(f'{H}/audio/vo/{a}.json')) for a in ('kes', 'kes_ek', 'kes_v5', 'kes_v7', 'kes_v7b', 'kes_v9', 'kes_v10')), []); LOGO = 2.3; k = .80; TEMPO = 1.06   # tempo: anlatım bir tık hızlı (perde değişmez, sound.py uygular)
+# v11'in yeni cümleleri (v60-71) henüz kaydedilmedi: süre harf sayısından tahmin edilir; kayıt gelince kes_v11.json okunur
+YENI = ['Bu arı, hiç görmediği bir çiçeği bulacak.', 'Hep gittiği bahçe kurudu.', 'Peki çiçeğini nasıl bulacak?', 'Kovana döner ve bekler.', 'Derken bir kâşif arı gelir,', 'bulduğu çiçeklerin yerini titreşimli dansıyla tarif eder.', 'Dansın yönü yolu, süresi uzaklığı anlatır.', 'Yani adresi verir.', 'Bekleyen arı, bu dansı kovanda izler.', 'Tek başına uçar, hiç görmediği çiçeği bulur.', 'Kovana polenle döner.', 'Yolu bilmiyordu, bir bilenden öğrendi.']
+def tahmin(c): s = .10 + .0545 * len(c); return {'s': s, 'k': [.05 + (s - .1) * sum(len(w) + 1 for w in c.split()[:i]) / (len(c) + 1) for i in range(len(c.split()))]}
+_y = f'{H}/audio/vo/kes_v11.json'; V += json.load(open(_y)) if os.path.exists(_y) else [tahmin(c) for c in YENI]
 for v in V: v['s'] /= TEMPO; v['k'] = [q / TEMPO for q in v['k']]
   # v00-21, v22-24 (v2 filmi), v25-33 (v5), v34-41 (v7), v43 (v7b), v44-57 (v9), v58-59 (v10)
 # (sahne, giriş boşluğu, [(ses no, sonrası boşluk)], sahne sonu payı, [sayfa: [satır,...]]) ; sayfadaki kelimeler seslerle sırayla eşleşir; '|' = yeni sayfa
 A = [
- ('kanca', .25, [(0, .28), (44, .75), (46, .30), (45, 0)], .95, ['Bu arı yolu *ezbere* biliyor.', 'Ama bahçesi *kurumuş.*', '|', 'Bütün gün rastgele arasa,', 'gücü *boşa* gidebilir.', 'Şimdi çiçeğini', '*nasıl bulacak?*']),
- ('kovan', .15, [(47, .15), (48, .40), (49, .55), (6, .10), (43, 0)], .70, ['Kovana döndü ve *bekledi.*', 'Derken bir *kâşif arı* geldi,', '|', 'bulduğu çiçeklerin yerini', '*titreşimli dansıyla* tarif etti.', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatıyor.', 'Yani *adresi verdi.*']),
- ('bulur', .05, [(37, 1.10), (27, .80), (50, 0)], 1.00, ['Bizim arı bu dansı', 'kovanda *izledi.*', '|', '*Tek başına* uçup,', 'hiç görmediği çiçeği *buldu.*', '|', 'Kovana *polenle* döndü.']),
- ('yabiz', .15, [(56, 0)], 1.60, ['*Ya biz?*']),
- ('cikmaz', .40, [(51, .45), (52, 0)], .60, ['Hedefimize giderken', 'biz de bazen', '*çıkmaz sokakta* kalırız.', '|', 'Bildiklerimiz yetmez,', '*yerimizde sayarız.*']),
- ('biz', 2.40, [(58, .35), (59, 0)], 1.10, ['*“Zaten biliyorum”* dedikçe,', 'öğrenmeye kendimizi *kapatırız.*', '|', 'Oysa bizden *daha iyi bilen* biri,', 'belki *yanı başımızda.*']),
- ('meal', .30, [(18, 0)], 2.70, []),
- ('uydu', .25, [(55, 0)], .75, ['Arı, bir bilenin', '*tarifine uydu.*']),
- ('soru', .30, [(41, 0)], 2.35, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
+ ('kanca', .20, [(60, .15), (61, .75), (46, .20), (62, 0)], .85, ['Bu arı, *hiç görmediği*', 'bir çiçeği *bulacak.*', 'Hep gittiği bahçe *kurudu.*', '|', 'Bütün gün rastgele arasa,', 'gücü *boşa* gidebilir.', 'Peki çiçeğini', '*nasıl bulacak?*']),
+ ('kovan', .15, [(63, .15), (64, .40), (65, .55), (66, .10), (67, 0)], .70, ['Kovana döner ve *bekler.*', 'Derken bir *kâşif arı* gelir,', '|', 'bulduğu çiçeklerin yerini', '*titreşimli dansıyla* tarif eder.', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatır.', 'Yani *adresi verir.*']),
+ ('bulur', .05, [(68, 1.00), (69, .75), (70, 0)], 1.15, ['Bekleyen arı,', 'bu dansı kovanda *izler.*', '|', '*Tek başına* uçar,', 'hiç görmediği çiçeği *bulur.*', '|', 'Kovana *polenle* döner.']),
+ ('yabiz', .10, [(71, .85), (56, 0)], 1.80, ['Yolu *bilmiyordu,*', 'bir *bilenden öğrendi.*', '|', '*Ya biz?*']),
+ ('meal', .35, [(18, 0)], 2.60, []),
+ ('cikmaz', .45, [(51, 0)], 1.95, ['Hedefimize giderken', 'biz de bazen', '*çıkmaz sokakta* kalırız.']),
+ ('biz', 2.40, [(58, .35), (59, 0)], 1.00, ['*“Zaten biliyorum”* dedikçe,', 'öğrenmeye kendimizi *kapatırız.*', '|', 'Oysa bizden *daha iyi bilen* biri,', 'belki *yanı başımızda.*']),
+ ('soru', 2.40, [(41, 0)], 2.40, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
 t = 0; S = {'fps': 30, 'tempo': TEMPO, 'scenes': {}, 'L': {}, 'K': {}, 'yazi': [], 'vo': []}
 for ad, g, L, son, Y in A:
     b = t; t += g * k; Z, W = [], []
@@ -31,7 +34,7 @@ for ad, g, L, son, Y in A:
     assert not Y or i == len(W), (ad, i, len(W))
     for j, p in enumerate(P):
         if not p: continue
-        t1 = P[j + 1][0][0][2] - .30 if j + 1 < len(P) else t - .15 + {'yabiz': .05, 'uydu': .20, 'bulur': .10}.get(ad, 0); kal = t1 - p[-1][-1][2] - .3; S['yazi'].append({'ad': ad, 'ust': ad in ('soru', 'biz'), 'satir': p, 't1': round(t1, 3)}); print(f'{ad:8}{b:6.2f}-{t:6.2f}  tam yazı kalış {kal:.2f}', 'KISA' if kal < 1.5 else '')
+        t1 = P[j + 1][0][0][2] - .30 if j + 1 < len(P) else t - .15 + {'yabiz': .05, 'bulur': .10}.get(ad, 0); kal = t1 - p[-1][-1][2] - .3; S['yazi'].append({'ad': ad, 'gok': p[0][0][0] == 'Ya', 'ust': ad in ('soru', 'biz'), 'satir': p, 't1': round(t1, 3)}); print(f'{ad:8}{b:6.2f}-{t:6.2f}  tam yazı kalış {kal:.2f}', 'KISA' if kal < 1.5 else '')
 # mesaj ekranı: "Hocam," yazılı gelir, gerisi sessizce yazılır, durur; "Zaten biliyorum" ile silinmeye başlar, "kapatırız" derken biter
 M = 'Hocam, bir şey\nsoracaktım.'; kb = S['K']['biz']; bb = S['scenes']['biz'][0]; HZ = 7; S['mesaj'] = M
 def rit(a, b, n, us=1.): return [round(a + (b - a) * max(0, min(1, (i + .22 * ((i * 7) % 5 - 2) / 2) / (n - 1))) ** us, 3) for i in range(n)]

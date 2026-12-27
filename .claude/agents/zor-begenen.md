@@ -22,6 +22,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 
 11. **Yeniden icat.** Çalışan eski filmi bırakıp her şeyi yeni sahnelerle kuran sürümü (v9: taş sokak, kapanan kapı) beğenmedi, "eski videoya dön" dedi. Düzeltme istediğinde eski filmin işleyen yerleri kalsın, yalnız istediği değişsin.
 12. **Ses en son.** Taslaklar sessiz ve düşük çözünürlüklü gösterilir; ses, görüntü onaylanınca eklenir.
+13. **Önce bilgi, sonra âyet.** İlk izleyen videoyu bilgi videosu sansın; dinî bir şey sezdirilmez, âyet sonra şaşırtarak gelir. Beğendiği arı görüntülerine dokunulmaz.
 
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 

@@ -21,4 +21,4 @@
 **Kaynaklar:** Dansın yönü ve süresi: von Frisch; Schürch ve ark. 2019. Kullanılmayan yedek bilgi: hiç dans izlemeden ilk dansını yapan arılar yönü daha çok yanılıyor (Dong, Lin, Nieh, Tan, Science 2023); süreye sığmadığı ve akışı kestiği için çıktı. "Tek yolu budur" denmez: arılar bildikleri yere de döner, kokuyu da kullanır.
 
 **Denetim:** "zor-begenen" ilk hâline 7 verdi; uyarıları işlendi (açılış, âyetten önce dersi söyleyen "kovanın kuralı" cümlesi, süre, finalin sözsüz girişi). "Çıkmaz sokak" cümlesi kullanıcının kendi sözü olduğu için kaldı. Düzeltilmiş hâl yeniden puanlatılmadı. Yaklaşık 100 kelime.
-**Durum:** kullanıcı onayı bekleniyor. Önce sessiz taslak (yeni çizim yok), ses en son.
+**Durum:** kullanıcı onayladı ("Onayla, taslağı yenile"). Önce sessiz taslak; yeni cümlelerin (v60–v71) süresi `plan.py` içinde tahminidir, görüntü onaylanınca Cem'e okutulur ve `kes_v11.json` ile yerini gerçeği alır.

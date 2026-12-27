@@ -39,9 +39,9 @@ const sal = (T: number, a: number, h: number, f = 0) => a * (0.65 * Math.sin(T *
 
 /* ---------- 1. kanca: ezbere bildiği yeşil bahçe, ufuktan bize doğru kurur; arı bir sağa bir sola bakar, boş döner ---------- */
 const kat = (set: string, k: number) => staticFile(`film/${set}/a${String(k).padStart(2, '0')}.webp`);
-const KR = K.kanca[5] - 0.25, KS = K.kanca[7] + 0.25; // kuruma başı ve sonu ("Ama" … "kurumuş")
+const KR = K.kanca[7] - 0.1, KS = K.kanca[10] + 0.3; // kuruma başı ve sonu ("Hep" … "kurudu")
 const FD = fr(KS) - 6; // tarla kuruyunca akış yavaşlar, arı havada kalakalır
-const AR0 = K.kanca[8] - 0.1, AR1 = K.kanca[14]; // arama: "Bütün gün" … "gidebilir"
+const AR0 = K.kanca[11] - 0.1, AR1 = K.kanca[17]; // arama: "Bütün gün" … "gidebilir"
 const Kuru: React.FC<{T: number}> = ({T}) => {
 	const f = fr(T), e = SC.kanca[1], zi = ip(T, [AR0, e + 0.4], [1, 1.09], lin1);
 	const y0 = ip(T, [KR, KS], [560, 2250], Easing.in(Easing.quad)), m = `linear-gradient(to bottom, black ${y0 - 330}px, transparent ${y0}px)`; // ufuktan ayak ucumuza
@@ -176,7 +176,7 @@ const YerOku: React.FC<{T: number; t0?: number}> = ({T, t0 = TC}) => {
 };
 
 /* ---------- 3. mor tarla: tek başına bulur, polenle döner ---------- */
-const FC = fr(TC), PD = L.bulur[2][0] - 0.30, SB = L.bulur[2][1] + 0.55, CB = SC.cikmaz[0]; // polenli dönüş, arının kareden çıkışı, kuru yola geçiş
+const FC = fr(TC), PD = L.bulur[2][0] - 0.30, SB = L.bulur[2][1] + 0.6, CB = SC.cikmaz[0]; // polenli dönüş, arının kareden çıkışı, kuru yola geçiş
 const morK = (f: number) => (f - FC < 26 ? {set: 'mor_giris', k: Math.max(0, f - FC)} : {set: 'mor_dongu', k: mod(f - FC - 26, 60)});
 const Bulur: React.FC<{T: number}> = ({T}) => {
 	const g = ip(T, [TC, TC + 1.15], [0, 1], oq), kon = ip(T, [PD - 0.75, PD + 0.2], [0, 1], Easing.in(Easing.quad)); // çiçeklere doğru alçalır
@@ -204,13 +204,13 @@ const Donus: React.FC<{T: number}> = ({T}) => {
 /* ---------- 4. çıkmaz: aynı yol, bu kez kuru; önü boydan boya kapalı, önünde dururuz ---------- */
 const DUR = K.cikmaz[7] - 0.1; // "kalırız": dururuz
 const Cikmaz: React.FC<{T: number}> = ({T}) => {
-	const yolu = ip(T, [CB - 0.1, DUR + 0.15], [0, 1], Easing.inOut(Easing.cubic)), k = Math.round(77 * (1 - (1 - yolu) ** (1 / 2.1))), a = K.cikmaz[10] - 0.1; // "yerimizde sayarız": iki adım atarız, aynı yere döneriz
+	const yolu = ip(T, [CB - 0.1, DUR + 0.15], [0, 1], Easing.inOut(Easing.cubic)), k = Math.round(77 * (1 - (1 - yolu) ** (1 / 2.1))), a = DUR + 0.75; // önü kapalı: iki adım atarız, aynı yere döneriz
 	const it = (t: number) => { const u = (T - t) / 0.62; return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 1.4 : 0; }, h = it(a) + it(a + 0.66);
 	return <Kare set="tikali" k={k} s={{transform: `translateY(${-16 * h + (T < DUR ? 5 * Math.sin(T * 7) : 0)}px) rotate(${1.1 * (it(a) - it(a + 0.66))}deg) scale(${1.03 + 0.19 * h})`, transformOrigin: '540px 1000px', filter: `brightness(${1.16 + 0.14 * h})`}} />;
 };
 
 /* ---------- 5. biz: yazıp gönderemediğimiz soru, kuru yolun üstünde ---------- */
-const BB = SC.biz[0], MB = SC.meal[0], UB = SC.uydu[0], QB = SC.soru[0];
+const BB = SC.biz[0], MB = SC.meal[0], UB = SC.soru[0], QB = UB + 1.15; // UB: arı mor yolda, sözsüz; QB: ok gönder okuna dönüşür
 const say = (T: number, l: number[]) => l.filter((t) => t <= T).length;
 const Biz: React.FC<{T: number}> = ({T}) => {
 	const n = say(T, S.yaz), m = say(T, S.sil), M = S.mesaj, son = m ? S.sil[m - 1] : n > 7 ? S.yaz[n - 1] : -9, basili = T - son < 0.075;
@@ -226,7 +226,7 @@ const Uydu: React.FC<{T: number}> = ({T}) => (
 	<>
 		<Kare {...morK(fr(T))} />
 		<Ari T={T} set="mor" x={540 + sal(T, 26, 2.5)} y={600 + sal(T, 14, 3.7, 1)} w={600} don={sal(T, 6, 2.5, 1.2)} />
-		<YolOku o={ip(T, [K.uydu[2] - 0.1, K.uydu[2] + 0.25], [0, 1])} />
+		<YolOku o={ip(T, [UB + 0.3, UB + 0.65], [0, 1])} />
 	</>
 );
 const Son: React.FC<{T: number}> = ({T}) => {
@@ -308,12 +308,12 @@ export const Satir: React.FC<{T: number; k: Kel[]; boy?: number}> = ({T, k, boy 
 	</div>
 );
 const Yazilar: React.FC<{T: number}> = ({T}) => {
-	const Y = S.yazi as unknown as {ad: string; ust?: boolean; t1: number; satir: Kel[][]}[];
+	const Y = S.yazi as unknown as {ad: string; gok?: boolean; ust?: boolean; t1: number; satir: Kel[][]}[];
 	const pay = (y: (typeof Y)[0], i: number) => {
 		const a = y.satir[0][0][2];
 		return (y === Y[0] ? 1 : ip(T, [a - 0.3, a + 0.12], [0, 1])) * ip(T, [y.t1 + (i ? 0 : 0.1), y.t1 + 0.35], [1, 0]);
 	};
-	const gok = (y: (typeof Y)[0]) => y.ad === 'yabiz'; // boş yolun üstünde, gökte büyük soru
+	const gok = (y: (typeof Y)[0]) => !!y.gok; // boş yolun üstünde, gökte büyük soru
 	const zemin = Math.max(...Y.map((y, j) => (y.ust || gok(y) ? 0 : pay(y, 0) * (j ? 1 : 0.62)))), hava = Math.max(...Y.map((y) => (gok(y) ? pay(y, 0) : 0)));
 	const ust = Math.max(...Y.map((y) => (y.ust ? pay(y, 0) : 0)));
 	return (
@@ -359,12 +359,12 @@ export const BileneSor: React.FC = () => {
 			{T < KB + 0.3 ? <Kuru T={T} /> : null}
 			{T > KB - 0.16 && T < TC ? <Kat s={{opacity: a(KB - 0.16, 0.42)}}><Kovan T={T} /><Kalkis T={T} /></Kat> : null}
 			{T >= TC && T < PD + 0.3 ? <Bulur T={T} /> : null}
-			{T > PD && T < CB + 0.65 ? <Kat s={{opacity: a(PD, 0.28)}}><Donus T={T} /></Kat> : null}
-			{T > CB && T < BB + 0.5 ? <Kat s={{opacity: a(CB, 0.6)}}><Cikmaz T={T} /></Kat> : null}
-			{T >= BB - 0.1 && T < MB + 0.36 ? <Biz T={T} /> : null}
-			{T > UB - 0.3 && T < QB ? <Uydu T={T} /> : null}
+			{T > PD && T < MB + 0.36 ? <Kat s={{opacity: a(PD, 0.28)}}><Donus T={T} /></Kat> : null}
+			{T > CB - 0.3 && T < BB + 0.5 ? <Cikmaz T={T} /> : null}
+			{T >= BB - 0.1 && T < UB + 0.36 ? <Biz T={T} /> : null}
+			{T > UB - 0.12 && T < QB ? <Kat s={{opacity: a(UB - 0.12, 0.45)}}><Uydu T={T} /></Kat> : null}
 			{T >= QB && T < LG + 0.4 ? <Son T={T} /> : null}
-			{T > MB - 0.12 && T < UB + 0.2 ? <Kat s={{opacity: a(MB - 0.12, 0.45) * (1 - a(UB - 0.28, 0.42))}}><Meal T={T} /></Kat> : null}
+			{T > MB - 0.12 && T < CB + 0.2 ? <Kat s={{opacity: a(MB - 0.12, 0.45) * (1 - a(CB - 0.28, 0.42))}}><Meal T={T} /></Kat> : null}
 			{T < PD ? <Toz T={T} renk={T < TC ? '#FFE2A8' : '#FFE9F6'} o={0.75} /> : null}
 			{isilti > 0.02 ? <Kat s={{background: 'linear-gradient(#FFE9C0, #FFD48A)', opacity: 0.6 * isilti}} /> : null}
 			<Yazilar T={T} />
