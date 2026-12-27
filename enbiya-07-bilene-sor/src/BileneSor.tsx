@@ -233,7 +233,7 @@ const Son: React.FC<{T: number}> = ({T}) => {
 	const a = K.soru[4], p = (t: number) => Math.exp(-(((T - t) / 0.42) ** 2)), u = ip(T, [QB - 0.1, QB + 0.9], [0, 1], lin1); // iki yavaş parlama
 	return (
 		<>
-			<Mesaj T={T - QB} yazi={S.mesaj} imlec={mod(T - QB, 1.06) < 0.53} gir={ip(T, [QB, QB + 0.7], [0, 1])} ok={0.55 + 0.45 * Math.max(1 - ip(T, [QB + 0.75, QB + 1.15], [0, 1]), p(a + 0.1), p(a + 1.35), 0.35 * ip(T, [a + 1.35, a + 1.6], [0, 1]))} k={durK(T)} klavye={0} />
+			<Mesaj T={T - QB} yazi={S.mesaj.slice(0, Math.round(S.mesaj.length * ip(T, [QB + 0.4, QB + 1.35], [0, 1], lin1)))} imlec={mod(T - QB, 1.06) < 0.53} gir={ip(T, [QB, QB + 0.7], [0, 1])} ok={0.55 + 0.45 * Math.max(1 - ip(T, [QB + 0.75, QB + 1.15], [0, 1]), p(a + 0.1), p(a + 1.35), 0.35 * ip(T, [a + 1.35, a + 1.6], [0, 1]))} k={durK(T)} klavye={0} />
 			{u < 1 ? <Ari T={T} set="mor" x={540 + sal(T, 26, 2.5) * (1 - u) + 60 * u * u} y={600 + sal(T, 14, 3.7, 1) * (1 - u) - 40 * u} w={600 * (1 - u) ** 1.6 + 46} don={sal(T, 6, 2.5, 1.2) + 6 * u} o={ip(u, [0.55, 0.95], [1, 0])} /> : null}
 		</>
 	);

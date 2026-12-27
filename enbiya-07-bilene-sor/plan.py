@@ -9,7 +9,7 @@ for v in V: v['s'] /= TEMPO; v['k'] = [q / TEMPO for q in v['k']]
   # v00-21, v22-24 (v2 filmi), v25-33 (v5), v34-41 (v7), v43 (v7b), v44-57 (v9), v58-59 (v10)
 # (sahne, giriş boşluğu, [(ses no, sonrası boşluk)], sahne sonu payı, [sayfa: [satır,...]]) ; sayfadaki kelimeler seslerle sırayla eşleşir; '|' = yeni sayfa
 A = [
- ('kanca', .20, [(60, .15), (61, .75), (46, .20), (62, 0)], .85, ['Bu arı, *hiç görmediği*', 'bir çiçeği *bulacak.*', 'Hep gittiği bahçe *kurudu.*', '|', 'Bütün gün rastgele arasa,', 'gücü *boşa* gidebilir.', 'Peki çiçeğini', '*nasıl bulacak?*']),
+ ('kanca', .20, [(60, .15), (61, 1.00), (46, .20), (62, 0)], .85, ['Bu arı, *hiç görmediği*', 'bir çiçeği *bulacak.*', 'Hep gittiği bahçe *kurudu.*', '|', 'Bütün gün rastgele arasa,', 'gücü *boşa* gidebilir.', 'Peki çiçeğini', '*nasıl bulacak?*']),
  ('kovan', .15, [(63, .15), (64, .40), (65, .55), (66, .10), (67, 0)], .70, ['Kovana döner ve *bekler.*', 'Derken bir *kâşif arı* gelir,', '|', 'bulduğu çiçeklerin yerini', '*titreşimli dansıyla* tarif eder.', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatır.', 'Yani *adresi verir.*']),
  ('bulur', .05, [(68, 1.00), (69, .75), (70, 0)], 1.15, ['Bekleyen arı,', 'bu dansı kovanda *izler.*', '|', '*Tek başına* uçar,', 'hiç görmediği çiçeği *bulur.*', '|', 'Kovana *polenle* döner.']),
  ('yabiz', .10, [(71, .85), (56, 0)], 1.80, ['Yolu *bilmiyordu,*', 'bir *bilenden öğrendi.*', '|', '*Ya biz?*']),
@@ -30,7 +30,9 @@ for ad, g, L, son, Y in A:
             if w[0] == '*': em = True; w = w[1:]
             bit = '*' in w; sat.append([w.replace('*', ''), em, round(W[i] - .10, 3)] if not P[-1] else [w.replace('*', ''), em, round(P[-1][0][0][2] + (W[i] - .10 - P[-1][0][0][2]) * .62, 3)]); i += 1
             if bit: em = False
-        a0 = sat[0][2]; sat = [[w, e, round(a0 + (q - a0) * .35, 3)] for w, e, q in sat]; P[-1].append(sat)   # satır, söze başlarken hızlıca açılır
+        if ad == 'kanca' and y.startswith('Hep'): sat = [[w, e, round(W[i - len(sat) + j] - .10, 3)] for j, (w, e, q) in enumerate(sat)]   # tarla sözle birlikte kurur: bu satır söylendiği anda açılır
+        else: a0 = sat[0][2]; sat = [[w, e, round(a0 + (q - a0) * .35, 3)] for w, e, q in sat]
+        P[-1].append(sat)   # satır, söze başlarken hızlıca açılır
     assert not Y or i == len(W), (ad, i, len(W))
     for j, p in enumerate(P):
         if not p: continue

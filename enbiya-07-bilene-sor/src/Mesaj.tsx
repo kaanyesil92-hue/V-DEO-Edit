@@ -63,7 +63,7 @@ export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: st
 		</svg>
 		<svg width={40} height={64} style={{position: 'absolute', left: 54, top: 180}}><path d="M32 6 L8 32 L32 58" stroke="#FFE3A3" strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
 		<div style={{position: 'absolute', left: 132, top: 150, fontFamily: FONT, fontWeight: 800, fontSize: 66, color: C.cream, opacity: cevrim ? 0 : 1}}>Hocam</div>
-		<div style={{position: 'absolute', left: 135, top: 236, fontFamily: FONT, fontWeight: 700, fontSize: 36, color: '#B9E6B4', opacity: cevrim === undefined ? 1 : cevrim ? 0 : 0.38}}>çevrimiçi</div>
+		<div style={{position: 'absolute', left: 135, top: 236, fontFamily: FONT, fontWeight: 700, fontSize: 36, color: '#B9E6B4', opacity: cevrim === undefined ? 1 : 0}}>çevrimiçi</div>
 		</Kat>
 		{/* klavye kapanınca (klavye=0) tarla görünür, yalnız mesaj ve ok kalır */}
 		<Kat s={{opacity: (1 - klavye) * gir, background: 'linear-gradient(transparent 780px, rgba(24,10,38,0.35) 1100px, rgba(18,8,30,0.80) 1920px)'}} />
@@ -90,7 +90,7 @@ export const Mesaj: React.FC<{T: number; yazi: string; imlec?: boolean; bas?: st
 			<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 330, opacity: cevrim, background: 'linear-gradient(#4A2C6C, #6A4592)', boxShadow: `0 0 ${90 * cevrim}px rgba(255,214,140,0.45)`}} />
 			<div style={{position: 'absolute', left: 132, top: 150, transformOrigin: '0 60%', transform: `scale(${1 + 0.32 * cevrim}) translateY(${-18 * cevrim}px)`, whiteSpace: 'nowrap', fontFamily: FONT}}>
 				<div style={{fontWeight: 800, fontSize: 66, lineHeight: 1.22, color: '#FFFDF6'}}>Hocam</div>
-				<div style={{fontWeight: 800, fontSize: 40, opacity: 0.38 + 0.62 * cevrim, color: '#A8F59E', textShadow: '0 0 24px rgba(150,245,140,0.7)'}}>çevrimiçi</div>
+				<div style={{fontWeight: 800, fontSize: 40, opacity: cevrim, color: '#A8F59E', textShadow: '0 0 24px rgba(150,245,140,0.7)'}}>çevrimiçi</div>
 			</div>
 		</> : null}
 	</Kat>
