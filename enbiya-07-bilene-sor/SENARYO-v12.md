@@ -33,8 +33,13 @@
 2. **Parmak düğmeye değmiyor** (19, 20, 21): önce 19'da düzeltilir, ötekiler ondan türer. Kapıdaki küçük vida silinir.
 3. **Yol ayrımı** (18): yalnız iki yol, ortada kesintisiz ekin; solda, aracın yanında taş duvarın ucu ve mor çiçekli bir kasa (sonraki sahneye bağ). Işık ve gök araba içi kareyle aynı; egzoz ağzı görünmez.
 
+**Üçüncü tur (kullanıcı izni: 20 krediye kadar; harcanan 14, 7 görsel):** `ornek/23…27`. Son hâller Kling çizimi + burada yapılan küçük rötuş.
+- 23 yol ayrımı: yalnız iki yol, solda taş duvar ucu ve mor kasa, aracın altındaki boru ve yuvarlak parça silindi.
+- 24 / 25 cam yarı açık / kapalı: araba içi, el ve parmak-düğme üç karede birebir aynı; çiftçiye bot eklendi, camın üst kenarına pas lekeleri kondu.
+- 26 çiftçi gider: duvar kesintisiz ve öteki karelerle aynı yükseklikte, üstü boş; çiftçi arkasında, kasa omzunda, bacakları duvarın ardında. Duvardaki açıklık fikri bırakıldı.
+
 **Hareket metinleri:** hepsinde sabit kamera, kesme ve yakınlaşma yok, yeni insan/nesne/yazı belirmez.
-- 6: araç yavaşça ileri gelir, ayrımdan önce durur; geri gitmez, dönmez. Sinyaller kurguda eklenir (önce sol, sonra sağ).
+- 6: araç baştan sona durur, tekerlek dönmez; yalnız ekin hafifçe sallanır, tekerleğin yanındaki toz yatışır. (İlerlerse duvarı geride bırakır, sonraki kareyle bağ kopar.) Sinyaller kurguda eklenir (önce sol, sonra sağ).
 - 7a (başlangıç yarı açık, bitiş kapalı): 1 sn kıpırtısız; parmak basar; tek cam alttan yukarı sabit hızla kapanır. Çiftçi yalnız ellerini oynatır, başını çevirmez.
 - 7b (kapalı cam): netlik camdaki tozdan çiftçiye ve mor çiçeklere geçer.
-- 8: çiftçi sırtı dönük, patikada uzaklaşıp küçülür; el ve cam kıpırdamaz.
+- 8: çiftçi sırtı dönük, hafif sola patikaya girip uzaklaşır, küçülür; el ve cam kıpırdamaz.
