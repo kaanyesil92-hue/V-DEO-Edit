@@ -23,3 +23,9 @@ Sıra: 7 başlangıç karesi → kullanıcı onayı → bir video 720p (fiyatı 
 - İyi: `ogut` (el, beyaz kol), `kopru` (kuşbakışı; duvarlar v5 ile aynı kaldı).
 - Yeniden yapılmalı: `kanca`, `oyun`, `dalgin`, `uc` 3B çizime benziyor; `fisilti` beş kişi çıktı ve yandan sakal/yüz görünüyor.
 - Ders: insanlı karelerde Blender karesini referans verme, 3B havasını kopyalıyor. Yalnız `deneme-el.jpg` (bahçe) + metin kullan.
+
+## 2. tur kareler (28.12.2026, 5 × 2 = 10 kredi, kalan 185): `kling/kare2-*.jpg`
+Referans yalnız gerçekçi bahçe karesi + tarif: insanlar artık gerçek görünüyor, yöntem doğru.
+- Hazır: `kare1-ogut`, `kare1-kopru`, `kare2-dalgin`, `kare2-uc`.
+- Küçük düzeltme ister (kareyi Kling'e verip yalnız kusuru sildir): `kare2-oyun` (metal merdiven, havada damlalar), `kare2-kanca` (sırtta leke), `kare2-fisilti` (sağdakinin sakalı/yüzü yandan görünüyor).
+- Ders: tarife "step ladder", "damp back" gibi sözler yazma; Kling bunları resme koyuyor.
