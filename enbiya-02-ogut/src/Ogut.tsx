@@ -12,6 +12,7 @@ import {C, Kinetic, ip} from './lib';
 import {Fisilti, Kopru, Maze} from './maze';
 import {Ayet, End, Sinav} from './scenes';
 import {Film5} from './v5/Film5';
+import {Film6} from './v6/Film6';
 import score from './score.json';
 
 const fontHandle = delayRender('fonts');
@@ -70,3 +71,6 @@ export const Ogut: React.FC = () => {
 
 /** v5: 3B bahçe */
 export const Ogut5: React.FC = () => <Film5 />;
+
+/** v6: Kling görüntüleri */
+export const Ogut6: React.FC = () => <Film6 />;

@@ -3,7 +3,9 @@ dist
 out
 audio/mix.wav
 audio/mix5.wav
+audio/mix6.wav
 public/v5
+public/v6
 package-lock.json
 public/layers/
 __pycache__/

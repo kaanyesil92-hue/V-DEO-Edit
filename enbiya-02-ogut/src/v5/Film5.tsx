@@ -45,7 +45,7 @@ const Cekimler: React.FC<{f: number}> = ({f}) => (
 );
 
 /** ışıkta süzülen polen: sahneye hava verir */
-const Polen: React.FC<{t: number; o: number}> = ({t, o}) => (
+export const Polen: React.FC<{t: number; o: number}> = ({t, o}) => (
 	<svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: o}}>
 		{Array.from({length: 34}, (_, i) => {
 			const r = (k: number) => {
@@ -60,7 +60,7 @@ const Polen: React.FC<{t: number; o: number}> = ({t, o}) => (
 );
 
 /** yazı arkası: üstten yumuşak koyulaşma */
-const Perde: React.FC<{o: number; h?: number}> = ({o, h = 900}) => (
+export const Perde: React.FC<{o: number; h?: number}> = ({o, h = 900}) => (
 	<div style={{position: 'absolute', left: 0, right: 0, top: 0, height: h, opacity: o, background: 'linear-gradient(180deg, rgba(10,30,40,0.56) 0%, rgba(10,30,36,0.42) 42%, rgba(9,24,26,0) 100%)'}} />
 );
 
@@ -90,7 +90,7 @@ const Balonlar: React.FC<{t: number}> = ({t}) => (
 );
 
 /** dört köşeye oturan matrix3d: w x h dikdörtgen -> q (sol alt, sağ alt, sağ üst, sol üst) */
-const oturt = (w: number, h: number, q: number[][]) => {
+export const oturt = (w: number, h: number, q: number[][]) => {
 	const [d, c, b, a] = q; // a sol üst, b sağ üst, c sağ alt, d sol alt
 	const [dx1, dx2, sx] = [b[0] - c[0], d[0] - c[0], a[0] - b[0] + c[0] - d[0]];
 	const [dy1, dy2, sy] = [b[1] - c[1], d[1] - c[1], a[1] - b[1] + c[1] - d[1]];
@@ -132,7 +132,7 @@ const Telefon: React.FC<{t: number}> = ({t}) => {
 	);
 };
 
-const Yazilar: React.FC<{t: number}> = ({t}) => {
+export const Yazilar: React.FC<{t: number}> = ({t}) => {
 	const cap = score.captions.find((c) => t >= c.t0 && t <= c.t1);
 	if (!cap) return null;
 	const o = ip(t, [cap.t1 - 0.25, cap.t1], [1, 0]);
@@ -200,7 +200,7 @@ const Duvar: React.FC<{t: number}> = ({t}) => {
 		</>
 	);
 };
-const Ayet5: React.FC<{t: number}> = ({t}) => {
+export const Ayet5: React.FC<{t: number}> = ({t}) => {
 	const A = score.ayet;
 	const k = ip(t, [A.vurguT, A.vurguT + 0.35], [0, 1]);
 	// köprüdeki altın yol yukarı çıkar, sûre adının altındaki çizgiye dönüşür

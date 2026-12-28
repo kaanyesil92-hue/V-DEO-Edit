@@ -1,7 +1,7 @@
 """v5 ses: v4 karışımı (sound.py: Cem + müzik + efekt) üstüne bahçe ortamı, stereo: esinti, kuşlar, çakılda adımlar, çite sürünen el. -> audio/mix5.wav   (scipy ister)"""
 import json, os, subprocess, sys, wave, numpy as np
 from scipy.signal import butter, sosfilt
-H = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(H + '/../src/score.json')); SR = 48000; subprocess.run([sys.executable, H + '/sound.py', H + '/taban.wav'], check=True)
+H = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(H + '/../src/score.json')); SR = 48000; V6 = os.environ.get('V') == '6'; subprocess.run([sys.executable, H + '/sound.py', H + '/taban.wav'], check=True)
 w = wave.open(H + '/taban.wav'); taban = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2) / 32768; os.remove(H + '/taban.wav'); N = len(taban); t = np.arange(N) / SR; rg = np.random.default_rng(41); A = np.zeros((N, 2))
 HK, OG, OY, YV, SN = (S['anim'][i][0] for i in (1, 2, 3, 5, 6)); sc = S['scenes']
 def bp(x, a, b): return sosfilt(butter(2, [a, b], 'band', fs=SR, output='sos'), x)
@@ -23,7 +23,8 @@ for a, b in ((0.3, SN - .6), (sc['kopru'][0] + .3, sc['ayet'][0] - .5)):
 # çakılda adım
 def adim(g): n = int(.16 * SR); u = np.arange(n) / SR; x = rg.standard_normal(n) * (np.exp(-u / .022) + .6 * np.exp(-np.maximum(u - .055, 0) / .03) * (u > .055)) * (rg.random(n) < .25); return bp(x, 900, 7500) * g
 q = .05
-while q < 2.4: ekle(q, adim(1), .05, .16 * (1 - q / 3.2)); q += .285            # koşu, uzaklaşır
+while not V6 and q < 2.4: ekle(q, adim(1), .05, .16 * (1 - q / 3.2)); q += .285            # koşu, uzaklaşır
+if V6: [ekle(.23 + i * .467, adim(1), .1 * (-1) ** i, .17) for i in range(6)]            # koşu: ayak yere değdiği anlar (klipten ölçüldü)
 for i in range(8): ekle(OY + .15 + i * .56, adim(1), .05, .07)
 for i in range(46): q = OG + i * .155 + rg.uniform(-.04, .04); ekle(q, adim(1), rg.uniform(-.3, .4), .055 * max(0, 1 - i / 60))   # on kişi
 # telefon: iki titreşim, kendi zilimiz (ekran göze gelince kesilir); âyetten sonra sessizlikte tek titreşim
@@ -39,7 +40,7 @@ def zil(n):   # sade üç nota, tahta çubuk tınısı
         q += .17
     return x * np.clip((n - np.arange(len(x)) / SR) / .02, 0, 1)
 zl = zil(TL['sus'] - TL['zil']); zl *= np.linspace(.55, 1, len(zl)); koy(TL['zil'], zl, .3, .075); koy(TL['bag'], titre(.55), .15, 2.1)
-for i in range(6): ekle(YV + .3 + i * .42, adim(1), rg.uniform(-.2, .2), .06)
+for i in range(0 if V6 else 6): ekle(YV + .3 + i * .42, adim(1), rg.uniform(-.2, .2), .06)
 # çite sürünen el: yaprak hışırtısı
 def hisir(a, b, g):
     n = int((b - a) * SR); u = np.arange(n) / SR; x = bp(rg.standard_normal(n), 1800, 9000); m = np.interp(u, np.arange(0, b - a + .1, .045), rg.uniform(.15, 1, len(np.arange(0, b - a + .1, .045))) ** 2); return x * m * np.clip(u / .12, 0, 1) * np.clip((b - a - u) / .2, 0, 1) * g
@@ -49,4 +50,4 @@ du = np.zeros(N)
 for v in S['vo']: du[int((v['at'] - .1) * SR):int((v['at'] + v['b'] - v['a'] + .15) * SR)] = 1
 k = int(.15 * SR); du = np.convolve(du, np.ones(k) / k, 'same'); A *= (1 - .5 * du)[:, None]
 A *= 1.5; m = taban + A + sfx_ * (1 - .35 * du)[:, None]; m[:int(.02 * SR)] *= np.linspace(0, 1, int(.02 * SR))[:, None]; f = int(.5 * SR); m[-f:] *= np.linspace(1, 0, f)[:, None]; m /= max(1, np.abs(m).max() / .95)
-w = wave.open(H + '/mix5.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype(np.int16).tobytes()); w.close(); print('ortam/taban dB', round(20 * np.log10(A.std() / taban.std()), 1))
+w = wave.open(H + ('/mix6.wav' if V6 else '/mix5.wav'), 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m * 32767).astype(np.int16).tobytes()); w.close(); print('ortam/taban dB', round(20 * np.log10(A.std() / taban.std()), 1))

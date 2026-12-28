@@ -2,6 +2,10 @@
 import json, sys, numpy as np, wave, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(HERE, '..', 'src', 'score.json')))
+if os.environ.get('V') == '6':   # v6 kesmeleri
+    for e in S['sfx']:
+        if e['k'] == 'whoosh' and abs(e['t'] - 22.502) < .01: e['t'] = 22.95
+        if e['k'] == 'steps' and e['t'] < 1: e['len'] = 2.5
 SR = 48000
 DUR = S['duration']
 N = int(SR * DUR)
