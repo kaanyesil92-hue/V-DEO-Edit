@@ -1,0 +1,20 @@
+# Enbiyâ 2-3 · Kling planı (28.12.2026)
+
+Kullanıcı: v5 "hiç gerçekçi değil" → Kling AI; denemeyi gördü, "4.0 ile devam et" dedi.
+Metin, meal, Cem'in sesi, zamanlar ve yazılar v5 ile aynı (`src/score.json`); yalnız görüntüler değişir. Yazılar ve baloncuklar Remotion'da eklenir, Kling'e yazı yazdırılmaz.
+
+Bilinen fiyat: Kling Image 4.0 2K kare 2 kredi; Kling 4.0 1080p video saniyesi 15 kredi. 720p fiyatı bilinmiyor. Kalan: ~209 kredi (28.12).
+
+| Film sn | Sahne | Başlangıç karesi | Hareket |
+|---|---|---|---|
+| 0–5,3 | Koşan adam labirente girer | arkadan, turuncu tişört, çit girişi | kamera arkasından yükselir, labirent açılır |
+| 5,3–10,3 (sınavda da) | El çite konur | beyaz kollu sağ el, giriş çiti | el yaprağa konar, yürür |
+| 10,3–17 | Kalabalık girer | arkadan sekiz on kişi, çakıl yol | dağılarak girerler |
+| 17–22,5 | Telefon | HAZIR: `kling/deneme-kling-4.0.mp4` | – |
+| 22,5–23,5 | Dalgın kişi yol ayrımında | arkadan, petrol yeşili gömlek, iki yol | kolu boşta durur |
+| 23,5–26 | Üçü çıktı | arkadan üç kişi, taş alan | yürüyüp dururlar |
+| 33,5–37,5 | Kuşbakışı, altın yol | v5 karesinden (yol doğru kalmalı) | altın çizgi ve yaklaşma Remotion'da; video kredisi yok |
+| 55–57 | Fısıldaşanlar | arkadan dört kişi, akşam | hafif yaklaşma Remotion'da; video kredisi yok |
+
+Her karede: yalnız arkadan ve yüzsüz insan, iç içe daire/haç/yıldız/kandil yok, kemerli kapı yok, yazı ve marka yok, aynı bahçe ve sabah ışığı (`kling/deneme-el.jpg` referans).
+Sıra: 7 başlangıç karesi → kullanıcı onayı → bir video 720p (fiyatı öğrenmek için) → kalanlar.
