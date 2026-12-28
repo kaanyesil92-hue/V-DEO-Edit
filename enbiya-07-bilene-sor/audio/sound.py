@@ -89,7 +89,7 @@ SC, L, K = S['scenes'], S['L'], S['K']; q = lambda k, x, g=1.: at(sfx, max(0, k)
 # 1. kanca (zamanlar src/BileneSor.tsx ile aynı): yeşil bahçede uçuş, kuruma, yaprak, sağa sola boş arayış
 kn = K['kanca']; KB = B('kovan'); KR, KS = kn[10] - .1, kn[13] + .3; AR0, AR1 = kn[14] - .1, kn[17] + .75
 q(0, whoosh(), .7); q(0, viz(KS + .1, 213, lambda u: np.interp(u, [0, .12, 1], [1.25, 1., .98])) * zarf(KS + .1, .03, .3), .8); q(0, ruzgar(KS), .45); q(.4, yaprak(), .22); q(1.7, yaprak(), .18)
-q(KR, ruzgar(KB - KR + .3), 1.15); q(KR + .15, citir(), .75); q(KR + .75, citir(), .9); q(KS - .5, yaprak(), .5); q(KS + .5, yaprak(), .35)
+q(KR, ruzgar(KB - KR + .3), 1.0); q(KR - .15, citir(), .38); q(kn[13] + .50, citir(), .9); q(KS + .15, yaprak(), .45); q(KS + .6, yaprak(), .3)   # çıtırtı "kurumuş" sözünü örtmesin
 q(KS - .1, viz(KB - KS + .2, 200, lambda u: 1 + .10 * np.sin(2 * np.pi * np.clip((u * (KB - KS + .2) + KS - .1 - AR0) / (AR1 - AR0), 0, 1)) - .16 * np.clip((u - .6) / .4, 0, 1), 3.) * zarf(KB - KS + .2, .25, .3), .72); q(AR0 + .1, whoosh(), .30); q((AR0 + AR1) / 2 + .1, whoosh(), .30)
 # 2. kovan: bizim arı gelir, bekler; kâşif gelir ve dans eder
 kv = K['kovan']; TC = L['bulur'][1][0] - .22; DN = kv[10] - .75; kas = kv[5] - .05; q(KB - .15, whoosh(), .7); q(KB - .1, ugultu(TC - KB + .25), 1.0); q(kas, viz(DN - kas + .1, 226, lambda u: np.interp(u, [0, 1], [1.2, .95])) * zarf(DN - kas + .1, .3, .2), .45)
