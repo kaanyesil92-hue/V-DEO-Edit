@@ -33,6 +33,7 @@ Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran s
 - Davut yıldızı, haç, kandil, fener benzeri şekil yok. Işık Allah'ı temsil etmez.
 - Âyetler Enbiyâ'dan (bu videoda ek olarak yalnız Nahl 69'un "yaylım yolları" kısmı), hadis yalnız Buhârî'den. Meal Diyanet metniyle birebir; kendi cümlemiz meal gibi görünmez. Âyetin söylemediği şey âyete söyletilmez.
 - Uzatılmış, donuk duran görüntüyü hemen fark eder ("halı serme sahnesinde bir duraklama var, yavaşlama var"). Söz uzunsa görüntü ağır çekime alınmaz, yeni plan konur.
+- Bir planın ötekilerden bulanık olmasını hemen fark eder ("görüntünün kalitesi gitti"). Yeni eklenen ya da yakınlaştırılan plan tam boy karede komşu sahneyle karşılaştırılır.
 - Kâğıt/kolaj tarzı yok. İlk 3 saniye kaydırmayı durdurmalı. Süre en çok 60 sn. Sonda "Devam edecek…" ve logo; "1/3" gibi numara yok.
 
 ## Nasıl çalışırsın

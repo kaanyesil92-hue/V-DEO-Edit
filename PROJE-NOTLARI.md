@@ -232,6 +232,7 @@ ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenm
 - Kullanıcının Kling 4.5 çizgi filmi (durağa ev kuran teyze) Enbiyâ 1'e uyarlanıyor. Senaryo: `enbiya-01-durak/SENARYO-v2.md` (onaylı). Film: `assets/video/enbiya-01-durak-v1.mp4` (59,9 sn), izlenip onaylanması bekleniyor. Kaynak video depoya konmaz.
 - Otobüsün geri kaydığı yer (kaynak 9,1 sn sonrası) hiçbir planda, geri sarmada bile kullanılmaz. Hızlı harekette ara kare değil gerçek kare (`hareket.json`).
 - 28.12.2026 v2 (`assets/video/enbiya-01-durak-v2.mp4`): kullanıcı "halı serme sahnesinde bir duraklama var yavaşlama var" dedi. Neden: 0,4 sn'lik kaynak 4 sn'ye uzatılmıştı (karelerin %61'i duruyordu). Çözüm: "Otobüs ne zaman gelecek, belli değil" cümlesine kaynaktan boş yol planı (`araclar/bos_yol.py`), 3,5–16,3 sn arası `araclar/akici.py` (RIFE; yinelenen kaynak kareler atılır, 86→88 pozunda ara kare yok). Ders: kaynak hareketi 0,5 hızın altına uzatma, yeni plan bul. Onay bekliyor.
-- v2 sırası: `plan.py` → `temel.py` → `bos_yol.py` → `akici.py` → `film.sh CIKTI 0`.
+- **v3 (güncel, `assets/video/enbiya-01-durak-v3.mp4`)**: kullanıcı "otobüs ne zaman gelecek kısmındaki görüntünün kalitesi gitti" dedi. Neden: plan kaynaktan 2 kat düz büyütülmüştü. Çözüm: `araclar/bos_yol_net.py` (Real-ESRGAN x4plus, ncnn ile CPU'da ~2 dk; model PyPI `realesrgan-ncnn-py` paketinde). Ders: 1,5 katın üstünde büyütülen planı önce netleştir, göndermeden önce tam boy karede komşu sahneyle karşılaştır. Onay bekliyor.
+- Sıra: `plan.py` → `temel.py` → `bos_yol.py` → `akici.py` → `bos_yol_net.py` → `film.sh CIKTI 0`.
 - Kling damgası duruyor; damgasız dosya gelirse aynı araçlarla yeniden basılır.
 - Bir bilene sor için Kling prompt'ları: `enbiya-07-bilene-sor/KLING-PROMPT.md`.
