@@ -40,3 +40,4 @@ Verilen dosyaları oku. Kareler verildiyse her birine tek tek bak. Metni içinde
 3. **Takıldıklarım:** önem sırasıyla en çok beş madde. Her birinde sahne, neden takılır, **yerine tam yazılmış yeni metin ya da görüntü**.
 4. **Dokunma:** olduğu gibi kalacak sahneler.
 5. **Karar:** "Göster" ya da "Önce düzelt".
+6. **Bilgisayar çizimi gibi duran 3B.** Enbiyâ 2-3 v5 (Blender labirenti) için "hiç gerçekçi değil" dendi (28.12.2026). Puan verirken önce "gerçek çekim sanılır mı?" diye sor: plastik ten, pürüzsüz telefon, oyuncak gibi insanlar kusurdur.
