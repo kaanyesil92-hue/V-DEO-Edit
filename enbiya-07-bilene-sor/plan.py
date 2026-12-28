@@ -10,13 +10,13 @@ for v in V: v['s'] /= TEMPO; v['k'] = [q / TEMPO for q in v['k']]
 # (sahne, giriş boşluğu, [(ses no, sonrası boşluk)], sahne sonu payı, [sayfa: [satır,...]]) ; sayfadaki kelimeler seslerle sırayla eşleşir; '|' = yeni sayfa
 A = [
  ('kanca', .20, [(60, 1.111), (61, .75), (62, 0)], 1.00, ['Bir arı, *çiçeğini*', '*nasıl bulur?*', '|', 'Bir arı düşünün,', 'her zaman gittiği', 'çiçek bahçesi *kurumuş.*', '|', 'Nereye baktıysa', 'yenisini *bulamamış.*']),
- ('kovan', .15, [(63, .15), (64, .40), (65, .55), (66, .10), (67, 0)], .70, ['Sonunda kovana döner', 've *bekler.*', 'Derken bir *kâşif arı* gelir,', '|', 'bulduğu çiçeklerin yerini', '*titreşimli dansıyla* tarif eder.', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatır.', 'Yani *adresi verir.*']),
+ ('kovan', .15, [(63, .15), (64, .40), (65, .55), (66, .10), (67, 0)], .30, ['Sonunda kovana döner', 've *bekler.*', 'Derken bir *kâşif arı* gelir,', '|', 'bulduğu çiçeklerin yerini', '*titreşimli dansıyla* tarif eder.', '|', 'Dansın *yönü* yolu,', '*süresi* uzaklığı anlatır.', 'Yani *adresi verir.*']),
  ('bulur', .05, [(68, 1.00), (69, .75), (70, 0)], 1.15, ['Bekleyen arı,', 'bu dansı kovanda *izler.*', '|', '*Tek başına* uçar,', 'hiç görmediği çiçeği *bulur.*', '|', 'Kovana *nektar ve polenle* döner.']),
- ('yabiz', .10, [(71, .85), (56, 0)], 1.80, ['Yolu *bilmiyordu,*', 'bir *bilenden öğrendi.*', '|', '*Ya biz?*']),
+ ('yabiz', .10, [(71, 1.00), (56, 0)], 1.80, ['Yolu *bilmiyordu,*', 'bir *bilenden öğrendi.*', '|', '*Ya biz?*']),
  ('meal', .35, [(18, 0)], 2.60, []),
- ('cikmaz', .45, [(72, 0)], 1.95, ['Biz de amacımıza giderken', '*yolumuzu kaybedebiliriz.*']),
+ ('cikmaz', .45, [(72, 0)], 1.30, ['Biz de amacımıza giderken', '*yolumuzu kaybedebiliriz.*']),
  ('biz', 2.40, [(58, .35), (59, 0)], 1.00, ['*“Zaten biliyorum”* dedikçe,', 'öğrenmeye kendimizi *kapatırız.*', '|', 'Oysa bizden *daha iyi bilen* biri,', 'belki *yanı başımızda.*']),
- ('soru', 2.40, [(41, 0)], 2.40, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
+ ('soru', 2.40, [(41, 0)], 1.92, ['Bizi bir bilene danışmaktan', '*alıkoyan ne?*'])]
 t = 0; S = {'fps': 30, 'tempo': TEMPO, 'scenes': {}, 'L': {}, 'K': {}, 'yazi': [], 'vo': []}
 for ad, g, L, son, Y in A:
     b = t; t += g * k; Z, W = [], []

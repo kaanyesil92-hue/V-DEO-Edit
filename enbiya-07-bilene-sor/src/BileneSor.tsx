@@ -231,7 +231,7 @@ const Cam: React.FC<{T: number}> = ({T}) => {
 	return (
 		<Kat s={{transform: `scale(${ip(T, [NT, UK + 0.2], [1, 1.09], Easing.inOut(Easing.quad))})`, transformOrigin: '700px 860px'}}>
 			<PusAc />
-			<Kare set="kl_cam" k={klK(T, BB - 0.1)} />
+			<Kare set="kl_cam" k={klK(T, BB + 0.22)} />
 			{T > NT ? <Kat s={{opacity: ip(T, [NT, NT + 0.3], [0, 1])}}><Kare set="kl_net" k={k} />{ac > 0 ? <Kare set="kl_net" k={k} s={{opacity: ac, filter: 'url(#pusac)', clipPath: 'inset(300px 0 612px 150px)', maskImage: PUS, WebkitMaskImage: PUS}} /> : null}</Kat> : null}
 		</Kat>
 	);
