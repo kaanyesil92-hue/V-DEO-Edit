@@ -47,7 +47,7 @@ const Goruntu: React.FC<{T: number; f: number}> = ({T, f}) => {
 		<Kat s={{overflow: 'hidden'}}>
 			<div style={{...TAM, transformOrigin: '0 0', transform: km}}>
 				<Img src={staticFile(`film/${ad}.jpg`)} style={{...TAM, transform: geri ? `scale(1.02)` : undefined, filter: geri ? 'saturate(0.6) brightness(0.92)' : undefined}} />
-				{nk ? <Img src={staticFile(`film/n/${ad.replace('/', '_')}.jpg`)} style={{position: 'absolute', left: nk[0], top: nk[1], width: nk[2], height: nk[3], opacity: ip(bk, [1.04, 1.35], [0, 1])}} /> : null}
+				{nk ? <Img src={staticFile(`film/n/${ad.replace('/', '_')}.jpg`)} style={{position: 'absolute', left: nk[0], top: nk[1], width: nk[2], height: nk[3], opacity: ip(bk, [1.04, 1.65], [0, 1])}} /> : null}
 			</div>
 			{far > 0 ? <div style={{position: 'absolute', left: 972 - 170, top: 1080 - 170, width: 340, height: 340, opacity: far, background: 'radial-gradient(circle, rgba(255,240,190,1) 0%, rgba(255,232,165,0.92) 24%, rgba(255,220,140,0.45) 42%, transparent 70%)'}} /> : null}
 		</Kat>
