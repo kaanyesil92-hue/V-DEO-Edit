@@ -18,3 +18,8 @@ Bilinen fiyat: Kling Image 4.0 2K kare 2 kredi; Kling 4.0 1080p video saniyesi 1
 
 Her karede: yalnız arkadan ve yüzsüz insan, iç içe daire/haç/yıldız/kandil yok, kemerli kapı yok, yazı ve marka yok, aynı bahçe ve sabah ışığı (`kling/deneme-el.jpg` referans).
 Sıra: 7 başlangıç karesi → kullanıcı onayı → bir video 720p (fiyatı öğrenmek için) → kalanlar.
+
+## 1. tur kareler (28.12.2026, 7 × 2 = 14 kredi): `kling/kare1-*.jpg`
+- İyi: `ogut` (el, beyaz kol), `kopru` (kuşbakışı; duvarlar v5 ile aynı kaldı).
+- Yeniden yapılmalı: `kanca`, `oyun`, `dalgin`, `uc` 3B çizime benziyor; `fisilti` beş kişi çıktı ve yandan sakal/yüz görünüyor.
+- Ders: insanlı karelerde Blender karesini referans verme, 3B havasını kopyalıyor. Yalnız `deneme-el.jpg` (bahçe) + metin kullan.
