@@ -33,3 +33,14 @@ Referans yalnız gerçekçi bahçe karesi + tarif: insanlar artık gerçek gör�
 ## 3. tur düzeltmeler (28.12.2026, 3 × 2 = 6 kredi, kalan ~179): `kling/kare3-*.jpg`
 Son set: `kare1-ogut`, `kare1-kopru`, `kare3-kanca`, `kare3-oyun`, `kare2-dalgin`, `kare2-uc`, `kare3-fisilti`; hepsi bir arada `kare3-hepsi.jpg`.
 `fisilti`de Kling yüzü tam çevirmedi; yandan görünen yerler çit dokusuyla kapatıldı (`araclar/fisilti_yuz_ort.py`, kredisiz).
+
+## Kling uzmanı ajanın önerileri (28.12.2026) ve kararlar
+- Kredisiz düzeltildi (`araclar/kare4_duzelt.py`): `kare4-uc` (yandan görünen sakallar), `kare4-fisilti` (mavi ve kiremit gömlek lacivert ve hâki oldu; çıkışı bulanlarla karışmasın).
+- Kesmeler: telefon 17,0–21,5; dalgın 21,5–22,95; üçü 22,95–25,95 (üç çan üç kişinin üstüne düşer).
+- Koşan adam: kamera yükselmesin, sabit uzaklıkta arkasından gitsin; Kling olmayan labirenti uydurmasın. Karşıdaki çite varmasın.
+- Kalabalık: dağılmasınlar, düz yürüsünler (yandan yüz görünür); kamera sabit. En riskli sahne, en son.
+- `dalgin` ve `uc` durağan kare + Remotion hareketi olabilir (0 kredi).
+- Telefon klibinde ekrandaki yuvarlak kamera deliği ve arama yazısı katmanla örtülür; klip 1080x1916, `cover` ister.
+- `kopru` ağaçları hâlâ 3B duruyor; kullanıcıya soruldu.
+- Kling'e gönderirken `duration`, `resolution`, `imageCount: 1` hep açık yazılır (varsayılan 10 sn).
+- Sıra: kanca (5 sn, 720p, fiyatı öğretir) → ogut → oyun. Üçü de 1080p olursa 240 kredi; elde 179 var.
