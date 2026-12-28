@@ -143,6 +143,12 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py`.
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
+### Enbiyâ 2-3 – Öğüt (labirent) – v6, KLING GÖRÜNTÜLÜ (assets/video/enbiya-02-ogut-labirent-v6.mp4, 60 sn)
+- v5 (Blender) için kullanıcı "hiç gerçekçi değil" dedi; görüntüler Kling 4.0 ile yenilendi. Metin, ses, meal ve zaman v4 ile aynı.
+- Video olan sahneler: koşan adam, çitte el, kalabalık, telefon. Durağan kare + kamera hareketi: geniş labirent, yol ayrımı, çıkan üç kişi, kuşbakışı, fısıldaşanlar.
+- Konuşanlar gömlek renginden tanınıyor: çıkan üç kişi (mavi, hardal, kızıl) kalabalıkta alay etmez. Lacivert ve mor sonda fısıldaşanlar arasında.
+- Kaynak: `enbiya-02-ogut/src/v6/`, `araclar/film6.sh`, `kling/`, `KLING-PLAN.md`. Kalan Kling kredisi ~19. Kuşbakışı ağaçları hâlâ biraz çizim gibi.
+
 ### Enbiyâ 2-3 – Öğüt (labirent) – v4, CEM SESLİ (assets/video/enbiya-02-ogut-labirent-v4.mp4, 60 sn)
 - v4 (25.12.2026): Cem kaydı tek çağrı (540 kredi) → `audio/vo/vo_all.mp3`; `audio/bol.py` → `vo/kes.json` (kelime zamanları) → `plan.py` → `araclar/film.sh` (KAZANC=5). Baloncuk çakışması ve göze benzeyen şekiller düzeltildi. Senaryo: `SENARYO-v4.md`.
 - v3: sağ/sol el ayrımı tamamen çıkarıldı (bir anlam yüklenmiş gibi duruyordu): öğüt "Girişteki duvara elini koy… ve hiç kaldırma." (hangi duvar sorusu için "girişteki");
