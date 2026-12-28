@@ -1,0 +1,33 @@
+# "Hiç." – Enbiyâ 37 (senaryo v2, KULLANICI ONAYI BEKLİYOR)
+
+**Tek fikir:** Çocuğun "Hiç"i ilgisizlikten değil; üç gün üst üste acelemize denk gelip yarım kalan bir haberden doğdu.
+**Asıl ters köşe:** Çarşamba "Sonra anlatırsın" denir; perşembe sorulan soru o "sonra"dır, ama geç kalmıştır: kuş çarşamba uçmuş, çocuk da o gün bunu söyleyecekti.
+
+**Sabitler:** Büyüğün balonu hep üstte, çocuğunki hep altta, çantanın yanında. Gün adı hep aynı yerde. Acele sözleri kehribar renkte. İnsan görünmez. Yalnız yazı ve efekt; seslendirme yok.
+
+| Sn | Görüntü | Ekran yazısı | Ses |
+|---|---|---|---|
+| 0–3,4 | Akşamüstü, kapı kapalı. Çanta duvara dik yaslı, fermuarına küçük gri bir tüy takılı (vurgulanmaz). Kamera ağır yaklaşır. | Üst, ilk karede hazır: "Bugün okulda ne yaptın?" 1,0'da alt: "Hiç." | Sessiz ev, küçük "pıt" |
+| 3,4–5,4 | Işık geri sarar, gölgeler ters yöne kayar, çanta geri gider. | "Üç gün önce" | Geri sarma tıkları |
+| 5,4–11,2 | **Pazartesi.** Okul dönüşü, kapı açık, sıcak ışık. Çanta yere yeni bırakılmış, yan yatmış, askısı sallanıyor. | "Pazartesi". Alt: "Bugün okulda bir kuş bulduk, uçamıy…" (6,4'te tamam, 8,9'da kesilir). Üst: "Hadi, acelemiz var." (9,0–10,9) | Anahtar şıkırtısı |
+| 11,2–16,2 | **Salı.** Serin sabah ışığı. Çanta kapı önünde dik, yan cebinde küçük yem poşeti. | "Salı". Alt: "Kuşa yem götürüyorum, belki…" (11,7'de tamam, 14,0'da kesilir). Üst: "Çabuk ol, servis geldi." (14,1–15,9) | Dışarıda korna |
+| 16,2–22,0 | **Çarşamba.** Akşam, dışarısı mavi. Çanta duvar dibine çökmüş, poşet boş. Bu kez kapı kapanır, ışık söner. | "Çarşamba". Alt: "Kuş bugün…" (16,9; kesilme 18,4). Üst: "Sonra anlatırsın, çıkıyorum." (18,5–21,8). Alt, aynı punto ama soluk: "Neyse." (20,2–21,8) | Kapı sesi, sonra sessizlik |
+| 22,0–31,0 | **Perşembe.** İlk karenin aynısı. Acele yok, kimse söz kesmiyor. | "Perşembe". Üst: "Bugün okulda ne yaptın?" (22,6). Altta balonsuz, soluk: "Kuş dün uçtu." (25,6–27,6), 28,4'e kadar sessizce solar. Alt balon: "Hiç." (28,6–30,8) | Ses tamamen çekilir |
+| 31,0–33,4 | Balonlar erir, kamera fermuardaki tüye yaklaşır. İlk kareden beri oradaydı. | Yazı yok | Tek yumuşak nota |
+| 33,4–37,4 | Çanta arkada flulaşır. | "İnsan çok aceleci (tez canlı) yaratılmıştır." / Enbiyâ Sûresi, 37. âyet (33,9'dan itibaren 3,5 sn) | Sakin müzik |
+| 37,4–41,4 | Çanta netleşir; alttaki balon boş, bekliyor. | "En son kimin sözü yarım kaldı?" (3,5 sn) | Müzik incelir |
+| 41,4–44,0 | Işık yumuşar. | "Devam edecek…" + logo | Son nota |
+
+**Toplam 44 sn.**
+
+**Çizimde:** kapı düz (göbekli kapı haça benzer), düz kol; dürbün, yuvarlak topuz, rozet, yuvarlak fermuar halkası yok; tüy beneksiz.
+
+## Gönderi açıklaması
+> "Bugün okulda ne yaptın?" "Hiç."
+> Belki de o "Hiç", bir günde söylenmedi.
+> "İnsan çok aceleci (tez canlı) yaratılmıştır." (Enbiyâ Sûresi, 37. âyet, Diyanet meali)
+> Not: Âyetin devamı, azabın hemen gelmesini isteyen inkârcılarla ilgilidir. Bu videoda yalnız ilk cümleyi ele aldık; çanta hikâyesi bizim örneğimizdir.
+> En son kimin sözü yarım kaldı?
+
+## Denetim (28.12.2026)
+v1: denetçi 7,5; fikri bilmeyen okur 8 (yalnız metinden). v2: denetçi 8,5, beş küçük düzeltmesi yukarıya işlendi, sonrası yeniden puanlatılmadı. Pazartesi sözü denetçinin önerisinden farklı: "geç kalıyoruz" okul dönüşünde tuhaf durduğu için "acelemiz var" oldu.
