@@ -29,3 +29,7 @@ Referans yalnız gerçekçi bahçe karesi + tarif: insanlar artık gerçek gör�
 - Hazır: `kare1-ogut`, `kare1-kopru`, `kare2-dalgin`, `kare2-uc`.
 - Küçük düzeltme ister (kareyi Kling'e verip yalnız kusuru sildir): `kare2-oyun` (metal merdiven, havada damlalar), `kare2-kanca` (sırtta leke), `kare2-fisilti` (sağdakinin sakalı/yüzü yandan görünüyor).
 - Ders: tarife "step ladder", "damp back" gibi sözler yazma; Kling bunları resme koyuyor.
+
+## 3. tur düzeltmeler (28.12.2026, 3 × 2 = 6 kredi, kalan ~179): `kling/kare3-*.jpg`
+Son set: `kare1-ogut`, `kare1-kopru`, `kare3-kanca`, `kare3-oyun`, `kare2-dalgin`, `kare2-uc`, `kare3-fisilti`; hepsi bir arada `kare3-hepsi.jpg`.
+`fisilti`de Kling yüzü tam çevirmedi; yandan görünen yerler çit dokusuyla kapatıldı (`araclar/fisilti_yuz_ort.py`, kredisiz).
