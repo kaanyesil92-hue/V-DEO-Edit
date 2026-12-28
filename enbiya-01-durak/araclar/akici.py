@@ -13,6 +13,7 @@ def oku(b, n): return F.pad(torch.from_numpy(np.array(Image.open(yol(b, n)).conv
 def ara(a, b, t): return Image.fromarray((N(torch.cat((a, b), 1), t, [8, 4, 2, 1])[2][3][0, :, :1920, :1080].clamp(0, 1) * 255 + .5).byte().permute(1, 2, 0).numpy())
 on = {}
 for f, (b, i, j, t) in json.load(open(H + '/src/score.json'))['akici'].items():
+    if os.path.exists(f'{O}/{int(f):04d}.jpg'): continue   # değişen kareyi silip yeniden çalıştır
     if t < .02 or t > .98: im = Image.open(yol(b, i if t < .5 else j)).convert('RGB')
     else:
         on = {k: on[k] if k in on else oku(*k) for k in ((b, i), (b, j))}; im = ara(on[b, i], on[b, j], t)

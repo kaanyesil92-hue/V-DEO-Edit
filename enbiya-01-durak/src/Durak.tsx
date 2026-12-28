@@ -31,8 +31,8 @@ const kamera = (T: number): string => {
 	if (T >= SC.soru[0] && T < SC.logo[0] + 0.5) return kam(ip(T, [SC.soru[0], SC.logo[0] + 0.4], [0.93, 1], lin1), 2.9, 215, 1200, 400, 850);
 	if (T >= SC.meal[0] && T < SC.geri[0]) return kam(ip(T, [SC.meal[0], SC.geri[0]], [0, 1], lin1), 1.03, 540, 960, 540, 960);
 	if (T >= AN.y0 && T < AN.y1) { // boş yol: bekleyen adam altta, bakış virajın ucuna yaklaşır
-		const s = ip(T, [AN.y0, AN.y1], [1.84, 1.98], lin1);
-		return `translate(${300 - 620 * s}px, ${530 - 700 * s}px) scale(${s})`;
+		const s = ip(T, [AN.y0, AN.y1], [1.98, 2.12], lin1);
+		return `translate(${-528 * s}px, ${530 - 700 * s}px) scale(${s})`;
 	}
 	return 'none';
 };

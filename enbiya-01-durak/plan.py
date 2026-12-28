@@ -50,7 +50,7 @@ f1 = L['far'][1][0] - .08; b1 = L['bavul'][1][0] - .12
 g0 = B('geri'); g1 = L['geri'][0][0] - .10; g2 = K['geri'][4] - .12; g3 = L['geri'][2][0] - .22
 y0, y1 = L['saat'][1][0] - .17, L['saat'][1][1] + .09   # v2: 'Otobüs ne zaman gelecek, belli değil' = boş yol planı
 k1 = L['kalan'][0][0] + .15
-M = [[0, B('koltuk'), 14.08, 16.6], [B('koltuk'), B('saat'), .5, 2.98], [B('saat'), y0, 3.0, 4.52], [y0, y1, 0, 11 / 24],
+M = [[0, B('koltuk'), 14.08, 16.6], [B('koltuk'), B('saat'), .5, 2.84], [B('saat'), y0, 3.0, 4.52], [y0, y1, 0, 11 / 24],
  [y1, c1, 4.52, 5.96], [c1, c2, 6.0, 8.78], [c2, c3, 10.45, 13.45], [c3, Z('yerles'), 14.6, 16.2],
  [B('far'), f1, 17.02, 18.98], [f1, Z('far'), 19.0, 20.85], [B('kalan'), k1, 20.85, 21.75], [k1, Z('kalan'), 21.75, 22.62], [B('bavul'), b1, 22.62, 22.98], [b1, Z('bavul'), 23.0, 24.5],
  [B('dunya'), Z('dunya'), 24.5, 28.3], [B('meal'), g0, 28.3, 30.0], [g0, g1, 0, 0], [g1, g2, 7.25, 8.72], [g2, g3, 11.5, 13.9], [g3, Z('geri'), 14.3, 16.95], [B('soru'), Z('soru') + .5, 23.05, 24.2], [Z('soru') + .5, TOP, 24.2, 24.2]]
@@ -67,7 +67,9 @@ R = [29, 28.4, 27.9, 22.4, 21.5, 20.5, 19.5, 18.5, 17.6, 16.5, 15.5, 14.5, 13.6,
 POZ = [0] + [i for i in range(1, 216) if i in (72, 144) or HR[i - 1] > 2.4]; ILK = (72, 144, 216)
 def akici(s, bos):
     f = s * 24; son = 12 if bos else next(x for x in ILK if f < x); P = list(range(13)) if bos else [p for p in POZ if p < son and p >= max([0] + [x for x in ILK if x <= f])]
-    a = max(p for p in P if p <= f + 1e-6); d = [p for p in P if p > f]; return [int(bos), a, d[0], round((f - a) / (d[0] - a), 3)] if d else [int(bos), a, a, 0]
+    a = max(p for p in P if p <= f + 1e-6); d = [p for p in P if p > f]; t = round((f - a) / (d[0] - a), 3) if d else 0
+    if a == 86 and not bos: t = float(t >= .5)   # bavul bu iki poz arasında birden beliriyor; ara kare hayalet yapar
+    return [int(bos), a, d[0] if d else a, t]
 S['kare'], S['src'], S['akici'] = [], [], {}
 for f in range(round(TOP * 30)):
     q = f / 30; a, b, u, v = next(m for m in M if m[0] <= q + 1e-6 < m[1] or m is M[-1]); w = (q - a) / (b - a); k_ = u + (v - u) * max(0, w); S['src'].append(-1 if a == y0 else round(k_, 3))
