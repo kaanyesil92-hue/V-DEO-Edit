@@ -74,7 +74,7 @@ if DUZ == 'yol': YOL = [(PD * k / NY, .70) for k in range(NY)]
 if DUZ == 'tikali': YOL = [(2.55 * (1 - (1 - t) ** 2.1), 1.02) for t in np.linspace(0, 1, 78)]
 if DUZ in ('dongu', 'yol'): YOL2 = [(YOL[1][0] * k, YOL[0][1]) for k in range(-1, len(YOL) + 1)]
 else: YOL2 = [(2 * YOL[0][0] - YOL[1][0], 2 * YOL[0][1] - YOL[1][1])] + YOL + [YOL[-1] if DUZ in ('dur', 'tikali') else (YOL[-1][0] * 2 - YOL[-2][0], YOL[-1][1])]
-B0 = [(o, o.location.y) for o in BAG]; r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = .4; sc.cycles.max_bounces = 4; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .04; os.makedirs(OUT, exist_ok=True)
+B0 = [(o, o.location.y) for o in BAG]; r.use_persistent_data = True; r.use_motion_blur = True; r.motion_blur_shutter = float(os.environ.get('OBT', .4)); sc.cycles.max_bounces = 4; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .04; os.makedirs(OUT, exist_ok=True)
 for k, (y, z) in enumerate(YOL2):
     KAM.location = (0, -1 + y, z); KAM.keyframe_insert('location', frame=k)
     for o, b in B0: o.location.y = b + y; o.keyframe_insert('location', index=1, frame=k)
