@@ -124,7 +124,7 @@ const Kovan: React.FC<{T: number}> = ({T}) => {
 	const kon = Math.exp(-(((T - konum - 0.25) / 0.3) ** 2)); // "adresi" derken ok parlar
 	const dolu = clamp(0, 1, (T - sure) / 1.6); // 48 kare = 1,6 sn'lik dans koşusu: ok koşuyla birlikte uzar
 	const boy = 0.42 * ip(T, [yon - 0.08, yon + 0.42], [0, 1], oq) + 0.58 * dolu;
-	const os = ip(T, [sure - 0.1, sure + 0.2], [0, 1]) * ip(T, [bitis - 0.5, bitis - 0.1], [1, 0]), km = Math.max(0, (dolu * 1.6 - 0.17) / 1.38), metre = dolu >= 1 ? '≈ 1 km' : `${Math.round((km * 1000) / 50) * 50} m`; // Schürch ve ark. 2019: süre = 0,17 + 1,38 × km
+	const os = ip(T, [sure - 0.1, sure + 0.2], [0, 1]) * ip(T, [bitis - 0.12, bitis + 0.12], [1, 0]), km = Math.max(0, (dolu * 1.6 - 0.17) / 1.38), metre = dolu >= 1 ? '≈ 1 km' : `${Math.round((km * 1000) / 50) * 50} m`; // Schürch ve ark. 2019: süre = 0,17 + 1,38 × km
 	const M = (x: number, y: number, o: number, p = 1.3) => (o > 0.01 ? <Kare set="kovan" k={k} s={{filter: `brightness(${p})`, opacity: o, maskImage: isik(x, y), WebkitMaskImage: isik(x, y)}} /> : null);
 	return (
 		<Kat s={{transform: `translate(${SX}px, ${SY}px) rotate(${-ACI * g0}deg) scale(${zz}) translate(${-PX}px, ${-PY}px)`, transformOrigin: '0 0', filter: g0 > 0.3 ? `blur(${1.4 * (g0 - 0.3)}px)` : undefined}}>
@@ -134,7 +134,7 @@ const Kovan: React.FC<{T: number}> = ({T}) => {
 			{n > 0 ? <Kare set="kovan" k={k} s={{filter: 'brightness(1.2)', opacity: n, maskImage: ISIK, WebkitMaskImage: ISIK}} /> : null}
 			<Ok boy={boy} o={Math.max(0, 1 - 2 * n) * ip(T, [yon - 0.08, yon], [0, 1])} kon={kon} />
 			<Kat s={{transform: `translate(${zx - 30 - bx}px, ${zy - 135 - by}px)`}}><Ok boy={0.52 * yeni * (1 + 1.2 * g0)} o={yeni} /></Kat>
-			<div style={{...ETIKET, left: ux - 196, top: uy - 62, opacity: ip(T, [bitis - 0.5, bitis - 0.1], [1, 0]) * ip(T, [yon + 0.1, yon + 0.4], [0, 1])}}>yön</div>
+			<div style={{...ETIKET, left: ux - 196, top: uy - 62, opacity: ip(T, [bitis - 0.12, bitis + 0.12], [1, 0]) * ip(T, [yon + 0.1, yon + 0.4], [0, 1])}}>yön</div>
 			<div style={{...ETIKET, left: dx + 216, top: dy + 96, opacity: os}}>uzaklık</div>
 			<div style={{position: 'absolute', left: dx + 218, top: dy + 200, width: 205, textAlign: 'center', whiteSpace: 'nowrap', fontFamily: FONT, fontWeight: 900, fontSize: 54, color: C.cream, textShadow: '0 3px 14px rgba(0,0,0,0.85)', opacity: os, transform: `scale(${1 + 0.16 * kon})`}}>{metre}</div>
 			<div style={{position: 'absolute', left: dx + 218, top: dy + 176, width: 205, height: 20, borderRadius: 10, background: 'rgba(20,8,0,0.8)', outline: '3px solid rgba(255,227,163,0.55)', opacity: os}}>
@@ -165,7 +165,7 @@ const Kalkis: React.FC<{T: number}> = ({T}) => {
 const YerOku: React.FC<{T: number; t0?: number}> = ({T, t0 = TC}) => {
 	const u = (T - t0) / 1.9;
 	if (u < 0 || u > 1) return null;
-	const oo = ip(u, [0.5, 0.72], [1, 0]), v = Easing.inOut(Easing.quad)(Math.min(1, u * 1.15)), H0 = 655;
+	const oo = ip(u, [0.34, 0.54], [1, 0]), v = Easing.inOut(Easing.quad)(Math.min(1, u * 1.15)), H0 = 655;
 	const yb = H0 + 1180 * (1 - v) + 30, yu = H0 + (420 - 380 * v); // dip ve uç ufka doğru akar
 	const gen = (y: number) => (y - H0) * 0.115, ym = yu + (yb - yu) * 0.24, n = (y: number, s: number) => `${540 + s * gen(y)},${y}`;
 	return (
@@ -245,7 +245,7 @@ const Uydu: React.FC<{T: number}> = ({T}) => (
 		<YolOku o={ip(T, [UK + 0.15, UK + 0.45], [0, 1])} />
 	</>
 );
-const BILEN = 'radial-gradient(ellipse 420px 420px at 790px 740px, rgba(0,0,0,0.78), #000 100%)'; // çok hafif: çiftçinin çevresinde hâle gibi ışık OLUŞMASIN
+const BILEN = 'radial-gradient(ellipse 420px 420px at 790px 740px, #000, #000 100%)'; // çok hafif: çiftçinin çevresinde hâle gibi ışık OLUŞMASIN
 const Gider: React.FC<{T: number}> = ({T}) => (
 	<>
 		<Kare set="kl_git" k={klK(T, QB - 0.1)} s={{filter: 'brightness(0.9) contrast(1.05)'}} />
