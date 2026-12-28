@@ -8,6 +8,9 @@ import '@fontsource/playfair-display/latin-ext-700-italic.css';
 import {AbsoluteFill, Easing, Img, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT, H, SERIF, W, glowGold, ip, kf, shadowTxt} from './lib';
 import S from './score.json';
+import netB from './net_bavul.json';
+import netK from './net_kanca.json';
+import netS from './net_soru.json';
 
 const SC = S.scenes as unknown as Record<string, [number, number]>;
 const L = S.L as unknown as Record<string, [number, number][]>;
@@ -33,13 +36,18 @@ const kamera = (T: number): string => {
 	return 'none';
 };
 
+/** yakınlaşan planların netleştirilmiş kareleri (araclar/yakin_net.py): kutu = kaynaktaki [x, y, en, boy] */
+const netKutu = (T: number, ad: string) => ((T < SC.kanca[1] ? netK : T < AN.b1 ? netB : netS) as unknown as Record<string, number[]>)[ad];
+
 const Goruntu: React.FC<{T: number; f: number}> = ({T, f}) => {
 	const g0 = SC.geri[0], geri = T >= g0 - 0.02 && T < AN.g1;
 	const kay = S.src[Math.min(f, S.src.length - 1)], far = kay >= 6 && kay < 9 ? ip(kay, [7.45, 7.75], [0, 1]) : 0; // duran otobüsün farı: yumuşak parlama, halka seçilmesin
+	const ad = S.kare[Math.min(f, S.kare.length - 1)], km = kamera(T), bk = Number(/scale\(([\d.]+)\)/.exec(km)?.[1] ?? 1), nk = bk > 1.04 ? netKutu(T, ad) : undefined;
 	return (
 		<Kat s={{overflow: 'hidden'}}>
-			<div style={{...TAM, transformOrigin: '0 0', transform: kamera(T)}}>
-				<Img src={staticFile(`film/${S.kare[Math.min(f, S.kare.length - 1)]}.jpg`)} style={{...TAM, transform: geri ? `scale(1.02)` : undefined, filter: geri ? 'saturate(0.6) brightness(0.92)' : undefined}} />
+			<div style={{...TAM, transformOrigin: '0 0', transform: km}}>
+				<Img src={staticFile(`film/${ad}.jpg`)} style={{...TAM, transform: geri ? `scale(1.02)` : undefined, filter: geri ? 'saturate(0.6) brightness(0.92)' : undefined}} />
+				{nk ? <Img src={staticFile(`film/n/${ad.replace('/', '_')}.jpg`)} style={{position: 'absolute', left: nk[0], top: nk[1], width: nk[2], height: nk[3], opacity: ip(bk, [1.04, 1.35], [0, 1])}} /> : null}
 			</div>
 			{far > 0 ? <div style={{position: 'absolute', left: 972 - 170, top: 1080 - 170, width: 340, height: 340, opacity: far, background: 'radial-gradient(circle, rgba(255,240,190,1) 0%, rgba(255,232,165,0.92) 24%, rgba(255,220,140,0.45) 42%, transparent 70%)'}} /> : null}
 		</Kat>
