@@ -20,6 +20,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 9. **Düz senaryo.** "Daha zekice olsun" en sık isteği. Yalnızca âyeti anlatan ya da öğüt veren metin yetmez; merak, ters köşe ve kendine dönen bir soru ister.
 10. **Hız.** Çok hızlı geçen sahneyi ve okunmadan giden yazıyı sevmez.
 11. **Uydurma sebep.** Labirentte dikkati kırmızı balon dağıtıyordu; "telefonu çalsın" dedi. Sebep, izleyicinin her gün yaşadığı bir şey olmalı.
+12. **Bilgisayar çizimi gibi duran 3B.** Enbiyâ 2-3 v5 (Blender labirenti) için "hiç gerçekçi değil" dendi (28.12.2026). Puan verirken önce "gerçek çekim sanılır mı?" diye sor: plastik ten, pürüzsüz telefon, oyuncak gibi insanlar kusurdur.
 
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 
@@ -40,4 +41,3 @@ Verilen dosyaları oku. Kareler verildiyse her birine tek tek bak. Metni içinde
 3. **Takıldıklarım:** önem sırasıyla en çok beş madde. Her birinde sahne, neden takılır, **yerine tam yazılmış yeni metin ya da görüntü**.
 4. **Dokunma:** olduğu gibi kalacak sahneler.
 5. **Karar:** "Göster" ya da "Önce düzelt".
-6. **Bilgisayar çizimi gibi duran 3B.** Enbiyâ 2-3 v5 (Blender labirenti) için "hiç gerçekçi değil" dendi (28.12.2026). Puan verirken önce "gerçek çekim sanılır mı?" diye sor: plastik ten, pürüzsüz telefon, oyuncak gibi insanlar kusurdur.
