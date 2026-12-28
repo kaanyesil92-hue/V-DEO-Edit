@@ -39,9 +39,9 @@ const sal = (T: number, a: number, h: number, f = 0) => a * (0.65 * Math.sin(T *
 
 /* ---------- 1. kanca: ezbere bildiği yeşil bahçe, ufuktan bize doğru kurur; arı bir sağa bir sola bakar, boş döner ---------- */
 const kat = (set: string, k: number) => staticFile(`film/${set}/a${String(k).padStart(2, '0')}.webp`);
-const KR = K.kanca[7] - 0.1, KS = K.kanca[10] + 0.3; // kuruma başı ve sonu ("Hep" … "kurudu")
+const KR = K.kanca[10] - 0.1, KS = K.kanca[13] + 0.3; // kuruma başı ve sonu ("gittiği" … "kurumuş")
 const FD = fr(KS) - 6; // tarla kuruyunca akış yavaşlar, arı havada kalakalır
-const AR0 = K.kanca[11] - 0.1, AR1 = K.kanca[17]; // arama: "Bütün gün" … "gidebilir"
+const AR0 = K.kanca[14] - 0.1, AR1 = K.kanca[17] + 0.75; // arama: "Nereye baktıysa" … "bulamamış"
 const Kuru: React.FC<{T: number}> = ({T}) => {
 	const f = fr(T), e = SC.kanca[1], zi = ip(T, [AR0, e + 0.4], [1, 1.09], lin1);
 	const y0 = ip(T, [KR, KS], [560, 2250], Easing.in(Easing.quad)), m = `linear-gradient(to bottom, black ${y0 - 330}px, transparent ${y0}px)`; // ufuktan ayak ucumuza
@@ -81,9 +81,9 @@ const Yaprak: React.FC<{T: number; t0: number}> = ({T, t0}) => {
 
 /* ---------- 2. kovan: dans ---------- */
 const KB = SC.kovan[0];
-const DN = K.kovan[9] - 0.75; // kâşif yerine varır, dans başlar
-const KG: [number, number][] = [[KB - 0.12, 0], [KB + 1.08, 36], [K.kovan[4] - 0.05, 53], [DN, 90]]; // gelir, bekler, kâşif gelir
-const SK = Math.round((K.kovan[19] - 0.05 - DN) * 30); // dans koşusu tam "süresi" derken yeniden başlar
+const DN = K.kovan[10] - 0.75; // kâşif yerine varır, dans başlar
+const KG: [number, number][] = [[KB - 0.12, 0], [KB + 1.08, 36], [K.kovan[5] - 0.05, 53], [DN, 90]]; // gelir, bekler, kâşif gelir
+const SK = Math.round((K.kovan[20] - 0.05 - DN) * 30); // dans koşusu tam "süresi" derken yeniden başlar
 const SN = Math.max(1, Math.round(SK / 84)); // o ana kadar kaç koşu
 const TC = L.bulur[1][0] - 0.22; // kovandan mor tarlaya kesme
 const G0 = L.bulur[0][1] + 0.05; // bizim arının kendi oku doğar, kamera ona dalar
@@ -106,7 +106,7 @@ const ISIK = `radial-gradient(ellipse 270px 235px at ${zx + 5}px ${zy - 10}px, b
 const Kovan: React.FC<{T: number}> = ({T}) => {
 	const g = kf(T, KG, lin1), d = Math.floor((T - DN) * 30 + 0.01), bek = d < 0;
 	const k = bek ? 200 + clamp(0, 89, Math.floor(g)) : d < SK ? mod(Math.floor((d * 84 * SN) / SK), 84) : mod(d - SK, 84);
-	const yon = K.kovan[17], sure = K.kovan[19], konum = K.kovan[23], bitis = SC.bulur[0] - 0.1, kas = K.kovan[4] - 0.05;
+	const yon = K.kovan[18], sure = K.kovan[20], konum = K.kovan[24], bitis = SC.bulur[0] - 0.1, kas = K.kovan[5] - 0.05;
 	// kamera: önce gelen bizim arı, sonra kâşif ve dansı; en son ışık yine izleyen (bizim) arıda
 	const n = ip(T, [bitis, bitis + 1.0], [0, 1]);
 	const z = kf(T, [[KB - 0.2, 1.32], [KB + 1.3, 1.20], [kas, 1.20], [DN, 1.04], [bitis, 1.1]]);
