@@ -98,8 +98,8 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 - Kurgu: `araclar/temizle.py` (sulama kabının ağzındaki göze benzeyen delik ve uzaydaki yanak kapatılır → `klip-temiz.mp4`), `src/Filiz.tsx` (bulut planı yavaş ve 1,28 kat yakın; uzayda yalnız 8,75. sn karesi), `audio/sound.py`, `araclar/film.sh CIKTI.mp4` (SES=1 yalnız sesi yeniler).
 - Denetçi ilk kurguya 8/10 verdi, beş düzeltmesi de işlendi; son hâl yeniden puanlanmadı.
 
-### Enbiyâ 37 – yeni fikir (acele, günlük hayattan) – "HİÇ." SENARYOSU ONAY BEKLİYOR (`enbiya-37-acele/SENARYO.md`)
-- "Filiz" uzak bulundu ("o kadar insanın aceleci olduğu mesele varken"). Senarist üç fikir yazdı, denetçi puanladı: "Hiç." 8, "Cuma bir gelse" (takvim) 6,5, "Dağıtıma çıktı" (kargo) 6. Ayrıntı: `enbiya-37-acele/FIKIRLER.md`. Kullanıcı "Hiç."i yazdırdı. Onaydan sonra: `grafiker` kare tarifi, dört günün örnek kareleri yan yana, sonra film. Ücretsiz (Remotion + Blender).
+### Enbiyâ 37 – yeni fikir (acele, günlük hayattan) – "HİÇ." SENARYOSU ONAYLANDI, ÖRNEK KARELER ONAY BEKLİYOR (`enbiya-37-acele/ornek/`)
+- "Filiz" uzak bulundu ("o kadar insanın aceleci olduğu mesele varken"). Senarist üç fikir yazdı, denetçi puanladı: "Hiç." 8, "Cuma bir gelse" (takvim) 6,5, "Dağıtıma çıktı" (kargo) 6. Ayrıntı: `enbiya-37-acele/FIKIRLER.md`. Kullanıcı "Hiç."i yazdırdı. Senaryoyu onayladı ("Onayla ve kareleri çiz"). Örnek kareler çizildi (`grafiker` tarifi, `blender/sahne.py` + `canta.py`, balonlar `src/Balon.tsx`). Onaydan sonra: film (kapanan kapı, değişen ışık, sallanan askı, tüye yaklaşma; tam boy kare 4 çekirdekte ~3,5 dk, bu yüzden durağan bölümler tek kareden, hareketler az kareden). Ücretsiz (Remotion + Blender).
 
 ### Kullanıcının ekran kartı (sonraki videolardan itibaren)
 - Kullanıcının Windows dizüstü bilgisayarında RTX 3060 (6 GB) var; Blender (bpy 5.2.6) orada kurulu ve kartı tanıyor. Orada masaüstü Claude oturumu açılarak kullanılır; buluttan o oturuma mesaj gönderilemiyor, yalnız okunabiliyor.
