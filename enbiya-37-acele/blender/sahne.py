@@ -49,7 +49,7 @@ def pencere(loc, tgt, w, h):
     loc, tgt = Vector(loc), Vector(tgt); d = (tgt - loc).normalized(); u = d.cross(Vector((0, 0, 1))).normalized(); v = u.cross(d); B = 6; m = M((.02, .02, .02), 1.); P = lambda a, b: loc + u * a + v * b
     V = [P(-B, -B), P(B, -B), P(B, B), P(-B, B), P(-w / 2, -h / 2), P(w / 2, -h / 2), P(w / 2, h / 2), P(-w / 2, h / 2)]; o = mesh('perde', V, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], m, smooth=False); o.visible_camera = o.visible_diffuse = o.visible_glossy = False
 if gun == 'pzt':
-    c = Canta(.15, yatik=True); c.koy(.06, -.27, -26, 0, 93); dunya(hx('#C9D3DE'), .55); isik('SUN', (-3.55, 2.48, 1.8), (.30, -.22, .1), 5.2, hx('#FFC98A'), .012); isik('AREA', (1.6, -2.4, 2.2), (.1, 0, .5), 34, hx('#FFE2BE'), 1.4)
+    c = Canta(.45, yatik=True); c.koy(.25, -.31, 15, 0, 6, 22, .045); dunya(hx('#C9D3DE'), .55); isik('SUN', (-3.55, 2.48, 1.8), (.30, -.22, .1), 5.2, hx('#FFC98A'), .012); isik('AREA', (1.6, -2.4, 2.2), (.1, 0, .5), 34, hx('#FFE2BE'), 1.4)
 elif gun == 'sal':
     c = Canta(0, 1); c.koy(.21, -.23, -24, 3); dunya(hx('#C4D4E6'), .55); isik('SUN', (-2.6, 3.2, 3.2), (.1, -.3, .1), 1.4, hx('#DDE9F6'), .35); isik('AREA', (-.3, .5, 1.5), (.0, -1.2, .1), 26, hx('#CFE0F2'), 1.2); isik('AREA', (1.8, -2.4, 2.0), (.2, 0, .3), 9, hx('#E6ECF2'), 1.6)
 elif gun == 'car':
@@ -59,4 +59,6 @@ elif gun == 'car':
 else:
     c = Canta(.12, 0, True); c.koy(.23, -.18, -10, 5); dunya(hx('#B8C2CE'), .42); isik('SUN', (-2.4, -2.2, 1.35), (.31, -.1, .26), 4.2, hx('#FFC890'), .028); pencere((-1.20, -1.27, .815), (.31, -.1, .26), .62, .78); isik('AREA', (-1.4, -2.2, 1.8), (.3, 0, .3), 14, hx('#FFE0BC'), 1.)
 k = kamera((0, -2.65, .92), (0, 0, .92), 68, -.216, 1.9, 2.40)
+if os.environ.get('YAKIN'):   # tüye yaklaşma (final)
+    p = c.kok.matrix_world @ c.tuyler[0].data.vertices[len(c.tuyler[0].data.vertices) // 3].co; bpy.data.objects.remove(k); k = kamera((p.x - .02, p.y - .62, p.z + .10), p, 68, -.06, 4)
 if __name__ == '__main__': ciz(cikti)

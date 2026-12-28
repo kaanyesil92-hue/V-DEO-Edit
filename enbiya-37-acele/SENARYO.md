@@ -7,13 +7,13 @@
 
 | Sn | Görüntü | Ekran yazısı | Ses |
 |---|---|---|---|
-| 0–3,4 | Akşamüstü, kapı kapalı. Çanta duvara dik yaslı, fermuarına küçük gri bir tüy takılı (vurgulanmaz). Kamera ağır yaklaşır. | Üst, ilk karede hazır: "Bugün okulda ne yaptın?" 1,0'da alt: "Hiç." | Sessiz ev, küçük "pıt" |
+| 0–3,4 | Akşamüstü, kapı kapalı. Çanta duvara dik yaslı, ön cebinden küçük gri bir tüy uzanıyor (vurgulanmaz). Kamera ağır yaklaşır. | Üst, ilk karede hazır: "Bugün okulda ne yaptın?" 1,0'da alt: "Hiç." | Sessiz ev, küçük "pıt" |
 | 3,4–5,4 | Işık geri sarar, gölgeler ters yöne kayar, çanta geri gider. | "Üç gün önce" | Geri sarma tıkları |
-| 5,4–11,2 | **Pazartesi.** Okul dönüşü, kapı açık, sıcak ışık. Çanta yere yeni bırakılmış, yan yatmış, askısı sallanıyor. | "Pazartesi". Alt: "Bugün okulda bir kuş bulduk, uçamıy…" (6,4'te tamam, 8,9'da kesilir). Üst: "Hadi, acelemiz var." (9,0–10,9) | Anahtar şıkırtısı |
+| 5,4–11,2 | **Pazartesi.** Okul dönüşü, kapı açık, sıcak ışık. Çanta duvarın dibine yeni bırakılmış, hafif yayılmış, askısı yana açılmış, sallanıyor. | "Pazartesi". Alt: "Bugün okulda bir kuş bulduk, uçamıy…" (6,4'te tamam, 8,9'da kesilir). Üst: "Hadi, acelemiz var." (9,0–10,9) | Anahtar şıkırtısı |
 | 11,2–16,2 | **Salı.** Serin sabah ışığı. Çanta kapı önünde dik, yan cebinde küçük yem poşeti. | "Salı". Alt: "Kuşa yem götürüyorum, belki…" (11,7'de tamam, 14,0'da kesilir). Üst: "Çabuk ol, servis geldi." (14,1–15,9) | Dışarıda korna |
 | 16,2–22,0 | **Çarşamba.** Akşam, dışarısı mavi. Çanta duvar dibine çökmüş, poşet boş. Bu kez kapı kapanır, ışık söner. | "Çarşamba". Alt: "Kuş bugün…" (16,9; kesilme 18,4). Üst: "Sonra anlatırsın, çıkıyorum." (18,5–21,8). Alt, aynı punto ama soluk: "Neyse." (20,2–21,8) | Kapı sesi, sonra sessizlik |
 | 22,0–31,0 | **Perşembe.** İlk karenin aynısı. Acele yok, kimse söz kesmiyor. | "Perşembe". Üst: "Bugün okulda ne yaptın?" (22,6). Altta içi boş, kesik çizgili balonda: "Kuş dün uçtu." (25,6–27,6), 28,4'e kadar sessizce solar. Alt balon: "Hiç." (28,6–30,8) | Ses tamamen çekilir |
-| 31,0–33,4 | Balonlar erir, kamera fermuardaki tüye yaklaşır. İlk kareden beri oradaydı. | Yazı yok | Tek yumuşak nota |
+| 31,0–33,4 | Balonlar erir, kamera cepteki tüye yaklaşır. İlk kareden beri oradaydı. | Yazı yok | Tek yumuşak nota |
 | 33,4–37,4 | Çanta arkada flulaşır. | "İnsan çok aceleci (tez canlı) yaratılmıştır." / Enbiyâ Sûresi, 37. âyet (33,9'dan itibaren 3,5 sn) | Sakin müzik |
 | 37,4–41,4 | Çanta netleşir; alttaki balon boş, bekliyor. | "En son kimin sözü yarım kaldı?" (3,5 sn) | Müzik incelir |
 | 41,4–44,0 | Işık yumuşar. | "Devam edecek…" + logo | Son nota |
@@ -35,3 +35,4 @@ v1: denetçi 7,5; fikri bilmeyen okur 8 (yalnız metinden). v2: denetçi 8,5, be
 ## Örnek kareler
 `ornek/` klasöründe. Sahne: `python blender/sahne.py pzt|sal|car|per CIKTI.png` (PCT, SPP; bpy 5.2.6). Yazı: `npx remotion still src/index.ts Ornek CIKTI.png --frame=0..4` (pazartesi, salı, çarşamba, perşembe, açılış).
 Çizimde değişenler: "Kuş dün uçtu." önce kapının üstünde balonsuzdu, anlatıcı sözü sanıldığı için çocuğun balonunun yerine alındı. Tüy yalnız çarşamba ve perşembe görünür (kuş uçtuktan sonra). Kapı pazartesi ve salı açık.
+Tüy yakın planı: `YAKIN=1 python blender/sahne.py per CIKTI.png`. Örnek karelerin denetimi: 7,5 → 8 → son iki kusur (bıçağa benzeyen tüy, bavul gibi duran pazartesi çantası) düzeltildi, sonrası yeniden puanlatılmadı. Âyet, soru ve logo kareleri henüz çizilmedi.

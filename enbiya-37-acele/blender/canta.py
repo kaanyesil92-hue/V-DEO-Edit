@@ -44,9 +44,7 @@ class Canta:
         for q in (-1, 1): s.yancep(q, cep, biye)
         # tutma kulpu ve askılar
         s.kayis(egri([(-.045, .062, H - .004), (-.038, .064, H + .020), (0, .066, H + .027), (.038, .064, H + .020), (.045, .062, H - .004)], 40), None, .020, .006, biye, (0, 1, .25))
-        for q in (-1, 1): s.kayis(egri([(-.060, .090, .425), (-.120, .082, .415), (-.172, .050, .355), (-.186, .030, .250), (-.178, .040, .150), (-.150, .080, .060)] if yatik and q < 0 else [(q * .060, .088, .415), (q * .115, .115, .405), (q * .190, .120, .335), (q * .222, .095, .215), (q * .205, .080, .095), (q * .150, .086, .035)], 70), None, .055, .011, biye, (.15, 1, 0) if yatik and q < 0 else (q * .75, .8, 0))
-        if yatik:   # alttaki askı öne, yere serilir
-            o = s.hepsi.pop(); bpy.data.objects.remove(o); P = egri([(.050, .088, .420), (.120, .080, .452), (.158, .010, .478), (.166, -.110, .462), (.166, -.215, .390), (.166, -.255, .290), (.166, -.225, .190), (.166, -.150, .110), (.166, -.060, .070)], 90); T = np.gradient(P, axis=0); G = np.cross(T, [1., 0, 0]); G /= np.linalg.norm(G, axis=1)[:, None]; s.kayis(P, G, .052, .010, biye)
+        for q in (-1, 1): s.kayis(egri([(q * .060, .088, .415), (q * .120, .105, .425), (q * .205, .100, .380), (q * .262 - .02, .075, .270), (q * .262 - .03, .060, .150), (q * .215, .065, .050), (q * .140, .080, .030)] if yatik else [(q * .060, .088, .415), (q * .115, .115, .405), (q * .190, .120, .335), (q * .222, .095, .215), (q * .205, .080, .095), (q * .150, .086, .035)], 70), None, .055, .011, biye, (q * .9, .35, .1) if yatik else (q * .75, .8, 0))
         s.askilar = s.hepsi[-2:]
         if poset: s.poset(poset)
         if tuy: s.tuy()
@@ -109,27 +107,37 @@ class Canta:
                 for q in ay: q = np.array(q, float) * .0034; V.append(p + q + d * d.dot(q) * 1.1)
                 F += [(b, b + 1, b + 2), (b, b + 2, b + 3), (b, b + 3, b + 4), (b, b + 4, b + 1), (b + 5, b + 2, b + 1), (b + 5, b + 3, b + 2), (b + 5, b + 4, b + 3), (b + 5, b + 1, b + 4)]
             for (V, F), q in zip(g, mm): s._ek(mesh('yem', V, F, q, sub=1))
-    def tuy(s, p=(-.112, -.103, .352), aci=203, boy=.118):
-        """gri kuş tüyü: tek tek tellerden, kenarı iki yerden yarık"""
-        m = M(hx('#C9CCCB'), .7, Sheen_Weight=.3); sap = M(hx('#E9E6DC'), .5); n = 46; v, f = [], []
-        def orta(t): return np.array([.010 * math.sin(t * 2.2), -.004 - .012 * t ** 2, t * boy])
+    def tuy(s, p=(-.070, -.106, .222), aci=17, boy=.150):
+        """gri kuş tüyü: sapı cebin içinde, ucu yukarıda; tek tek tellerden, dibi havlı, kenarı iki yerden yarık"""
+        m = M(hx('#C3C6C6'), .75, Sheen_Weight=.4); m2 = M(hx('#A9AEB0'), .75, Sheen_Weight=.4); hav = M(hx('#DADAD6'), .9, Sheen_Weight=.5); sap = M(hx('#EFECE2'), .45); tr = np.random.default_rng(5); par = {0: ([], []), 1: ([], []), 2: ([], [])}
+        def orta(t): return np.array([-.030 * t ** 2.1, -.006 * math.sin(t * 3) - .010 * t ** 2, t * boy])
+        def tel(k, a, yon, L, kal, kiv, n=7, dal=0.):
+            v, f = par[k]; b0 = len(v); yon = np.array(yon, float); yon /= np.linalg.norm(yon); dik = np.array([-yon[2], 0, yon[0]])
+            for i in range(n): u = i / (n - 1); c = a + yon * L * u + dik * kiv * L * u * u + np.array([0, -.10 * L * u * u, 0]) + (tr.normal(size=3) * dal * L * u if dal else 0); e = dik * kal * (1 - .75 * u); v += [c - e, c + e]
+            f += [(b0 + 2 * i, b0 + 2 * i + 2, b0 + 2 * i + 3, b0 + 2 * i + 1) for i in range(n - 1)]
         for q in (-1, 1):
-            for i in range(n * 4):
-                t = .12 + .87 * i / (n * 4); g = .0142 * (math.sin(math.pi * min(1, .10 + .93 * t)) ** .55) * (.72 if q > 0 else 1.); g *= 1 + .05 * rng.normal()
-                if (q < 0 and .52 < t < .545) or (q > 0 and .33 < t < .352): continue
-                a = orta(t); kiv = .0030; b0 = len(v)
-                for k in range(5): u = k / 4; e = .00036 * (1 - .6 * u); c = a + [q * g * u, -kiv * u * u + .0004 * rng.normal() * u, g * (1.05 * u + .35 * u * u)]; v += [c + [0, 0, -e], c + [0, 0, e]]
-                f += [(b0 + 2 * k, b0 + 2 * k + 2, b0 + 2 * k + 3, b0 + 2 * k + 1) for k in range(4)]
-        o1 = mesh('tuy', v, f, m); o2 = boru([orta(t) for t in np.linspace(-.12, .98, 14)], np.linspace(.0009, .0003, 14), sap, n=40, k=8); R = np.array([[math.cos(r), 0, -math.sin(r)], [0, 1, 0], [math.sin(r), 0, math.cos(r)]]) if (r := math.radians(aci)) else np.eye(3)
-        taban = np.array(bicim(p))
-        for o in (o1, o2):
-            for w in o.data.vertices: w.co = Vector(R @ np.array(w.co) + taban)
-            s._ek(o, False)
-        s.tuyler = [o1, o2]
-    def koy(s, x, y, don=0., egik=0., yan=0.):
+            for t in np.linspace(.27, .995, 210):
+                if (q < 0 and .585 < t < .612) or (q > 0 and .44 < t < .462): continue
+                g = .0215 * (1 if q < 0 else .80) * min(1, ((t - .20) / .22)) ** .6 * max(.05, 1 - max(0, (t - .60) / .42) ** 2.2) ** .5; ac = math.radians(58 - 26 * t); g *= 1 + .035 * tr.normal() + .05 * math.sin(t * 60) * (t > .7)
+                tel(1 if .5 + .5 * math.sin(t * 34) > .72 and t > .45 else 0, orta(t) + [0, tr.uniform(-.0006, .0002), 0], [q * math.sin(ac), 0, math.cos(ac)], g / math.sin(ac) * .9, .00052, q * -.10)
+            for _ in range(95): t = tr.uniform(.13, .34); ac = math.radians(tr.uniform(35, 105)); tel(2, orta(t), [q * math.sin(ac), tr.normal() * .25, math.cos(ac)], tr.uniform(.010, .020), .00022, tr.normal() * .5, 9, .05)
+        o = [mesh('tuy', v, f, q) for (v, f), q in zip((par[0], par[1], par[2]), (m, m2, hav))] + [boru([orta(t) for t in np.linspace(-.05, .97, 16)], np.linspace(.0013, .00025, 16), sap, n=50, k=8)]
+        a = math.radians(aci); R = np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]]); taban = np.array(bicim(p)) + [0, -.004, 0]
+        for w in o:
+            for k in w.data.vertices: k.co = Vector(R @ np.array(k.co) + taban)
+            s._ek(w, False)
+        s.tuyler = o
+    def koy(s, x, y, don=0., egik=0., yan=0., yat=0., ez=0.):
         """don: düşey eksen, egik: arkaya yaslanma, yan: yana yatma (derece); tabanı yere oturtur"""
         from mathutils import Matrix
-        A = Matrix.Rotation(math.radians(don), 4, 'Z') @ Matrix.Shear('XY', 4, (0, math.tan(math.radians(egik)))) @ Matrix.Rotation(math.radians(yan), 4, 'Y'); z = min((A @ w.co).z for o in s.hepsi if o not in s.askilar for w in o.data.vertices); s.kok.matrix_world = Matrix.Translation((x, y, -z)) @ A
+        A = Matrix.Rotation(math.radians(don), 4, 'Z') @ Matrix.Rotation(-math.radians(yat), 4, 'X') @ Matrix.Shear('XY', 4, (0, math.tan(math.radians(egik)))) @ Matrix.Rotation(math.radians(yan), 4, 'Y'); z = min((A @ w.co).z for o in s.hepsi if o not in s.askilar for w in o.data.vertices); s.kok.matrix_world = Matrix.Translation((x, y, -z - ez)) @ A
+        if ez:   # bez taban yere yaslanıp ezilir: [-ez, 3ez] aralığı [0, 3ez] aralığına sıkışır
+            Q = s.kok.matrix_world; I = Q.inverted()
+            for o in s.hepsi:
+                if o in s.askilar: continue
+                for w in o.data.vertices:
+                    g = Q @ w.co
+                    if g.z < 3 * ez: u = (g.z + ez) / (4 * ez); g.z = 3 * ez * (.25 * u + .75 * u ** 2) / 1. if u < 1 else g.z; g.y -= .020 * (1 - u) ** 2; w.co = I @ g
         for o in s.askilar:   # askı yere girmesin: dünya z'si 4 mm altına inen nokta yere serilir
             I = s.kok.matrix_world.inverted()
             for w in o.data.vertices:
