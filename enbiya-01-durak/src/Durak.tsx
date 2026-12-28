@@ -30,12 +30,16 @@ const kamera = (T: number): string => {
 	if (T >= SC.bavul[0] && T < AN.b1) return kam(ip(T, [SC.bavul[0], SC.bavul[0] + 1.3], [0, 1]) + 0.06 * ip(T, [SC.bavul[0] + 1, AN.b1], [0, 1], lin1), 1.7, 600, 1200, 480, 872);
 	if (T >= SC.soru[0] && T < SC.logo[0] + 0.5) return kam(ip(T, [SC.soru[0], SC.logo[0] + 0.4], [0.93, 1], lin1), 2.9, 215, 1200, 400, 850);
 	if (T >= SC.meal[0] && T < SC.geri[0]) return kam(ip(T, [SC.meal[0], SC.geri[0]], [0, 1], lin1), 1.03, 540, 960, 540, 960);
+	if (T >= AN.y0 && T < AN.y1) { // boş yol: bekleyen adam altta, bakış virajın ucuna yaklaşır
+		const s = ip(T, [AN.y0, AN.y1], [1.84, 1.98], lin1);
+		return `translate(${300 - 620 * s}px, ${530 - 700 * s}px) scale(${s})`;
+	}
 	return 'none';
 };
 
 const Goruntu: React.FC<{T: number; f: number}> = ({T, f}) => {
 	const g0 = SC.geri[0], geri = T >= g0 - 0.02 && T < AN.g1;
-	const [p, no] = S.kare[Math.min(f, S.kare.length - 1)].split('/').map(Number), far = p === 2 ? ip(no / 96, [1.45, 1.75], [0, 1]) : 0; // duran otobüsün farı: yumuşak parlama, halka seçilmesin
+	const kay = S.src[Math.min(f, S.src.length - 1)], far = kay >= 6 && kay < 9 ? ip(kay, [7.45, 7.75], [0, 1]) : 0; // duran otobüsün farı: yumuşak parlama, halka seçilmesin
 	return (
 		<Kat s={{overflow: 'hidden'}}>
 			<div style={{...TAM, transformOrigin: '0 0', transform: kamera(T)}}>
@@ -130,7 +134,7 @@ export const Durak: React.FC = () => {
 		Promise.all(['800 40px Montserrat', '700 40px Montserrat', 'italic 700 40px "Playfair Display"'].map((x) => document.fonts.load(x, 'Aığşİç'))).then(() => continueRender(h));
 	}, [h]);
 	const f = useCurrentFrame(), T = f / 30, LG = SC.logo[0];
-	const saat = ip(T, [K.saat[1] - 0.1, K.saat[1] + 0.5], [0, 1]) * ip(T, [L.saat[1][0] + 0.2, L.saat[1][0] + 1], [1, 0]);
+	const saat = ip(T, [K.saat[1] - 0.1, K.saat[1] + 0.5], [0, 1]) * (T < AN.y0 ? 1 : 0);
 	const flas = Math.max(0.75 * tepe(T, SC.kanca[1], 0.09), 0.5 * tepe(T, AN.g1, 0.07), 0.35 * tepe(T, SC.geri[0], 0.07));
 	const kar = kf(T, [[SC.soru[0] - 0.22, 0], [SC.soru[0], 1], [SC.soru[0] + 0.3, 0]]);
 	return (

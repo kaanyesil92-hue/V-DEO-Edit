@@ -48,9 +48,10 @@ SC, K, L = S['scenes'], S['K'], S['L']; B = lambda a: SC[a][0]; Z = lambda a: SC
 c1, c2, c3 = K['yerles'][3] - .12, L['yerles'][1][1] + .22, K['yerles'][14] - .10      # tabloya / avizeye / çaya kesme
 f1 = L['far'][1][0] - .08; b1 = L['bavul'][1][0] - .12
 g0 = B('geri'); g1 = L['geri'][0][0] - .10; g2 = K['geri'][4] - .12; g3 = L['geri'][2][0] - .22
-s1 = L['saat'][0][0] + 1.35; k1 = L['kalan'][0][0] + .15
-M = [[0, B('koltuk'), 14.08, 16.6], [B('koltuk'), B('saat'), 1.3, 2.99], [B('saat'), s1, 3.0, 4.12], [s1, Z('saat'), 4.12, 4.50],
- [B('yerles'), c1, 4.50, 5.98], [c1, c2, 6.0, 8.78], [c2, c3, 10.45, 13.45], [c3, Z('yerles'), 14.6, 16.2],
+y0, y1 = L['saat'][1][0] - .17, L['saat'][1][1] + .09   # v2: 'Otobüs ne zaman gelecek, belli değil' = boş yol planı
+k1 = L['kalan'][0][0] + .15
+M = [[0, B('koltuk'), 14.08, 16.6], [B('koltuk'), B('saat'), .5, 2.98], [B('saat'), y0, 3.0, 4.52], [y0, y1, 0, 11 / 24],
+ [y1, c1, 4.52, 5.96], [c1, c2, 6.0, 8.78], [c2, c3, 10.45, 13.45], [c3, Z('yerles'), 14.6, 16.2],
  [B('far'), f1, 17.02, 18.98], [f1, Z('far'), 19.0, 20.85], [B('kalan'), k1, 20.85, 21.75], [k1, Z('kalan'), 21.75, 22.62], [B('bavul'), b1, 22.62, 22.98], [b1, Z('bavul'), 23.0, 24.5],
  [B('dunya'), Z('dunya'), 24.5, 28.3], [B('meal'), g0, 28.3, 30.0], [g0, g1, 0, 0], [g1, g2, 7.25, 8.72], [g2, g3, 11.5, 13.9], [g3, Z('geri'), 14.3, 16.95], [B('soru'), Z('soru') + .5, 23.05, 24.2], [Z('soru') + .5, TOP, 24.2, 24.2]]
 PAR = [(24, 72), (72, 144), (144, 216), (240, 336), (336, 408), (408, 456), (456, 552), (552, 636), (636, 721)]
@@ -62,10 +63,17 @@ def kare(s):
         if a <= f < b: return f'{p}/{min(int(round((f - a) * 4)), (b - a - 1) * 4 - 4) + 1:04d}'
     raise ValueError(s)
 R = [29, 28.4, 27.9, 22.4, 21.5, 20.5, 19.5, 18.5, 17.6, 16.5, 15.5, 14.5, 13.6, 12.9, 12.2, 11.5, 10.9]   # geri sarma: otobüsün hareket ettiği yerler (7–9, 23–27) yok, geri geri gitmesin
-S['kare'] = []
+# v2 (halı sahnesi takılıyordu): 'koltuk' başından 'tablo' sonuna kadar kareler araclar/akici.py ile; kaynak ikişer kare duruyor, yinelenen kareler atılıp gerçek pozların arası doldurulur
+POZ = [0] + [i for i in range(1, 216) if i in (72, 144) or HR[i - 1] > 2.4]; ILK = (72, 144, 216)
+def akici(s, bos):
+    f = s * 24; son = 12 if bos else next(x for x in ILK if f < x); P = list(range(13)) if bos else [p for p in POZ if p < son and p >= max([0] + [x for x in ILK if x <= f])]
+    a = max(p for p in P if p <= f + 1e-6); d = [p for p in P if p > f]; return [int(bos), a, d[0], round((f - a) / (d[0] - a), 3)] if d else [int(bos), a, a, 0]
+S['kare'], S['src'], S['akici'] = [], [], {}
 for f in range(round(TOP * 30)):
-    q = f / 30; a, b, u, v = next(m for m in M if m[0] <= q + 1e-6 < m[1] or m is M[-1]); w = (q - a) / (b - a); S['kare'].append(kare(R[min(len(R) - 1, int(w * len(R)))] if u == v == 0 else u + (v - u) * max(0, w)))
-S['an'] = {'aviz': round(c2 + (12.75 - 10.45) / 3.0 * (c3 - c2), 3), 'c1': round(c1, 3), 'c2': round(c2, 3), 'c3': round(c3, 3), 'f1': round(f1, 3), 'b1': round(b1, 3), 'g1': round(g1, 3), 'g2': round(g2, 3), 'g3': round(g3, 3)}
+    q = f / 30; a, b, u, v = next(m for m in M if m[0] <= q + 1e-6 < m[1] or m is M[-1]); w = (q - a) / (b - a); k_ = u + (v - u) * max(0, w); S['src'].append(-1 if a == y0 else round(k_, 3))
+    if B('koltuk') <= a < c2: S['kare'].append(f'y/{f:04d}'); S['akici'][f] = akici(k_, a == y0); continue
+    S['kare'].append(kare(R[min(len(R) - 1, int(w * len(R)))] if u == v == 0 else u + (v - u) * max(0, w)))
+S['an'] = {'y0': round(y0, 3), 'y1': round(y1, 3), 'aviz': round(c2 + (12.75 - 10.45) / 3.0 * (c3 - c2), 3), 'c1': round(c1, 3), 'c2': round(c2, 3), 'c3': round(c3, 3), 'f1': round(f1, 3), 'b1': round(b1, 3), 'g1': round(g1, 3), 'g2': round(g2, 3), 'g3': round(g3, 3)}
 json.dump(S, open(H + '/src/score.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 for a, b, u, v in M: print(f'{a:6.2f}-{b:6.2f} kaynak {u:5.2f}-{v:5.2f} hız {(v - u) / max(.01, b - a):.2f}')
 print('TOPLAM', round(TOP, 2), 'kare', len(set(S['kare'])), 'meal kalış', round(Z('meal') - K['meal'][-1] - .4, 2)); assert TOP <= 60

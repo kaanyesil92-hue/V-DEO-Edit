@@ -77,7 +77,7 @@ def bocek(l):   # akşam böcekleri, çok kısık
     n = int(l * SR); t = T(n); return np.sin(2 * np.pi * 4150 * t) * np.clip(np.sin(2 * np.pi * 22 * t), 0, 1) * (np.sin(2 * np.pi * .9 * t) > .2) * .012 * zarf(l, .8, .8)
 q(0, dalga(D - 2), .9); q(0, bocek(B('koltuk')), 1); q(B('far'), bocek(B('geri') - B('far')), 1); q(.35, cit(), .8); q(L['kanca'][1][0] - .15, whoosh(), .55)
 q(B('koltuk') - .12, whoosh(), .7); q(B('koltuk') + .1, surt(B('saat') - B('koltuk') - .1), .9); q(B('saat') + .28, tok(), .7); q(B('saat') + .3, adim(), 1.); q(B('saat') + 1.1, adim(), .6)
-c1, c2, c3 = AN['c1'], AN['c2'], AN['c3']; q(B('yerles') + .35, whoosh(), .8); q(B('yerles') + .75, tok(), .5); q(c1 + .3, tok(), .7); q(c1 + .55, tok(), .55)   # halı, tablo
+c1, c2, c3 = AN['c1'], AN['c2'], AN['c3']; q(AN['y0'], ruzgar(AN['y1'] - AN['y0'] + .3), .7); q(AN['y1'] + .22, tok(), .35); q(AN['y1'] + .62, whoosh(), .8); q(AN['y1'] + 1.02, tok(), .5); q(c1 + .3, tok(), .7); q(c1 + .55, tok(), .55)   # halı, tablo
 v = L['yerles'][1][0]; q(c1 + .5, otobus(c2 - c1 - .5, 70, 34, .15, .95), .9); q(v + .15, kapi(), .8); [q(v + .75 + i * .32, adim(), .6) for i in range(3)]; q(c2 - .1, otobus(1.9, 40, 74, .8, .02), .8)   # otobüs gelir, amca biner; gidişi yalnız duyulur
 [q(c2 + .35 + i * .09, acilis(i * 5 % 6), .5) for i in range(13)]; q(AN['aviz'], tok(), .5); q(AN['aviz'] + .02, bell(), .35); q(c3 + .25, cit(), 1.)
 q(B('far') - .2, whoosh(), .4); q(B('far') + .1, otobus(AN['f1'] - B('far') + 1., 66, 32, .10, .9), 1.); q(AN['f1'] + .5, kapi(), .9); q(AN['f1'] + 1.35, cit(), 1.); q(AN['f1'], otobus(Z('kalan') - AN['f1'], 32, 32, .5, .5), .7)

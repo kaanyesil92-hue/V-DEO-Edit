@@ -2,7 +2,7 @@
 import json, os, subprocess, collections, shutil
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = collections.defaultdict(set)
-for k in json.load(open(H + '/src/score.json'))['kare']: p, n = k.split('/'); D[p].add(int(n))
+for k in json.load(open(H + '/src/score.json'))['kare']: p, n = k.split('/'); p == 'y' or D[p].add(int(n))   # y/: araclar/akici.py
 shutil.rmtree(H + '/public/film', ignore_errors=True)
 def is_(p):
     o = f'{H}/public/film/{p}'; os.makedirs(o); L = sorted(D[p]); sec = '+'.join(f'eq(n,{n - 1})' for n in L)
