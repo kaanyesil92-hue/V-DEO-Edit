@@ -48,3 +48,4 @@ Son set: `kare1-ogut`, `kare1-kopru`, `kare3-kanca`, `kare3-oyun`, `kare2-dalgin
 ## Videolar
 - `kling/video-kanca-720p.mp4` (28.12.2026): Kling 4.0, 720p, 5 sn = **50 kredi (saniyesi 10)**, kalan ~129. 724x1284, 24 fps. Hep arkadan, adımlar yere basıyor, donma ve kesme yok, çit ve yol sabit. 1080p'ye büyütülünce biraz yumuşak kalır.
 - Sıradaki: ogut 5 sn 720p (50) → oyun 6 sn 720p (60); toplam 110, geriye ~19 kalır, tekrar payı yok.
+- `kling/video-ogut-720p.mp4` (28.12.2026): Kling 4.0, 720p, 5 sn = 50 kredi, kalan ~79. El hep çitte, beş parmak, yapraklar parmakların arasından geçiyor; donma ve kesme yok. Parmak uçları arada yaprağın arkasında kalıyor (doğal).
