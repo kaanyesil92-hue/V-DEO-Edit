@@ -43,8 +43,8 @@ def avuc(P, yan='R', hedef=(0, -1, 0)):   # önkol dönüşünü avuç hedefe ba
     print('avuc', round(en[0], 3), en[1]); return en[2]
 def kaldiran(m, olcek=.20, **k):
     """anahtarı arkasındakilere gösteren kişi: avuç bize dönük"""
-    P = avuc(dict(KALDIR), 'R', (.10, -1, .05)); P.update(kapat('R', *SIKI)); a = dict(giysi_m=doku('surucu.jpg', 'surucu_n.jpg', .9), ten='ten_genc.jpg', sac_m='sac_koyu.png'); a.update(k); e, J, X = insan('young', 'outfit_male_casualsuit03.pack', 'hair_short02.pack', P, **a)
-    w, b3, u, n, s_ = tutus(J); A = anahtar(YANLIS, m); ex = nrm(u + s_ * .10); ey = -n; ez = np.cross(ex, ey); tuttur(A, ex, ey, ez, b3 + n * float(os.environ.get('KN', .046)) + ex * olcek * .52 + u * float(os.environ.get('KU', -.045)) - ez * olcek * .06, olcek); A.parent = e; return e, J, X, A, (w, b3, u, n, s_)
+    P = avuc(dict(KALDIR), 'R', (.10, -1, .05)); P.update(kapat('R', *SIKI)); a = dict(sis=1.3, giysi_m=doku('../../../enbiya-18-anahtar/blender/doku/mavi.jpg', 'surucu_n.jpg', .9), ten='ten_genc.jpg', sac_m='sac_koyu.png'); a.update(k); e, J, X = insan('young', 'outfit_male_casualsuit03.pack', 'hair_short02.pack', P, **a)
+    w, b3, u, n, s_ = tutus(J); A = anahtar(YANLIS, m); ex = nrm(u + s_ * .10); ey = -n; ez = np.cross(ex, ey); tuttur(A, ex, ey, ez, b3 + n * float(os.environ.get('KN', .040)) + ex * olcek * .52 + u * float(os.environ.get('KU', -.022)) - ez * olcek * .06, olcek); A.parent = e; return e, J, X, A, (w, b3, u, n, s_)
 if __name__ == '__main__':
     ortak.SIS = None; e, J, X, A, (w, b3, u, n, s_) = kaldiran(altin()); print('BILEK', w, 'u', u, 'n', n, 's', s_)
     c = b3 + np.array([0, 0, .05]); KA = {'arka': (c[0], c[1] - 1.1, c[2]), 'on': (c[0], c[1] + 1.1, c[2]), 'sag': (c[0] + 1.1, c[1], c[2])}[os.environ.get('K', 'arka')]

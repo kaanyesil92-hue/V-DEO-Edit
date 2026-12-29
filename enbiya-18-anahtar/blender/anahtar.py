@@ -26,12 +26,12 @@ def prizma(ad, P, y0, y1, m, pah=.006, delik=None, seg=3):
     me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); return o
 def kes(o, d): q = o.modifiers.new('b', 'BOOLEAN'); q.object = d; q.operation = 'DIFFERENCE'; q.solver = 'EXACT'; d.hide_render = True; d.hide_viewport = False
 def altin():   # yaldız: parlak, ince fırça izi
-    return M((1.0, .60, .15), .13, 1., Coat_Weight=.8, Coat_Roughness=.03).gurultu(2.2, kab=.006).gurultu(40, kab=.0004, gerg=(.3, 3, 3))
+    return M((1.0, .56, .11), .13, 1., Coat_Weight=.8, Coat_Roughness=.03).gurultu(2.2, kab=.006).gurultu(40, kab=.0004, gerg=(.3, 3, 3))
 def demir(): return M((.045, .043, .046), .46, .9).gurultu(6, ((.028, .027, .030), (.085, .078, .074)), .004).gurultu(70, kab=.0022)
 def soyuk(oran=.5, coord='Object'):   # yarı dökülmüş yaldız: altın adalar, altında donuk paslı demir
     m = M((1, .6, .17), .2, 1.); N, L = m.N, m.L; n = N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 3.6; n.inputs['Detail'].default_value = 9; n.inputs['Roughness'].default_value = .62; L.new(m.tc.outputs[coord], n.inputs['Vector'])
     r = m.rampa(n.outputs[0], (oran - .006, oran + .006), ((0, 0, 0), (1, 1, 1))); dn = N.new('ShaderNodeTexNoise'); dn.inputs['Scale'].default_value = 26; dn.inputs['Detail'].default_value = 7; L.new(m.tc.outputs[coord], dn.inputs['Vector']); pas = m.rampa(dn.outputs[0], (.32, .70), ((.055, .043, .036), (.20, .115, .070)))
-    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(r, mx.inputs[0]); L.new(pas, mx.inputs[6]); mx.inputs[7].default_value = (1, .60, .16, 1); L.new(mx.outputs[2], m.b.inputs['Base Color'])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L.new(r, mx.inputs[0]); L.new(pas, mx.inputs[6]); mx.inputs[7].default_value = (1, .56, .12, 1); L.new(mx.outputs[2], m.b.inputs['Base Color'])
     for ad, a, b in (('Roughness', .72, .16), ('Metallic', .35, 1.)): q = N.new('ShaderNodeMapRange'); q.inputs[3].default_value = a; q.inputs[4].default_value = b; L.new(r, q.inputs[0]); L.new(q.outputs[0], m.b.inputs[ad])
     m.bump(dn.outputs[0], .004); return m.bump(r, .010)
 def anahtar(kesim, m, olcek=1.):

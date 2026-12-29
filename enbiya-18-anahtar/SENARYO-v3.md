@@ -17,7 +17,7 @@ v2 denetçiden 7,4/10 aldı; beş düzeltmesi kullanıcının "Hepsini işle" s�
 | 8 | 42,5–45,5 | Âyet, Allah'a yakıştırılan asılsız sözlere cevaptır. | Kapı ardına kadar açılır: gün ışığında bir yol, ucunda evler |
 | 9 | 45,5–48,5 | Kapıdan ilk, yanıldığını gören adam geçti. | Adam yarı soyulmuş anahtarı eşiğe bırakır, geçer (arkadan); bekleyenler de ardından |
 | 10 | 48,5–53,5 | Aynı sûrede, Allah'tan başka ilah edinenlere seslenilir: "Haydi getirin delilinizi!" | Açık kapı ve boş yol; karede insan ve anahtar yok. Etiket: Enbiyâ Sûresi · 24. âyetten |
-| 11 | 53,5–57,5 | Peki son paylaştığın haberin delili var mıydı? | Kamera eşiğe iner: yarı soyulmuş anahtar; yanında bir telefon, ekranında aynı anahtar hâlâ som altın gibi parlıyor |
+| 11 | 53,5–57,5 | Peki son paylaştığın haberin delili var mıydı? | Kamera eşiğe iner: yarı soyulmuş anahtar; izleyicinin kendi elindeki telefonda aynı anahtar hâlâ som altın gibi parlıyor (telefon yerde değil: soru izleyiciye) |
 | 12 | 57,5–60 | Devam edecek… | logo |
 
 - Meal: Diyanet, acikkuran.com'dan doğrulandı (18 ve 24, 29.12.2026). 18. âyetin devamı: "Allah'a karşı yakıştırdığınız nitelemelerden ötürü yazıklar olsun size!"; 8. sahne bunu anlatır, o cümle çıkmaz. Kullanıcının gönderdiği metin biraz farklı bir çeviriydi; kural gereği Diyanet metni.

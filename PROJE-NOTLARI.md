@@ -242,3 +242,5 @@ ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenm
 
 ### Enbiyâ 18 – Anahtar (29.12.2026)
 - Kullanıcının kendi fikri ve metni (parlak ama yanlış anahtar, nedenini gösteren kişi, doğru anahtar). Senaryo: `enbiya-18-anahtar/SENARYO-v3.md` (onay bekliyor; v2 7,4 aldı, beş düzeltme "Hepsini işle" ile işlendi). Delil sözü Enbiyâ 24'ten. Kullanıcı: "kling ile yapma şimdilik" → bu video kendi 3B çizimimizle. Örnek kareler çiziliyor.
+- Çizim: `enbiya-18-anahtar/blender/` → `sahne.py ekran|kanca|acik|esik`, `kilit.py CIKTI YANLIS|DOGRU` (Blender ortamı arı filmindeki ile aynı); kumaş: `doku_yap.py`, telefon ekranı: `ekran_parlat.py`; yazılar: `araclar/ornek.cjs`. Tam boyda kare başı yaklaşık 4–8 dk (4 çekirdek, iki kare yan yana).
+- Ders: eski `surucu.jpg` gömleğinde kol altı siyah yama çıkıyor; bu projedeki `blender/doku/*.jpg` kullanılmalı.

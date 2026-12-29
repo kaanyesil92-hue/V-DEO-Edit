@@ -33,7 +33,7 @@ def duvar():
     n = 17; an = np.linspace(math.pi, 0, n + 1)
     for i in range(n):
         a0, a1 = an[i] - .006, an[i + 1] + .006; e = .56 if i == n // 2 else .44; q = [(GW * math.cos(a), SP + RS * math.sin(a)) for a in np.linspace(a0, a1, 4)]; w = [((GW + e) * math.cos(a), SP + (RS + e) * math.sin(a)) for a in np.linspace(a1, a0, 4)]; prizma('kemer', q + w, -.06 - (.03 if i == n // 2 else 0), WD + .06, K[i % 3], .018)
-    x = -7.4
+    kutu((-7.4, .0, WH - .02), (7.4, WD, WH + .15), har); x = -7.4
     while x < 7.4: g = R.uniform(.7, 1.1); blok((x, -.14, WH + R.uniform(0, .01)), (x + g - .012, WD + .14, WH + .17), K[R.integers(3)], .025); x += g
 def kapi(AC):
     ah = [M(c, .60).gurultu(3.0, (tuple(np.array(c) * .55), tuple(np.array(c) * 1.45)), .010, gerg=(9, 9, .45)).gurultu(16, kab=.005, gerg=(6, 6, .3)) for c in ((.155, .078, .038), (.185, .094, .046), (.135, .068, .035), (.170, .084, .040))]; dm = M((.040, .036, .034), .48, .85).gurultu(12, ((.028, .025, .024), (.075, .060, .050)), .006); KN = []
@@ -57,7 +57,7 @@ def avlu(y0=-13, y1=1.1):
         g = R.uniform(.26, .40); x = -7.5 - R.uniform(0, .5)
         while x < 7.5: w = R.uniform(.34, .66); blok((x + .012, y + .012, -.12), (x + w - .012, min(y + g, y1) - .012, R.uniform(-.014, .010)), T[R.integers(5)], R.uniform(.014, .026)); x += w
         y += g
-    blok((-GW, -.10, -.1), (GW, WD + .1, .055), tasm((.56, .48, .37), .7).gurultu(38, kab=.004).gurultu(9, kab=.010), .02)   # eşik
+    blok((-GW, -.10, -.1), (GW, WD + .1, .055), tasm((.56, .48, .37), .7).gurultu(38, kab=.004).gurultu(9, kab=.010).gurultu(150, kab=.0016).gurultu(420, kab=.0006), .02)   # eşik
     for s in (-1, 1): blok((s * 7.2 - .3, y0, 0), (s * 7.2 + .3, .0, 9.2 if s > 0 else 4.2), tasm(TAS[0]), .02)
 yol_x = lambda y: 1.1 * math.sin((y - 1) * .115) * min(1, max(0, (y - 2) / 6))
 def yer_z(x, y):
@@ -79,8 +79,8 @@ def evcik(x, y, w, d, h, don, c, R):
     for o in [o for o in C.objects if o not in once and o is not kn]: o.parent = kn
     kn.location = (x, y, z); kn.rotation_euler = (0, 0, don)
 def agac_me(sd, tip, m, mg):
-    R = np.random.default_rng(sd); V, F, K = [], [], []; n = 5200 if tip == 'top' else 3600
-    B = [(np.array([R.normal(0, .8), R.normal(0, .8), 2.9 + R.uniform(-.7, 1.1)]), R.uniform(.75, 1.25)) for _ in range(9)] if tip == 'top' else [(np.array([0, 0, .9 + i * .40]), .66 * (1 - i / 16) ** .9 * min(1, .55 + i * .2)) for i in range(13)]
+    R = np.random.default_rng(sd); V, F, K = [], [], []; n = 11000 if tip == 'top' else 4200
+    B = [(np.array([*np.clip(R.normal(0, .75, 2), -1.15, 1.15), 2.8 + R.uniform(-.8, 1.0)]), R.uniform(.6, 1.05)) for _ in range(15)] if tip == 'top' else [(np.array([0, 0, .9 + i * .40]), .66 * (1 - i / 16) ** .9 * min(1, .55 + i * .2)) for i in range(13)]
     for _ in range(n):
         c, r = B[R.integers(len(B))]; d = nrm(R.normal(0, 1, 3)); p = c + d * r * R.uniform(.72, 1.03); L = R.uniform(.05, .10); a = nrm(R.normal(0, 1, 3) + d * .6) * L; b = nrm(np.cross(a, R.normal(0, 1, 3))) * L * .55; s = len(V); V += [p - a, p + b, p + a, p - b]; F.append((s, s + 1, s + 2, s + 3)); K += [np.array((.155, .215, .055) if tip == 'top' else (.090, .150, .050)) * R.uniform(.55, 1.45) * (.65 + .55 * (d[2] + 1) / 2)] * 4
     g = 14; s = len(V)
