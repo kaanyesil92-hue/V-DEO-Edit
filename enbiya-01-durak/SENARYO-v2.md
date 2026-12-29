@@ -1,4 +1,4 @@
-# Enbiyâ 1 · "Durak" – SENARYO v2 (27.12.2026; ONAYLANDI: "Onayla ve filmi kur"; film: `../assets/video/enbiya-01-durak-v1.mp4`)
+# Enbiyâ 1 · "Durak" – SENARYO v2 (27.12.2026; ONAYLANDI: "Onayla ve filmi kur"; film: `../assets/video/enbiya-01-durak-v4.mp4`, 29.12.2026 onaylandı)
 
 Kaynak görüntü: kullanıcının Kling 4.5'e yaptırdığı 30 sn'lik çizgi film (1080x1920, 24 kare/sn; depoya konmaz). İsteği: "insanların hesaba çekilmesi yaklaştı ama insanlar otobüsün ne zaman geleceğini bilmiyorlar gibi". v1'e zor-begenen denetçisi 7/10 verdi, beş düzeltmesi işlendi (v2 yeniden puanlanmadı).
 
