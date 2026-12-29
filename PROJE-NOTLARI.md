@@ -239,3 +239,6 @@ ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenm
 - Kling uzmanı ajan: `.claude/agents/kling-uzmani.md` (28.12.2026, kullanıcı istedi). Kredi harcatmaz, yalnız önerir; başlatmak için kullanıcı onayı gerekir.
 - Kling damgası duruyor; damgasız dosya gelirse aynı araçlarla yeniden basılır.
 - Bir bilene sor için Kling prompt'ları: `enbiya-07-bilene-sor/KLING-PROMPT.md`.
+
+### Enbiyâ 18 – Anahtar (29.12.2026)
+- Kullanıcının kendi fikri ve metni (parlak ama yanlış anahtar, nedenini gösteren kişi, doğru anahtar). Senaryo: `enbiya-18-anahtar/SENARYO-v2.md` (onay bekliyor; v1 denetçiden 7/10 aldı, düzeltildi). Delil sözü Enbiyâ 24'ten. Çizim başlamadı.
