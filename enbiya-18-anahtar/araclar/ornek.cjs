@@ -5,7 +5,7 @@ const b64 = (p) => fs.readFileSync(p).toString('base64');
 const font = (a, d, w, s) => ['latin', 'latin-ext'].map((k) => `@font-face{font-family:"${a}";font-weight:${w};font-style:${s};src:url(data:font/woff2;base64,${b64(`${F}/${d}/files/${d}-${k}-${w}-${s}.woff2`)});unicode-range:${k === 'latin' ? 'U+0000-00FF,U+0131,U+2000-206F' : 'U+0100-0130,U+0132-02FF,U+1E00-1EFF'}}`).join('');
 /* [çizim, yazı, üst boşluk, ışıma yeri (x,y,yarıçap) ya da boş] */
 const K = {
-	'1-kanca': ['kanca', 'Bu anahtarı <i>bin kişi</i> paylaştı.<br><i>Hiçbiri</i> denemedi.', 1390, [455, 690, 330]],
+	'1-kanca': ['kanca', 'Bu anahtarı <i>bin kişi</i> paylaştı.<br><i>Hiçbiri</i> denemedi.', 1470, [455, 690, 330]],
 	'2-kilit': ['kilit', 'Bu anahtar <i>dördünü</i> hizaladı,<br><i>beşincisi</i> aşağıda kaldı.', 1440, null],
 	'3-kapi': ['acik', 'Kapıdan ilk,<br><i>yanıldığını gören</i> adam geçti.', 1410, null],
 	'4-esik': ['esik', 'Peki son paylaştığın haberin<br><i>delili</i> var mıydı?', 1420, null],

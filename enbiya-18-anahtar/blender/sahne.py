@@ -51,7 +51,7 @@ elif NE in ('ekran', 'kanca'):
     isik('AREA', tuple(H + [1.6, -.7, 1.5]), tuple(H + [0, 0, .12]), 46, (1, .84, .60), .4); isik('AREA', tuple(H + [-.55, -2.6, 1.0]), tuple(H + [0, 0, .14]), 20, (1, .92, .80), .7)
     if NE == 'ekran': kamera(tuple(H + [.02, -1.0, .10]), tuple(H + [0, 0, .125]), 78, 0, f=4)
     else:
-        cekimci('kahve', 'R', (.075, -5.68), .06); cekimci('krem', 'R', (.40, -4.45), .10); cekimci('yesil', 'L', (-.66, -4.30), .12)
+        cekimci('kahve', 'R', (.075, -5.66), .26); cekimci('krem', 'R', (.40, -4.45), .10); cekimci('yesil', 'L', (-.66, -4.30), .12)
         for r, y, x, yn in (('lacivert', -3.35, -1.10, 'R'), ('krem', -2.9, .42, 'R'), ('kahve', -3.1, 1.10, 'R'), ('gri', -2.5, -.62, 'L')): cekimci(r, yn, (x, y), .10)
         kamera((.02, -5.78, 2.07), (0, 0, 2.07 + .42), 27, -.27, f=16, odak=.95)
 elif NE == 'acik':

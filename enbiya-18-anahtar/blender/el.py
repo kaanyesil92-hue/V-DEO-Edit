@@ -23,6 +23,13 @@ def iskelet(v, poz):
     for k in KM: coz(k)
     return np.stack([R[b['name']] for b in Bm['bones']]), np.stack([T[b['name']] for b in Bm['bones']])
 I_.iskelet = iskelet
+_insan = I_.insan
+def insan(*a, **k):   # gömleğin altındaki ten silinir: kumaştan dışarı taşıp leke yapmasın; yalnız eller, boyun ve baş kalır
+    e, J, X = _insan(*a, **k); by, el_ = J['neck01'], [J[f'finger3-1.{y}'] for y in 'LR']
+    for o in e.children:
+        if o.name.startswith('ten'):
+            bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not ((v.co.z > by[2] - .02 and math.hypot(v.co.x - by[0], v.co.y - by[1]) < .125) or min(np.linalg.norm(np.array(v.co) - q) for q in el_) < .165)], context='VERTS'); bm.to_mesh(o.data); bm.free()
+    return e, J, X
 def kapat(yan, P, bp=((0, 0), (0, 0), (0, 0)), don=0):
     z = {f'finger{f}-{b}.{yan}': [('bk', P[f - 2][b - 1])] for f in range(2, 6) for b in (1, 2, 3)}; z.update({f'finger1-{b}.{yan}': [('yn', bp[b - 1][1]), ('bk', bp[b - 1][0])] for b in (1, 2, 3)}); return z
 def tenli(ten='ten_genc.jpg'): return doku(ten, rough=.5, Subsurface_Weight=.12)
