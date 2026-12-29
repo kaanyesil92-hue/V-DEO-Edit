@@ -39,7 +39,7 @@ def tuttur(o, ex, ey, ez, yer, olcek):   # nesneyi verilen eksenlere oturtur
     from mathutils import Matrix
     A = np.column_stack([ex, ey, ez]) * olcek; o.matrix_world = Matrix([[*A[i], yer[i]] for i in range(3)] + [[0, 0, 0, 1]])
 KALDIR = {'upperarm01.R': [('yon', MH(.16, .42, .88))], 'lowerarm01.R': [('yon', MH(-.10, .10, .98)), ('dn', float(os.environ.get('T1', 60)))], 'lowerarm02.R': [('dn', float(os.environ.get('T2', 60)))], 'wrist.R': [('dn', float(os.environ.get('T3', 45)))]}
-SIKI = ([[40, 62, 42], [48, 66, 44], [58, 70, 46], [66, 74, 48]], ((float(os.environ.get('B1', 10)), float(os.environ.get('B2', 30))), (float(os.environ.get('B3', 20)), float(os.environ.get('B4', 0))), (28, 0)))
+SIKI = ([[float(q) for q in os.environ.get('SK', '-4,6,4').split(',')]] * 4, ((float(os.environ.get('B1', 14)), float(os.environ.get('B2', 30))), (float(os.environ.get('B3', 20)), float(os.environ.get('B4', 0))), (28, 0)))
 def avuc(P, yan='R', hedef=(0, -1, 0)):   # önkol dönüşünü avuç hedefe bakacak biçimde çözer
     v = govde('young', 0); en = None; h = nrm(np.array(hedef, float))
     for t in range(-60, 261, 10):
@@ -51,7 +51,7 @@ def avuc(P, yan='R', hedef=(0, -1, 0)):   # önkol dönüşünü avuç hedefe ba
 def kaldiran(m, olcek=.20, **k):
     """anahtarı arkasındakilere gösteren kişi: avuç bize dönük"""
     P = avuc(dict(KALDIR), 'R', (.10, -1, .05)); P.update(kapat('R', *SIKI)); a = dict(sis=1.3, giysi_m=doku('../../../enbiya-18-anahtar/blender/doku/mavi.jpg', 'surucu_n.jpg', .9), ten='ten_genc.jpg', sac_m='sac_koyu.png'); a.update(k); e, J, X = insan('young', 'outfit_male_casualsuit03.pack', 'hair_short02.pack', P, **a)
-    w, b3, u, n, s_ = tutus(J); A = anahtar(YANLIS, m); ex = nrm(u + s_ * .10); ey = -n; ez = np.cross(ex, ey); tuttur(A, ex, ey, ez, b3 + n * float(os.environ.get('KN', .040)) + ex * olcek * .52 + u * float(os.environ.get('KU', -.022)) - ez * olcek * .06, olcek); A.parent = e; return e, J, X, A, (w, b3, u, n, s_)
+    w, b3, u, n, s_ = tutus(J); A = anahtar(YANLIS, m); ex = nrm(u + s_ * .10); ey = -n; ez = np.cross(ex, ey); tuttur(A, ex, ey, ez, b3 + n * float(os.environ.get('KN', .042)) + ex * olcek * .52 + u * float(os.environ.get('KU', -.050)) - ez * olcek * .06, olcek); A.parent = e; return e, J, X, A, (w, b3, u, n, s_)
 if __name__ == '__main__':
     ortak.SIS = None; e, J, X, A, (w, b3, u, n, s_) = kaldiran(altin()); print('BILEK', w, 'u', u, 'n', n, 's', s_)
     c = b3 + np.array([0, 0, .05]); KA = {'arka': (c[0], c[1] - 1.1, c[2]), 'on': (c[0], c[1] + 1.1, c[2]), 'sag': (c[0] + 1.1, c[1], c[2])}[os.environ.get('K', 'arka')]
