@@ -241,4 +241,4 @@ ve önceki sohbetteki render kodu. Devam için bunlar `assets/` altına yüklenm
 - Bir bilene sor için Kling prompt'ları: `enbiya-07-bilene-sor/KLING-PROMPT.md`.
 
 ### Enbiyâ 18 – Anahtar (29.12.2026)
-- Kullanıcının kendi fikri ve metni (parlak ama yanlış anahtar, nedenini gösteren kişi, doğru anahtar). Senaryo: `enbiya-18-anahtar/SENARYO-v2.md` (onay bekliyor; v1 denetçiden 7/10 aldı, düzeltildi). Delil sözü Enbiyâ 24'ten. Çizim başlamadı.
+- Kullanıcının kendi fikri ve metni (parlak ama yanlış anahtar, nedenini gösteren kişi, doğru anahtar). Senaryo: `enbiya-18-anahtar/SENARYO-v3.md` (onay bekliyor; v2 7,4 aldı, beş düzeltme "Hepsini işle" ile işlendi). Delil sözü Enbiyâ 24'ten. Çizim başlamadı.
