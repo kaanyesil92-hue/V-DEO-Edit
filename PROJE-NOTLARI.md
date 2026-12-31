@@ -143,6 +143,11 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py`.
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
+### Enbiyâ 2-3 – Labirent – v7 SESSİZ TASLAK (assets/video/enbiya-02-ogut-labirent-v7-taslak.mp4, 59,8 sn)
+- Metni kullanıcı yazdı; "Sadece bir kere söyleyeceğim" ve kapanıştan önceki fısıldaşanlar sahnesi çıktı. Senaryo: `enbiya-02-ogut/SENARYO-v7.md`.
+- Kredi harcanmasın diye yeni 12 cümle (459 karakter) KAYDEDİLMEDİ; taslakta yalnız yazı, süreleri tahmini. Kullanıcı taslağı beğenip "kaydet" demeden kayıt yapılmaz.
+- Kayıt gelince: `audio/vo7/` → `plan7.py` → `audio/sound7.py` → `araclar/film7.sh`. 60 sn'yi aşmamalı.
+
 ### Enbiyâ 2-3 – Öğüt (labirent) – v6, KLING GÖRÜNTÜLÜ (assets/video/enbiya-02-ogut-labirent-v6.mp4, 60 sn)
 - v5 (Blender) için kullanıcı "hiç gerçekçi değil" dedi; görüntüler Kling 4.0 ile yenilendi. Metin, ses, meal ve zaman v4 ile aynı.
 - Video olan sahneler: koşan adam, çitte el, kalabalık, telefon. Durağan kare + kamera hareketi: geniş labirent, yol ayrımı, çıkan üç kişi, kuşbakışı, fısıldaşanlar.
