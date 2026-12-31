@@ -17,13 +17,13 @@ const no = (n: number) => String(n).padStart(4, '0');
 const I = iz as unknown as {son: Record<string, number>; ekran: Record<string, number[][]>};
 const TAM: React.CSSProperties = {position: 'absolute', inset: 0, width: 1080, height: 1920};
 
-const Klip: React.FC<{ad: string; f: number}> = ({ad, f}) => <Img src={staticFile(`v6/${ad}/${no(Math.max(0, Math.min(I.son[ad], f)))}.jpg`)} style={TAM} />;
+export const Klip: React.FC<{ad: string; f: number}> = ({ad, f}) => <Img src={staticFile(`v6/${ad}/${no(Math.max(0, Math.min(I.son[ad], f)))}.jpg`)} style={TAM} />;
 /** durağan kare: yavaş yaklaşma ve kayma */
-const Kare: React.FC<{ad: string; s: number; x?: number; y?: number; o?: string}> = ({ad, s, x = 0, y = 0, o = '50% 55%'}) => (
+export const Kare: React.FC<{ad: string; s: number; x?: number; y?: number; o?: string}> = ({ad, s, x = 0, y = 0, o = '50% 55%'}) => (
 	<Img src={staticFile(`v6/kare/${ad}.jpg`)} style={{...TAM, transform: `translate(${x}px, ${y}px) scale(${s})`, transformOrigin: o}} />
 );
 /** sürüklenen sis: durağan karelere hayat verir */
-const Sis: React.FC<{t: number; y: number; o: number}> = ({t, y, o}) => (
+export const Sis: React.FC<{t: number; y: number; o: number}> = ({t, y, o}) => (
 	<>
 		{[0, 1, 2].map((i) => (
 			<div key={i} style={{position: 'absolute', left: -700 + i * 620 + t * (46 + 22 * i), top: y + i * 46, width: 1100, height: 210, opacity: o * (0.75 + 0.25 * Math.sin(t * 0.9 + i * 2)), background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,244,226,0.75) 0%, rgba(255,244,226,0) 100%)'}} />
@@ -32,14 +32,14 @@ const Sis: React.FC<{t: number; y: number; o: number}> = ({t, y, o}) => (
 );
 
 /** yazı arkası: üstten yumuşak koyulaşma; mavi, gök grileşmesin */
-const Perde: React.FC<{o: number}> = ({o}) => <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 960, opacity: o, background: 'linear-gradient(180deg, rgba(18,62,104,0.66) 0%, rgba(26,74,112,0.52) 40%, rgba(40,84,110,0) 100%)', mixBlendMode: 'multiply'}} />;
+export const Perde: React.FC<{o: number}> = ({o}) => <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 960, opacity: o, background: 'linear-gradient(180deg, rgba(18,62,104,0.66) 0%, rgba(26,74,112,0.52) 40%, rgba(40,84,110,0) 100%)', mixBlendMode: 'multiply'}} />;
 
 /* ---------------- kuşbakışı: altın yol girişten çıkışa çizilir ---------------- */
 const YOL = [[362, 1290], [362, 915], [350, 900], [308, 900], [296, 886], [298, 852], [312, 843], [415, 843], [427, 856], [428, 918], [442, 933], [598, 933], [611, 918], [593, 698], [603, 681], [634, 681], [647, 696], [667, 920], [680, 933], [692, 920], [660, 598], [647, 582], [595, 582], [581, 568], [571, 418], [581, 403], [604, 403], [614, 418], [625, 523], [638, 535], [648, 523], [630, 336], [617, 322], [573, 322], [560, 309], [549, 140], [560, 126], [572, 126], [583, 140], [597, 262], [610, 275], [623, 262], [606, 120], [594, 108], [376, 108], [364, 96], [369, 40], [371, -8]].map(([x, y]) => [x + 180, y + 560]);
 const YOL_D = `M${YOL.map((p) => p.join(' ')).join(' L')}`;
-const Kopru6: React.FC<{t: number}> = ({t}) => {
+export const Kopru6: React.FC<{t: number; son?: number}> = ({t, son = 3.95}) => {
 	const g = 0.06 + 0.94 * (0.35 * ip(t, [0.1, 2.65], [0, 1]) + 0.65 * Math.min(Math.max((t - 0.1) / 2.55, 0), 1));
-	const s = ip(t, [0, 3.95], [1.27, 1.13], Easing.out(Easing.quad));
+	const s = ip(t, [0, son], [1.27, 1.13], son > 4 ? Easing.linear : Easing.out(Easing.quad));
 	return (
 		<div style={{...TAM, transform: `translateY(50px) scale(${s})`, transformOrigin: "52% 62%"}}>
 			<Img src={staticFile('v6/kare/kopru.jpg')} style={{...TAM, filter: 'sepia(0.16) saturate(0.86) contrast(0.95) brightness(1.06)'}} />
@@ -54,8 +54,8 @@ const Kopru6: React.FC<{t: number}> = ({t}) => {
 /* ---------------- çekimler ---------------- */
 const GEC = 5;
 const KAY = 7; // koşandan geniş labirente: kamera hızla yukarı kalkar
-const YAKIN = 1.15; // kalabalık: alttan sabit yakınlaştırma
-const SICAK: React.CSSProperties = {...TAM, filter: 'sepia(0.13) saturate(1.08) contrast(1.03)'};
+export const YAKIN = 1.15; // kalabalık: alttan sabit yakınlaştırma
+export const SICAK: React.CSSProperties = {...TAM, filter: 'sepia(0.13) saturate(1.08) contrast(1.03)'};
 type Cek = {ad: string; a: number; b: number; gir: 'yok' | 'dal' | 'yuksel' | 'kay'; ciz: (f: number) => React.ReactNode};
 const CEKIM: Cek[] = [
 	{ad: 'kanca', a: 0, b: GENIS, gir: 'yok', ciz: (f) => <Klip ad="kanca" f={f} />},
@@ -136,7 +136,7 @@ const Balonlar: React.FC<{t: number}> = ({t}) => (
 );
 
 /** telefon: titreşim baloncuğu; ekranın tamamı bizim (kamera deliği ve yansıma örtülür) */
-const Telefon: React.FC<{t: number}> = ({t}) => {
+export const Telefon: React.FC<{t: number}> = ({t}) => {
 	const {bzz, sus} = score.telefon;
 	const [a, b] = [bzz[0], bzz[0] + 1.55];
 	const p = Math.min(ip(t, [a, a + 0.22], [0, 1], Easing.out(Easing.back(2))), ip(t, [b - 0.18, b], [1, 0]));

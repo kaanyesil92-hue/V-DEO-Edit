@@ -1,4 +1,4 @@
-# Enbiyâ 2–3 · "Hatırla" — SENARYO v7 (ONAY BEKLİYOR, 31.12.2026)
+# Enbiyâ 2–3 · "Hatırla" — SENARYO v7 (ONAYLANDI 31.12.2026; ses kaydı kullanıcı taslağı görünce)
 
 Kullanıcının kendi metninden, 60 sn'ye sığacak biçimde kısaltıldı (aynen okunsa ~75 sn). Meal Diyanet, birebir (değişmedi).
 Görüntülerin hepsi v6'dan; Kling kredisi gerekmez. Cem'in yeniden kaydı gerekir (~770 karakter; ElevenLabs'te 1.835 kaldı).

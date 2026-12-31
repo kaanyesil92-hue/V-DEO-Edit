@@ -1,7 +1,8 @@
 """Enbiyâ 2-3 · Öğüt ses: müzik + efektler, score.json'daki zamanlardan."""
 import json, sys, numpy as np, wave, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-S = json.load(open(os.path.join(HERE, '..', 'src', 'score.json')))
+V7 = os.environ.get('V') == '7'
+S = json.load(open(os.path.join(HERE, '..', 'src', 'v7' if V7 else '.', 'score.json')))
 if os.environ.get('V') == '6':   # v6 kesmeleri
     for e in S['sfx']:
         if e['k'] == 'whoosh' and abs(e['t'] - 22.502) < .01: e['t'] = 22.95
@@ -214,33 +215,49 @@ def pluck(t0, m, g=0.06, d=0.35):
     nn = int(1.2 * SR); tq = T(nn)
     x = (np.sin(2 * np.pi * note(m) * tq) + 0.35 * np.sin(4 * np.pi * note(m) * tq) * np.exp(-tq / 0.08)) * np.exp(-tq / d) * np.clip(tq / 0.004, 0, 1)
     at(mus, t0, x * g)
-sc = S['scenes']; M = S['music']
-# kanca + öğüt: merak uyandıran yumuşak pad, tek tük çan notası
-pad(0.0, M['playful'][0] + 0.6, [[50, 57, 62, 65], [46, 53, 58, 62]], sec=3.0, g=0.10)
-for i, m in enumerate([74, 77, 81]): pluck(0.4 + i * 0.5, m, 0.05, 0.6)
-pluck(S['captions'][1]['k'][0], 86, 0.05, 0.9)
-# oyun: davulsuz, hafif "pizzicato" (80 BPM sekizlik), majör
-a, b = M['playful']; beat = 60 / 80 / 2
-seq = [67, 71, 74, 71, 69, 72, 76, 72, 67, 71, 74, 79, 76, 74, 72, 71]
-k = 0; t0 = a
-while t0 < b - 0.2:
-    fade = min(1, (t0 - a) / 0.8, (b - t0) / 1.0)
-    pluck(t0, seq[k % len(seq)], 0.045 * fade); k += 1; t0 += beat
-pad(a, b + 0.4, [[55, 62, 67, 71], [53, 60, 65, 69], [52, 59, 64, 67], [50, 57, 62, 66]], sec=2.4, g=0.07)
-# yavaş çekim: derin, yarım tonda kayan pad
-a, b = M['slow']; n = int((b - a + 0.6) * SR); t = T(n)
-dr = sum(np.sin(2 * np.pi * note(mm) * (1 - 0.03 * t / (b - a)) * t) for mm in (43, 50, 55)) * 0.05
-at(mus, a, dr * np.clip(t / 0.4, 0, 1) * np.clip((b - a + 0.6 - t) / 0.8, 0, 1))
-# çıkış + sınav: sıcak pad; sessizlik penceresinde tamamen susar
-pad(M['slow'][1] - 0.2, M['silence'][0] + 0.2, [[48, 55, 60, 64], [53, 60, 65, 69], [55, 62, 67, 71]], sec=2.6, g=0.10)
-pad(M['silence'][1], sc['ayet'][0] + 0.8, [[48, 55, 60, 64, 67], [53, 60, 64, 69]], sec=2.4, g=0.10)
-# âyet sonrası: çok yumuşak, yavaş pad; fısıltı: koyu; son: sakin
-pad(sc['ayet'][0] + 0.2, sc['fisilti'][0] + 0.6, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
-pad(sc['fisilti'][0], sc['end'][0] + 0.5, [[45, 48, 52], [44, 48, 51]], sec=1.4, g=0.09)
-pad(sc['end'][0], S['duration'], [[57, 60, 64, 69], [53, 57, 60, 65]], sec=2.2, g=0.09)
+if V7:   # v7: kanca/kural merak, telefon koyu, sessizlik, çıkış yolu sıcak, kalabalık hafif, âyet yalın, hatırlatma umutlu
+    c = S['cek']; M = S['music']; s0, s1 = M['silence']
+    pad(0.0, c['telefon'] + .5, [[50, 57, 62, 65], [46, 53, 58, 62]], sec=3.0, g=0.10)
+    for i, m in enumerate([74, 77, 81]): pluck(0.4 + i * 0.5, m, 0.05, 0.6)
+    a, b = c['telefon'] + 1.2, c['sinav'] + .2; n = int((b - a + .6) * SR); t = T(n)
+    at(mus, a, sum(np.sin(2 * np.pi * note(mm) * (1 - 0.03 * t / (b - a)) * t) for mm in (43, 50, 55)) * .05 * np.clip(t / .4, 0, 1) * np.clip((b - a + .6 - t) / .8, 0, 1))
+    pad(c['sinav'], s0 + .2, [[48, 55, 60, 64]], sec=4.0, g=0.10)
+    pad(s1, c['oyun'] + .6, [[48, 55, 60, 64, 67], [53, 60, 64, 69], [55, 62, 67, 71]], sec=2.9, g=0.10)
+    for i, m in enumerate([72, 76, 79, 84]): pluck(c['kopru'] + .4 + i * .62, m, .04, .7)
+    a, b = c['oyun'], c['ayet']; k = 0; t0 = a
+    while t0 < b - .2: pluck(t0, [67, 71, 74, 71, 69, 72, 76, 72][k % 8], .04 * min(1, (t0 - a) / .5 + .2, (b - t0) / 1.0)); k += 1; t0 += .375
+    pad(a, b + .4, [[55, 62, 67, 71], [53, 60, 65, 69]], sec=2.2, g=0.06)
+    pad(c['ayet'] + .2, c['kosu'] + .5, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
+    pad(c['kosu'], c['el'] + .4, [[45, 52, 57, 60], [43, 50, 55, 59]], sec=2.5, g=0.10)
+    pad(c['el'], S['duration'], [[48, 55, 60, 64, 67], [53, 60, 64, 69], [57, 60, 64, 69]], sec=2.9, g=0.11)
+else:
+    sc = S['scenes']; M = S['music']
+    # kanca + öğüt: merak uyandıran yumuşak pad, tek tük çan notası
+    pad(0.0, M['playful'][0] + 0.6, [[50, 57, 62, 65], [46, 53, 58, 62]], sec=3.0, g=0.10)
+    for i, m in enumerate([74, 77, 81]): pluck(0.4 + i * 0.5, m, 0.05, 0.6)
+    pluck(S['captions'][1]['k'][0], 86, 0.05, 0.9)
+    # oyun: davulsuz, hafif "pizzicato" (80 BPM sekizlik), majör
+    a, b = M['playful']; beat = 60 / 80 / 2
+    seq = [67, 71, 74, 71, 69, 72, 76, 72, 67, 71, 74, 79, 76, 74, 72, 71]
+    k = 0; t0 = a
+    while t0 < b - 0.2:
+        fade = min(1, (t0 - a) / 0.8, (b - t0) / 1.0)
+        pluck(t0, seq[k % len(seq)], 0.045 * fade); k += 1; t0 += beat
+    pad(a, b + 0.4, [[55, 62, 67, 71], [53, 60, 65, 69], [52, 59, 64, 67], [50, 57, 62, 66]], sec=2.4, g=0.07)
+    # yavaş çekim: derin, yarım tonda kayan pad
+    a, b = M['slow']; n = int((b - a + 0.6) * SR); t = T(n)
+    dr = sum(np.sin(2 * np.pi * note(mm) * (1 - 0.03 * t / (b - a)) * t) for mm in (43, 50, 55)) * 0.05
+    at(mus, a, dr * np.clip(t / 0.4, 0, 1) * np.clip((b - a + 0.6 - t) / 0.8, 0, 1))
+    # çıkış + sınav: sıcak pad; sessizlik penceresinde tamamen susar
+    pad(M['slow'][1] - 0.2, M['silence'][0] + 0.2, [[48, 55, 60, 64], [53, 60, 65, 69], [55, 62, 67, 71]], sec=2.6, g=0.10)
+    pad(M['silence'][1], sc['ayet'][0] + 0.8, [[48, 55, 60, 64, 67], [53, 60, 64, 69]], sec=2.4, g=0.10)
+    # âyet sonrası: çok yumuşak, yavaş pad; fısıltı: koyu; son: sakin
+    pad(sc['ayet'][0] + 0.2, sc['fisilti'][0] + 0.6, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
+    pad(sc['fisilti'][0], sc['end'][0] + 0.5, [[45, 48, 52], [44, 48, 51]], sec=1.4, g=0.09)
+    pad(sc['end'][0], S['duration'], [[57, 60, 64, 69], [53, 57, 60, 65]], sec=2.2, g=0.09)
 tq = T(N)
 gate = np.ones(N)
-s0, s1 = M['silence']
+M = S['music']; s0, s1 = M['silence']
 gate *= 1 - np.clip((tq - (s0 - 0.25)) / 0.25, 0, 1) * np.clip(((s1 + 0.1) - tq) / 0.1, 0, 1)
 if 'tilavet' in M:   # tilavet sırasında müzik tamamen susar
     a0, a1 = M['tilavet']
