@@ -21,6 +21,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 10. **Hız.** Çok hızlı geçen sahneyi ve okunmadan giden yazıyı sevmez.
 11. **Uydurma sebep.** Labirentte dikkati kırmızı balon dağıtıyordu; "telefonu çalsın" dedi. Sebep, izleyicinin her gün yaşadığı bir şey olmalı.
 12. **Bilgisayar çizimi gibi duran 3B.** Enbiyâ 2-3 v5 (Blender labirenti) için "hiç gerçekçi değil" dendi (28.12.2026). Puan verirken önce "gerçek çekim sanılır mı?" diye sor: plastik ten, pürüzsüz telefon, oyuncak gibi insanlar kusurdur.
+13. **Söz verip bozan cümle ve açıkta kalan benzetme.** Labirent v6'da "Sadece bir kez söyleyeceğim" cümlesini ve kapanıştan önceki fısıldaşma sahnesini kaldırttı (31.12.2026); benzetmenin hayata bağlanmasını ("Hayat da labirent gibidir…") ve sonda izleyiciye "Hatırla!" çağrısını istedi.
 
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 
