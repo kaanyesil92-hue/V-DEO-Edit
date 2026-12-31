@@ -21,3 +21,9 @@ Görüntülerin hepsi v6'dan; Kling kredisi gerekmez. Cem'in yeniden kaydı gere
 - Çıkanlar: "Sadece bir kez söyleyeceğim", "Herkes duydu", "Biri yalnızca bir an", "Üçü çıktı", fısıldaşanlar sahnesi.
 - "Amacını unutan…" bizim yorumumuz: âyet sayfası kapandıktan sonra gelir, meal gibi görünmez.
 - Süreler hece sayısından tahmin (Cem 5,6 hece/sn); kayıtla kesinleşir.
+
+## Kurgu sırasında değişenler (31.12.2026, denetçi uyarısı)
+- "Bilmekle kalmaz, bize öğüt verir" sözünde üç kişi gösterilmiyor (öğüdü veren onlarmış gibi anlaşılıyordu; Yaratan'dan söz ederken insan gösterilmez). Kuşbakışı sürüyor, "öğüt" sözünde ışık yolu yeniden geçiyor.
+- Sondaki "bzz", el sahnesinin başında: "Bu yüzden hatırla!" ona verilen cevap oluyor; el 5 sn'den uzun çitte kalıyor.
+- Öğüdü duyan, telefona dalan, kaybolan ve sonda hatırlayan tek kişi: hepsi bej gömlekli (`araclar/bej7.py`).
+- Zaman planı `plan7.py`; ses kaydı gelince `audio/vo7/vo_all.mp3` + `kes.json` (12 cümle, METIN sırasıyla) konur, plan kendiliğinden ona göre kurulur. Yeni cümleler 459 karakter.

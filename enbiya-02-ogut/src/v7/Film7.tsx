@@ -25,12 +25,11 @@ const CEKIM: Cek[] = [
 	{ad: 'kanca', a: 0, b: Z.genis, gir: 'yok', ciz: (f) => <Klip ad="kanca" f={f} />},
 	{ad: 'genis', a: Z.genis, b: Z.ogut, gir: 'kay', ciz: (f) => (<><div style={SICAK}><Kare ad="genis" s={1.02 + 0.0011 * f} y={-0.35 * f} o="50% 70%" /></div><Sis t={f / 30} y={900} o={0.5} /></>)},
 	{ad: 'ogut', a: Z.ogut, b: Z.telefon, gir: 'dal', ciz: el(Z.ogut, Z.telefon)},
-	{ad: 'telefon', a: Z.telefon, b: Z.sinav, gir: 'dal', ciz: (f) => <Klip ad="telefon" f={f} />},
-	{ad: 'kopru', a: Z.kopru, b: Z.uc, gir: 'dal', ciz: (f) => <Kopru6 t={f / 30} son={Z.uc - Z.kopru + 0.3} />},
-	{ad: 'uc', a: Z.uc, b: Z.oyun, gir: 'yuksel', ciz: (f) => (<><Kare ad="uc" x={-14} s={1.3 + 0.0009 * f} o="50% 10%" /><Sis t={f / 30} y={960} o={0.45} /></>)},
+	{ad: 'telefon', a: Z.telefon, b: Z.sinav, gir: 'dal', ciz: (f) => <Klip ad="telefon7" f={f} />},
+	{ad: 'kopru', a: Z.kopru, b: Z.oyun, gir: 'dal', ciz: (f) => <Kopru6 t={f / 30} son={Z.oyun - Z.kopru + 0.3} isik={score.isik} />},
 	{ad: 'oyun', a: Z.oyun, b: Z.ayet, gir: 'yuksel', ciz: (f) => <div style={{...TAM, ...SICAK, transform: `scale(${YAKIN})`, transformOrigin: '540px 1920px'}}><Klip ad="oyun" f={OYUN0 + f} /></div>},
 	{ad: 'kosu', a: Z.kosu, b: Z.dalgin, gir: 'yok', ciz: (f) => <Klip ad="kanca" f={f} />},
-	{ad: 'dalgin', a: Z.dalgin, b: Z.el, gir: 'yuksel', ciz: (f) => (<><Kare ad="dalgin" s={1.16 - 0.0012 * f} o="60% 45%" /><Sis t={f / 30} y={760} o={0.3} /></>)},
+	{ad: 'dalgin', a: Z.dalgin, b: Z.el, gir: 'yuksel', ciz: (f) => (<><Kare ad="dalgin7" s={1.16 - 0.0012 * f} o="60% 45%" /><Sis t={f / 30} y={760} o={0.3} /></>)},
 	{ad: 'el', a: Z.el, b: Z.son, gir: 'dal', ciz: el(Z.el, Z.son)},
 ];
 const Cekimler: React.FC<{f: number}> = ({f}) => (
@@ -104,8 +103,8 @@ const Balon: React.FC<{t: number}> = ({t}) => {
 /** sondaki titreşim: aynı baloncuk, bu kez el çitten kalkmaz */
 const Bzz: React.FC<{t: number}> = ({t}) => {
 	const a = score.bzz;
-	if (t < a) return null;
-	const p = Math.min(ip(t, [a, a + 0.2], [0, 1], Easing.out(Easing.back(2))), ip(t, [Z.son + 0.25, Z.son + 0.45], [1, 0]));
+	if (t < a || t > a + 1.8) return null;
+	const p = Math.min(ip(t, [a, a + 0.2], [0, 1], Easing.out(Easing.back(2))), ip(t, [a + 1.6, a + 1.8], [1, 0]));
 	const tit = t < a + 0.55 ? 1 : 0;
 	return (
 		<div style={{position: 'absolute', left: 600, top: 1570, transformOrigin: '84% 150%', transform: `translate(${tit * 5 * Math.sin(t * 190)}px, ${tit * 3 * Math.cos(t * 230)}px) scale(${p})`}}>
@@ -160,6 +159,7 @@ const Son7: React.FC<{t: number}> = ({t}) => {
 	return (
 		<>
 			<div style={{...TAM, filter: `blur(${ip(t, [0, 0.6], [0, 16])}px)`, transform: `scale(${1 + 0.02 * t})`}}><Klip ad="ogut" f={152 - Math.round(t * 12)} /></div>
+			<Perde o={ip(t, [0, 0.8], [0.95, 0.3])} />
 			<Cover color="#0A1020" o={ip(t, [0, 0.6], [0, 0.55])} />
 			<div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 80, color: C.cream, textShadow: '0 3px 16px rgba(0,0,0,0.6)'}}>
 				{T.slice(0, n)}
@@ -186,7 +186,7 @@ export const Film7: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: C.cream}}>
 			<Cekimler f={f} />
-			{gun ? <Polen t={t} o={ara(Z.kopru, Z.uc) ? 0.25 : 0.55} /> : null}
+			{gun ? <Polen t={t} o={ara(Z.kopru, Z.oyun) ? 0.25 : 0.55} /> : null}
 			{gun ? <Perde o={0.95} /> : null}
 			<Balon t={t} />
 			{ara(Z.telefon, Z.sinav) ? <Telefon t={(f - fr(Z.telefon) + 510) / 30} /> : null}
@@ -195,7 +195,7 @@ export const Film7: React.FC = () => {
 			{ara(Z.ayet - 0.4, Z.ayet) ? <Cover color="#EFE4CB" o={ip(t, [Z.ayet - 0.35, Z.ayet - 0.02], [0, 1])} /> : null}
 			{ay ? <AbsoluteFill style={{opacity: ip(t, [Z.kosu, Z.kosu + 0.35], [1, 0])}}><Ayet5 t={Math.min(ta, 16.9)} /></AbsoluteFill> : null}
 						{son ? <Son7 t={t - Z.son} /> : null}
-			{t < Z.son + 0.5 ? <Bzz t={t} /> : null}
+			<Bzz t={t} />
 		</AbsoluteFill>
 	);
 };

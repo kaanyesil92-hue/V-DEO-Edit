@@ -37,7 +37,7 @@ export const Perde: React.FC<{o: number}> = ({o}) => <div style={{position: 'abs
 /* ---------------- kuşbakışı: altın yol girişten çıkışa çizilir ---------------- */
 const YOL = [[362, 1290], [362, 915], [350, 900], [308, 900], [296, 886], [298, 852], [312, 843], [415, 843], [427, 856], [428, 918], [442, 933], [598, 933], [611, 918], [593, 698], [603, 681], [634, 681], [647, 696], [667, 920], [680, 933], [692, 920], [660, 598], [647, 582], [595, 582], [581, 568], [571, 418], [581, 403], [604, 403], [614, 418], [625, 523], [638, 535], [648, 523], [630, 336], [617, 322], [573, 322], [560, 309], [549, 140], [560, 126], [572, 126], [583, 140], [597, 262], [610, 275], [623, 262], [606, 120], [594, 108], [376, 108], [364, 96], [369, 40], [371, -8]].map(([x, y]) => [x + 180, y + 560]);
 const YOL_D = `M${YOL.map((p) => p.join(' ')).join(' L')}`;
-export const Kopru6: React.FC<{t: number; son?: number}> = ({t, son = 3.95}) => {
+export const Kopru6: React.FC<{t: number; son?: number; isik?: number}> = ({t, son = 3.95, isik}) => {
 	const g = 0.06 + 0.94 * (0.35 * ip(t, [0.1, 2.65], [0, 1]) + 0.65 * Math.min(Math.max((t - 0.1) / 2.55, 0), 1));
 	const s = ip(t, [0, son], [1.27, 1.13], son > 4 ? Easing.linear : Easing.out(Easing.quad));
 	return (
@@ -46,6 +46,9 @@ export const Kopru6: React.FC<{t: number; son?: number}> = ({t, son = 3.95}) => 
 			<svg width={1080} height={1920} style={TAM}>
 				<path d={YOL_D} pathLength={1} strokeDasharray={`${g} 2`} fill="none" stroke="rgba(255,170,50,0.45)" strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'blur(7px)'}} />
 				<path d={YOL_D} pathLength={1} strokeDasharray={`${g} 2`} fill="none" stroke="#FFC24A" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+				{isik !== undefined && t > isik ? (
+					<path d={YOL_D} pathLength={1} strokeDasharray="0.16 2" strokeDashoffset={0.16 - 1.18 * ip(t, [isik, isik + 0.95], [0, 1])} fill="none" stroke="#FFF6DC" strokeWidth={13} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 14px #FFD27A) drop-shadow(0 0 30px #FFB84A)'}} />
+				) : null}
 			</svg>
 		</div>
 	);
