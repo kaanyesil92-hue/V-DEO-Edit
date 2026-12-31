@@ -42,6 +42,7 @@ TOP = round((t + LOGO) * 30) / 30; S['scenes']['logo'] = [round(t, 3), TOP]; S['
 for y, z in zip(S['yazi'], S['yazi'][1:] + [None]):
     e = S['scenes'][y['ad']][1]; e = min(e, z['satir'][0][0][2] - .22) if z and z['ad'] == y['ad'] else e - .05
     if y['ad'] == 'delil': e = S['L']['delil'][1][0] - .15
+    if y is [q for q in S['yazi'] if q['ad'] == 'demir'][-1]: e = S['K']['demir'][13] + 1.85   # kilit dönerken 'yerine oturdu' silinir (film.demirli: td)
     y['t1'] = round(e, 3); kal = e - y['satir'][-1][-1][2] - .3; print(f"{y['ad']:9}{y['satir'][0][0][2]:6.2f}-{e:6.2f} tam yazı {kal:.2f}", 'KISA' if kal < 1.5 else '')
 json.dump(S, open(H + '/src/score.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 for k, v in S['scenes'].items(): print(f'{k:9}{v[0]:6.2f}-{v[1]:6.2f} ({v[1] - v[0]:.1f})')

@@ -104,9 +104,9 @@ def gecis():
         cam(c_, (0, -4.50 + .05 * t / (e - b), 2.12), (0, 0, 2.02), 29, -.10, 6.2)
     return kare
 def zem(y): return .055 * yum(y, -.38, -.10) if y < .6 else .055 + (max(-.02, yer_z(0, max(1.2, y))) - .055) * yum(y, .85, 1.3)
-def delil():
-    avlu_kur(1, 1); b, e = SC['delil']; isik('AREA', (0, 2.2, 3.4), (0, -1.5, .4), 60, (1, .86, .66), 2.4); c_ = kamera((0, -4.45, 2.12), (0, 0, 2.02), 29, -.10, f=8)
-    def kare(T): q = yum(T, b - .8, e + .8); cam(c_, (.0 + .10 * q, -4.45 + 4.6 * q, 2.12 - .30 * q), (.25 * q, 9, 2.02 - .30 * q + .0), 29, -.10 + .06 * q, 12)
+def delil():   # senaryo kuralı: karede insan ve anahtar yok; kamera eşiği geçmiş olarak başlar, yalnız boş köy yolu
+    avlu_kur(1, 1); b, e = SC['delil']; c_ = kamera((.05, .9, 1.92), (.2, 12, 1.85), 29, -.05, f=8)
+    def kare(T): q = (T - b) / (e - b); q = q * .6 + .4 * yum(q, 0, 1); y = .75 + 2.6 * q; cam(c_, (.02 + .10 * q, y, 1.95 - .10 * q), (.22 + .10 * q, y + 11, 1.86 - .10 * q), 29, -.05, 12)
     return kare
 def soru():
     avlu_kur(1, 1); temiz(); b, e = SC['soru']; A = anahtar(YANLIS, soyuk(.50)); yerde(A); P = cekim('R'); k = kol('antrasit', P); tl = tel_kur(); tel_koy(tl, k, 'R'); bpy.context.view_layer.update(); rel = tl.matrix_world.inverted() @ k.e.matrix_world
@@ -154,9 +154,10 @@ def kesit_kur():
     def cizgi(k): c.b.inputs['Emission Strength'].default_value = 5.5 * k; c2.b.inputs['Emission Strength'].default_value = 2.6 * k
     return cizgi, PV
 KC = ((.22, -4.3, .92), (.452, 0, .245))   # örnek karedeki kamera
-def elli(renk):   # anahtarı tutan el: anahtar yerine göre oturur
-    k = kol(renk, KAL); B = anahtar(YANLIS, altin()); an_elde(B, k); bpy.context.view_layer.update(); rel = B.matrix_world.inverted() @ k.e.matrix_world; [bpy.data.objects.remove(o) for o in list(B.children)]
-    def koy_(M_, geri=.10): k.e.matrix_world = M_ @ Matrix.Translation((-geri, 0, 0)) @ rel
+_b = [float(q) for q in os.environ.get('BP', '19.3,35.1,-6.1,20.2,-34.6,-13.3').split(',')]; ELP = {**KAL, **kapat('R', [[float(q) for q in os.environ.get('PR', '-10,-2,0').split(',')]] * 4, ((_b[0], _b[1]), (_b[2], _b[3]), (_b[4], _b[5])))}; ELK = tuple(float(q) for q in os.environ.get('EK_', '-.06,-.01,-.06').split(','))
+def elli(renk):   # anahtarı tutan el: başparmak anahtarın ön yüzüne basar, öbür parmaklar arkadan kavrar (açılar sayısal arandı)
+    k = kol(renk, ELP); B = anahtar(YANLIS, altin()); an_elde(B, k); bpy.context.view_layer.update(); rel = B.matrix_world.inverted() @ k.e.matrix_world; [bpy.data.objects.remove(o) for o in list(B.children)]
+    def koy_(M_, kay=ELK): k.e.matrix_world = M_ @ Matrix.Translation(kay) @ rel
     koy_.k = k; return koy_
 def donuk(dx, a=0., z=0., eg=0.): return Matrix.Translation((dx, 0, .016 + z)) @ Matrix.Rotation(a, 4, 'X') @ Matrix.Rotation(eg, 4, 'Y') @ Matrix.Translation((0, 0, -.016))
 def cilingir():   # çilingirin eli kilidin kapağını indirir, içi görünür
@@ -172,17 +173,17 @@ def pim():
     ciz_, PV = kesit_kur(); b, e = SC['pim']; k = K['pim']; p = Pimler(); A = anahtar(YANLIS, altin()); cz = ust_cizgi(YANLIS); c_ = kamera(*KC, 98, 0, f=5.6, odak=4.35); ti, ts = b + .05, b + 1.65; tz = k[9] - .15; t3 = k[12] - .25; t5 = k[15] - .30; tg = k[17] + .55
     def kare(T):
         x = min(1, max(0, (T - ti) / (ts - ti))); dx = -1.36 * (1 - (x * .55 + .45 * (x * x * (3 - 2 * x)))); z_ = max(0, T - tz); a = math.radians(3.2) * math.sin(z_ * 17) * math.exp(-z_ * 2.6) if z_ else 0; A.matrix_world = donuk(dx, a); PV.rotation_euler = (a * .5, 0, 0); p.yaz([pim_z(cz, x_, dx) for x_ in PX]); ciz_(.25 + .75 * yum(T, k[5] - .2, k[7] + .2))
-        u1 = yum(T, t3, t3 + .9); u2 = yum(T, t3 + .55, t5 + .55); u3 = yum(T, tg, e + .1); hx = .20 + .60 * u2; Y = (hx - .06, -2.75, .74), (hx + .03, 0, .24); L, G = ara(KC[0], Y[0], u1), ara(KC[1], Y[1], u1); L, G = ara(L, KC[0], u3), ara(G, KC[1], u3); cam(c_, L, G, 98, 0, odak=float(np.linalg.norm(np.array(L) - [G[0], 0, .35])))
+        u1 = yum(T, t3 - .3, t5 + .3); v = yum(T, t5, e + .4); L, G = ara(KC[0], (.50, -3.55, .84), u1), ara(KC[1], (.50, 0, .27), u1); L, G = ara(L, (.56, -3.42, .82), v), ara(G, (.53, 0, .27), v); cam(c_, L, G, 98, 0, odak=float(np.linalg.norm(np.array(L) - [G[0], 0, .35])))   # beş pim ve kesme çizgisi hep birlikte görünür
     return kare
 PULS = 1.05
 def zor():   # el zorlar, yaldız dökülür
-    ciz_, PV = kesit_kur(); b, e = SC['zor'][0], SC['zor'][1] - PULS; m = soyuk(.24); rp = [n for n in m.N if n.type == 'VALTORGB'][0].color_ramp.elements; A = anahtar(YANLIS, m); p = Pimler(); p.yaz(YANLIS); ciz_(1); el_ = elli('mavi'); N = 150; pl = Pul(N, .034, 9); r = np.random.default_rng(2); ts = b + .45 + np.sort(r.uniform(0, 1.5, N)); q0 = np.column_stack([r.uniform(-.55, -.12, N), np.full(N, -.09), r.uniform(-.2, .32, N)]); v0 = np.column_stack([r.normal(0, .25, N), -r.uniform(.1, .6, N), r.uniform(-.1, .5, N)]); c_ = kamera((-.6, -6, .9), (-.5, 0, 0), 98, 0, f=5.6)
+    ciz_, PV = kesit_kur(); b, e = SC['zor'][0], SC['zor'][1] - PULS; m = soyuk(.24); rp = [n for n in m.N if n.type == 'VALTORGB'][0].color_ramp.elements; A = anahtar(YANLIS, m); p = Pimler(); p.yaz(YANLIS); ciz_(1); el_ = elli('mavi'); N = 150; pl = Pul(N, .034, 9); r = np.random.default_rng(2); ts = b + np.sort(np.concatenate([r.uniform(.36, .95, N // 2), r.uniform(1.24, 1.98, N - N // 2)])); q0 = np.column_stack([r.uniform(-.55, -.12, N), np.full(N, -.09), r.uniform(-.2, .32, N)]); v0 = np.column_stack([r.normal(0, .25, N), -r.uniform(.1, .6, N), r.uniform(-.1, .5, N)]); c_ = kamera((-.6, -6, .9), (-.5, 0, 0), 98, 0, f=5.6)
     def kare(T):
-        t = T - b; g = yum(t, .20, .55); a = math.radians(5.5) * g * (1 + .35 * math.sin(t * 23) + .25 * math.sin(t * 37)) * (.6 + .4 * math.sin(t * 5.2)); M_ = donuk(0, a, 0, math.radians(.5) * g * math.sin(t * 29)); A.matrix_world = M_; el_(M_); PV.rotation_euler = (a * .25, 0, 0); o = .24 + .26 * yum(t, .45, 1.95); rp[0].position, rp[1].position = o - .006, o + .006
+        t = T - b; g = yum(t, .20, .55); h = yum(t, .22, .50) * (1 - yum(t, .84, .98)) + 1.15 * yum(t, 1.14, 1.40) * (1 - yum(t, 1.92, 2.05)); a = math.radians(6.5) * h * (1 + .10 * math.sin(t * 41)); eg_ = math.radians(.7) * h * math.sin(t * 33); A.matrix_world = donuk(0, a, 0, eg_); el_(donuk(0, a * 2.0, 0, eg_)); PV.rotation_euler = (a * .25, 0, 0); o = .24 + .11 * yum(t, .34, .95) + .15 * yum(t, 1.22, 1.98); rp[0].position, rp[1].position = o - .006, o + .006
         s = np.maximum(0, T - ts); q = q0 + v0 * (1 - np.exp(-s * 2.2))[:, None] / 2.2 * 2; q[:, 2] -= 3.4 * (s + (np.exp(-s * 5) - 1) / 5); q[:, 0] += .10 * np.sin(s * 7 + pl.a0) * np.minimum(1, s * 2); q[s <= 0] = (0, 5, -9); pl.yaz(q, pl.a0 + s * 12, 0.); w = yum(T, b - .2, e + .3); cam(c_, ara((-.45, -5.9, .95), (-.36, -5.1, .9), w), ara((-.22, 0, .06), (-.18, 0, .06), w), 98, 0)
     return kare
 def demirli():
-    ciz_, PV = kesit_kur(); b, e = SC['demir']; k = K['demir']; p = Pimler(); A = anahtar(YANLIS, soyuk(.5)); cy = ust_cizgi(YANLIS); B = anahtar(DOGRU, demir()); cd = ust_cizgi(DOGRU); em, ek = elli('mavi'), elli('kiremit'); c_ = kamera(*KC, 98, 0, f=5.6); t0 = k[3] - .1; t1 = t0 + 1.15; tb = k[6] - .15; tg = k[13] - .55; ts = k[17] + .10; td = ts + .32; print('demir', b, t0, tb, tg, ts, td, e)
+    ciz_, PV = kesit_kur(); b, e = SC['demir']; k = K['demir']; p = Pimler(); A = anahtar(YANLIS, soyuk(.5)); cy = ust_cizgi(YANLIS); B = anahtar(DOGRU, demir()); cd = ust_cizgi(DOGRU); em, ek = elli('mavi'), elli('kiremit'); c_ = kamera(*KC, 98, 0, f=5.6); t0 = k[3] - .1; t1 = t0 + 1.15; tb = k[6] - .15; tg = k[11] + .10; ts = k[13] + .20; td = ts + 1.15; print('demir', b, t0, tb, tg, ts, td, e)
     isik('AREA', (-2.6, -2.6, .9), (-1.3, 0, .1), 30, (.80, .88, 1), .5)
     def kare(T):
         dx = -1.75 * yum(T, t0, t1); M_ = donuk(dx); A.matrix_world = M_ if T < tb else Matrix.Translation((0, 9, -30)); em(M_ if T < tb else Matrix.Translation((0, 9, -30)))

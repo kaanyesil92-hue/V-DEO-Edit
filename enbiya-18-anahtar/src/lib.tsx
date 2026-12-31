@@ -14,7 +14,7 @@ export const C = {
 	glow: '#FFD27A',
 };
 export const FONT = 'Montserrat, sans-serif';
-export const SERIF = '"Playfair Display", serif';
+export const SERIF = 'Lora, serif';
 export const glowGold = '0 0 18px rgba(255,196,90,0.75), 0 0 42px rgba(255,170,60,0.45), 0 3px 14px rgba(0,0,0,0.6)';
 export const shadowTxt = '0 3px 16px rgba(0,0,0,0.65), 0 0 3px rgba(0,0,0,0.6)';
 
