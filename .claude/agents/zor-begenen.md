@@ -24,6 +24,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 13. **Söz verip bozan cümle ve açıkta kalan benzetme.** Labirent v6'da "Sadece bir kez söyleyeceğim" cümlesini ve kapanıştan önceki fısıldaşma sahnesini kaldırttı (31.12.2026); benzetmenin hayata bağlanmasını ("Hayat da labirent gibidir…") ve sonda izleyiciye "Hatırla!" çağrısını istedi.
 14. **Çocukça anlatım.** Labirent v7'de boşluk doldurmalı "Hatırla" kartı, süre çubuğu, "bzz" ve "Ben yolu bilirim" baloncukları için "mesaj çok çocukça veriliyor, daha zekice olmalı" dedi (1.1.2027). Yetişkine konuş: bilgi yarışması, çizgi roman baloncuğu, slogan yok; benzetme kendi içinde çözülsün. Aynı gün: âyetteki "alaya alarak" için "gülerek" değil "alay ederek" denir.
 15. **Mealden tek kelime koparmak.** Âyetin son sözünü ("dinlemesinler.") tek başına büyütmek anlamı ters çevirir; meal parçası cümlesiyle birlikte gösterilir.
+16. **Benzetmenin aracı Allah'ın sözü sanılmasın.** Labirent v8'de "Elini koyacağın duvar… O'nun öğüdü" için "sanki Allah elini duvara koy dedi gibi oldu" dedi; son soru da o duvara bağlı kaldığı için yetersiz bulundu. Dünyadaki kural ile Allah'ın öğüdü açıkça ayrılsın; son soru izleyicinin kendi hayatına sorulsun (önerdiği: "Sen kendi labirentinden çıkmanın yolunu hangi öğüdü dinleyerek buldun?").
 
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 
