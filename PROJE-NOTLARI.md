@@ -146,6 +146,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 ### Enbiyâ 2-3 – Labirent – v7 SESSİZ TASLAK (assets/video/enbiya-02-ogut-labirent-v7-taslak.mp4, 59,8 sn)
 - Metni kullanıcı yazdı; "Sadece bir kere söyleyeceğim" ve kapanıştan önceki fısıldaşanlar sahnesi çıktı. Senaryo: `enbiya-02-ogut/SENARYO-v7.md`.
 - Kredi harcanmasın diye yeni 12 cümle (459 karakter) KAYDEDİLMEDİ; taslakta yalnız yazı, süreleri tahmini. Kullanıcı taslağı beğenip "kaydet" demeden kayıt yapılmaz.
+- Kullanıcı izledi (1.1.2027): "gülerek" yerine "alay ederek"; mesaj çocukça, daha zekice olsun; "hayat bir labirent gibidir" verilsin → `SENARYO-v8.md` (onay bekliyor; kart, süre çubuğu ve baloncuklar yok).
 - Kayıt gelince: `audio/vo7/` → `plan7.py` → `audio/sound7.py` → `araclar/film7.sh`. 60 sn'yi aşmamalı.
 
 ### Enbiyâ 2-3 – Öğüt (labirent) – v6, KLING GÖRÜNTÜLÜ (assets/video/enbiya-02-ogut-labirent-v6.mp4, 60 sn)
