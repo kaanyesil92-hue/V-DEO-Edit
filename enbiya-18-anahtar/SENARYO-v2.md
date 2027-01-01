@@ -1,4 +1,4 @@
-# Enbiyâ 18 · "Anahtar" – SENARYO v2 (ONAY BEKLİYOR)
+# Enbiyâ 18 · "Anahtar" – SENARYO v2 (ONAYLANDI, 01.01.2027)
 
 Kullanıcının kendi Kling videosu (24 sn, Kling 4.5 Preview taslağı, 480x848) üstüne kurulur. **Yeni Kling saniyesi: 0.**
 
