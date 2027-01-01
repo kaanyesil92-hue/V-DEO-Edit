@@ -37,20 +37,24 @@ export const Perde: React.FC<{o: number}> = ({o}) => <div style={{position: 'abs
 /* ---------------- kuşbakışı: altın yol girişten çıkışa çizilir ---------------- */
 const YOL = [[362, 1290], [362, 915], [350, 900], [308, 900], [296, 886], [298, 852], [312, 843], [415, 843], [427, 856], [428, 918], [442, 933], [598, 933], [611, 918], [593, 698], [603, 681], [634, 681], [647, 696], [667, 920], [680, 933], [692, 920], [660, 598], [647, 582], [595, 582], [581, 568], [571, 418], [581, 403], [604, 403], [614, 418], [625, 523], [638, 535], [648, 523], [630, 336], [617, 322], [573, 322], [560, 309], [549, 140], [560, 126], [572, 126], [583, 140], [597, 262], [610, 275], [623, 262], [606, 120], [594, 108], [376, 108], [364, 96], [369, 40], [371, -8]].map(([x, y]) => [x + 180, y + 560]);
 const YOL_D = `M${YOL.map((p) => p.join(' ')).join(' L')}`;
-export const Kopru6: React.FC<{t: number; son?: number; duvar?: number}> = ({t, son = 3.95, duvar}) => {
+export const Kopru6: React.FC<{t: number; son?: number; isik?: number}> = ({t, son = 3.95, isik}) => {
 	const g = 0.06 + 0.94 * (0.35 * ip(t, [0.1, 2.65], [0, 1]) + 0.65 * Math.min(Math.max((t - 0.1) / 2.55, 0), 1));
 	const s = ip(t, [0, son], [1.27, 1.13], son > 4 ? Easing.linear : Easing.out(Easing.quad));
-	// duvar: altın yol söner, elin tutunduğu çit girişten çıkışa doğru aydınlanır (araclar/duvar8.py)
-	const d = duvar === undefined ? 0 : ip(t, [duvar, duvar + 1.5], [0, 1], Easing.inOut(Easing.quad));
-	const yol = duvar === undefined ? 1 : ip(t, [duvar - 0.45, duvar + 0.15], [1, 0]);
-	const maske = `linear-gradient(0deg, #000 ${16 + 70 * d}%, transparent ${20 + 78 * d}%)`;
+	// öğüt: çevre kararır, ışık altın yolu girişten çıkışa bir kez daha geçer, yol aydınlık kalır
+	const d = isik === undefined ? 0 : ip(t, [isik - 0.2, isik + 0.4], [0, 1]);
+	const u = isik === undefined ? 0 : ip(t, [isik, isik + 1.25], [0, 1], Easing.inOut(Easing.quad));
 	return (
-		<div style={{...TAM, transform: `translateY(${duvar === undefined ? 50 : 84}px) scale(${s})`, transformOrigin: "52% 62%"}}>
+		<div style={{...TAM, transform: `translateY(${isik === undefined ? 50 : 84}px) scale(${s})`, transformOrigin: "52% 62%"}}>
 			<Img src={staticFile('v6/kare/kopru.jpg')} style={{...TAM, filter: `sepia(0.16) saturate(${0.86 - 0.12 * d}) contrast(0.95) brightness(${1.06 - 0.3 * d})`}} />
-			{d > 0 ? <Img src={staticFile('v6/kare/duvar8.png')} style={{...TAM, WebkitMaskImage: maske, maskImage: maske, filter: 'drop-shadow(0 0 10px rgba(255,190,80,0.55))'}} /> : null}
-			<svg width={1080} height={1920} style={{...TAM, opacity: yol}}>
+			<svg width={1080} height={1920} style={TAM}>
 				<path d={YOL_D} pathLength={1} strokeDasharray={`${g} 2`} fill="none" stroke="rgba(255,170,50,0.45)" strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'blur(7px)'}} />
 				<path d={YOL_D} pathLength={1} strokeDasharray={`${g} 2`} fill="none" stroke="#FFC24A" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+				{u > 0 ? (
+					<>
+						<path d={YOL_D} pathLength={1} strokeDasharray={`${u} 2`} fill="none" stroke="rgba(255,205,110,0.75)" strokeWidth={30} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'blur(10px)'}} />
+						<path d={YOL_D} pathLength={1} strokeDasharray={`${u} 2`} fill="none" stroke="#FFF3D2" strokeWidth={10} strokeLinejoin="round" strokeLinecap="round" />
+					</>
+				) : null}
 			</svg>
 		</div>
 	);

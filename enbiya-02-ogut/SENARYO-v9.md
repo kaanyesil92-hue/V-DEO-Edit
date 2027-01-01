@@ -1,4 +1,4 @@
-# Enbiyâ 2–3 · "Hangi öğüt?" — SENARYO v9 (TASLAK, onay bekliyor)
+# Enbiyâ 2–3 · "Hangi öğüt?" — SENARYO v9 (ONAYLANDI: "Taslağı kur", 1.1.2027)
 
 Kullanıcı v8 taslağını izledi: "daha iyi oldu ama … sanki Allah 'elini duvara koy' dedi gibi oldu … en sondaki mesaj da yetersiz oldu o bağlam yüzünden … 'sen kendi labirentinden çıkmanın yolunu hangi öğüdü dinleyerek buldun' gibi çözüm olabilir … önce senaryo hâline getir … seslendirmeye takılma, o en son."
 Fikir: duvar yalnız bahçe labirentinin kuralı. Hayatta duvara değil, öğüde tutunulur. Ortak olan duvar değil, öğüdü dinlemek ya da unutmak.
@@ -18,9 +18,15 @@ Fikir: duvar yalnız bahçe labirentinin kuralı. Hayatta duvara değil, öğüd
 | 45,5–48 | Amacını unutan, *hayatı* oyun sanır. | koşan adam |
 | 48–52 | *Hatırla…* Yola neden çıktığını, sana verilen *öğüdü*. | yol ayrımındaki adam → önünde uzanan yol, yürüyüş |
 | 52–57,3 | Peki sen… kendi labirentinde yolunu *hangi öğüdü* dinleyerek buldun? | yürüyüş sürer → labirentin çıkışındaki çayır, ortadaki adama yavaşça yaklaşılır; sorudan sonra yarım saniye sessizlik |
-| 57,3–60 | Devam edecek… | logo |
+| 57,7–59,9 | Devam edecek… | logo |
 
 - Söz kuralı: bahçe labirentinde yalnız "kural", hayatta yalnız "öğüt" denir; "öğüt" ilk kez "O'nun öğüdüne" derken duyulur.
 - Son soru kullanıcının cümlesi; "labirentinden çıkmanın yolu" yerine "labirentinde yolunu": hayat labirent olunca "çıkış" ölüm gibi anlaşılabilir, hâlâ arayan da dışarıda kalmasın.
 - Denetçi ilk hâline 8/10 verdi. Önerilerinden "Kaybolan da yolunu bulur" alınmadı; kullanıcının "Yola neden çıkmıştın" ve "neler tavsiye edilmişti" fikirleri tek cümlede korunup son soruya bağlandı.
 - Ses en son, kullanıcı taslağı onaylayınca.
+
+## Kurgu (`plan9.py` → `src/v9/score.json`, `src/v9/Film9.tsx`, `audio/sound9.py`, `araclar/film9.sh`)
+- "öğüdüne": çevre kararır, ışık altın yolu girişten çıkışa bir kez daha geçer. Duvar hiçbir yerde parlamaz.
+- "Hatırla…": kaybolan adam, ardından önünde uzanan yolda yürüyüş (`araclar/yavas9.sh` → `yuru/`).
+- Son soru: çıkıştaki çayır. Kare hareketsiz olduğu için donuk adım kadrajın altında bırakıldı, hafif salınım verildi.
+- Yeni cümleler sessiz; süreler hece sayısından tahmin.
