@@ -42,7 +42,7 @@ const CEKIM: Cek[] = [
 	{ad: 'oyun', a: Z.oyun, b: Z.ayet, gir: 'yuksel', ciz: (f) => <div style={{...TAM, ...SICAK, transform: `scale(${YAKIN})`, transformOrigin: '540px 1920px'}}><Klip ad="oyun" f={OYUN0 + f} /></div>},
 	{ad: 'kosu', a: Z.kosu, b: Z.hatirla, gir: 'yok', ciz: (f) => <Klip ad="kanca" f={f} />},
 	{ad: 'hatirla', a: Z.hatirla, b: Z.yuru, gir: 'yuksel', ciz: (f) => (<><Kare ad="dalgin7" s={1.1 + 0.003 * f} o="52% 46%" /><Sis t={f / 30} y={760} o={0.3} /></>)},
-	{ad: 'yuru', a: Z.yuru, b: Z.uc, gir: 'dal', ciz: (f) => <Klip ad="yuru" f={Math.round((f * 92) / Math.max(92, uz(Z.yuru, Z.uc) + GEC))} />},
+	{ad: 'yuru', a: Z.yuru, b: Z.uc, gir: 'dal', ciz: (f) => <Klip ad="yuru" f={Math.round((f * 90) / Math.max(90, uz(Z.yuru, Z.uc) + GEC))} />},
 	{ad: 'uc', a: Z.uc, b: Z.son, gir: 'dal', ciz: (f) => <Cikis f={f} />},
 ];
 const Cekimler: React.FC<{f: number}> = ({f}) => (
