@@ -145,7 +145,7 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
 
 ### Enbiyâ 2-3 – Labirent – v9 SESSİZ TASLAK (assets/video/enbiya-02-ogut-labirent-v9-taslak.mp4, 59,9 sn)
 - `enbiya-02-ogut/SENARYO-v9.md` onaylandı, sessiz taslak kuruldu: duvar yalnız labirentin kuralı, hayatta öğüde tutunulur; son soru "Peki sen… kendi labirentinde yolunu hangi öğüdü dinleyerek buldun?"
-- Yeni 15 parça (535 karakter) KAYDEDİLMEDİ; kullanıcı "seslendirmeye takılma, o en son" dedi. Taslağı beğenip kayda onay verince: `audio/vo9/` → `plan9.py` → `audio/sound9.py` → `araclar/film9.sh`.
+- Kullanıcı taslağı onayladı ve "Cem'in sesini kaydet" dedi (2.1.2027). KAYIT YAPILAMADI: ElevenLabs'te 82 kredi kalmış, kayıt 563 istiyor; kredi 25.1.2027'de yenilenir. Kayıt izni VAR; kredi gelince `audio/vo9/metin.txt` tek çağrıda, tek deneme (generations_count=1, eleven_v4, Cem) → `audio/vo9/vo_all.mp3` + `kes.json` (`audio/bol.py` gibi) → `plan9.py` → `audio/sound9.py` → `araclar/film9.sh`. Önce kredi bakiyesine bak.
 
 ### Enbiyâ 2-3 – Labirent – v8 SESSİZ TASLAK (assets/video/enbiya-02-ogut-labirent-v8-taslak.mp4, 59,8 sn)
 - v7 için "mesaj çocukça, daha zekice olsun" denince metin yeniden kuruldu (`enbiya-02-ogut/SENARYO-v8.md`, onaylı): duvar = öğüt; kart, süre çubuğu, baloncuk yok; son soru "Peki elin… hâlâ o duvarda mı?"
