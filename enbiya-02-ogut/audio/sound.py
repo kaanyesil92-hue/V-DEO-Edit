@@ -1,8 +1,8 @@
 """Enbiyâ 2-3 · Öğüt ses: müzik + efektler, score.json'daki zamanlardan."""
 import json, sys, numpy as np, wave, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-V7 = os.environ.get('V') == '7'
-S = json.load(open(os.path.join(HERE, '..', 'src', 'v7' if V7 else '.', 'score.json')))
+V8 = os.environ.get('V') == '8'
+S = json.load(open(os.path.join(HERE, '..', 'src', 'v8' if V8 else '.', 'score.json')))
 if os.environ.get('V') == '6':   # v6 kesmeleri
     for e in S['sfx']:
         if e['k'] == 'whoosh' and abs(e['t'] - 22.502) < .01: e['t'] = 22.95
@@ -215,21 +215,23 @@ def pluck(t0, m, g=0.06, d=0.35):
     nn = int(1.2 * SR); tq = T(nn)
     x = (np.sin(2 * np.pi * note(m) * tq) + 0.35 * np.sin(4 * np.pi * note(m) * tq) * np.exp(-tq / 0.08)) * np.exp(-tq / d) * np.clip(tq / 0.004, 0, 1)
     at(mus, t0, x * g)
-if V7:   # v7: kanca/kural merak, telefon koyu, sessizlik, çıkış yolu sıcak, kalabalık hafif, âyet yalın, hatırlatma umutlu
+if V8:   # v8: merak, telefon koyu, kaybolma tenha, çıkış yolu sıcak, kalabalık hafif, âyet yalın, hatırlatma umutlu, son soruda sessizlik
     c = S['cek']; M = S['music']; s0, s1 = M['silence']
     pad(0.0, c['telefon'] + .5, [[50, 57, 62, 65], [46, 53, 58, 62]], sec=3.0, g=0.10)
     for i, m in enumerate([74, 77, 81]): pluck(0.4 + i * 0.5, m, 0.05, 0.6)
-    a, b = c['telefon'] + 1.2, c['sinav'] + .2; n = int((b - a + .6) * SR); t = T(n)
+    a, b = c['telefon'] + 1.2, c['dalgin'] + .2; n = int((b - a + .6) * SR); t = T(n)
     at(mus, a, sum(np.sin(2 * np.pi * note(mm) * (1 - 0.03 * t / (b - a)) * t) for mm in (43, 50, 55)) * .05 * np.clip(t / .4, 0, 1) * np.clip((b - a + .6 - t) / .8, 0, 1))
-    pad(c['sinav'], s0 + .2, [[48, 55, 60, 64]], sec=4.0, g=0.10)
-    pad(s1, c['oyun'] + .6, [[48, 55, 60, 64, 67], [53, 60, 64, 69], [55, 62, 67, 71]], sec=2.9, g=0.10)
+    pad(c['dalgin'] - .3, c['kopru'] + .3, [[45, 52, 57, 60], [41, 48, 53, 57]], sec=2.8, g=0.10)
+    pad(c['kopru'], c['oyun'] + .6, [[48, 55, 60, 64, 67], [53, 60, 64, 69], [55, 62, 67, 71]], sec=2.9, g=0.11)
     for i, m in enumerate([72, 76, 79, 84]): pluck(c['kopru'] + .4 + i * .62, m, .04, .7)
+    for i, m in enumerate([76, 79, 84, 88]): pluck(c['kopru'] + S['duvar'] + .15 + i * .3, m, .045, .9)
     a, b = c['oyun'], c['ayet']; k = 0; t0 = a
     while t0 < b - .2: pluck(t0, [67, 71, 74, 71, 69, 72, 76, 72][k % 8], .04 * min(1, (t0 - a) / .5 + .2, (b - t0) / 1.0)); k += 1; t0 += .375
     pad(a, b + .4, [[55, 62, 67, 71], [53, 60, 65, 69]], sec=2.2, g=0.06)
     pad(c['ayet'] + .2, c['kosu'] + .5, [[57, 60, 64], [53, 57, 60], [48, 55, 60], [55, 59, 62]], sec=5.0, g=0.10)
     pad(c['kosu'], c['el'] + .4, [[45, 52, 57, 60], [43, 50, 55, 59]], sec=2.5, g=0.10)
-    pad(c['el'], S['duration'], [[48, 55, 60, 64, 67], [53, 60, 64, 69], [57, 60, 64, 69]], sec=2.9, g=0.11)
+    pad(c['el'], s0 + .3, [[48, 55, 60, 64, 67], [53, 60, 64, 69]], sec=2.9, g=0.11)
+    pad(s1, S['duration'], [[57, 60, 64, 69]], sec=2.9, g=0.11)
 else:
     sc = S['scenes']; M = S['music']
     # kanca + öğüt: merak uyandıran yumuşak pad, tek tük çan notası

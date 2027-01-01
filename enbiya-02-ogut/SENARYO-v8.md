@@ -1,4 +1,4 @@
-# Enbiyâ 2–3 · "Elin hâlâ o duvarda mı?" — SENARYO v8 (TASLAK, onay bekliyor)
+# Enbiyâ 2–3 · "Elin hâlâ o duvarda mı?" — SENARYO v8 (ONAYLANDI 1.1.2027: "Taslağı kur"; ses kaydı kullanıcı taslağı görünce)
 
 Kullanıcı v7 taslağını izledi (1.1.2027): (1) "gülerek" değil "alay ederek"; (2) mesaj çocukça veriliyor, daha zekice olsun; (3) "hayat bir labirent gibidir" mesajı verilsin.
 Fikir: labirent, kural ve telefon önce gerçek bir labirent hikâyesi gibi izlenir. Ortada perde açılır: labirent hayat, duvar öğüt. Son soru izleyicinin eline döner.
@@ -22,3 +22,8 @@ Fikir: labirent, kural ve telefon önce gerçek bir labirent hikâyesi gibi izle
 
 - Denetçi ilk hâline 7,5/10 verdi; beş önerisi de işlendi (duvar engel gibi görünmesin, "bir an yeter" umut kırmasın, son soru o duvarı ansın).
 - Eski kayıttan kullanılacaklar: ilk cümle, meal, "Dinlemiyorlar demiyor.", "Devam edecek…". Gerisi yeni kayıt; onaydan sonra da önce sessiz taslak, sonra tek seferde kayıt.
+
+## Kurgu
+- Zaman `plan8.py` → `src/v8/score.json`; ses `audio/sound8.py`; hepsi `araclar/film8.sh`. Kayıt gelince `audio/vo8/vo_all.mp3` + `kes.json` (16 parça, METIN sırasıyla).
+- "İçeriden çıkış görünmez": telefon klibinin elsiz anı, ağır çekim (`araclar/yavas8.sh`). Son soru: aynı klibin ilk saniyesi, ele yakın; titreşimde görüntü de titrer, el kalkacak mı görülmeden biter.
+- Aydınlanan duvar: kuşbakışı fotoğrafın kendi çiti, girişin sağından çıkışın sağına tek parça (`araclar/duvar8.py`).

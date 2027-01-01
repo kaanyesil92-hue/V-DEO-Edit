@@ -37,18 +37,20 @@ export const Perde: React.FC<{o: number}> = ({o}) => <div style={{position: 'abs
 /* ---------------- kuşbakışı: altın yol girişten çıkışa çizilir ---------------- */
 const YOL = [[362, 1290], [362, 915], [350, 900], [308, 900], [296, 886], [298, 852], [312, 843], [415, 843], [427, 856], [428, 918], [442, 933], [598, 933], [611, 918], [593, 698], [603, 681], [634, 681], [647, 696], [667, 920], [680, 933], [692, 920], [660, 598], [647, 582], [595, 582], [581, 568], [571, 418], [581, 403], [604, 403], [614, 418], [625, 523], [638, 535], [648, 523], [630, 336], [617, 322], [573, 322], [560, 309], [549, 140], [560, 126], [572, 126], [583, 140], [597, 262], [610, 275], [623, 262], [606, 120], [594, 108], [376, 108], [364, 96], [369, 40], [371, -8]].map(([x, y]) => [x + 180, y + 560]);
 const YOL_D = `M${YOL.map((p) => p.join(' ')).join(' L')}`;
-export const Kopru6: React.FC<{t: number; son?: number; isik?: number}> = ({t, son = 3.95, isik}) => {
+export const Kopru6: React.FC<{t: number; son?: number; duvar?: number}> = ({t, son = 3.95, duvar}) => {
 	const g = 0.06 + 0.94 * (0.35 * ip(t, [0.1, 2.65], [0, 1]) + 0.65 * Math.min(Math.max((t - 0.1) / 2.55, 0), 1));
 	const s = ip(t, [0, son], [1.27, 1.13], son > 4 ? Easing.linear : Easing.out(Easing.quad));
+	// duvar: altın yol söner, elin tutunduğu çit girişten çıkışa doğru aydınlanır (araclar/duvar8.py)
+	const d = duvar === undefined ? 0 : ip(t, [duvar, duvar + 1.5], [0, 1], Easing.inOut(Easing.quad));
+	const yol = duvar === undefined ? 1 : ip(t, [duvar - 0.45, duvar + 0.15], [1, 0]);
+	const maske = `linear-gradient(0deg, #000 ${16 + 70 * d}%, transparent ${20 + 78 * d}%)`;
 	return (
-		<div style={{...TAM, transform: `translateY(50px) scale(${s})`, transformOrigin: "52% 62%"}}>
-			<Img src={staticFile('v6/kare/kopru.jpg')} style={{...TAM, filter: 'sepia(0.16) saturate(0.86) contrast(0.95) brightness(1.06)'}} />
-			<svg width={1080} height={1920} style={TAM}>
+		<div style={{...TAM, transform: `translateY(${duvar === undefined ? 50 : 84}px) scale(${s})`, transformOrigin: "52% 62%"}}>
+			<Img src={staticFile('v6/kare/kopru.jpg')} style={{...TAM, filter: `sepia(0.16) saturate(${0.86 - 0.12 * d}) contrast(0.95) brightness(${1.06 - 0.3 * d})`}} />
+			{d > 0 ? <Img src={staticFile('v6/kare/duvar8.png')} style={{...TAM, WebkitMaskImage: maske, maskImage: maske, filter: 'drop-shadow(0 0 10px rgba(255,190,80,0.55))'}} /> : null}
+			<svg width={1080} height={1920} style={{...TAM, opacity: yol}}>
 				<path d={YOL_D} pathLength={1} strokeDasharray={`${g} 2`} fill="none" stroke="rgba(255,170,50,0.45)" strokeWidth={20} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'blur(7px)'}} />
 				<path d={YOL_D} pathLength={1} strokeDasharray={`${g} 2`} fill="none" stroke="#FFC24A" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
-				{isik !== undefined && t > isik ? (
-					<path d={YOL_D} pathLength={1} strokeDasharray="0.16 2" strokeDashoffset={0.16 - 1.18 * ip(t, [isik, isik + 0.95], [0, 1])} fill="none" stroke="#FFF6DC" strokeWidth={13} strokeLinejoin="round" strokeLinecap="round" style={{filter: 'drop-shadow(0 0 14px #FFD27A) drop-shadow(0 0 30px #FFB84A)'}} />
-				) : null}
 			</svg>
 		</div>
 	);
@@ -139,7 +141,7 @@ const Balonlar: React.FC<{t: number}> = ({t}) => (
 );
 
 /** telefon: titreşim baloncuğu; ekranın tamamı bizim (kamera deliği ve yansıma örtülür) */
-export const Telefon: React.FC<{t: number}> = ({t}) => {
+export const Telefon: React.FC<{t: number; balon?: boolean}> = ({t, balon = true}) => {
 	const {bzz, sus} = score.telefon;
 	const [a, b] = [bzz[0], bzz[0] + 1.55];
 	const p = Math.min(ip(t, [a, a + 0.22], [0, 1], Easing.out(Easing.back(2))), ip(t, [b - 0.18, b], [1, 0]));
@@ -148,7 +150,7 @@ export const Telefon: React.FC<{t: number}> = ({t}) => {
 	const k = ip(t, [sus, sus + 0.22], [0, 1], Easing.out(Easing.back(1.4)));
 	return (
 		<>
-			{t > a && t < b ? (
+			{balon && t > a && t < b ? (
 				<div style={{position: 'absolute', left: 600, top: 1570, transformOrigin: '84% 150%', transform: `translate(${tit * 5 * Math.sin(t * 190)}px, ${tit * 3 * Math.cos(t * 230)}px) scale(${p})`}}>
 					<div style={{background: '#FFFDF6', color: C.green, fontFamily: FONT, fontWeight: 800, fontSize: 60, padding: '20px 40px', borderRadius: 36, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(10,20,10,0.38)'}}>bzz… bzz…</div>
 					<svg width={60} height={44} style={{position: 'absolute', right: 46, bottom: -40}}>

@@ -13,7 +13,7 @@ import {Fisilti, Kopru, Maze} from './maze';
 import {Ayet, End, Sinav} from './scenes';
 import {Film5} from './v5/Film5';
 import {Film6} from './v6/Film6';
-import {Film7} from './v7/Film7';
+import {Film8} from './v8/Film8';
 import score from './score.json';
 
 const fontHandle = delayRender('fonts');
@@ -75,5 +75,5 @@ export const Ogut5: React.FC = () => <Film5 />;
 
 /** v6: Kling görüntüleri */
 export const Ogut6: React.FC = () => <Film6 />;
-/** v7: yeni metin */
-export const Ogut7: React.FC = () => <Film7 />;
+/** v8: duvar = öğüt */
+export const Ogut8: React.FC = () => <Film8 />;
