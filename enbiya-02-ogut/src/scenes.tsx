@@ -157,7 +157,7 @@ export const AyetBody: React.FC<{t: number}> = ({t}) => {
 };
 
 /** vurgu: "dinlemesinler" büyür; ardından iki satır */
-export const Vurgu: React.FC<{t: number; sil?: number; v2?: {text: string; k: number[]}}> = ({t, sil, v2 = {text: '*Dinliyorlar…* ama gülerek, kalpleri *başka yerde.*', k: A.v2}}) => {
+export const Vurgu: React.FC<{t: number; sil?: number}> = ({t, sil}) => {
 	const V = A.vurguT;
 	if (t < V) return null;
 	const g = ip(t, [V + 0.1, V + 1.0], [0, 1], Easing.out(Easing.cubic));
@@ -171,7 +171,7 @@ export const Vurgu: React.FC<{t: number; sil?: number; v2?: {text: string; k: nu
 				<Kinetic t={t} text="Dinlemiyorlar *demiyor.*" t0={V + 1.0} k={A.v1} size={66} color={C.green} emColor={C.gold} light />
 			</div>
 			<div style={{position: 'absolute', left: 50, right: 50, top: 1040}}>
-				<Kinetic t={t} text={v2.text} t0={V + 2.5} k={v2.k} size={62} color={C.green} emColor={C.gold} light />
+				<Kinetic t={t} text="*Dinliyorlar…* ama gülerek, kalpleri *başka yerde.*" t0={V + 2.5} k={A.v2} size={62} color={C.green} emColor={C.gold} light />
 			</div>
 		</>
 	);

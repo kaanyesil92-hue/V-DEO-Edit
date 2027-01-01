@@ -25,5 +25,8 @@ Fikir: labirent, kural ve telefon önce gerçek bir labirent hikâyesi gibi izle
 
 ## Kurgu
 - Zaman `plan8.py` → `src/v8/score.json`; ses `audio/sound8.py`; hepsi `araclar/film8.sh`. Kayıt gelince `audio/vo8/vo_all.mp3` + `kes.json` (16 parça, METIN sırasıyla).
-- "İçeriden çıkış görünmez": telefon klibinin elsiz anı, ağır çekim (`araclar/yavas8.sh`). Son soru: aynı klibin ilk saniyesi, ele yakın; titreşimde görüntü de titrer, el kalkacak mı görülmeden biter.
+- "elini çeker" sözünde el gerçekten duvardan düşer, aynı görüntü boş koridora akar: "İçeriden çıkış görünmez" (`araclar/yavas8.sh`). Son soru: aynı klibin ilk saniyesi, ele yakın; titreşimde görüntü de titrer, el kalkacak mı görülmeden biter.
 - Aydınlanan duvar: kuşbakışı fotoğrafın kendi çiti, girişin sağından çıkışın sağına tek parça (`araclar/duvar8.py`).
+- Altın duvar kuşbakışından sonra da sürer (`araclar/altin8.py`): kalabalık girişte yanından geçip gidince söner, son soruda elin altında yeniden belirir.
+- Âyet açıklaması: tek başına büyüyen "dinlemesinler." emir gibi okunuyordu, kalktı. Mealin son bölümü ekranda kalır; "alay ederek" ve "başka yerde" söylenince mealdeki karşılığının altı çizilir.
+- Denetçi ilk kurguya 8/10 verdi; beş notu işlendi.

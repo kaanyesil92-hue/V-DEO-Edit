@@ -200,7 +200,7 @@ const Duvar: React.FC<{t: number}> = ({t}) => {
 		</>
 	);
 };
-export const Ayet5: React.FC<{t: number; v2?: {text: string; k: number[]}}> = ({t, v2}) => {
+export const Ayet5: React.FC<{t: number; vurgu?: React.ReactNode}> = ({t, vurgu}) => {
 	const A = score.ayet;
 	const k = ip(t, [A.vurguT, A.vurguT + 0.35], [0, 1]);
 	// köprüdeki altın yol yukarı çıkar, sûre adının altındaki çizgiye dönüşür
@@ -213,8 +213,8 @@ export const Ayet5: React.FC<{t: number; v2?: {text: string; k: number[]}}> = ({
 			<div style={{position: 'absolute', inset: 0, opacity: 1 - k, transform: 'translateY(110px)'}}>
 				<AyetBody t={t} />
 			</div>
-			<div style={{position: 'absolute', inset: 0, transform: 'translateY(110px)', opacity: ip(t, [A.vurguT + 0.35, A.vurguT + 0.7], [0, 1])}}>
-				<Vurgu t={t} sil={score.telefon.bag - 0.1 - S.ayet[0]} v2={v2} />
+			<div style={{position: 'absolute', inset: 0, transform: 'translateY(110px)', opacity: vurgu ? ip(t, [A.vurguT, A.vurguT + 0.3], [0, 1]) : ip(t, [A.vurguT + 0.35, A.vurguT + 0.7], [0, 1])}}>
+				{vurgu ?? <Vurgu t={t} sil={score.telefon.bag - 0.1 - S.ayet[0]} />}
 			</div>
 			<Cover color="#0A1020" o={ip(t, [A.son - 0.4, A.son], [0, 1])} />
 		</>

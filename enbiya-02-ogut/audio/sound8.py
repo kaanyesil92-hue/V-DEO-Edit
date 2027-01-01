@@ -25,7 +25,7 @@ def adim(): n = int(.16 * SR); u = np.arange(n) / SR; x = rg.standard_normal(n) 
 def hisir(n_, g): n = int(n_ * SR); u = np.arange(n) / SR; q = np.arange(0, n_ + .1, .045); return bp(rg.standard_normal(n), 1800, 9000) * np.interp(u, q, rg.uniform(.15, 1, len(q)) ** 2) * np.clip(u / .12, 0, 1) * np.clip((n_ - u) / .2, 0, 1) * g
 for z, n in ((0, 6), (c['kosu'], 5)):   # koşu: ayak yere değdiği anlar (klipten ölçüldü)
     for i in range(n): ekle(z + .23 + i * .467, adim(), .1 * (-1) ** i, .17)
-for z, n in ((c['ogut'], 6), (c['telefon'], 7), (c['el'], 9), (c['koridor'], 3)):   # yürüyen el
+for z, n in ((c['ogut'], 6), (c['telefon'], 7), (c['el'], 9), (c['cek'], 4)):   # yürüyen el
     for i in range(n): ekle(z + .2 + i * .56, adim(), .05, .07)
 for i in range(28): ekle(c['oyun'] + i * .15 + rg.uniform(-.04, .04), adim(), rg.uniform(-.3, .4), .05)
 ekle(c['ogut'] + .2, hisir(c['telefon'] - c['ogut'] - .2, .085), .45); ekle(c['telefon'], hisir(1.1, .085), .45); ekle(c['el'] + .2, hisir(c['soru'] - c['el'], .085), .45)
@@ -37,7 +37,7 @@ def zil(n):
         q += .17
     return x * np.clip((n - np.arange(len(x)) / SR) / .02, 0, 1)
 for q in (.2, .85): ekle(c['telefon'] + q, titre(), .35, 1.5, F)
-z = zil(1.4); ekle(c['telefon'] + 1.45, z * np.linspace(.55, 1, len(z)), .3, .075, F); ekle(S['bzz'], titre(.55), .35, 1.7, F)
+z = zil(1.1); ekle(c['telefon'] + 1.45, z * np.linspace(.55, 1, len(z)), .3, .075, F); ekle(S['bzz'], titre(.55), .35, 1.7, F)
 a, b = S['music']['silence']; A *= (1 - .7 * np.clip((t - a + .2) / .2, 0, 1) * np.clip((b - t + .1) / .1, 0, 1))[:, None]
 du = np.zeros(N)
 for v in S['vo']: du[int(max(0, v['at'] - .1) * SR):int((v['at'] + v['b'] - v['a'] + .15) * SR)] = 1
