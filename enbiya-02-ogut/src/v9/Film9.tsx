@@ -26,10 +26,17 @@ const el = (a: number, b: number, son = 152) => {
 const Dusus: React.FC<{f: number}> = ({f}) => (f < 12 ? <Klip ad="cek" f={f} /> : f < 32 ? <Klip ad="telefon7" f={22 + f} /> : <Klip ad="cek" f={f + 20} />);
 /** telefon klibi: el düştükten sonra telefon görünene dek boş yol 1,8 kat hızlı */
 const tf = (f: number) => Math.round(f < 48 ? f : f < 66 ? 48 + ((f - 48) * 32) / 18 : f + 14);
-/** labirentin çıkışı: ortadaki adama yaklaşılır. Kare hareketsiz; donuk adım kadrajın altında kalır, hafif salınım yürüyüş verir */
+/** labirentin çıkışı: iki çitin arasından çayıra. Kare aşağı kaydırılır, donuk adım kadrajın altında kalır; üstteki boşluk göğün aynasıyla dolar */
 const Cikis: React.FC<{f: number}> = ({f}) => {
 	const a = (f / 30) * Math.PI * 1.7;
-	return (<div style={{...TAM, transform: `translate(${3.5 * Math.sin(a / 2)}px, ${-5 * Math.abs(Math.sin(a / 2))}px)`}}><Kare ad="uc" s={1.4 + 0.0014 * f} o="50% 9%" /><Sis t={f / 30} y={1180} o={0.5} /></div>);
+	const s = Math.min(1.12 + 0.0007 * f, 1.24);
+	return (
+		<div style={{...TAM, transform: `translate(${3.5 * Math.sin(a / 2)}px, ${-5 * Math.abs(Math.sin(a / 2))}px)`}}>
+			<div style={{...TAM, top: 334, transform: `scale(${s}, ${-s})`, transformOrigin: '50% 0%'}}><Img src={staticFile('v6/kare/uc.jpg')} style={TAM} /></div>
+			<Kare ad="uc" y={332} s={s} o="50% 0%" />
+			<Sis t={f / 30} y={1180} o={0.5} />
+		</div>
+	);
 };
 const CEKIM: Cek[] = [
 	{ad: 'kanca', a: 0, b: Z.genis, gir: 'yok', ciz: (f) => <Klip ad="kanca" f={f} />},
@@ -42,7 +49,7 @@ const CEKIM: Cek[] = [
 	{ad: 'oyun', a: Z.oyun, b: Z.ayet, gir: 'yuksel', ciz: (f) => <div style={{...TAM, ...SICAK, transform: `scale(${YAKIN})`, transformOrigin: '540px 1920px'}}><Klip ad="oyun" f={OYUN0 + f} /></div>},
 	{ad: 'kosu', a: Z.kosu, b: Z.hatirla, gir: 'yok', ciz: (f) => <Klip ad="kanca" f={f} />},
 	{ad: 'hatirla', a: Z.hatirla, b: Z.yuru, gir: 'yuksel', ciz: (f) => (<><Kare ad="dalgin7" s={1.1 + 0.003 * f} o="52% 46%" /><Sis t={f / 30} y={760} o={0.3} /></>)},
-	{ad: 'yuru', a: Z.yuru, b: Z.uc, gir: 'dal', ciz: (f) => <Klip ad="yuru" f={Math.round((f * 90) / Math.max(90, uz(Z.yuru, Z.uc) + GEC))} />},
+	{ad: 'yuru', a: Z.yuru, b: Z.uc, gir: 'dal', ciz: (f) => <div style={{...TAM, transform: 'scale(1.3)', transformOrigin: '0% 0%'}}><Klip ad="yuru" f={Math.round((f * 90) / Math.max(90, uz(Z.yuru, Z.uc) + GEC))} /></div>},
 	{ad: 'uc', a: Z.uc, b: Z.son, gir: 'dal', ciz: (f) => <Cikis f={f} />},
 ];
 const Cekimler: React.FC<{f: number}> = ({f}) => (
@@ -99,7 +106,7 @@ const SATIR: {w: string; em?: number}[][] = [[{w: 'onu'}, {w: 'alaya alarak,', e
 const Acikla9: React.FC<{t: number}> = ({t}) => {
 	const V = sc5.ayet.vurguT;
 	const {v1, v2: k} = score;
-	const y = ip(t, [V + 0.05, V + 0.62], [890, 520], Easing.inOut(Easing.cubic));
+	const y = ip(t, [V + 0.2, V + 0.7], [890, 520], Easing.inOut(Easing.cubic));
 	return (
 		<>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 36, letterSpacing: 6, color: C.gold, opacity: ip(t, [V + 0.5, V + 0.9], [0, 1])}}>

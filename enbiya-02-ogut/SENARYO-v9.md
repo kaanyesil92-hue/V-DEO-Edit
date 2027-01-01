@@ -26,7 +26,10 @@ Fikir: duvar yalnız bahçe labirentinin kuralı. Hayatta duvara değil, öğüd
 - Ses en son, kullanıcı taslağı onaylayınca.
 
 ## Kurgu (`plan9.py` → `src/v9/score.json`, `src/v9/Film9.tsx`, `audio/sound9.py`, `araclar/film9.sh`)
-- "öğüdüne": çevre kararır, ışık altın yolu girişten çıkışa bir kez daha geçer. Duvar hiçbir yerde parlamaz.
+- Kuşbakışındaki altın yol artık çıkmaz ceplere girmez (eskisi duvarı takip edenin yoluydu, sözün tersini gösteriyordu). Çizilir, söner, bekler; "O'nun öğüdüne" derken ışık onu girişten çıkışa aydınlatır. Duvar hiçbir yerde parlamaz.
 - "Hatırla…": kaybolan adam, ardından önünde uzanan yolda yürüyüş (`araclar/yavas9.sh` → `yuru/`).
-- Son soru: çıkıştaki çayır. Kare hareketsiz olduğu için donuk adım kadrajın altında bırakıldı, hafif salınım verildi.
+- Son soru: iki çitin arasından çıkıştaki çayır. Kare hareketsiz olduğu için donuk adım kadrajın altında bırakıldı, hafif salınım verildi.
+- Yürüyüş yolu 1,3 kat yakın: altın "öğüdü" yazısı duvarın üstüne gelmesin.
+- Mealden açıklamaya geçişte son üç satır çift görünmez.
+- Denetçi ilk kurguya 8/10 verdi; dört notu işlendi, yeniden puanlatılmadı.
 - Yeni cümleler sessiz; süreler hece sayısından tahmin.

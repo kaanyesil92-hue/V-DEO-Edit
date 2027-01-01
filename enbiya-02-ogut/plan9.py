@@ -30,7 +30,7 @@ TL = b2 - .05; DA = TL + 3.63; k, b = ses(Y(2), DA - .35); cap('Kimse bile bile 
 KD = k[3] - .12; k, b = ses(Y(4), b + .15); cap('İçeriden |çıkış *görünmez.*', k, b)
 # --- kuşbakışı: altın yol, sonra ışık yoldan geçer (öğüt)
 KO = b + .05; k, b = ses(Y(5), KO + .15); cap('*Çıkışı,* labirenti |tasarlayan bilir.', k, b); k, b = ses(Y(6), b + .3); HY = k[0]; cap('*Hayat* da bir |labirent gibidir.', k, b); caps[-1]['size'] = 78
-k, b = ses(Y(7), b + .35); cap('Onu yaratan, |*yolu* bilir.', k, b); k, b = ses(Y(8), b + .3); IS = k[5]; cap("Bu yolda duvara değil… |O'nun *öğüdüne* |tutunursun.", k, b)
+k, b = ses(Y(7), b + .35); cap('Onu yaratan, |*yolu* bilir.', k, b); k, b = ses(Y(8), b + .3); IS = k[4]; cap("Bu yolda duvara değil… |O'nun *öğüdüne* |tutunursun.", k, b)
 OY = b + .6; caps[-1]['t1'] = r(OY + .15); k, b = ses(Y(9), OY + .15); cap('Ama insan |oyuna dalar.', k, b); k, b = ses(Y(10), b + .15); cap('Öğüdü *duyar…* |ve geçip gider.', k, b)
 AY = b + .45; caps[-1]['t1'] = r(AY + .05); KAY = .35; ATLA = .45   # âyet sahnesi v5'tekinin aynısı, KAY sn içeriden başlar
 A5 = json.load(open(H + '/src/score.json')); s5 = A5['scenes']['ayet'][0]; a5 = A5['ayet']; yer = lambda i: AY + next(v['at'] for v in A5['vo'] if v['a'] == ESKI[i]['a']) - s5 - KAY - (ATLA if i > 11 else 0)
@@ -38,11 +38,11 @@ ses(('e', 11), yer(11)); ses(('e', 12), yer(12)); k, b = ses(Y(11), yer(13)); AT
 # --- hatırlatma ve soru
 KS = b + .45; k, b = ses(Y(12), KS + .12); cap('Amacını unutan, |*hayatı* oyun sanır.', k, b); HA = b + .2; caps[-1]['t1'] = r(HA + .15)
 k, b = ses(Y(13), HA + .15); YU = k[4] - .15; cap('*Hatırla…* |Yola neden çıktığını, |sana verilen *öğüdü.*', k, b)
-k, b = ses(Y(14), b + .35); UC = k[4] - .12; cap('Peki sen… |kendi labirentinde |yolunu *hangi öğüdü* |dinleyerek buldun?', k, b); SS = b + .1; EN = b + .78; caps[-1]['t1'] = r(EN + .1)
+k, b = ses(Y(14), b + .35); caps[-1]['t1'] = r(k[0] - .1); UC = k[4] - .12; cap('Peki sen… |kendi labirentinde |yolunu *hangi öğüdü* |dinleyerek buldun?', k, b); SS = b + .1; EN = b + .78; caps[-1]['t1'] = r(EN + .1)
 kd, b = ses(('e', 14), EN + .3); DUR = round((EN + 2.2) * 30) / 30
 cek = {'kanca': 0, 'genis': KN, 'ogut': OG, 'telefon': TL, 'dalgin': DA, 'cek': KD, 'kopru': KO, 'oyun': OY, 'ayet': AY, 'kosu': KS, 'hatirla': HA, 'yuru': YU, 'uc': UC, 'son': EN, 'bitis': DUR}
 E_ = lambda t, k, **kw: {'t': r(t), 'k': k, **kw}
-sfx = [E_(0, 'whoosh'), E_(KN - .25, 'whoosh'), E_(OG + .1, 'leaf'), E_(TL - .05, 'leaf'), E_(KO + .1, 'shimmer'), E_(HY - .1, 'bell'), E_(IS, 'shimmer'), E_(IS + .9, 'ting'), E_(OY - .05, 'whoosh'), E_(KS, 'whoosh'), E_(UC, 'shimmer'), E_(EN + .6, 'bell')]
+sfx = [E_(0, 'whoosh'), E_(KN - .25, 'whoosh'), E_(OG + .1, 'leaf'), E_(TL - .05, 'leaf'), E_(KO + .1, 'shimmer'), E_(HY - .1, 'bell'), E_(IS, 'shimmer'), E_(IS + 1.5, 'ting'), E_(OY - .05, 'whoosh'), E_(KS, 'whoosh'), E_(UC, 'shimmer'), E_(EN + .6, 'bell')]
 S = {'sfx': sorted(sfx, key=lambda e: e['t']), 'music': {'silence': [r(SS), r(EN)]}, 'fps': 30, 'duration': DUR, 'taslak': YENI is None, 'cek': {a: r(b) for a, b in cek.items()}, 'ayetKay': KAY, 'ayetAtla': ATLA, 'captions': [{'size': 68, **c} for c in caps], 'v1': v1, 'v2': v2, 'isik': r(IS - KO), 'vo': vo,
      'end': {'devam': [r(x - EN) for x in kd]}}
 json.dump(S, open(H + '/src/v9/score.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

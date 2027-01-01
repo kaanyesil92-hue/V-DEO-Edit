@@ -210,10 +210,13 @@ export const Ayet5: React.FC<{t: number; vurgu?: React.ReactNode}> = ({t, vurgu}
 		<>
 			<Duvar t={t} />
 			{t < 0.85 ? <div style={{position: 'absolute', left: 536, width: 8, top: y0, height: Math.max(0, y1 - y0), borderRadius: 4, background: C.gold2}} /> : null}
-			<div style={{position: 'absolute', inset: 0, opacity: 1 - k, transform: 'translateY(110px)'}}>
-				<AyetBody t={t} />
-			</div>
-			<div style={{position: 'absolute', inset: 0, transform: 'translateY(110px)', opacity: vurgu ? ip(t, [A.vurguT, A.vurguT + 0.3], [0, 1]) : ip(t, [A.vurguT + 0.35, A.vurguT + 0.7], [0, 1])}}>
+			{/* vurgu varken: son üç satır (890-1165) yerini kayan kopyaya bırakır, üstü ve kaynak yazısı silinir */}
+			{(vurgu && t >= A.vurguT ? ['inset(0 0 1030px 0)', 'inset(1165px 0 0 0)'] : ['none']).map((c) => (
+				<div key={c} style={{position: 'absolute', inset: 0, opacity: vurgu ? ip(t, [A.vurguT, A.vurguT + 0.2], [1, 0]) : 1 - k, transform: 'translateY(110px)', clipPath: c}}>
+					<AyetBody t={t} />
+				</div>
+			))}
+			<div style={{position: 'absolute', inset: 0, transform: 'translateY(110px)', opacity: vurgu ? Number(t >= A.vurguT) : ip(t, [A.vurguT + 0.35, A.vurguT + 0.7], [0, 1])}}>
 				{vurgu ?? <Vurgu t={t} sil={score.telefon.bag - 0.1 - S.ayet[0]} />}
 			</div>
 			<Cover color="#0A1020" o={ip(t, [A.son - 0.4, A.son], [0, 1])} />

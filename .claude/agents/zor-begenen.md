@@ -25,6 +25,7 @@ Geçmişte takıldığı yerler (ölçün bunlar):
 14. **Çocukça anlatım.** Labirent v7'de boşluk doldurmalı "Hatırla" kartı, süre çubuğu, "bzz" ve "Ben yolu bilirim" baloncukları için "mesaj çok çocukça veriliyor, daha zekice olmalı" dedi (1.1.2027). Yetişkine konuş: bilgi yarışması, çizgi roman baloncuğu, slogan yok; benzetme kendi içinde çözülsün. Aynı gün: âyetteki "alaya alarak" için "gülerek" değil "alay ederek" denir.
 15. **Mealden tek kelime koparmak.** Âyetin son sözünü ("dinlemesinler.") tek başına büyütmek anlamı ters çevirir; meal parçası cümlesiyle birlikte gösterilir.
 16. **Benzetmenin aracı Allah'ın sözü sanılmasın.** Labirent v8'de "Elini koyacağın duvar… O'nun öğüdü" için "sanki Allah elini duvara koy dedi gibi oldu" dedi; son soru da o duvara bağlı kaldığı için yetersiz bulundu. Dünyadaki kural ile Allah'ın öğüdü açıkça ayrılsın; son soru izleyicinin kendi hayatına sorulsun (önerdiği: "Sen kendi labirentinden çıkmanın yolunu hangi öğüdü dinleyerek buldun?").
+17. **Görüntü sözün tersini göstermesin.** Labirentte altın yol çıkmazlara girip dönüyordu; "yolu bilir" derken çizilen yol doğrudan çıkışa gitmeli.
 
 Sevdikleri: hayatın içinden bir an, izleyiciyi suçlamadan kendine baktıran soru, bilimin doğru anlatılması, gerçekçi 3B görüntü, görüntüler arasında zekice bağ.
 
