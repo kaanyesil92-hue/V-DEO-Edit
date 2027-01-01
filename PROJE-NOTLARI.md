@@ -143,6 +143,10 @@ Görseller: madalyon uçuşu + 1→16 sayaç, "الأنبياء" sessiz hat, Mus
   Zaman planı `plan.py` → `src/score.json`; ses `audio/sound.py`.
 - Anlatım (Cem) yok: ElevenLabs kredisi bitti; cümleler kinetik yazı (pending).
 
+### Enbiyâ 2-3 – Labirent – v8 SESSİZ TASLAK (assets/video/enbiya-02-ogut-labirent-v8-taslak.mp4, 59,8 sn)
+- v7 için "mesaj çocukça, daha zekice olsun" denince metin yeniden kuruldu (`enbiya-02-ogut/SENARYO-v8.md`, onaylı): duvar = öğüt; kart, süre çubuğu, baloncuk yok; son soru "Peki elin… hâlâ o duvarda mı?"
+- Yeni 16 parça (502 karakter) KAYDEDİLMEDİ, süreleri tahmini. Kullanıcı taslağı beğenip "kaydet" demeden kayıt yapılmaz. Kayıt gelince: `audio/vo8/` → `plan8.py` → `audio/sound8.py` → `araclar/film8.sh`.
+
 ### Enbiyâ 2-3 – Labirent – v7 SESSİZ TASLAK (assets/video/enbiya-02-ogut-labirent-v7-taslak.mp4, 59,8 sn)
 - Metni kullanıcı yazdı; "Sadece bir kere söyleyeceğim" ve kapanıştan önceki fısıldaşanlar sahnesi çıktı. Senaryo: `enbiya-02-ogut/SENARYO-v7.md`.
 - Kredi harcanmasın diye yeni 12 cümle (459 karakter) KAYDEDİLMEDİ; taslakta yalnız yazı, süreleri tahmini. Kullanıcı taslağı beğenip "kaydet" demeden kayıt yapılmaz.

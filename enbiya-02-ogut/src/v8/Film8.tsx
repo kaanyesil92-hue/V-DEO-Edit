@@ -97,9 +97,9 @@ const Yazilar: React.FC<{t: number}> = ({t}) => (
 /* ---------------- âyet açıklaması: mealin son üç satırı yerinde kalır, yukarı çıkar; karşılığı söylenince o söz parlar ---------------- */
 const SATIR: {w: string; em?: number}[][] = [[{w: 'onu'}, {w: 'alaya alarak,', em: 3}], [{w: 'kalpleri'}, {w: 'de'}, {w: 'gaflette', em: 6}], [{w: 'olarak'}, {w: 'dinlemesinler.'}]];
 const Acikla8: React.FC<{t: number}> = ({t}) => {
-	const {vurguT: V, v1} = sc5.ayet;
-	const k = score.v2;
-	const y = ip(t, [V + 0.1, V + 0.85], [890, 520], Easing.inOut(Easing.cubic));
+	const V = sc5.ayet.vurguT;
+	const {v1, v2: k} = score;
+	const y = ip(t, [V + 0.05, V + 0.62], [890, 520], Easing.inOut(Easing.cubic));
 	return (
 		<>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center', fontFamily: FONT, fontWeight: 800, fontSize: 36, letterSpacing: 6, color: C.gold, opacity: ip(t, [V + 0.5, V + 0.9], [0, 1])}}>
